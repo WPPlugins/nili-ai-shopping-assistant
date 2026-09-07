@@ -1,0 +1,665 @@
+<?php
+/**
+ * The conversational endpoint.
+ *
+ * @package Nili
+ */
+
+namespace Nili\Rest;
+
+use Nili\Chat\Answer_Formatter;
+use Nili\Chat\Conversation;
+use Nili\Chat\Prompt_Builder;
+use Nili\Actions\Action_Directive;
+use Nili\Actions\Action_Registry;
+use Nili\Interactions;
+use Nili\Knowledge\Retriever;
+use Nili\Logger;
+use Nili\Providers\Abstract_Provider;
+use Nili\Providers\Provider_Factory;
+use Nili\Security\Rate_Limiter;
+use Nili\Settings;
+use WP_Error;
+use WP_REST_Request;
+use WP_REST_Response;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Answers a visitor question from indexed store knowledge.
+ */
+class Chat_Endpoint {
+
+	/**
+	 * Image formats accepted for visual search.
+	 *
+	 * @var array<string>
+	 */
+	private $allowed_mimes = array( 'image/jpeg', 'image/png', 'image/webp', 'image/gif' );
+
+	/**
+	 * Largest decoded image accepted, after the widget has downscaled it.
+	 */
+	const MAX_IMAGE_BYTES = 4194304;
+
+	/**
+	 * Earlier questions borrowed to widen a search that found nothing.
+	 */
+	const CONTEXT_TURNS = 3;
+
+	/**
+	 * Characters of that borrowed context kept, counted from the most recent.
+	 */
+	const CONTEXT_CHARS = 400;
+
+	/**
+	 * Handle a chat turn.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function handle( WP_REST_Request $request ) {
+		$limit = Rate_Limiter::check();
+		if ( is_wp_error( $limit ) ) {
+			return $limit;
+		}
+
+		if ( ! Settings::has_credential() ) {
+			return new WP_Error(
+				'nili_not_configured',
+				__( 'The assistant has not been set up yet.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 503 )
+			);
+		}
+
+		$message = (string) $request->get_param( 'message' );
+		$image   = $this->parse_image( (string) $request->get_param( 'image' ) );
+
+		if ( is_wp_error( $image ) ) {
+			return $image;
+		}
+
+		if ( '' === trim( $message ) && ! $image ) {
+			return new WP_Error(
+				'nili_empty',
+				__( 'Please type a question.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		if ( $image && ! Settings::get( 'vision_enabled' ) ) {
+			return new WP_Error(
+				'nili_vision_off',
+				__( 'Photo search is switched off for this store.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		$conversation = new Conversation( (string) $request->get_param( 'session_id' ) );
+		$provider     = Provider_Factory::current();
+
+		if ( $image && ! $provider->supports_vision() ) {
+			return new WP_Error(
+				'nili_vision_unsupported',
+				__( 'This assistant cannot read photos.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		// A photo with no words has no search terms, so the image is described
+		// first and that description becomes the query. Without this step,
+		// retrieval has nothing to match and visual search returns noise.
+		$search_query = trim( $message );
+		if ( $image ) {
+			$described = $this->describe_image( $provider, $image, $message );
+			if ( '' !== $described ) {
+				$search_query = trim( $message . ' ' . $described );
+			}
+		}
+
+		/*
+		 * Kept as a variable rather than chained: the retriever carries the
+		 * confidence of the search it just ran, and both the interaction log and
+		 * the offer of a human read it.
+		 */
+		$retriever = new Retriever();
+		$records   = $retriever->search( $search_query );
+		$grounded  = $retriever->grounded();
+
+		/*
+		 * A doubting follow-up carries no nouns of its own. "Are you sure?" and
+		 * "can you check again?" have nothing for either retriever to match, so
+		 * the search came back empty and the model was handed an empty
+		 * catalogue while the conversation on screen was still about the
+		 * jacket. It then said it had no details about a product it had just
+		 * described, which reads as the assistant contradicting itself.
+		 *
+		 * Retrying with the recent question text attached gives the search the
+		 * subject the follow-up is leaning on. Keyed off grounded() rather than
+		 * off a list of stopwords, because the plugin has to behave the same in
+		 * languages nobody here can write a stopword list for, and because a
+		 * search that already succeeded must not be widened.
+		 */
+		if ( ! $grounded && ! $image ) {
+			$widened = trim( $this->recent_questions( $conversation ) . ' ' . $search_query );
+
+			if ( $widened !== $search_query ) {
+				$retry = $retriever->search( $widened );
+
+				if ( $retriever->grounded() ) {
+					$records  = $retry;
+					$grounded = true;
+				}
+			}
+		}
+
+		/*
+		 * Whether that verdict is worth reporting, as opposed to acting on. A
+		 * shop with no embeddings has only keyword relevance, which does not
+		 * separate a question the catalogue answers from one it cannot, so the
+		 * turn is logged as unmeasured rather than counted either way. Read
+		 * after the retry above, because the retry is what searched last.
+		 */
+		$measured = $retriever->measured();
+
+		$builder = new Prompt_Builder();
+		$system  = $builder->system( $records, array( 'vision' => (bool) $image ) );
+
+		$messages = $conversation->turns();
+		$turn     = array(
+			'role'    => 'user',
+			'content' => '' !== trim( $message ) ? $message : __( 'What is this? Do you have anything like it?', 'nili-ai-shopping-assistant' ),
+		);
+
+		if ( $image ) {
+			$turn['images'] = array( $image );
+		}
+
+		$messages[] = $turn;
+
+		$options = array(
+			'max_tokens'  => 800,
+			'temperature' => 0.2,
+			'vision'      => (bool) $image,
+			'model'       => Provider_Factory::model_for( $image ? 'vision' : 'chat' ),
+			// Passed through to providers that keep their own metrics, so the
+			// service does not have to guess from the wording of the answer.
+			'grounded'    => $grounded,
+		);
+
+		$wants_stream = (bool) $request->get_param( 'stream' );
+
+		if ( $wants_stream && Abstract_Provider::can_stream() ) {
+			$this->stream( $provider, $system, $messages, $options, $conversation, $message, $records, $grounded, $request, $measured );
+			// stream() never returns; it writes SSE and exits.
+		}
+
+		$result = $provider->generate_answer( $system, $messages, $options );
+
+		if ( is_wp_error( $result ) ) {
+			Rate_Limiter::record( array(), true );
+
+			return $result;
+		}
+
+		/*
+		 * The model may open with a request to do something rather than an answer.
+		 * Run it, hand back the outcome, and ask again. The action layer re-checks
+		 * permission and identity, so a request produced under the influence of a
+		 * hostile product description is refused rather than obeyed.
+		 */
+		$directive = Action_Directive::parse( $result['text'] ?? '' );
+
+		if ( $directive ) {
+			$result = $this->run_directive( $provider, $directive, $records, $messages, $options, $result );
+
+			if ( is_wp_error( $result ) ) {
+				Rate_Limiter::record( array(), true );
+
+				return $result;
+			}
+		}
+
+		$conversation->add( 'user', $message );
+		$conversation->add( 'assistant', $result['text'] );
+		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array() );
+
+		$this->log_turn( $request, $message, $result['text'], $grounded, $measured );
+
+		return new WP_REST_Response(
+			array(
+				'text'     => Answer_Formatter::strip_citations( $result['text'] ),
+				'html'     => Answer_Formatter::to_html( $result['text'] ),
+				/*
+				 * The widget uses this to decide whether to offer a person. Sent rather than
+				 * inferred in the browser, which cannot see how well the catalogue matched.
+				 */
+				'grounded' => (bool) $grounded,
+			)
+		);
+	}
+
+	/**
+	 * Write the turn to the shop's own interaction log.
+	 *
+	 * Deliberately last, and deliberately unable to break the reply: the
+	 * shopper's answer has already been assembled by this point, and a logging
+	 * failure must not cost them it. Interactions::record() swallows its own
+	 * database errors for the same reason.
+	 *
+	 * @param WP_REST_Request $request  The request, for the page URL.
+	 * @param string          $question What was asked.
+	 * @param string          $answer   What was said back.
+	 * @param bool            $grounded Whether retrieval actually matched.
+	 * @return void
+	 */
+	private function log_turn( WP_REST_Request $request, $question, $answer, $grounded, $measured = true ) {
+		if ( ! Interactions::enabled() ) {
+			return;
+		}
+
+		Interactions::record(
+			array(
+				'question'   => $question,
+				'answer'     => $answer,
+				// null means the search produced nothing to judge by, and the
+				// reports leave those turns out rather than guessing.
+				'grounded'   => $measured ? (bool) $grounded : null,
+				'page_url'   => (string) $request->get_param( 'page_url' ),
+				// session_id, not session: that is what the widget sends, and
+				// getting it wrong silently logs every turn as anonymous, which
+				// breaks revenue attribution rather than throwing.
+				'session_id' => (string) $request->get_param( 'session_id' ),
+			)
+		);
+	}
+
+	/**
+	 * Execute an action the model asked for and generate the real answer.
+	 *
+	 * @param object $provider  Provider.
+	 * @param array  $directive Parsed directive.
+	 * @param array  $records   Retrieved records for the second prompt.
+	 * @param array  $messages  Conversation so far.
+	 * @param array  $options   Generation options.
+	 * @param array  $first     The first result, for usage accounting.
+	 * @return array|\WP_Error
+	 */
+	private function run_directive( $provider, array $directive, array $records, array $messages, array $options, array $first ) {
+		$outcome = Action_Registry::run( $directive['name'], $directive['args'] );
+
+		if ( is_wp_error( $outcome ) ) {
+			// A refusal is information, not a failure. The model is told what
+			// happened and explains it in the shop's own voice.
+			$outcome = array(
+				'ok'     => false,
+				'reason' => $outcome->get_error_message(),
+			);
+		}
+
+		/*
+		 * The follow-up prompt describes no actions. Without that the model can emit
+		 * a second directive on the strength of the first one's result and the
+		 * request never terminates.
+		 */
+		$builder = new Prompt_Builder();
+		$system  = $builder->system( $records, array( 'no_actions' => true ) );
+
+		$messages[] = array(
+			'role'    => 'assistant',
+			'content' => sprintf( 'I checked: %s', wp_json_encode( $outcome ) ),
+		);
+
+		$messages[] = array(
+			'role'    => 'user',
+			'content' => 'Tell me the outcome in one or two plain sentences. Do not mention that you looked anything up, and do not show any of that raw data.',
+		);
+
+		$second = $provider->generate_answer( $system, $messages, $options );
+
+		if ( is_wp_error( $second ) ) {
+			return $second;
+		}
+
+		// Both calls were paid for, so both are metered.
+		foreach ( array( 'in', 'out' ) as $k ) {
+			$second['usage'][ $k ] = (int) ( $second['usage'][ $k ] ?? 0 ) + (int) ( $first['usage'][ $k ] ?? 0 );
+		}
+
+		$second['action'] = $directive['name'];
+
+		return $second;
+	}
+
+	/**
+	 * Stream an answer to the browser as Server-Sent Events.
+	 *
+	 * Time-to-first-token is what makes an assistant feel fast, so this path is
+	 * preferred whenever the host can hold a connection open.
+	 *
+	 * @param object       $provider     Provider adapter.
+	 * @param string       $system       System prompt.
+	 * @param array        $messages     Turns.
+	 * @param array        $options      Call options.
+	 * @param Conversation $conversation Session memory.
+	 * @param string       $message      Original visitor message.
+	 * @param array        $records      Retrieved records, for a follow-up prompt.
+	 * @return void
+	 */
+	private function stream( $provider, $system, array $messages, array $options, Conversation $conversation, $message, array $records = array(), $grounded = true, $request = null, $measured = true ) {
+		$this->open_stream();
+
+		/*
+		 * Hold the opening characters back. A reply beginning with an action marker
+		 * is a request, not an answer, and a shopper must never watch
+		 * "[[nili:look_up_order" appear on screen. The marker is required to be
+		 * first precisely so a handful of characters is enough to decide.
+		 */
+		$held      = '';
+		$deciding  = true;
+
+		$result = $provider->stream_answer(
+			$system,
+			$messages,
+			$options,
+			function ( $fragment ) use ( &$held, &$deciding ) {
+				if ( ! $deciding ) {
+					$this->send( 'delta', array( 't' => $fragment ) );
+
+					return;
+				}
+
+				$held .= $fragment;
+
+				if ( Action_Directive::may_be_directive( $held ) ) {
+					// Still could be one. Keep holding unless it is now long
+					// enough that a complete marker would have closed by now.
+					if ( mb_strlen( $held ) < 400 ) {
+						return;
+					}
+				}
+
+				// Not a directive after all: release everything at once.
+				$deciding = false;
+				$this->send( 'delta', array( 't' => $held ) );
+				$held = '';
+			}
+		);
+
+		if ( is_wp_error( $result ) ) {
+			Rate_Limiter::record( array(), true );
+
+			$this->send(
+				'error',
+				array(
+					'code'    => $result->get_error_code(),
+					'message' => $result->get_error_message(),
+				)
+			);
+			$this->close_stream();
+		}
+
+		$text = isset( $result['text'] ) ? $result['text'] : '';
+
+		/*
+		 * If the reply was a directive, nothing has reached the browser yet. Run the
+		 * action, generate the real answer, and send that instead.
+		 */
+		$directive = Action_Directive::parse( $text );
+
+		if ( $directive ) {
+			$second = $this->run_directive( $provider, $directive, $records, $messages, $options, $result );
+
+			if ( ! is_wp_error( $second ) ) {
+				$result = $second;
+				$text   = isset( $second['text'] ) ? $second['text'] : '';
+				$this->send( 'delta', array( 't' => $text ) );
+			} else {
+				/*
+				 * The follow-up call failed, so $text is still the raw directive. Left alone
+				 * it reaches the shopper's screen, the conversation memory, and the
+				 * question log the owner reads.
+				 */
+				$text = __( 'Sorry, something went wrong while looking that up. Please try asking again.', 'nili-ai-shopping-assistant' );
+				$this->send( 'delta', array( 't' => $text ) );
+			}
+		} elseif ( '' !== $held ) {
+			// Held characters that turned out to be an ordinary short answer.
+			$this->send( 'delta', array( 't' => $held ) );
+		}
+
+		$conversation->add( 'user', $message );
+		$conversation->add( 'assistant', $text );
+		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array() );
+
+		// The widget renders deltas optimistically; this final payload is the
+		// sanitised version it swaps in, so the DOM never holds unvetted markup.
+		if ( $request instanceof WP_REST_Request ) {
+			$this->log_turn( $request, $message, $text, $grounded, $measured );
+		}
+
+		$this->send(
+			'done',
+			array(
+				'html'     => Answer_Formatter::to_html( $text ),
+				'text'     => Answer_Formatter::strip_citations( $text ),
+				'grounded' => (bool) $grounded,
+			)
+		);
+
+		$this->close_stream();
+	}
+
+	/**
+	 * Put the connection into streaming mode.
+	 *
+	 * @return void
+	 */
+	private function open_stream() {
+		// Compression and buffering at any layer would hold fragments back
+		// until the response completed, defeating the point of streaming.
+		if ( function_exists( 'apache_setenv' ) ) {
+			@apache_setenv( 'no-gzip', '1' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		}
+
+		@ini_set( 'zlib.output_compression', '0' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.IniSet.Risky
+		@ini_set( 'output_buffering', '0' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.IniSet.Risky
+		@ini_set( 'implicit_flush', '1' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.IniSet.Risky
+
+		while ( ob_get_level() > 0 ) {
+			ob_end_flush();
+		}
+
+		ob_implicit_flush( true );
+
+		if ( ! headers_sent() ) {
+			header( 'Content-Type: text/event-stream; charset=utf-8' );
+			header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0' );
+			header( 'Connection: keep-alive' );
+			// Understood by nginx; without it a proxy buffers the whole stream.
+			header( 'X-Accel-Buffering: no' );
+		}
+
+		// Some proxies will not forward anything until a few KB have arrived.
+		echo ':' . str_repeat( ' ', 2048 ) . "\n\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		flush();
+	}
+
+	/**
+	 * Write one SSE event.
+	 *
+	 * @param string $event Event name.
+	 * @param array  $data  Payload.
+	 * @return void
+	 */
+	private function send( $event, array $data ) {
+		echo 'event: ' . esc_html( $event ) . "\n";
+		echo 'data: ' . wp_json_encode( $data ) . "\n\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		flush();
+	}
+
+	/**
+	 * End the stream.
+	 *
+	 * @return void
+	 */
+	private function close_stream() {
+		echo "event: end\ndata: {}\n\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		flush();
+		exit;
+	}
+
+	/**
+	 * The customer's recent questions, for widening a search that found nothing.
+	 *
+	 * Only what the customer typed. Feeding the assistant's own replies back
+	 * into retrieval would let one loose answer pull the next search towards
+	 * whatever it had already said, which is the opposite of grounding.
+	 *
+	 * Three turns rather than one, because a follow-up often trails another
+	 * follow-up: "how does it handle snow?" names the subject no better than
+	 * "are you sure?" does, and the product only appears further back.
+	 *
+	 * @param Conversation $conversation Current session.
+	 * @return string
+	 */
+	private function recent_questions( Conversation $conversation ) {
+		$questions = array();
+
+		foreach ( array_reverse( $conversation->turns() ) as $turn ) {
+			if ( ! is_array( $turn ) || 'user' !== ( $turn['role'] ?? '' ) ) {
+				continue;
+			}
+
+			$text = trim( (string) ( $turn['content'] ?? '' ) );
+
+			if ( '' === $text ) {
+				continue;
+			}
+
+			array_unshift( $questions, $text );
+
+			if ( count( $questions ) >= self::CONTEXT_TURNS ) {
+				break;
+			}
+		}
+
+		// Bounded because this becomes an embedding query, which is billed by
+		// the token and degrades as it gets longer.
+		return substr( implode( ' ', $questions ), -self::CONTEXT_CHARS );
+	}
+
+	/**
+	 * Ask the model what is in the photo, in a few words.
+	 *
+	 * @param object $provider Provider adapter.
+	 * @param array  $image    Parsed image.
+	 * @param string $message  Any accompanying text.
+	 * @return string
+	 */
+	private function describe_image( $provider, array $image, $message ) {
+		$result = $provider->generate_answer(
+			'You label product photos for a catalogue search. Reply with 5 to 12 words naming the object, its category, colour, material and any visible brand or model text. No sentences, no punctuation beyond commas.',
+			array(
+				array(
+					'role'    => 'user',
+					'content' => '' !== trim( $message ) ? $message : 'Describe this item for a product search.',
+					'images'  => array( $image ),
+				),
+			),
+			array(
+				'max_tokens'  => 60,
+				'temperature' => 0,
+				'vision'      => true,
+				'model'       => Provider_Factory::model_for( 'vision' ),
+			)
+		);
+
+		if ( is_wp_error( $result ) ) {
+			Logger::error( 'Image description failed: ' . $result->get_error_message() );
+			Rate_Limiter::record( array(), true );
+
+			return '';
+		}
+
+		/*
+		 * Photo search costs two provider calls, not one: this description and then
+		 * the answer built from it. Recording only the second understated the bill.
+		 */
+		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array() );
+
+		return trim( (string) $result['text'] );
+	}
+
+	/**
+	 * Validate and decode an uploaded data URL.
+	 *
+	 * The widget already downscales and re-encodes, which strips EXIF and GPS,
+	 * but a request can be crafted by hand so everything is checked again here.
+	 *
+	 * @param string $data_url Raw data URL.
+	 * @return array|null|WP_Error
+	 */
+	private function parse_image( $data_url ) {
+		$data_url = trim( $data_url );
+
+		if ( '' === $data_url ) {
+			return null;
+		}
+
+		if ( ! preg_match( '#^data:(image/[a-z+.-]+);base64,#i', $data_url, $matches ) ) {
+			return new WP_Error(
+				'nili_bad_image',
+				__( 'That image could not be read.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		$mime = strtolower( $matches[1] );
+		if ( ! in_array( $mime, $this->allowed_mimes, true ) ) {
+			return new WP_Error(
+				'nili_image_type',
+				__( 'Please upload a JPEG, PNG, WebP or GIF image.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		$encoded = substr( $data_url, strlen( $matches[0] ) );
+		// Data, not code: the pixels of a photo a shopper attached, sent as a data
+		// URL. The MIME type was checked against an allow-list above, and the bytes
+		// are only measured and forwarded, never written to disk or executed.
+		$binary  = base64_decode( $encoded, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+
+		if ( false === $binary || '' === $binary ) {
+			return new WP_Error(
+				'nili_bad_image',
+				__( 'That image could not be read.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		if ( strlen( $binary ) > self::MAX_IMAGE_BYTES ) {
+			return new WP_Error(
+				'nili_image_size',
+				__( 'That image is too large. Please use one under 4 MB.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 413 )
+			);
+		}
+
+		// The declared MIME type is just a claim; confirm it is really an image
+		// and that the real format matches what was declared.
+		$info = @getimagesizefromstring( $binary ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( ! $info || empty( $info['mime'] ) || strtolower( $info['mime'] ) !== $mime ) {
+			return new WP_Error(
+				'nili_bad_image',
+				__( 'That file does not look like an image.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		return array(
+			'mime' => $mime,
+			'data' => base64_encode( $binary ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+		);
+	}
+}

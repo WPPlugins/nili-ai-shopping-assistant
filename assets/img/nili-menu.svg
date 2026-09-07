@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!--
+    The wp-admin menu icon, drawn at the size it is used.
+
+    One colour only: WordPress tints this itself and changes the tint on hover
+    and when the menu is open, so anything multicoloured fights the admin theme.
+    The faint outer ring from the full mark is dropped - at 20px it is noise,
+    and the second ring is what carries the idea.
+
+    Rendered as a single path with the centre knocked out via fill-rule, so the
+    whole thing takes one fill.
+  -->
+  <path fill-rule="evenodd" d="M32 4l7.9 7.9h11.2v11.2L59 32l-7.9 7.9v11.2H39.9L32 60l-7.9-7.9H12.9V40.9L5 32l7.9-7.9V12.9h11.2zM32 21.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13z"/>
+</svg>

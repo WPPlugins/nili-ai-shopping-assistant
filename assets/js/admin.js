@@ -1,0 +1,1264 @@
+/**
+ * Nili admin.
+ *
+ * Drives the setup wizard and the settings screen against the plugin's own
+ * REST routes. No dependencies.
+ */
+( function () {
+	'use strict';
+
+	var cfg = window.niliAdmin;
+	if ( ! cfg || ! cfg.restUrl ) {
+		return;
+	}
+
+	var S = cfg.strings || {};
+
+	/* ------------------------------------------------------------------
+	 * Transport
+	 * --------------------------------------------------------------- */
+
+	function api( path, options ) {
+		var opts = options || {};
+		var headers = { 'X-WP-Nonce': cfg.nonce };
+
+		if ( ! ( opts.body instanceof FormData ) ) {
+			headers['Content-Type'] = 'application/json';
+		}
+
+		return fetch( cfg.restUrl + path, {
+			method: opts.method || 'GET',
+			credentials: 'same-origin',
+			headers: headers,
+			body: opts.body instanceof FormData ? opts.body : ( opts.body ? JSON.stringify( opts.body ) : undefined )
+		} ).then( function ( response ) {
+			return response.json().catch( function () {
+				return {};
+			} ).then( function ( data ) {
+				if ( ! response.ok ) {
+					var error = new Error( data.message || S.genericError );
+					error.code = data.code;
+					throw error;
+				}
+				return data;
+			} );
+		} );
+	}
+
+	function $( selector, scope ) {
+		return ( scope || document ).querySelector( selector );
+	}
+
+	function $$( selector, scope ) {
+		return Array.prototype.slice.call( ( scope || document ).querySelectorAll( selector ) );
+	}
+
+	function status( node, message, kind ) {
+		if ( ! node ) {
+			return;
+		}
+		node.textContent = message || '';
+		node.className = 'np-status' + ( kind ? ' is-' + kind : '' );
+	}
+
+	/**
+	 * Wire the visual swatch pickers on a screen.
+	 *
+	 * Each picker writes through to a hidden input, so collect() and the dirty
+	 * tracking keep working without knowing the pickers exist. Shared because
+	 * setup and Settings both offer the same choices, and a picker that worked
+	 * on one screen but was inert on the other is a particularly baffling bug.
+	 *
+	 * @param root     Element to search within.
+	 * @param onChange Called after a choice is made.
+	 */
+	function bindPickers( root, onChange ) {
+		$$( '[data-np-picker]', root ).forEach( function ( picker ) {
+			var field = $( '[data-np="' + picker.getAttribute( 'data-np-picker' ) + '"]', root );
+
+			$$( '.np-swatch', picker ).forEach( function ( swatch ) {
+				swatch.addEventListener( 'click', function () {
+					$$( '.np-swatch', picker ).forEach( function ( other ) {
+						other.classList.toggle( 'is-active', other === swatch );
+					} );
+
+					if ( field ) {
+						field.value = swatch.getAttribute( 'data-value' );
+						field.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+					}
+
+					if ( onChange ) {
+						onChange( field ? field.value : '' );
+					}
+				} );
+			} );
+		} );
+	}
+
+	/**
+	 * Point the preview frame at the shop, carrying the unsaved look.
+	 *
+	 * The appearance values ride along in the address rather than being saved
+	 * first, so trying five skins costs five reloads and no commitment, and a
+	 * change abandoned halfway leaves the live shop untouched. Each one is
+	 * checked against the known list again on the way in; see
+	 * Widget_Loader::preview_overrides().
+	 *
+	 * @param root Element to search within.
+	 */
+	var previewTimer = null;
+
+	function refreshPreview( root ) {
+		// Appearance and Privacy each carry one, and a change on either tab
+		// affects both, the notice sits over the same page the widget does.
+		var frames = $$( '[data-np-preview]', root );
+
+		if ( ! frames.length ) {
+			return;
+		}
+
+		var look = {
+			skin:     val( root, 'widget_skin' ),
+			launcher: val( root, 'launcher_style' ),
+			accent:   ( val( root, 'accent_color' ) || '' ).replace( '#', '' ),
+			position: val( root, 'position' ),
+			scheme:   val( root, 'color_scheme' ),
+			// The cookie notice previews through the same frame, so its shape
+			// travels with the rest of the look.
+			cookie_style: val( root, 'cookie_style' )
+		};
+
+		var query = '';
+
+		Object.keys( look ).forEach( function ( key ) {
+			if ( look[ key ] ) {
+				query += '&' + key + '=' + encodeURIComponent( look[ key ] );
+			}
+		} );
+
+		// Typing in a colour field fires per keystroke; reloading the whole
+		// storefront that often would make the pane useless.
+		window.clearTimeout( previewTimer );
+		previewTimer = window.setTimeout( function () {
+			frames.forEach( function ( frame ) {
+				frame.src = frame.getAttribute( 'data-src' ) + query;
+			} );
+		}, 250 );
+	}
+
+	function val( root, key ) {
+		var node = $( '[data-np="' + key + '"]', root );
+
+		return node ? node.value : '';
+	}
+
+	/**
+	 * Keep the preview in step with the look controls.
+	 *
+	 * The swatch pickers call refreshPreview themselves through bindPickers;
+	 * these are the plain fields beside them, which would otherwise change the
+	 * saved widget while the preview carried on showing the old one.
+	 *
+	 * @param root Element to search within.
+	 */
+	function bindPreview( root ) {
+		if ( ! $( '[data-np-preview]', root ) ) {
+			return;
+		}
+
+		[ 'accent_color', 'position', 'color_scheme' ].forEach( function ( key ) {
+			var node = $( '[data-np="' + key + '"]', root );
+
+			if ( node ) {
+				node.addEventListener( 'change', function () {
+					refreshPreview( root );
+				} );
+			}
+		} );
+
+		refreshPreview( root );
+	}
+
+	/**
+	 * Send a support request.
+	 *
+	 * Kept separate from the settings form: this is the one screen someone
+	 * reaches when the rest of the plugin is misbehaving, so it shares as
+	 * little machinery with it as possible. It also stays usable when the site
+	 * cannot reach the service at all, the failure is reported in the status
+	 * line rather than swallowed, so nobody is left wondering whether their
+	 * message went anywhere.
+	 *
+	 * @param root Element to search within.
+	 */
+	function bindSupport( root ) {
+		var send = $( '[data-np-support-send]', root );
+
+		if ( ! send ) {
+			return;
+		}
+
+		var out = $( '[data-np-support-status]', root );
+
+		function field( name ) {
+			return $( '[data-np-support="' + name + '"]', root );
+		}
+
+		send.addEventListener( 'click', function () {
+			var message = field( 'message' );
+
+			if ( ! message || ! message.value.trim() ) {
+				status( out, S.supportEmpty || 'Please describe what is happening.', 'error' );
+				message && message.focus();
+				return;
+			}
+
+			var diagnostics = field( 'diagnostics' );
+
+			send.disabled = true;
+			status( out, S.supportSending || 'Sending…' );
+
+			api( '/admin/support', {
+				method: 'POST',
+				body: {
+					subject:     ( field( 'subject' ) || {} ).value || '',
+					message:     message.value,
+					urgency:     ( field( 'urgency' ) || {} ).value || 'question',
+					email:       ( field( 'email' ) || {} ).value || '',
+					diagnostics: diagnostics ? diagnostics.checked : false
+				}
+			} ).then( function ( result ) {
+				var thanks = ( result && result.message ) || S.supportSent || 'Thank you, we have it.';
+
+				if ( result && result.reference ) {
+					thanks += ' (' + result.reference + ')';
+				}
+
+				status( out, thanks, 'ok' );
+				message.value = '';
+
+				var subject = field( 'subject' );
+				if ( subject ) {
+					subject.value = '';
+				}
+			} ).catch( function ( error ) {
+				status( out, error.message, 'error' );
+			} ).then( function () {
+				send.disabled = false;
+			} );
+		} );
+	}
+
+
+	/**
+	 * The scan and the export on the Privacy tab.
+	 *
+	 * Both answer a question the settings themselves cannot: what is actually on
+	 * this site, and can I prove people agreed. Neither changes anything, so
+	 * they run on click rather than waiting for a save.
+	 *
+	 * @param root Element to search within.
+	 */
+	function bindConsentTools( root ) {
+		var scan = $( '[data-np-consent-scan]', root );
+
+		if ( scan ) {
+			var scanOut = $( '[data-np-consent-scan-status]', root );
+			var wrap    = $( '[data-np-consent-found]', root );
+			var list    = $( '[data-np-consent-found-list]', root );
+
+			scan.addEventListener( 'click', function () {
+				scan.disabled = true;
+				status( scanOut, S.consentScanning || 'Looking at your site…' );
+
+				api( '/admin/consent-scan', { method: 'POST' } ).then( function ( result ) {
+					list.innerHTML = '';
+
+					if ( ! result.found.length ) {
+						status( scanOut, S.consentNone || 'Nothing found that needs consent.', 'ok' );
+						wrap.hidden = true;
+						return;
+					}
+
+					result.found.forEach( function ( service ) {
+						var li = document.createElement( 'li' );
+						li.appendChild( document.createTextNode( service.name ) );
+
+						var tag = document.createElement( 'em' );
+						tag.textContent = service.category;
+						li.appendChild( tag );
+						list.appendChild( li );
+					} );
+
+					wrap.hidden = false;
+					status( scanOut, '', '' );
+				} ).catch( function ( error ) {
+					status( scanOut, error.message, 'error' );
+				} ).then( function () {
+					scan.disabled = false;
+				} );
+			} );
+		}
+
+		var save = $( '[data-np-consent-export]', root );
+
+		if ( ! save ) {
+			return;
+		}
+
+		var saveOut = $( '[data-np-consent-export-status]', root );
+
+		save.addEventListener( 'click', function () {
+			status( saveOut, S.consentExporting || 'Preparing…' );
+
+			/*
+			 * Fetched rather than linked, because the route needs the admin nonce and a
+			 * plain link cannot carry a header. The file is built in the browser.
+			 */
+			fetch( cfg.restUrl + '/admin/consent-log?format=csv', {
+				credentials: 'same-origin',
+				headers: { 'X-WP-Nonce': cfg.nonce }
+			} ).then( function ( response ) {
+				return response.text();
+			} ).then( function ( csv ) {
+				var blob = new Blob( [ csv ], { type: 'text/csv;charset=utf-8' } );
+				var url  = URL.createObjectURL( blob );
+				var link = document.createElement( 'a' );
+
+				link.href = url;
+				link.download = 'consent-record.csv';
+				document.body.appendChild( link );
+				link.click();
+				document.body.removeChild( link );
+				URL.revokeObjectURL( url );
+
+				status( saveOut, '', '' );
+			} ).catch( function ( error ) {
+				status( saveOut, error.message, 'error' );
+			} );
+		} );
+	}
+
+
+	/**
+	 * Mention that Quiet and the search bar belong together.
+	 *
+	 * Only when exactly one of the two is chosen. Someone who already has both
+	 * does not need telling, and someone who has neither is not being nudged
+	 * toward a pair they have shown no interest in, a hint that shows in every
+	 * state is decoration nobody reads.
+	 *
+	 * @param root Element to search within.
+	 */
+	function pairingHint( root ) {
+		var hint = $( '[data-np-pairing]', root );
+
+		if ( ! hint ) {
+			return;
+		}
+
+		var quiet = val( root, 'widget_skin' ) === 'quiet';
+		var bar   = val( root, 'launcher_style' ) === 'bar';
+
+		hint.hidden = quiet === bar;
+	}
+
+	/**
+	 * Read every [data-np] control into a settings object.
+	 */
+	function collect( scope ) {
+		var out = {};
+
+		$$( '[data-np]', scope || document ).forEach( function ( node ) {
+			var key = node.getAttribute( 'data-np' );
+
+			if ( node.type === 'checkbox' ) {
+				out[ key ] = node.checked;
+			} else if ( node.tagName === 'SELECT' && node.multiple ) {
+				out[ key ] = Array.prototype.filter.call( node.options, function ( o ) {
+					return o.selected;
+				} ).map( function ( o ) {
+					return o.value;
+				} );
+			} else if ( key === 'cookie_categories' ) {
+				// Several checkboxes standing for one list. Sent as a list,
+				// because the sanitiser intersects it against the known names.
+				out[ key ] = node.value.split( ',' ).map( function ( name ) {
+					return name.trim();
+				} ).filter( Boolean );
+			} else if ( node.tagName === 'TEXTAREA' && key === 'suggestions' ) {
+				out[ key ] = node.value.split( '\n' ).map( function ( line ) {
+					return line.trim();
+				} ).filter( Boolean );
+			} else if ( node.type === 'number' ) {
+				out[ key ] = parseInt( node.value, 10 ) || 0;
+			} else {
+				out[ key ] = node.value;
+			}
+		} );
+
+		return out;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Indexing progress
+	 * --------------------------------------------------------------- */
+
+	/**
+	 * Walk the indexer one batch at a time.
+	 *
+	 * Each request handles a single page of work, so no call runs long enough
+	 * to be cut off by a shared host's execution limit, and the bar reflects
+	 * real progress rather than an animation.
+	 */
+	function runScan( mode, onProgress ) {
+		return api( '/admin/index', {
+			method: 'POST',
+			body: { action: 'start', mode: mode }
+		} ).then( function ( state ) {
+			onProgress( state );
+
+			var step = function () {
+				return api( '/admin/index', {
+					method: 'POST',
+					body: { action: 'step' }
+				} ).then( function ( next ) {
+					onProgress( next );
+
+					if ( next.status === 'running' ) {
+						return step();
+					}
+
+					if ( next.status === 'error' ) {
+						throw new Error( next.message || S.genericError );
+					}
+
+					return next;
+				} );
+			};
+
+			return step();
+		} );
+	}
+
+	function bindProgress( scope ) {
+		var wrap = $( '[data-np-progress]', scope );
+		var bar = $( '[data-np-progress-bar]', scope );
+		var label = $( '[data-np-progress-label]', scope );
+
+		return function ( state ) {
+			if ( ! wrap ) {
+				return;
+			}
+
+			wrap.hidden = false;
+			if ( bar ) {
+				bar.style.width = ( state.percent || 0 ) + '%';
+			}
+			if ( label ) {
+				label.textContent = state.label || '';
+			}
+		};
+	}
+
+	/* ------------------------------------------------------------------
+	 * File uploads
+	 * --------------------------------------------------------------- */
+
+	function bindFiles( scope ) {
+		var input = $( '[data-np-file]', scope );
+		var list = $( '[data-np-filelist]', scope );
+
+		if ( input ) {
+			input.addEventListener( 'change', function () {
+				if ( ! input.files || ! input.files[ 0 ] ) {
+					return;
+				}
+
+				var data = new FormData();
+				data.append( 'file', input.files[ 0 ] );
+
+				var row = document.createElement( 'li' );
+				row.textContent = S.uploading;
+				if ( list ) {
+					list.appendChild( row );
+				}
+
+				api( '/admin/files', { method: 'POST', body: data } ).then( function ( file ) {
+					row.innerHTML = '';
+
+					var name = document.createElement( 'strong' );
+					name.textContent = file.name;
+					row.appendChild( name );
+
+					if ( file.notice ) {
+						var warn = document.createElement( 'span' );
+						warn.className = 'np-warn';
+						warn.textContent = file.notice;
+						row.appendChild( warn );
+					}
+
+					var remove = document.createElement( 'button' );
+					remove.type = 'button';
+					remove.className = 'np-link-danger';
+					remove.textContent = 'Remove';
+					remove.setAttribute( 'data-np-delete-file', file.id );
+					row.appendChild( remove );
+				} ).catch( function ( error ) {
+					row.textContent = error.message;
+					row.className = 'is-error';
+				} );
+
+				input.value = '';
+			} );
+		}
+
+		document.addEventListener( 'click', function ( event ) {
+			var trigger = event.target.closest && event.target.closest( '[data-np-delete-file]' );
+			if ( ! trigger ) {
+				return;
+			}
+
+			if ( ! window.confirm( S.deleteFile ) ) {
+				return;
+			}
+
+			var id = trigger.getAttribute( 'data-np-delete-file' );
+
+			api( '/admin/files/' + id, { method: 'DELETE' } ).then( function () {
+				var row = trigger.closest( 'li' );
+				if ( row ) {
+					row.remove();
+				}
+			} ).catch( function ( error ) {
+				window.alert( error.message );
+			} );
+		} );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Wizard
+	 * --------------------------------------------------------------- */
+
+	function initWizard( root ) {
+		var steps = $$( '[data-step]', root );
+		var panels = $$( '[data-panel]', root );
+		var progress = bindProgress( root );
+
+		function goTo( n ) {
+			steps.forEach( function ( item ) {
+				var index = parseInt( item.getAttribute( 'data-step' ), 10 );
+				item.classList.toggle( 'is-active', index === n );
+				item.classList.toggle( 'is-done', index < n );
+			} );
+
+			panels.forEach( function ( panel ) {
+				panel.classList.toggle( 'is-active', parseInt( panel.getAttribute( 'data-panel' ), 10 ) === n );
+			} );
+
+			root.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+		}
+
+		// Each connection style needs different fields, and the hosted one
+		// needs none at all, which is the whole point of it.
+		var provider = $( '[data-np="provider"]', root );
+		var azure = $( '[data-np-azure]', root );
+		var hosted = $( '[data-np-hosted]', root );
+		var byok = $( '[data-np-byok]', root );
+		var cloudUrl = $( '[data-np-cloudurl]', root );
+
+		function syncProvider() {
+			var value = provider ? provider.value : 'nilicloud';
+			var isHosted = value === 'nilicloud';
+
+			if ( azure ) {
+				azure.hidden = value !== 'azure';
+			}
+			if ( hosted ) {
+				hosted.hidden = ! isHosted;
+			}
+			if ( byok ) {
+				byok.hidden = isHosted;
+			}
+			if ( cloudUrl ) {
+				cloudUrl.hidden = ! isHosted;
+			}
+		}
+
+		if ( provider ) {
+			provider.addEventListener( 'change', syncProvider );
+			syncProvider();
+		}
+
+		var connectBtn = $( '[data-np-connect]', root );
+		var connectStatus = $( '[data-np-connect-status]', root );
+
+		if ( connectBtn ) {
+			connectBtn.addEventListener( 'click', function () {
+				connectBtn.disabled = true;
+				status( connectStatus, S.connecting );
+
+				/*
+				 * The chooser is only on screen when wp-config.php selects a provider other
+				 * than the hosted one, so its absence is the normal case. The stored value
+				 * is the right fallback: it already reflects NILI_PROVIDER.
+				 */
+				var configured = ( cfg.settings && cfg.settings.provider ) || 'nilicloud';
+
+				var payload = {
+					provider: provider ? provider.value : configured,
+					api_key: ( $( '[data-np="api_key"]', root ) || {} ).value || ''
+				};
+
+				[ 'azure_endpoint', 'azure_chat_deployment', 'azure_embed_deployment', 'cloud_url' ].forEach( function ( key ) {
+					var node = $( '[data-np="' + key + '"]', root );
+					if ( node ) {
+						payload[ key ] = node.value;
+					}
+				} );
+
+				api( '/admin/connect', { method: 'POST', body: payload } ).then( function ( result ) {
+					status( connectStatus, S.connected, 'ok' );
+
+					var counter = $( '[data-np-count-products]', root );
+					if ( counter && result.catalogue ) {
+						counter.textContent = result.products + ' products found';
+					}
+
+					window.setTimeout( function () {
+						goTo( 2 );
+					}, 500 );
+				} ).catch( function ( error ) {
+					status( connectStatus, error.message, 'error' );
+				} ).then( function () {
+					connectBtn.disabled = false;
+				} );
+			} );
+		}
+
+		/**
+		 * Show the first two health findings on the final step.
+		 *
+		 * Deliberately not the whole report, two concrete, true observations
+		 * land harder than a wall of them, and the full list is one click away.
+		 */
+		function loadFirstLook() {
+			var wrap = $( '[data-np-firstlook]', root );
+			var body = $( '[data-np-firstlook-body]', root );
+
+			if ( ! wrap || ! body ) {
+				return;
+			}
+
+			api( '/admin/health' ).then( function ( report ) {
+				if ( ! report || report.score == null ) {
+					return;
+				}
+
+				body.innerHTML = '';
+
+				var score = document.createElement( 'p' );
+				score.className = 'np-firstlook__score';
+				score.textContent = report.grade + ', ' + report.score + ' out of 100';
+				body.appendChild( score );
+
+				var list = document.createElement( 'ul' );
+
+				( report.findings || [] ).slice( 0, 2 ).forEach( function ( finding ) {
+					var li = document.createElement( 'li' );
+					li.textContent = finding.title;
+					list.appendChild( li );
+				} );
+
+				if ( ! list.childNodes.length ) {
+					var ok = document.createElement( 'li' );
+					ok.textContent = 'Nothing is holding your assistant back.';
+					list.appendChild( ok );
+				}
+
+				body.appendChild( list );
+				wrap.hidden = false;
+			} ).catch( function () {} );
+		}
+
+		bindPickers( root, function () {
+			refreshPreview( root );
+			pairingHint( root );
+		} );
+
+		bindPreview( root );
+		pairingHint( root );
+
+		// The page picker only means anything for one of the scope choices.
+		var wizScope  = $( '[data-np-scope]', root );
+		var wizPicker = $( '[data-np-pagepicker]', root );
+
+		if ( wizScope && wizPicker ) {
+			wizScope.addEventListener( 'change', function () {
+				wizPicker.hidden = wizScope.value !== 'selected';
+			} );
+		}
+
+		/**
+		 * Make the last step describe the store they actually configured.
+		 *
+		 * Someone who limited the assistant to a single hidden page must not be
+		 * told it is live for their shoppers, that reads as the plugin having
+		 * ignored them, on a shop taking real orders. The closing button goes
+		 * to the page they picked for the same reason: the point of choosing a
+		 * test page is to go and look at it.
+		 */
+		function describeLaunch() {
+			var scope      = wizScope ? wizScope.value : 'all';
+			var visibility = $( '[data-np="visibility"]', root );
+			var adminsOnly = visibility && visibility.value === 'admins';
+
+			$$( '[data-np-live]', root ).forEach( function ( node ) {
+				node.hidden = node.getAttribute( 'data-np-live' ) !== scope;
+			} );
+
+			var quiet = $( '[data-np-live-admins]', root );
+			if ( quiet ) {
+				quiet.hidden = ! adminsOnly;
+			}
+
+			var visit = $( '[data-np-visit]', root );
+			if ( ! visit || ! wizPicker || scope !== 'selected' ) {
+				return;
+			}
+
+			var picked = $( 'select', wizPicker );
+			var first  = picked && Array.prototype.filter.call( picked.options, function ( o ) {
+				return o.selected;
+			} )[ 0 ];
+
+			if ( first && first.getAttribute( 'data-url' ) ) {
+				visit.href = first.getAttribute( 'data-url' );
+				visit.textContent = ( cfg.strings && cfg.strings.seeTestPage ) || 'Open my test page';
+			}
+		}
+
+		var scanBtn = $( '[data-np-scan]', root );
+		var scanStatus = $( '[data-np-scan-status]', root );
+
+		if ( scanBtn ) {
+			scanBtn.addEventListener( 'click', function () {
+				scanBtn.disabled = true;
+				status( scanStatus, '' );
+
+				// Source choices must be saved before the scan reads them.
+				api( '/admin/settings', {
+					method: 'POST',
+					body: { settings: collect( $( '[data-panel="2"]', root ) ) }
+				} ).then( function () {
+					return runScan( 'full', progress );
+				} ).then( function () {
+					// The scan already computed the health report; fetch it so
+					// step 4 can open with something true about their shop.
+					loadFirstLook();
+
+					window.setTimeout( function () {
+						goTo( 3 );
+					}, 600 );
+				} ).catch( function ( error ) {
+					status( scanStatus, error.message, 'error' );
+				} ).then( function () {
+					scanBtn.disabled = false;
+				} );
+			} );
+		}
+
+		var saveStep = $( '[data-np-save-step="3"]', root );
+		var personaliseStatus = $( '[data-np-personalise-status]', root );
+
+		if ( saveStep ) {
+			saveStep.addEventListener( 'click', function () {
+				saveStep.disabled = true;
+
+				api( '/admin/settings', {
+					method: 'POST',
+					body: { settings: collect( $( '[data-panel="3"]', root ) ) }
+				} ).then( function () {
+					describeLaunch();
+					goTo( 4 );
+				} ).catch( function ( error ) {
+					status( personaliseStatus, error.message, 'error' );
+				} ).then( function () {
+					saveStep.disabled = false;
+				} );
+			} );
+		}
+
+		bindFiles( root );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Settings screen
+	 * --------------------------------------------------------------- */
+
+	function initAdmin( root ) {
+		/* --- Licence -------------------------------------------------- */
+		var licenseInput = $( '[data-np-license]', root );
+		var licenseBtn = $( '[data-np-license-apply]', root );
+		var licenseStatus = $( '[data-np-license-status]', root );
+
+		if ( licenseBtn && licenseInput ) {
+			var applyLicense = function () {
+				var key = licenseInput.value.trim();
+
+				if ( ! key ) {
+					licenseInput.focus();
+					return;
+				}
+
+				licenseBtn.disabled = true;
+				licenseStatus.textContent = S.licenseChecking || 'Checking…';
+				licenseStatus.className = 'np-field__hint';
+
+				api( '/admin/license', { method: 'POST', body: { license_key: key } } )
+					.then( function ( data ) {
+						licenseStatus.className = 'np-field__hint is-good';
+						licenseStatus.textContent = ( S.licenseApplied || 'Applied.' ) + ' ' + ( data.label || '' );
+
+						/*
+						 * Reload rather than patch the card in place. The plan changes what several
+						 * other panels may show, and rebuilding those by hand would be a second
+						 * copy of the rules that decide them.
+						 */
+						window.setTimeout( function () {
+							window.location.reload();
+						}, 900 );
+					} )
+					.catch( function ( error ) {
+						licenseStatus.className = 'np-field__hint is-bad';
+						licenseStatus.textContent = error.message;
+						licenseBtn.disabled = false;
+					} );
+			};
+
+			licenseBtn.addEventListener( 'click', applyLicense );
+
+			// Enter is what anyone pasting a key into a single field will press.
+			licenseInput.addEventListener( 'keydown', function ( event ) {
+				if ( 'Enter' === event.key ) {
+					event.preventDefault();
+					applyLicense();
+				}
+			} );
+		}
+
+		/*
+		 * Freemius sends the buyer back here after they pay, holding a key in an
+		 * email. The field is focused and says so, rather than leaving them to
+		 * find it.
+		 */
+		if ( licenseInput && -1 !== window.location.search.indexOf( 'nili_licensed=1' ) && ! licenseInput.value ) {
+			licenseInput.focus();
+			licenseInput.scrollIntoView( { block: 'center' } );
+
+			if ( licenseStatus ) {
+				licenseStatus.className = 'np-field__hint is-good';
+				licenseStatus.textContent = S.licensePaste || 'Thank you. Paste the licence key from your receipt to finish.';
+			}
+		}
+
+		var savebar = $( '[data-np-savebar]', root );
+		var saveBtn = $( '[data-np-save]', root );
+		var saveStatus = $( '[data-np-save-status]', root );
+		var progress = bindProgress( root );
+
+		// Tabs.
+		var tabs = $$( '[data-np-tabs] button', root );
+		var panels = $$( '.np-tab', root );
+
+		tabs.forEach( function ( tab ) {
+			tab.addEventListener( 'click', function () {
+				var name = tab.getAttribute( 'data-tab' );
+
+				tabs.forEach( function ( other ) {
+					other.classList.toggle( 'is-active', other === tab );
+				} );
+
+				panels.forEach( function ( panel ) {
+					panel.classList.toggle( 'is-active', panel.getAttribute( 'data-panel' ) === name );
+				} );
+			} );
+		} );
+
+		bindPickers( root, function () {
+			if ( savebar ) {
+				savebar.hidden = false;
+			}
+
+			refreshPreview( root );
+			pairingHint( root );
+		} );
+
+		bindPreview( root );
+		pairingHint( root );
+
+		bindSupport( root );
+		bindConsentTools( root );
+
+		/*
+		 * Saved on its own rather than through the save bar: the setting no longer
+		 * has a control, so there is nothing for the form to collect.
+		 */
+		var openUp = $( '[data-np-visibility-open]', root );
+
+		if ( openUp ) {
+			var openStatus = $( '[data-np-visibility-status]', root );
+
+			openUp.addEventListener( 'click', function () {
+				openUp.disabled = true;
+				status( openStatus, S.saving || 'Saving…' );
+
+				api( '/admin/settings', {
+					method: 'POST',
+					body: { settings: { visibility: 'everyone' } }
+				} ).then( function () {
+					status( openStatus, S.saved, 'ok' );
+					window.location.reload();
+				} ).catch( function ( error ) {
+					status( openStatus, error.message, 'error' );
+					openUp.disabled = false;
+				} );
+			} );
+		}
+
+		/*
+		 * The consent categories are several checkboxes standing for one setting, so
+		 * they are gathered into the hidden field collect() reads.
+		 */
+		var catField = $( '[data-np="cookie_categories"]', root );
+
+		if ( catField ) {
+			$$( '[data-np-cookie-cat]', root ).forEach( function ( box ) {
+				box.addEventListener( 'change', function () {
+					var chosen = $$( '[data-np-cookie-cat]', root ).filter( function ( other ) {
+						return other.checked;
+					} ).map( function ( other ) {
+						return other.value;
+					} );
+
+					catField.value = chosen.join( ',' );
+					catField.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+				} );
+			} );
+		}
+
+		// "See everything it knows" on Overview opens the tab rather than
+		// leaving the owner to find it in the nav themselves.
+		$$( '[data-np-goto-tab]', root ).forEach( function ( link ) {
+			link.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+
+				var name = link.getAttribute( 'data-np-goto-tab' );
+				var tab  = $( '[data-tab="' + name + '"]', root );
+
+				if ( tab ) {
+					tab.click();
+					tab.scrollIntoView( { block: 'start' } );
+				}
+			} );
+		} );
+
+		// The page picker is only meaningful for one of the scope choices.
+		var scope = $( '[data-np-scope]', root );
+		var picker = $( '[data-np-pagepicker]', root );
+
+		if ( scope && picker ) {
+			scope.addEventListener( 'change', function () {
+				picker.hidden = scope.value !== 'selected';
+			} );
+		}
+
+		// Dirty tracking.
+		$$( '[data-np]', root ).forEach( function ( node ) {
+			var event = ( node.tagName === 'SELECT' || node.type === 'checkbox' || node.type === 'color' )
+				? 'change'
+				: 'input';
+
+			node.addEventListener( event, function () {
+				if ( savebar ) {
+					savebar.hidden = false;
+				}
+			} );
+		} );
+
+		if ( saveBtn ) {
+			saveBtn.addEventListener( 'click', function () {
+				saveBtn.disabled = true;
+				status( saveStatus, '' );
+
+				api( '/admin/settings', {
+					method: 'POST',
+					body: { settings: collect( root ) }
+				} ).then( function () {
+					status( saveStatus, S.saved, 'ok' );
+					window.setTimeout( function () {
+						if ( savebar ) {
+							savebar.hidden = true;
+						}
+						status( saveStatus, '' );
+					}, 1600 );
+				} ).catch( function ( error ) {
+					status( saveStatus, error.message || S.saveFailed, 'error' );
+				} ).then( function () {
+					saveBtn.disabled = false;
+				} );
+			} );
+		}
+
+		// The live switch saves immediately, it is the emergency brake, and
+		// making someone find a Save button first would defeat the point.
+		var live = $( '[data-np-live]', root );
+		if ( live ) {
+			live.addEventListener( 'change', function () {
+				api( '/admin/settings', {
+					method: 'POST',
+					body: { settings: { kill_switch: ! live.checked } }
+				} ).catch( function () {
+					live.checked = ! live.checked;
+				} );
+			} );
+		}
+
+		// Scan buttons.
+		$$( '[data-np-scan]', root ).forEach( function ( button ) {
+			button.addEventListener( 'click', function () {
+				var scanStatus = $( '[data-np-scan-status]', root );
+				var mode = button.getAttribute( 'data-mode' ) || 'incremental';
+				var original = button.textContent;
+
+				// The banner this button lives in, when it is in one. It names the
+				// posts that changed, so it has to be retired once they are read.
+				var notice = button.closest ? button.closest( '.np-notice--action' ) : null;
+
+				$$( '[data-np-scan]', root ).forEach( function ( b ) {
+					b.disabled = true;
+				} );
+
+				/*
+				 * Say something immediately. Disabling the button is not feedback: the
+				 * Overview banner has no progress bar for bindProgress() to write to, so
+				 * reading the whole shop looked like a button that did nothing.
+				 */
+				button.textContent = S.reading || 'Reading...';
+				status( scanStatus, S.readingStarted || '' );
+
+				api( '/admin/settings', {
+					method: 'POST',
+					body: { settings: collect( root ) }
+				} ).then( function () {
+					return runScan( mode, function ( state ) {
+						progress( state );
+						status( scanStatus, state.label || '' );
+					} );
+				} ).then( function ( state ) {
+					status( scanStatus, state.label, 'ok' );
+					if ( savebar ) {
+						savebar.hidden = true;
+					}
+
+					/*
+					 * Those posts are read now. Leaving the list and the button up invites the
+					 * owner to press it again for nothing.
+					 */
+					if ( notice ) {
+						[ '.np-changed', '.np-changed__more', 'div > span' ].forEach( function ( sel ) {
+							var gone = $( sel, notice );
+							if ( gone ) {
+								gone.parentNode.removeChild( gone );
+							}
+						} );
+
+						var lead = $( 'strong', notice );
+						if ( lead ) {
+							lead.textContent = S.readingDone || '';
+						}
+
+						button.hidden = true;
+					}
+				} ).catch( function ( error ) {
+					status( scanStatus, error.message, 'error' );
+				} ).then( function () {
+					/*
+					 * Put the label back whatever happened. Restoring only on failure left every
+					 * Read button outside the banner stuck on "Reading..." after a scan that
+					 * had in fact finished.
+					 */
+					button.textContent = original;
+
+					$$( '[data-np-scan]', root ).forEach( function ( b ) {
+						b.disabled = false;
+					} );
+				} );
+			} );
+		} );
+
+		// Retrieval preview.
+		var previewBtn = $( '[data-np-preview]', root );
+		var previewInput = $( '[data-np-preview-input]', root );
+		var previewList = $( '[data-np-preview-results]', root );
+
+		function runPreview() {
+			if ( ! previewInput || ! previewInput.value.trim() ) {
+				return;
+			}
+
+			previewBtn.disabled = true;
+			previewList.innerHTML = '';
+
+			api( '/admin/preview', {
+				method: 'POST',
+				body: { query: previewInput.value }
+			} ).then( function ( data ) {
+				if ( ! data.results || ! data.results.length ) {
+					var empty = document.createElement( 'li' );
+					empty.className = 'np-empty';
+					empty.textContent = S.noResults;
+					previewList.appendChild( empty );
+					return;
+				}
+
+				data.results.forEach( function ( item ) {
+					var row = document.createElement( 'li' );
+
+					if ( item.url ) {
+						var link = document.createElement( 'a' );
+						link.href = item.url;
+						link.target = '_blank';
+						link.rel = 'noopener';
+						link.textContent = item.title;
+						row.appendChild( link );
+					} else {
+						var label = document.createElement( 'strong' );
+						label.textContent = item.title;
+						row.appendChild( label );
+					}
+
+					var type = document.createElement( 'span' );
+					type.className = 'np-pill';
+					type.textContent = item.type;
+					row.appendChild( type );
+
+					previewList.appendChild( row );
+				} );
+			} ).catch( function ( error ) {
+				previewList.innerHTML = '';
+				var row = document.createElement( 'li' );
+				row.className = 'is-error';
+				row.textContent = error.message;
+				previewList.appendChild( row );
+			} ).then( function () {
+				previewBtn.disabled = false;
+			} );
+		}
+
+		if ( previewBtn ) {
+			previewBtn.addEventListener( 'click', runPreview );
+		}
+
+		if ( previewInput ) {
+			previewInput.addEventListener( 'keydown', function ( event ) {
+				if ( event.key === 'Enter' ) {
+					event.preventDefault();
+					runPreview();
+				}
+			} );
+		}
+
+		// Shop health. Cheap enough to recompute on demand, no AI call.
+		$$( '[data-np-health-run]', root ).forEach( function ( button ) {
+			button.addEventListener( 'click', function () {
+				var healthStatus = $( '[data-np-health-status]', root );
+
+				button.disabled = true;
+				status( healthStatus, S.checking || 'Reading your catalogue…' );
+
+				api( '/admin/health', { method: 'POST' } ).then( function () {
+					window.location.reload();
+				} ).catch( function ( error ) {
+					status( healthStatus, error.message, 'error' );
+					button.disabled = false;
+				} );
+			} );
+		} );
+
+		// Reset.
+		var resetBtn = $( '[data-np-reset]', root );
+		if ( resetBtn ) {
+			resetBtn.addEventListener( 'click', function () {
+				if ( ! window.confirm( S.confirmReset ) ) {
+					return;
+				}
+
+				resetBtn.disabled = true;
+
+				api( '/admin/index', {
+					method: 'POST',
+					body: { action: 'reset' }
+				} ).then( function () {
+					window.location.reload();
+				} ).catch( function ( error ) {
+					window.alert( error.message );
+					resetBtn.disabled = false;
+				} );
+			} );
+		}
+
+		bindFiles( root );
+	}
+
+
+	/**
+	 * Tick an unanswered question off the worklist.
+	 *
+	 * Optimistic: the line strikes through the moment it is clicked, and only
+	 * un-strikes if the write actually failed. A merchant working down a list of
+	 * forty gaps should not wait for a round trip per tick.
+	 */
+	function bindQuestions( root ) {
+		root.addEventListener( 'change', function ( event ) {
+			var box = event.target.closest( '[data-np-handled]' );
+			if ( ! box ) {
+				return;
+			}
+
+			var item = box.closest( '.np-worklist__item' );
+			var done = box.checked;
+
+			if ( item ) {
+				item.classList.toggle( 'is-done', done );
+			}
+
+			api( '/admin/questions/' + box.getAttribute( 'data-np-handled' ), {
+				method: 'POST',
+				body: JSON.stringify( { handled: done } )
+			} ).catch( function () {
+				// Put it back the way it was; nothing was saved.
+				box.checked = ! done;
+				if ( item ) {
+					item.classList.toggle( 'is-done', ! done );
+				}
+			} );
+		} );
+	}
+
+	/* ------------------------------------------------------------------ */
+
+	document.addEventListener( 'DOMContentLoaded', function () {
+		var wizard = $( '[data-np-wizard]' );
+		if ( wizard ) {
+			initWizard( wizard );
+			return;
+		}
+
+		var admin = $( '[data-np-admin]' );
+		if ( admin ) {
+			initAdmin( admin );
+			bindQuestions( admin );
+		}
+	} );
+} )();

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 14 126 78" role="img" aria-label="Nili">
+	<title>Nili</title>
+	<g color="#1E4E8C">
+		<g fill="none" stroke="currentColor" stroke-width="13">
+			<path d="M16.5 92 V61 A21 21 0 0 1 58.5 61 V92"/>
+			<path d="M80 92 V44"/>
+			<path d="M101.5 92 V14"/>
+			<path d="M123 92 V44"/>
+		</g>
+		<!--
+			Cream, unrimmed, to match the wordmark on nili.chat.
+
+			An earlier version ringed these in indigo to lift the contrast, and
+			the ring is what turned them into a pair of eyes on stalks above a
+			rounded shoulder: the whole mark read as a snail. The letterforms
+			carry the name on their own, and the accessible name is on the svg
+			above, so the dots do not have to be legible to be doing their job.
+		-->
+		<g fill="#D8C0A0">
+			<circle cx="80" cy="26" r="7.5"/>
+			<circle cx="123" cy="26" r="7.5"/>
+		</g>
+	</g>
+</svg>

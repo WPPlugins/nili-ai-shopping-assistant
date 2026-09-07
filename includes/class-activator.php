@@ -1,0 +1,285 @@
+<?php
+/**
+ * Install, upgrade, and teardown routines.
+ *
+ * @package Nili
+ */
+
+namespace Nili;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Owns the database schema and scheduled events.
+ */
+class Activator {
+
+	/**
+	 * Bump whenever a CREATE TABLE below changes so upgrades re-run dbDelta.
+	 */
+	const DB_VERSION = 4;
+
+	const CRON_REFRESH = 'nili_refresh_knowledge';
+
+	/**
+	 * Run on activation.
+	 *
+	 * @return void
+	 */
+	public static function activate( $network_wide = false ) {
+		/*
+		 * Refuse network activation rather than warn about it. Connection settings
+		 * are per site and editable by any site administrator, so on a network an
+		 * ordinary setting becomes a way to spend the network owner's money.
+		 * Activating on one site inside a network is still allowed.
+		 */
+		if ( $network_wide && is_multisite() ) {
+			deactivate_plugins( plugin_basename( NILI_FILE ) );
+
+			wp_die(
+				esc_html__( 'Nili cannot be network activated. Its connection settings are per site and editable by any site administrator, which is not a safe home for a shared credential. Activate it on individual sites instead.', 'nili-ai-shopping-assistant' ),
+				esc_html__( 'Network activation not supported', 'nili-ai-shopping-assistant' ),
+				array( 'back_link' => true )
+			);
+		}
+
+		self::install_tables();
+		self::schedule_refresh();
+
+		if ( ! get_option( Settings::OPTION ) ) {
+			add_option( Settings::OPTION, Settings::defaults(), '', true );
+		}
+
+		Settings::update( array( 'db_version' => self::DB_VERSION ) );
+		set_transient( 'nili_activation_redirect', 1, 60 );
+	}
+
+	/**
+	 * Run on deactivation. Data is preserved; only scheduling is torn down.
+	 *
+	 * @return void
+	 */
+	public static function deactivate() {
+		$timestamp = wp_next_scheduled( self::CRON_REFRESH );
+		if ( $timestamp ) {
+			wp_unschedule_event( $timestamp, self::CRON_REFRESH );
+		}
+	}
+
+	/**
+	 * Re-run the installer when the stored schema version is behind.
+	 *
+	 * @return void
+	 */
+	public static function maybe_upgrade() {
+		$from = (int) Settings::get( 'db_version' );
+
+		if ( $from === self::DB_VERSION ) {
+			return;
+		}
+
+		self::install_tables();
+		self::migrate_settings( $from );
+
+		Settings::update( array( 'db_version' => self::DB_VERSION ) );
+	}
+
+	/**
+	 * Carry stored settings forward across releases.
+	 *
+	 * Stored values win over defaults, which is right, an admin's choice
+	 * should survive an update. The cost is that changing a default does
+	 * nothing for sites that already exist, so a real change of direction has
+	 * to be migrated deliberately.
+	 *
+	 * @param int $from Previously stored schema version.
+	 * @return void
+	 */
+	private static function migrate_settings( $from ) {
+		// v2 moved the product from bring-your-own-key to the hosted service.
+		// Only sites that never actually connected anything are moved: anyone
+		// running their own key keeps it.
+		if ( $from < 2 ) {
+			$has_own_key = '' !== trim( (string) Settings::get( 'api_key' ) ) || Settings::key_is_locked();
+
+			if ( ! $has_own_key && 'nilicloud' !== Settings::get( 'provider' ) ) {
+				Settings::update( array( 'provider' => 'nilicloud' ) );
+			}
+		}
+	}
+
+	/**
+	 * Table name helper.
+	 *
+	 * @param string $suffix Table suffix without prefix.
+	 * @return string
+	 */
+	public static function table( $suffix ) {
+		global $wpdb;
+
+		return $wpdb->prefix . 'nili_' . $suffix;
+	}
+
+	/**
+	 * Create or migrate the plugin tables.
+	 *
+	 * @return void
+	 */
+	private static function install_tables() {
+		global $wpdb;
+
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+
+		$charset = $wpdb->get_charset_collate();
+		$k       = self::table( 'knowledge' );
+		$f       = self::table( 'feedback' );
+		$u       = self::table( 'usage' );
+		$i       = self::table( 'interactions' );
+
+		// One row per retrievable record. Vectors are stored as packed float32
+		// and pre-normalised, so similarity is a plain dot product at read time.
+		$sql = array();
+
+		$sql[] = "CREATE TABLE {$k} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			source_type VARCHAR(20) NOT NULL DEFAULT 'product',
+			source_id VARCHAR(191) NOT NULL DEFAULT '',
+			chunk_index SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			content_hash CHAR(40) NOT NULL DEFAULT '',
+			title TEXT NULL,
+			url TEXT NULL,
+			image_url TEXT NULL,
+			body LONGTEXT NULL,
+			embedding LONGBLOB NULL,
+			embedding_model VARCHAR(100) NOT NULL DEFAULT '',
+			dimensions SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			updated_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			PRIMARY KEY  (id),
+			KEY source (source_type(20), source_id(64)),
+			KEY hash (content_hash),
+			KEY freshness (updated_at)
+		) {$charset};";
+
+		$sql[] = "CREATE TABLE {$f} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			session_id CHAR(32) NOT NULL DEFAULT '',
+			rating TINYINT NOT NULL DEFAULT 0,
+			question TEXT NULL,
+			answer LONGTEXT NULL,
+			page_url TEXT NULL,
+			ip_hash CHAR(64) NOT NULL DEFAULT '',
+			PRIMARY KEY  (id),
+			KEY created (created_at),
+			KEY rating (rating)
+		) {$charset};";
+
+		$sql[] = "CREATE TABLE {$u} (
+			day DATE NOT NULL,
+			messages INT UNSIGNED NOT NULL DEFAULT 0,
+			tokens_in BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			tokens_out BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			errors INT UNSIGNED NOT NULL DEFAULT 0,
+			PRIMARY KEY  (day)
+		) {$charset};";
+
+		/*
+		 * Every turn, not only the rated ones. The feedback table records a turn when
+		 * a visitor clicks thumbs up or down, which is a small and annoyed sample.
+		 * This lives on the merchant's own server: the questions are between them
+		 * and their customer, and the hosted service stores counts only.
+		 */
+		$sql[] = "CREATE TABLE {$i} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			session_id CHAR(32) NOT NULL DEFAULT '',
+			question TEXT NULL,
+			answer LONGTEXT NULL,
+			grounded TINYINT(1) NOT NULL DEFAULT 1,
+			handled TINYINT(1) NOT NULL DEFAULT 0,
+			page_url TEXT NULL,
+			user_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			order_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			revenue DECIMAL(18,4) NOT NULL DEFAULT 0,
+			PRIMARY KEY  (id),
+			KEY created (created_at),
+			KEY session (session_id),
+			KEY grounded (grounded),
+			KEY attributed (order_id),
+			KEY unhandled (handled, created_at)
+		) {$charset};";
+
+		/*
+		 * Proof that consent was given. A notice that keeps no record cannot answer
+		 * the question a regulator asks, which is not "do you have a banner" but
+		 * "show me that this visitor agreed".
+		 * 
+		 * Deliberately thin: the IP is salted and hashed as the rate limiter does
+		 * it, enough to show two answers came from the same visitor and useless for
+		 * identifying anyone. No user agent, no name, no address.
+		 */
+		$c = $wpdb->prefix . 'nili_consent_log';
+
+		$sql[] = "CREATE TABLE {$c} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			visitor_hash CHAR(64) NOT NULL DEFAULT '',
+			answer TEXT NULL,
+			policy_version INT UNSIGNED NOT NULL DEFAULT 0,
+			page_url TEXT NULL,
+			PRIMARY KEY  (id),
+			KEY created (created_at),
+			KEY visitor (visitor_hash)
+		) {$charset};";
+
+		foreach ( $sql as $statement ) {
+			dbDelta( $statement );
+		}
+
+		self::install_fulltext_index( $k );
+	}
+
+	/**
+	 * Add the full-text index used for keyword retrieval.
+	 *
+	 * dbDelta handles FULLTEXT inconsistently across MySQL and MariaDB, so the
+	 * index is added by hand and treated as optional: the store falls back to
+	 * LIKE matching when the engine refuses it.
+	 *
+	 * @param string $table Knowledge table name.
+	 * @return void
+	 */
+	private static function install_fulltext_index( $table ) {
+		global $wpdb;
+
+		$suppress = $wpdb->suppress_errors( true );
+
+		$existing = $wpdb->get_results( "SHOW INDEX FROM {$table} WHERE Key_name = 'search'", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		if ( empty( $existing ) ) {
+			$wpdb->query( "ALTER TABLE {$table} ADD FULLTEXT KEY search (title, body)" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		}
+
+		$wpdb->suppress_errors( $suppress );
+		wp_cache_delete( 'nili_fulltext', 'nili' );
+	}
+
+	/**
+	 * Ensure the knowledge refresh cron exists.
+	 *
+	 * @return void
+	 */
+	public static function schedule_refresh() {
+		$schedule = Settings::get( 'refresh_schedule' );
+
+		if ( 'off' === $schedule ) {
+			self::deactivate();
+
+			return;
+		}
+
+		if ( ! wp_next_scheduled( self::CRON_REFRESH ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, $schedule, self::CRON_REFRESH );
+		}
+	}
+}

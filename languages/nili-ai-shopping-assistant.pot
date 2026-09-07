@@ -1,0 +1,2392 @@
+# Copyright (C) 2026 Nili
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Nili AI Shopping Assistant 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nili-ai-shopping-assistant/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-29T05:01:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Domain: nili-ai-shopping-assistant\n"
+
+#: includes/actions/class-action-registry.php:117
+msgid "You will need to sign in before I can look that up."
+msgstr ""
+
+#: includes/actions/class-action-registry.php:127
+msgid "I could not complete that just now."
+msgstr ""
+
+#: includes/actions/class-action-registry.php:155
+msgid "I need a little more detail before I can do that."
+msgstr ""
+
+#: includes/actions/class-action-registry.php:99
+msgid "That is not something I can do here."
+msgstr ""
+
+#: includes/admin/class-admin.php:118
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-admin.php:118
+msgid "Set up"
+msgstr ""
+
+#: includes/admin/class-admin.php:166
+msgid "Checking…"
+msgstr ""
+
+#: includes/admin/class-admin.php:167
+msgid "Applied."
+msgstr ""
+
+#: includes/admin/class-admin.php:168
+msgid "Thank you. Paste the licence key from your receipt to finish."
+msgstr ""
+
+#: includes/admin/class-admin.php:169
+msgid "Checking your key…"
+msgstr ""
+
+#: includes/admin/class-admin.php:170
+msgid "Connected."
+msgstr ""
+
+#: includes/admin/class-admin.php:171
+msgid "Reading your store…"
+msgstr ""
+
+#: includes/admin/class-admin.php:172
+msgid "Saved."
+msgstr ""
+
+#: includes/admin/class-admin.php:173
+msgid "Reading your catalogue…"
+msgstr ""
+
+#: includes/admin/class-admin.php:174
+msgid "Could not save. Please try again."
+msgstr ""
+
+#: includes/admin/class-admin.php:175
+msgid "Something went wrong."
+msgstr ""
+
+#: includes/admin/class-admin.php:176
+msgid "Uploading…"
+msgstr ""
+
+#: includes/admin/class-admin.php:177
+msgid "This clears everything Nili has learned about your store. You can scan again afterwards. Continue?"
+msgstr ""
+
+#: includes/admin/class-admin.php:178
+msgid "Nothing matched. Try different wording, or scan your store again."
+msgstr ""
+
+#: includes/admin/class-admin.php:179
+msgid "Remove this file and everything learned from it?"
+msgstr ""
+
+#: includes/admin/class-admin.php:180
+msgid "Open my test page"
+msgstr ""
+
+#: includes/admin/class-admin.php:182
+msgid "Sending…"
+msgstr ""
+
+#: includes/admin/class-admin.php:183
+msgid "Thank you, we have it."
+msgstr ""
+
+#: includes/admin/class-admin.php:184
+msgid "Looking at your site…"
+msgstr ""
+
+#: includes/admin/class-admin.php:185
+msgid "Nothing found that needs consent."
+msgstr ""
+
+#: includes/admin/class-admin.php:186
+msgid "Preparing…"
+msgstr ""
+
+#: includes/admin/class-admin.php:187
+msgid "Reading…"
+msgstr ""
+
+#: includes/admin/class-admin.php:188
+msgid "Starting to read your shop…"
+msgstr ""
+
+#: includes/admin/class-admin.php:189
+msgid "Everything is up to date."
+msgstr ""
+
+#: includes/admin/class-admin.php:213
+msgid "Nili does not support multisite yet."
+msgstr ""
+
+#: includes/admin/class-admin.php:214
+msgid "It will run, but its connection settings are per-site and editable by any site administrator, so on a network they are not a safe place for a shared credential. Use it on single-site installs until this is addressed."
+msgstr ""
+
+#: includes/admin/class-admin.php:44
+msgid "Nili"
+msgstr ""
+
+#: includes/admin/class-admin.php:45
+msgid "Nili Setup"
+msgstr ""
+
+#: includes/admin/class-admin.php:48 includes/admin/class-settings-page.php:50
+msgid "Nili Assistant"
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:101
+msgid "How the chat window itself looks."
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:149 includes/admin/class-appearance-fields.php:151
+msgid "Button style"
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:154
+msgid "What visitors tap to open the chat."
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:174
+msgid "The Quiet panel and the search bar were designed as a pair. They look best together."
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:56
+msgid "Your own shop, with the assistant switched on. It answers from what it has already read, so you can try a real question before anyone else sees it."
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:60
+msgid "Live preview"
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:72
+msgid "Preview of your shop with the assistant"
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:80
+msgid "Only you can see this. Nothing here changes what your shoppers see until you save."
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:96 includes/admin/class-appearance-fields.php:98
+msgid "Panel style"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:121
+msgid "Your plan"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:130
+msgid "%1$s of %2$s answers used this month"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:144
+msgid "More answers a month, and the reports that tell you what your shop is missing."
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:153
+msgid "Most shops pick this"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:164
+msgid "Licence key"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:168
+msgid "Paste the key from your receipt"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:171 includes/admin/class-settings-page.php:208
+msgid "Check again"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:171
+msgid "Apply"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:177
+msgid "This shop is licensed. Your plan updates on its own when you change it."
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:178
+msgid "After you pay, paste the key here to switch this shop onto the plan."
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:44
+msgid "Starter"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:45
+msgid "$15 a month"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:46
+msgid "500 answers, and the questions your shop could not answer."
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:51
+msgid "Growth"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:52
+msgid "$25 a month"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:53
+msgid "2,500 answers, Shop Health, and handing questions to a person."
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:58
+msgid "Pro"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:59
+msgid "$45 a month"
+msgstr ""
+
+#: includes/admin/class-plan-panel.php:60
+msgid "6,000 answers, our fastest, and priority support."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1000
+msgid "Once a day"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1001
+msgid "Once a week"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1002
+msgid "Never, I will do it myself"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1004
+msgid "Only new and changed items are re-read, so this stays cheap."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1013
+msgid "Check for changes now"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1014
+msgid "Read everything again"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1020
+msgid "Your files"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1025
+msgid "Price lists, spec sheets, FAQs, %s."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1032
+msgid "Add a file"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1042
+msgid "%d piece read"
+msgid_plural "%d pieces read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-settings-page.php:1047
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:106
+msgid "Switched off. Visitors do not see the assistant."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1074
+msgid "Not on your plan"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1082
+msgid "See the plans"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:111
+msgid "Answering from %1$s things it learned about your store, using %2$s."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1117
+msgid "Keeping a record of what shoppers asked is switched off, so there is nothing to show here. Turn it on under Privacy and this fills up on its own."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1122
+msgid "The last 30 days"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1127
+msgid "Questions asked"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1131
+msgid "Conversations"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1135
+msgid "Could not answer"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1140
+msgid "Orders after a chat"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1149 includes/admin/class-settings-page.php:1166
+msgid "Questions you could not answer"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1152
+msgid "Your shoppers asked %s question in the last 30 days that nothing in your shop could answer. It is either something to stock, something to explain on a page, or a sale that walked. Starter shows you what it was."
+msgid_plural "Your shoppers asked %s questions in the last 30 days that nothing in your shop could answer. Each one is either something to stock, something to explain on a page, or a sale that walked. Starter shows you what they were."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-settings-page.php:1168
+msgid "Nothing in your shop matched these. Each one is either something to stock, something to explain on a page, or a question worth answering yourself."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1172
+msgid "Nothing here. Every question so far found something to answer from."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1186
+msgid "%s ago"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1192
+msgid "the page they were on"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1202
+msgid "Asked most often"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1204
+msgid "Real questions in your customers own words. Better than any keyword tool, because these people were already in your shop."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1208
+msgid "Nothing yet. This fills up as people use the assistant."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1217
+msgid "%s unanswered"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1237
+msgid "What shoppers thought"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1242
+msgid "Helpful"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1246
+msgid "Not helpful"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1265
+msgid "Turn these into content"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1268
+msgid "These are real questions your customers asked in their own words. Better than any keyword tool, because these people were ready to buy. Every one is a page you could publish."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1275
+msgid "Write a page answering it"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1276
+msgid "Add it to a product description"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1277
+msgid "See what it matched"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1283
+msgid "Publishing these as a FAQ page also earns search traffic: they are the exact phrases people type into Google."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1289
+msgid "No feedback yet. Ratings appear here as shoppers use the chat."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1294
+msgid "When"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1295
+msgid "Rating"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1296
+msgid "They asked"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1297
+msgid "It answered"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1332
+msgid "Ask visitors to agree before their first message"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1336
+msgid "Privacy policy link"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1342
+msgid "Let shoppers search by uploading a photo"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1347
+msgid "When it cannot answer"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1349
+msgid "Sometimes nothing in your shop matches what someone asked. Rather than leave them with a dead end, the assistant can offer to pass the question to you."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1354
+msgid "Offer to pass unanswered questions to a person"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1358
+msgid "Send them to"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1361
+msgid "Leave this empty and they go to your site’s admin address. The address is never shown to shoppers. The message is sent from your own site."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1374
+msgid "Answering"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1379
+msgid "Powered by %s. There is nothing to configure. We keep it on a current model for you."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1386
+msgid "How much it reads before answering"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1388
+msgid "Higher is more thorough but uses more of your monthly allowance per answer."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:139
+msgid "Nili can read your whole catalogue and tell you what is quietly costing you sales: products with nothing written about them, missing delivery and returns pages, sizes and materials no shopper can find. It arrives as a worklist in the order the jobs are worth doing."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1393
+msgid "Diagnostics"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1396
+msgid "No recent problems."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1409
+msgid "Make it forget everything"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1433
+msgid "Get help from us"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1435
+msgid "Tell us what is happening and we will pick it up. Anything marked as breaking your shop goes to the front of the queue."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1440
+msgid "How urgent is it?"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1449
+msgid "Where should we reply?"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1455
+msgid "Subject"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1456
+msgid "A few words about it"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:146
+msgid "Nili reads your catalogue and tells you what would stop a shopper finding what they want. Nothing here costs anything to run."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1460
+msgid "What is happening?"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1461
+msgid "What you did, what you expected, and what happened instead."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1472
+msgid "Include details about this installation (recommended, it usually saves a round of questions)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1476
+msgid "Exactly what that sends"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1478
+msgid "Nili version"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1479
+msgid "WordPress"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:148
+msgid "Check my shop"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1480
+msgid "PHP"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1481
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1481
+msgid "not active"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1482
+msgid "Theme"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1483
+msgid "Things it knows"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1484
+msgid "Recent problems"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1487
+msgid "Nothing about your shoppers, your orders or your conversations is included, and never your API key."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1493
+msgid "Send to Nili"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1500
+msgid "Before you write"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1501
+msgid "Two things fix most problems on the spot."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1504
+msgid "The assistant does not know about something new."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1505
+msgid "It answers only from what it has read. Open \"What it knows\" and read your shop again."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1508
+msgid "You changed something and cannot see it on your site."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1509
+msgid "If you use a caching plugin or Cloudflare, clear the cache once and reload the page."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1532
+msgid "Cookie notice"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1534
+msgid "Ask visitors what they are happy for your shop to store, and remember their answer. You do not need a separate cookie plugin for this."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1539
+msgid "Show a cookie notice on my shop"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1550
+msgid "What this does:"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1551
+msgid "it asks the question, records the answer, and remembers it for six months. Anything you or your developer want to hold back until a visitor agrees can check that answer."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1554
+msgid "What it does not do:"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1555
+msgid "it does not go through your theme switching other companies' scripts off by itself. A plugin that quietly disabled your analytics or your ad pixels would cause more harm than it prevents, so connecting those up is a deliberate step."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1558
+msgid "How to hold a script back until someone agrees"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1559
+msgid "In a template or a snippet:"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1561
+msgid "Or in JavaScript, which also fires the moment someone agrees:"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1563
+msgid "To let people change their mind later, point a link in your footer at:"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1574
+msgid "Your own shop, with the notice showing. Nothing you do here is recorded. It is only so you can see it."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1579
+msgid "How it looks"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1580
+msgid "The shape of the notice. All of them open the same preferences panel."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1601
+msgid "Hold trackers until people agree"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1603
+msgid "This is the part that does something. Without it a notice asks permission after the tracking has already happened."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1608
+msgid "Stop known trackers and embeds loading until the visitor agrees"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1619
+msgid "Check what my site loads"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1630
+msgid "Only services Nili recognises are held back, and anything it does not recognise is left completely alone. That is the safer way round: missing a tracker is a gap, but breaking a checkout costs you money."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1636
+msgid "Proof of consent"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1638
+msgid "If anyone ever asks, the question is not whether you had a banner, it is whether you can show that a visitor agreed, and to what."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1643
+msgid "Keep a record of every answer"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1654
+msgid "%1$s answers recorded, oldest %2$s. No names, no addresses, a one-way hash of the IP, the answer, and the date."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1659
+msgid "Nothing recorded yet. No names or addresses are kept, only a one-way hash of the IP, the answer, and the date."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1667
+msgid "Download the record"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1675
+msgid "Who sees the notice"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1679
+msgid "Only show it to visitors in Europe and the UK"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1689
+msgid "Worked out from the visitor's time zone, not their location, so it needs no lookup service and works on cached pages. It is not exact. Anyone Nili cannot place is shown the notice, which is the safe way to be wrong."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1694
+msgid "What it says"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1697
+msgid "Wording"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1699
+msgid "Leave blank to use your shop name. The link to your policy is added after it."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1703
+msgid "Link to your cookie or privacy policy"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1707
+msgid "What to ask about"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1718
+msgid "Essentials are always on and are stated rather than offered. A box nobody can untick is not a choice."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:172
+msgid "out of 100"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1729
+msgid "Show a \"Reject\" button beside \"Accept\" (required in the EU and the UK)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:181
+msgid "%1$s job, %2$s things to change."
+msgid_plural "%1$s jobs, %2$s things to change."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-settings-page.php:186
+msgid "Worked through in order, the first one buys you the most."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:188
+msgid "Nothing is holding your assistant back. Good catalogue."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:195
+msgid "Read %1$s products and %2$s pages."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:204
+msgid "This report was made by an earlier version of Nili. Check again to use the current checks."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:231
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:273
+msgid "Start with these"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:286
+msgid "%s more after that"
+msgid_plural "%s more after that"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-settings-page.php:316
+msgid "Show %1$s more (of %2$s)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:358
+msgid "Thin descriptions"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:359
+msgid "Missing details"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:360
+msgid "Near-duplicates"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:361
+msgid "No image"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:362
+msgid "Unanswered topics"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:376
+msgid "Costing you sales"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:377
+msgid "Worth doing"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:378
+msgid "Tidy-up"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:566
+msgid "Busiest day: %s questions"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:58
+msgid "Live on my site"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:620
+msgid "These will be picked up at the next automatic reading. Read them now if you would rather not wait."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:622
+msgid "Read them now so it can answer questions about them."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:64
+msgid "Overview"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:641
+msgid "See everything it knows"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:647
+msgid "Read them now"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:65 includes/admin/class-settings-page.php:138 includes/admin/class-settings-page.php:145
+msgid "Shop health"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:66 includes/admin/class-settings-page.php:1115
+msgid "Questions"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:67
+msgid "Appearance"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:677
+msgid "Answered today"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:68
+msgid "What it knows"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:688
+msgid "Products it knows"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:69
+msgid "Feedback"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:697
+msgid "Pages and files"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:70
+msgid "Advanced"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:708
+msgid "%1$s of %2$s daily"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:709
+msgid "No daily limit"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:71 includes/admin/class-settings-page.php:1328
+msgid "Privacy"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:717
+msgid "Questions over the last two weeks"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:72
+msgid "Help"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:723
+msgid "Keeping costs predictable"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:724
+msgid "Every answer costs a small amount on your AI account. These limits make sure a busy day, or someone abusing the chat, cannot run up a surprise bill."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:728
+msgid "Most questions to answer per day"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:730
+msgid "Set to 0 for no limit. The assistant politely pauses once it is reached."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:734
+msgid "Most questions from one visitor"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:740
+msgid "Within %d seconds."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:750
+msgid "Try a question"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:751
+msgid "See what your assistant would look at before answering. If the wrong things come back, the answer will be wrong too. Add a file or rewrite the product description."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:754
+msgid "e.g. do you have anything waterproof?"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:755
+msgid "Check"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:772
+msgid "Personality"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:783 includes/admin/class-wizard.php:216
+msgid "Assistant name"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:785 includes/admin/class-wizard.php:218
+msgid "Your shoppers talk to Nili. Renaming it will be part of a future white-label plan."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:789 includes/admin/class-wizard.php:222
+msgid "Tone"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:799 includes/admin/class-wizard.php:234
+msgid "First thing it says"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:801
+msgid "Write this in any language you like. Whatever language a shopper writes in, the assistant answers in that one."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:805 includes/admin/class-wizard.php:239
+msgid "Suggested questions"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:807
+msgid "One per line, up to six."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:811
+msgid "House rules (optional)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:812
+msgid "e.g. Always mention that orders over $50 ship free. Never promise a delivery date."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:813
+msgid "Extra guidance in plain English. It cannot override the rule that answers come only from your store."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:825
+msgid "Colour and placement"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:829 includes/admin/class-wizard.php:246
+msgid "Accent colour"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:834 includes/admin/class-wizard.php:251
+msgid "Corner"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:836 includes/admin/class-wizard.php:253
+msgid "Bottom right"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:837 includes/admin/class-wizard.php:254
+msgid "Bottom left"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:838 includes/admin/class-wizard.php:255
+msgid "Bottom centre"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:843
+msgid "Light or dark"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:845
+msgid "Match the visitor"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:846
+msgid "Always light"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:847
+msgid "Always dark"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:853
+msgid "Button text (optional)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:854
+msgid "Leave blank for just the orb"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:861
+msgid "Every Nili assistant carries a small \"Powered by Nili\" line in the chat. Removing it will be part of a future white-label plan."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:866
+msgid "Where it appears"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:876
+msgid "Show on"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:878
+msgid "Every page"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:879 includes/admin/class-wizard.php:283
+msgid "Shop and product pages only"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:88
+msgid "You have unsaved changes."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:880
+msgid "Only the pages I choose"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:89
+msgid "Save changes"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:893
+msgid "Only you can see the assistant at the moment."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:894
+msgid "That setting is being retired, because it relies on recognising you on your own shopfront and stops working reliably behind a cache, usually by showing you an error instead of the assistant."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:897
+msgid "Nothing has changed yet. Testing on a single quiet page does the same job without the surprise."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:901
+msgid "Show it to everyone"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:910
+msgid "Trying Nili for the first time?"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:911
+msgid "The safest way to start is on a page nobody visits yet."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:914
+msgid "Create a page called something like \"Test Nili\" and publish it, but leave it out of your menus so it is not linked from anywhere. Choose \"Only the pages I choose\" above and pick it. Only someone with the address can reach it, so you can ask the assistant anything you like without a single shopper seeing it."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:917
+msgid "When you are happy with the answers, come back and switch to \"Every page\"."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:937
+msgid "Which pages"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:945
+msgid "Hold Command or Control to pick more than one. Handy for trying the assistant on a single page first."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:962
+msgid "What your assistant has read"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:963
+msgid "It answers only from these. Anything it has not read, it will say it does not know."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:967
+msgid "Products"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:971
+msgid "Pages and posts"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:975
+msgid "Uploaded files"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:983
+msgid "Read my products"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:987
+msgid "Read my pages"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:991
+msgid "Read my blog posts"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:996
+msgid "Check for changes"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:998
+msgid "Every hour"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:999
+msgid "Twice a day"
+msgstr ""
+
+#: includes/admin/class-wizard.php:115
+msgid "Switch it on"
+msgstr ""
+
+#: includes/admin/class-wizard.php:123
+msgid "Let Nili read your store"
+msgstr ""
+
+#: includes/admin/class-wizard.php:125
+msgid "Nili will go through your products and pages so it can answer from them and nothing else. You can add price lists or FAQs as files too."
+msgstr ""
+
+#: includes/admin/class-wizard.php:132
+msgid "My products"
+msgstr ""
+
+#: includes/admin/class-wizard.php:138
+msgid "%d product found"
+msgid_plural "%d products found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-wizard.php:142
+msgid "WooCommerce is not active, so there is no catalogue to read."
+msgstr ""
+
+#: includes/admin/class-wizard.php:152
+msgid "My pages"
+msgstr ""
+
+#: includes/admin/class-wizard.php:157
+msgid "%d page found, shipping, returns, sizing and so on"
+msgid_plural "%d pages found, shipping, returns, sizing and so on"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-wizard.php:168
+msgid "My blog posts"
+msgstr ""
+
+#: includes/admin/class-wizard.php:169
+msgid "Useful for buying guides. Leave off if your blog is mostly news."
+msgstr ""
+
+#: includes/admin/class-wizard.php:176
+msgid "Add a file (optional)"
+msgstr ""
+
+#: includes/admin/class-wizard.php:180
+msgid "Price list, spec sheet, FAQ, %s"
+msgstr ""
+
+#: includes/admin/class-wizard.php:186
+msgid "Choose a file"
+msgstr ""
+
+#: includes/admin/class-wizard.php:197
+msgid "Read my store"
+msgstr ""
+
+#: includes/admin/class-wizard.php:205
+msgid "Make it yours"
+msgstr ""
+
+#: includes/admin/class-wizard.php:240
+msgid "What is your return policy?\nHelp me choose a size"
+msgstr ""
+
+#: includes/admin/class-wizard.php:241
+msgid "One per line, up to six. These appear as buttons when the chat opens."
+msgstr ""
+
+#: includes/admin/class-wizard.php:277
+msgid "Where should it appear?"
+msgstr ""
+
+#: includes/admin/class-wizard.php:280
+msgid "Show it on"
+msgstr ""
+
+#: includes/admin/class-wizard.php:282
+msgid "My whole site"
+msgstr ""
+
+#: includes/admin/class-wizard.php:284
+msgid "Just the pages I choose, to try it out"
+msgstr ""
+
+#: includes/admin/class-wizard.php:296
+msgid "Not sure? Try it somewhere quiet first."
+msgstr ""
+
+#: includes/admin/class-wizard.php:299
+msgid "Create a page called something like \"Test Nili\" and publish it, but leave it out of your menus so nothing links to it. Choose \"Just the pages I choose\" above and pick it. Only someone with the address can reach it, so you can try the assistant properly without a single shopper seeing it, and every other page of your site behaves exactly as it does now."
+msgstr ""
+
+#: includes/admin/class-wizard.php:302
+msgid "When you are happy, come back to Settings and switch it to your whole site."
+msgstr ""
+
+#: includes/admin/class-wizard.php:322
+msgid "Which page"
+msgstr ""
+
+#: includes/admin/class-wizard.php:331
+msgid "Hold Command or Control to pick more than one."
+msgstr ""
+
+#: includes/admin/class-wizard.php:336
+msgid "Continue"
+msgstr ""
+
+#: includes/admin/class-wizard.php:345
+msgid "Your assistant is live"
+msgstr ""
+
+#: includes/admin/class-wizard.php:355
+msgid "It is now answering questions across your site, using only what it read from your store."
+msgstr ""
+
+#: includes/admin/class-wizard.php:356
+msgid "It is now answering questions on your shop and product pages, using only what it read from your store."
+msgstr ""
+
+#: includes/admin/class-wizard.php:357
+msgid "It is answering only on the pages you chose, using only what it read from your store. The rest of your site is untouched."
+msgstr ""
+
+#: includes/admin/class-wizard.php:358
+msgid "For now only you can see it, so you can try it in peace, your shoppers will not until you say so in Settings."
+msgstr ""
+
+#: includes/admin/class-wizard.php:369
+msgid "One more thing, here is what I noticed about your shop"
+msgstr ""
+
+#: includes/admin/class-wizard.php:372
+msgid "See the full report"
+msgstr ""
+
+#: includes/admin/class-wizard.php:379
+msgid "See it on my site"
+msgstr ""
+
+#: includes/admin/class-wizard.php:382
+msgid "Open settings"
+msgstr ""
+
+#: includes/admin/class-wizard.php:387
+msgid "Tip: set a spending limit in your AI account. Nili also caps how many questions it answers per day, you can change that in Settings."
+msgstr ""
+
+#: includes/admin/class-wizard.php:39
+msgid "Set up your store assistant"
+msgstr ""
+
+#: includes/admin/class-wizard.php:40
+msgid "Four short steps. Most stores are finished in under five minutes."
+msgstr ""
+
+#: includes/admin/class-wizard.php:44
+msgid "Connect"
+msgstr ""
+
+#: includes/admin/class-wizard.php:45
+msgid "Learn your store"
+msgstr ""
+
+#: includes/admin/class-wizard.php:46
+msgid "Personalise"
+msgstr ""
+
+#: includes/admin/class-wizard.php:47
+msgid "Go live"
+msgstr ""
+
+#: includes/admin/class-wizard.php:52
+msgid "Switch on the assistant"
+msgstr ""
+
+#: includes/admin/class-wizard.php:56
+msgid "There is nothing to sign up for and no key to find. Press the button and your assistant is connected."
+msgstr ""
+
+#: includes/admin/class-wizard.php:59
+msgid "Your free plan includes 50 answers a month, so you can see how it handles your own products before deciding anything."
+msgstr ""
+
+#: includes/admin/class-wizard.php:67
+msgid "Using your own AI account instead. You control the spend directly with your provider, and nothing runs through us."
+msgstr ""
+
+#: includes/admin/class-wizard.php:71
+msgid "Your key"
+msgstr ""
+
+#: includes/admin/class-wizard.php:78
+msgid "Saved, leave blank to keep it"
+msgstr ""
+
+#: includes/admin/class-wizard.php:78
+msgid "Paste your key here"
+msgstr ""
+
+#: includes/admin/class-wizard.php:81
+msgid "Create a key in your AI provider's dashboard, then paste it here."
+msgstr ""
+
+#: includes/admin/class-wizard.php:87
+msgid "Your key is set in wp-config.php, which is the most secure option. To change it, edit that file."
+msgstr ""
+
+#: includes/admin/class-wizard.php:91
+msgid "Who can see this key?"
+msgstr ""
+
+#: includes/admin/class-wizard.php:93
+msgid "Anyone who can administer this WordPress site can retrieve a key saved here, even though the field shows it masked. That is true of every plugin that stores a key in settings. If that matters to you, define it in wp-config.php instead:"
+msgstr ""
+
+#: includes/admin/class-wizard.php:97
+msgid "Either way, set a spending limit in your AI account and rotate the key if you ever suspect it has leaked."
+msgstr ""
+
+#: includes/chat/class-prompt-builder.php:186
+msgid "Friendly"
+msgstr ""
+
+#: includes/chat/class-prompt-builder.php:187
+msgid "Professional"
+msgstr ""
+
+#: includes/chat/class-prompt-builder.php:188
+msgid "Concise"
+msgstr ""
+
+#: includes/chat/class-prompt-builder.php:189
+msgid "Enthusiastic"
+msgstr ""
+
+#: includes/class-activator.php:40
+msgid "Nili cannot be network activated. Its connection settings are per site and editable by any site administrator, which is not a safe home for a shared credential. Activate it on individual sites instead."
+msgstr ""
+
+#: includes/class-activator.php:41
+msgid "Network activation not supported"
+msgstr ""
+
+#: includes/class-handoff.php:109
+msgid "Someone asked your shop assistant a question it could not answer."
+msgstr ""
+
+#: includes/class-handoff.php:111
+msgid "They asked:"
+msgstr ""
+
+#: includes/class-handoff.php:117
+msgid "They added:"
+msgstr ""
+
+#: includes/class-handoff.php:123
+msgid "They were on:"
+msgstr ""
+
+#: includes/class-handoff.php:129
+msgid "Reply to them at: %s"
+msgstr ""
+
+#: includes/class-handoff.php:130
+msgid "They did not leave an address, so there is no way to reply, but the question is still worth knowing about."
+msgstr ""
+
+#: includes/class-handoff.php:144
+msgid "A question your assistant could not answer, %s"
+msgstr ""
+
+#: includes/class-handoff.php:156
+msgid "That could not be sent just now. Please try again shortly."
+msgstr ""
+
+#: includes/class-handoff.php:79
+msgid "This shop is not taking questions by email right now."
+msgstr ""
+
+#: includes/class-handoff.php:89
+msgid "There is no question to pass on."
+msgstr ""
+
+#: includes/class-plan.php:103
+msgid "Your own account"
+msgstr ""
+
+#: includes/class-plan.php:108
+msgid "Free"
+msgstr ""
+
+#: includes/class-settings.php:338
+msgid "Glass"
+msgstr ""
+
+#: includes/class-settings.php:339
+msgid "Frosted and translucent. Modern and light-touch."
+msgstr ""
+
+#: includes/class-settings.php:342
+msgid "Soft"
+msgstr ""
+
+#: includes/class-settings.php:343
+msgid "Rounded, warm and friendly, with a coloured header."
+msgstr ""
+
+#: includes/class-settings.php:346
+msgid "Quiet"
+msgstr ""
+
+#: includes/class-settings.php:347
+msgid "A muted panel that floats clear of its own composer. Calm on busy pages."
+msgstr ""
+
+#: includes/class-settings.php:358
+msgid "Halo"
+msgstr ""
+
+#: includes/class-settings.php:359
+msgid "A slim bar across the foot of the page. Still being worked on."
+msgstr ""
+
+#: includes/class-settings.php:374
+msgid "Chat bubble"
+msgstr ""
+
+#: includes/class-settings.php:375
+msgid "Liquid orb"
+msgstr ""
+
+#: includes/class-settings.php:376
+msgid "Text button"
+msgstr ""
+
+#: includes/class-settings.php:377
+msgid "Search bar"
+msgstr ""
+
+#: includes/class-settings.php:394
+msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
+msgstr ""
+
+#: includes/class-support.php:103
+msgid "Please give us an email address we can reply to."
+msgstr ""
+
+#: includes/class-support.php:145
+msgid "We could not reach Nili support just now. Please check your connection and try again."
+msgstr ""
+
+#: includes/class-support.php:156
+msgid "We could not send that just now. Please try again in a moment."
+msgstr ""
+
+#: includes/class-support.php:163
+msgid "Thank you, we have it. We will reply to the address you gave."
+msgstr ""
+
+#: includes/class-support.php:40
+msgid "My shop or the assistant is broken right now"
+msgstr ""
+
+#: includes/class-support.php:41
+msgid "Something is not working properly"
+msgstr ""
+
+#: includes/class-support.php:42
+msgid "I have a question"
+msgstr ""
+
+#: includes/class-support.php:43
+msgid "I have an idea or a request"
+msgstr ""
+
+#: includes/class-support.php:95 includes/admin/class-admin.php:181
+msgid "Please describe what is happening, so we know what to look at."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:105
+msgid "Google Tag Manager"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:111
+msgid "Loads other measurement and advertising tags on the site. It stores nothing itself, but decides what else runs."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:117
+msgid "Meta Pixel"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:121
+msgid "Measures the result of Facebook and Instagram adverts, and builds audiences for future ones."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:127
+msgid "Identifies your browser so adverts can be attributed and targeted."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:128
+msgid "3 months"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:134
+msgid "Google Ads"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:138
+msgid "Measures which adverts led to a sale, and builds audiences for future adverts."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:144
+msgid "Records which advert brought you to the site, so a sale can be credited to it."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:145
+msgid "90 days"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:151
+msgid "YouTube"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:155
+msgid "Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:161
+msgid "Estimates your bandwidth and remembers player preferences."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:162
+msgid "6 months"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:167
+msgid "Counts video views for the current browsing session."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:168
+msgid "Until the browser closes"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:174
+msgid "Microsoft Clarity"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:178
+msgid "Records how visitors move and click, so the shop can see where people get stuck."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:184 includes/frontend/class-consent-services.php:207
+msgid "Keeps one identifier for your browser across visits."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:185 includes/frontend/class-consent-services.php:208 includes/frontend/class-consent-services.php:231
+msgid "1 year"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:190
+msgid "Joins several page views into one recorded session."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:191
+msgid "1 day"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:197
+msgid "Hotjar"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:201
+msgid "Records how visitors use pages, and shows surveys."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:213
+msgid "Holds the current session so page views are joined together."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:214
+msgid "30 minutes"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:220
+msgid "LinkedIn Insight"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:224
+msgid "Measures the result of LinkedIn adverts and builds audiences."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:230
+msgid "Identifies your browser to LinkedIn."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:236
+msgid "Routes your requests to the right LinkedIn data centre."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:243
+msgid "TikTok Pixel"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:247
+msgid "Measures the result of TikTok adverts and builds audiences."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:253
+msgid "Identifies your browser so adverts can be attributed."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:254
+msgid "13 months"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:47
+msgid "Nili assistant"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:49
+msgid "This site"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:51
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:56 includes/frontend/class-consent-services.php:85 includes/frontend/class-consent-services.php:91 includes/frontend/class-consent-services.php:97 includes/frontend/class-consent-services.php:126 includes/frontend/class-consent-services.php:143 includes/frontend/class-consent-services.php:160 includes/frontend/class-consent-services.php:166 includes/frontend/class-consent-services.php:183 includes/frontend/class-consent-services.php:189 includes/frontend/class-consent-services.php:206 includes/frontend/class-consent-services.php:212 includes/frontend/class-consent-services.php:229 includes/frontend/class-consent-services.php:235 includes/frontend/class-consent-services.php:252
+msgid "Cookie"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:57
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:58
+msgid "180 days"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:62
+msgid "Session storage"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:63
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:64
+msgid "Until the tab closes"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:68
+msgid "Local storage"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:69
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:70
+msgid "Until you clear your browser data"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:76
+msgid "Google Analytics"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:80
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:86
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:87 includes/frontend/class-consent-services.php:93
+msgid "2 years"
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:92
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:98
+msgid "Tells one browser from another for a single day of reporting."
+msgstr ""
+
+#: includes/frontend/class-consent-services.php:99 includes/frontend/class-consent-services.php:237
+msgid "24 hours"
+msgstr ""
+
+#: includes/frontend/class-consent.php:101
+msgid "Centred dialog"
+msgstr ""
+
+#: includes/frontend/class-consent.php:102
+msgid "Sits over the page and asks before anything else. The most explicit."
+msgstr ""
+
+#: includes/frontend/class-consent.php:105
+msgid "Full-width banner"
+msgstr ""
+
+#: includes/frontend/class-consent.php:106
+msgid "A solid band across the foot, with room for longer wording."
+msgstr ""
+
+#: includes/frontend/class-consent.php:326
+msgid "cookie policy"
+msgstr ""
+
+#: includes/frontend/class-consent.php:327
+msgid "Accept"
+msgstr ""
+
+#: includes/frontend/class-consent.php:328
+msgid "Reject"
+msgstr ""
+
+#: includes/frontend/class-consent.php:329
+msgid "Manage preferences"
+msgstr ""
+
+#: includes/frontend/class-consent.php:330
+msgid "Manage Consent Preferences"
+msgstr ""
+
+#: includes/frontend/class-consent.php:331
+msgid "Essentials"
+msgstr ""
+
+#: includes/frontend/class-consent.php:332
+msgid "Always active"
+msgstr ""
+
+#: includes/frontend/class-consent.php:333
+msgid "Necessary for the site to function. Always on."
+msgstr ""
+
+#: includes/frontend/class-consent.php:334
+msgid "Save"
+msgstr ""
+
+#: includes/frontend/class-consent.php:335
+msgid "Accept all"
+msgstr ""
+
+#: includes/frontend/class-consent.php:336
+msgid "Provider"
+msgstr ""
+
+#: includes/frontend/class-consent.php:337
+msgid "What it stores"
+msgstr ""
+
+#: includes/frontend/class-consent.php:338
+msgid "Name"
+msgstr ""
+
+#: includes/frontend/class-consent.php:339
+msgid "Purpose"
+msgstr ""
+
+#: includes/frontend/class-consent.php:340
+msgid "Kept for"
+msgstr ""
+
+#: includes/frontend/class-consent.php:341
+msgid "Stores nothing itself."
+msgstr ""
+
+#: includes/frontend/class-consent.php:342
+msgid "Details"
+msgstr ""
+
+#: includes/frontend/class-consent.php:343 includes/frontend/class-widget-loader.php:294
+msgid "Close"
+msgstr ""
+
+#: includes/frontend/class-consent.php:362
+msgid "By using %s, you accept our"
+msgstr ""
+
+#: includes/frontend/class-consent.php:75
+msgid "Marketing"
+msgstr ""
+
+#: includes/frontend/class-consent.php:76
+msgid "Used for targeted advertising"
+msgstr ""
+
+#: includes/frontend/class-consent.php:79
+msgid "Analytics"
+msgstr ""
+
+#: includes/frontend/class-consent.php:80
+msgid "Measures usage and improves your experience"
+msgstr ""
+
+#: includes/frontend/class-consent.php:93
+msgid "Slim bar"
+msgstr ""
+
+#: includes/frontend/class-consent.php:94
+msgid "A single line across the foot of the page. The least intrusive."
+msgstr ""
+
+#: includes/frontend/class-consent.php:97
+msgid "Corner card"
+msgstr ""
+
+#: includes/frontend/class-consent.php:98
+msgid "A small panel in the corner, out of the way of your content."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:220
+msgid "Talk to %s"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:293
+msgid "Open the assistant"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:295
+msgid "Ask about our products…"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:296
+msgid "Send"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:297
+msgid "Search with a photo"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:298
+msgid "Remove photo"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:299
+msgid "Thinking…"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:304
+msgid "AI can make mistakes."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:305
+msgid "Before we start"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:306
+msgid "Your messages are sent to an AI service to generate answers. Do not share payment details or passwords."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:307
+msgid "Start chatting"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:308
+msgid "Privacy policy"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:309
+msgid "This was helpful"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:310
+msgid "This was not helpful"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:311
+msgid "Thanks for the feedback."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:312
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:313
+msgid "You appear to be offline."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:314
+msgid "That image is too large."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:315
+msgid "Please choose a JPEG, PNG, WebP or GIF image."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:316
+msgid "Powered by Nili"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:319
+msgid "Powered by"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:320
+msgid "Start over"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:321
+msgid "I could not find that in the shop. Would you like me to pass your question to the team?"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:322
+msgid "Yes, pass it on"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:323
+msgid "Your email, if you would like a reply"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:324
+msgid "Anything else they should know? (optional)"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:325
+msgid "Send to the shop"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:326
+msgid "Sent. Someone will take a look."
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:327
+msgid "That could not be sent. Please try again shortly."
+msgstr ""
+
+#: includes/knowledge/class-freshness.php:171
+msgid "(no title)"
+msgstr ""
+
+#: includes/knowledge/class-freshness.php:212
+msgid "and"
+msgstr ""
+
+#: includes/knowledge/class-freshness.php:216
+msgid "%s have changed since the assistant last read your shop."
+msgstr ""
+
+#: includes/knowledge/class-freshness.php:39
+msgid "products"
+msgstr ""
+
+#: includes/knowledge/class-freshness.php:43
+msgid "pages"
+msgstr ""
+
+#: includes/knowledge/class-freshness.php:47
+msgid "posts"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:229
+msgid "Ready to sell"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:233
+msgid "Good, with gaps"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:237
+msgid "Needs some work"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:240
+msgid "Needs attention"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:260
+msgid "%d word"
+msgid_plural "%d words"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/knowledge/class-health-check.php:274
+msgid "%d product barely describes itself"
+msgid_plural "%d products barely describe themselves"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/knowledge/class-health-check.php:277
+msgid "When someone asks for \"something waterproof for hiking\", the assistant matches their words against your descriptions. A product described in three words has almost nothing to match, so it will rarely be recommended, however good it is."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:278
+msgid "Add two or three sentences saying what it is made of, who it suits, and when you would use it."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:374
+msgid "%1$d products do not say their %2$s"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:381
+msgid "Most of your catalogue lists %1$s, so shoppers will expect it everywhere and will ask when it is absent. Other gaps: %2$s."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:387
+msgid "Most of your catalogue lists %s, so shoppers will expect it everywhere and will ask when it is absent."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:392
+msgid "Add the %s attribute to these products, or mention it in the description."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:434
+msgid "%d pair of products looks like a duplicate"
+msgid_plural "%d pairs of products look like duplicates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/knowledge/class-health-check.php:437
+msgid "Near-identical products split your shoppers between two pages, and the assistant may recommend the one with less stock or an older price."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:438
+msgid "Merge them, or make the difference explicit in the name so both you and the assistant can tell them apart."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:468
+msgid "%d product has no photo"
+msgid_plural "%d products have no photo"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/knowledge/class-health-check.php:471
+msgid "The assistant shows a picture with every recommendation. Products without one look unfinished next to the rest, and cannot be found by photo search."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:472
+msgid "Add a main image to each of these."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:511
+msgid "nothing found"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:526
+msgid "%d thing shoppers ask about is not written down anywhere"
+msgid_plural "%d things shoppers ask about are not written down anywhere"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/knowledge/class-health-check.php:529
+msgid "The assistant only answers from what you have published. Where there is no page, it will say it does not know, which is honest, but it is a sale you did not have to lose."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:53
+msgid "Delivery and shipping"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:530
+msgid "Write a short page for each. A few sentences is enough."
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:58
+msgid "Returns and refunds"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:63
+msgid "Sizing and fit"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:68
+msgid "Warranty and repairs"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:73
+msgid "International orders"
+msgstr ""
+
+#: includes/knowledge/class-health-check.php:78
+msgid "How to contact you"
+msgstr ""
+
+#: includes/knowledge/class-indexer.php:495
+msgid "Nili could not save what it read. This usually means the database rejected the write, check the diagnostics panel."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:125
+msgid "Could not reach the AI service. Check the site can make outbound requests."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:147
+msgid "The AI service returned a response Nili could not read."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:170
+msgid "Streaming is unavailable on this server."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:255
+msgid "The connection to the AI service dropped."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:298
+msgid "The AI service rejected the key. Check it was pasted in full and is still active."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:308
+msgid "The AI service is rate limiting this key. Wait a moment and try again."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:318
+msgid "The AI account has run out of credit. Top it up to keep the assistant running."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:328
+msgid "That model was not found on this account. Pick a different one in settings."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:338
+msgid "The AI service returned an error."
+msgstr ""
+
+#: includes/providers/abstract-provider.php:92 includes/providers/abstract-provider.php:174
+msgid "No AI key has been saved yet."
+msgstr ""
+
+#: includes/providers/class-anthropic-provider.php:189
+msgid "This AI provider does not offer embeddings, so Nili uses keyword search over your catalogue instead."
+msgstr ""
+
+#: includes/providers/class-anthropic-provider.php:37
+msgid "Anthropic (Claude)"
+msgstr ""
+
+#: includes/providers/class-azure-provider.php:35
+msgid "Azure OpenAI"
+msgstr ""
+
+#: includes/providers/class-azure-provider.php:61
+msgid "Enter the Azure OpenAI endpoint URL before connecting."
+msgstr ""
+
+#: includes/providers/class-azure-provider.php:68
+msgid "Enter the name of the chat deployment before connecting."
+msgstr ""
+
+#: includes/providers/class-nilicloud-provider.php:115
+msgid "Could not reach the Nili service: %s. If this site blocks outgoing requests, allow api.nili.chat."
+msgstr ""
+
+#: includes/providers/class-nilicloud-provider.php:127
+msgid "The Nili service refused this site."
+msgstr ""
+
+#: includes/providers/class-nilicloud-provider.php:171 includes/providers/class-nilicloud-provider.php:240
+msgid "Could not reach the Nili service: %s"
+msgstr ""
+
+#: includes/providers/class-nilicloud-provider.php:185
+msgid "This site needs to reconnect to Nili."
+msgstr ""
+
+#: includes/providers/class-nilicloud-provider.php:189
+msgid "The Nili service returned an error."
+msgstr ""
+
+#: includes/providers/class-nilicloud-provider.php:254
+msgid "That licence could not be applied."
+msgstr ""
+
+#: includes/providers/class-nilicloud-provider.php:40
+msgid "Nili (included)"
+msgstr ""
+
+#: includes/providers/class-nilicloud-provider.php:485
+msgid "Nili is matching by keyword for this store."
+msgstr ""
+
+#: includes/providers/class-openai-provider.php:42
+msgid "OpenAI"
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:300
+msgid "You do not have permission to configure the assistant."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:309
+msgid "Your session expired. Reload the page and try again."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:330
+msgid "Unknown AI provider."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:440
+msgid "Unrecognised action."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:496
+msgid "No file was received."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:513
+msgid "Nili can read these file types: %s"
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:536
+msgid "That file is too large. The most Nili can read is %s."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:604
+msgid "Nili could not find any text in that file, so it has not been kept. If it is a scanned PDF, the pages are images rather than text."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:616
+msgid "Nili could not find any text in that file. If it is a scanned PDF, the pages are images rather than text."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:633
+msgid "That file is not one of the assistant's sources."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:730
+msgid "Paste the licence key from your receipt."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:740
+msgid "This site uses its own AI account, so there is no plan to apply."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:809
+msgid "Reading your products…"
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:810
+msgid "Reading your pages…"
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:811
+msgid "Reading your uploaded files…"
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:812
+msgid "Tidying up…"
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:822
+msgid "Your assistant is ready."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:125
+msgid "What is this? Do you have anything like it?"
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:375
+msgid "Sorry, something went wrong while looking that up. Please try asking again."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:525 includes/rest/class-chat-endpoint.php:548
+msgid "That image could not be read."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:534
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:556
+msgid "That image is too large. Please use one under 4 MB."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:567
+msgid "That file does not look like an image."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:60
+msgid "The assistant has not been set up yet."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:75
+msgid "Please type a question."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:83
+msgid "Photo search is switched off for this store."
+msgstr ""
+
+#: includes/rest/class-chat-endpoint.php:94
+msgid "This assistant cannot read photos."
+msgstr ""
+
+#: includes/rest/class-rest-router.php:268
+msgid "Your session expired. Refreshing…"
+msgstr ""
+
+#: includes/rest/class-rest-router.php:276
+msgid "The assistant is not available."
+msgstr ""
+
+#: includes/rest/class-rest-router.php:377
+msgid "Unrecognised rating."
+msgstr ""
+
+#: includes/security/class-rate-limiter.php:106
+msgid "Too many requests. Please wait a moment."
+msgstr ""
+
+#: includes/security/class-rate-limiter.php:130
+msgid "The assistant has reached its limit for today and will be back tomorrow."
+msgstr ""
+
+#: includes/security/class-rate-limiter.php:34
+msgid "The assistant is currently switched off."
+msgstr ""
+
+#: includes/security/class-rate-limiter.php:65
+msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
+msgstr ""
+
+#: nili.php:81
+msgid "Nili requires PHP 7.4 or newer. This site is running PHP %s, so the plugin has not been loaded."
+msgstr ""

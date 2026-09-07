@@ -1,0 +1,564 @@
+<?php
+/**
+ * Nili Cloud adapter, the hosted service.
+ *
+ * @package Nili
+ */
+
+namespace Nili\Providers;
+
+use Nili\Plan;
+use Nili\Settings;
+use WP_Error;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Talks to our own service instead of an AI vendor.
+ *
+ * The merchant never sees or holds an AI key. This adapter carries a site
+ * token issued at activation: scoped to one domain, revocable by us, and
+ * worthless to anyone who lifts it from the database.
+ */
+class Nilicloud_Provider extends Abstract_Provider {
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return string
+	 */
+	public function id() {
+		return 'nilicloud';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return string
+	 */
+	public function label() {
+		return __( 'Nili (included)', 'nili-ai-shopping-assistant' );
+	}
+
+	/**
+	 * The service decides which model answers, so nothing is named here. That
+	 * lets us move to a cheaper or faster model without shipping an update.
+	 *
+	 * @return array
+	 */
+	public function default_models() {
+		return array(
+			'chat'   => '',
+			'embed'  => '',
+			'vision' => '',
+		);
+	}
+
+	/**
+	 * Whether the service currently offers semantic matching.
+	 *
+	 * Recorded at activation rather than guessed, because it depends on how the
+	 * service is configured, not on anything the site can see.
+	 *
+	 * @return bool
+	 */
+	public function supports_embeddings() {
+		return (bool) Settings::get( 'cloud_embeddings' );
+	}
+
+	/**
+	 * Register this site and store the token it is given.
+	 *
+	 * @return array|WP_Error
+	 */
+	public function activate_site() {
+		$body = wp_json_encode(
+			array(
+				'site_url'  => home_url(),
+				'site_name' => get_bloginfo( 'name' ),
+			)
+		);
+
+		/*
+		 * Two attempts, and a timeout with room in it. The request that wakes a
+		 * sleeping service is the slowest it will ever serve. Retrying is safe
+		 * because activation is idempotent: a site we have seen gets its existing
+		 * tenant and the same token back. See db.activate().
+		 */
+		$response = null;
+
+		for ( $attempt = 1; $attempt <= 2; $attempt++ ) {
+			$response = wp_remote_post(
+				$this->endpoint( '/activate' ),
+				array(
+					'timeout' => 45,
+					'headers' => array( 'Content-Type' => 'application/json' ),
+					'body'    => $body,
+				)
+			);
+
+			if ( ! is_wp_error( $response ) ) {
+				break;
+			}
+		}
+
+		if ( is_wp_error( $response ) ) {
+			/*
+			 * Carry the real reason through. "cURL error 28" and "Could not resolve
+			 * host" call for completely different fixes, and neither is discoverable
+			 * from a sentence written in advance.
+			 */
+			return new WP_Error(
+				'nili_cloud_unreachable',
+				sprintf(
+					/* translators: %s: the underlying network error. */
+					__( 'Could not reach the Nili service: %s. If this site blocks outgoing requests, allow api.nili.chat.', 'nili-ai-shopping-assistant' ),
+					$response->get_error_message()
+				)
+			);
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( $code >= 400 || ! is_array( $body ) || empty( $body['token'] ) ) {
+			return new WP_Error(
+				'nili_cloud_refused',
+				isset( $body['message'] ) ? (string) $body['message'] : __( 'The Nili service refused this site.', 'nili-ai-shopping-assistant' )
+			);
+		}
+
+		Settings::update(
+			array(
+				'cloud_token'      => (string) $body['token'],
+				'cloud_plan'       => isset( $body['plan'] ) ? (string) $body['plan'] : 'free',
+				'cloud_plan_label' => isset( $body['plan_label'] ) ? (string) $body['plan_label'] : '',
+				'cloud_allowance'  => isset( $body['monthly_answers'] ) ? (int) $body['monthly_answers'] : 0,
+				'cloud_features'   => self::features( $body ),
+			)
+		);
+
+		// Whether semantic matching is available is answered by /status, which
+		// is also the call that proves the freshly issued token works.
+		$this->api_key = (string) $body['token'];
+		$this->refresh_status();
+
+		return $body;
+	}
+
+	/**
+	 * Ask the service what this site's plan and limits currently are.
+	 *
+	 * @return array|WP_Error
+	 */
+	public function refresh_status() {
+		// Same cold start as activation: fifteen seconds is under the time it
+		// takes to wake the service, so this reported an outage that was really
+		// a container starting up.
+		$response = wp_remote_get(
+			$this->endpoint( '/status' ),
+			array(
+				'timeout' => 45,
+				'headers' => $this->auth_headers(),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return new WP_Error(
+				'nili_cloud_unreachable',
+				sprintf(
+					/* translators: %s: the underlying network error. */
+					__( 'Could not reach the Nili service: %s', 'nili-ai-shopping-assistant' ),
+					$response->get_error_message()
+				)
+			);
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( 401 === $code ) {
+			// The token was revoked or rotated on our side. Clearing it makes
+			// the next request re-activate rather than fail forever.
+			Settings::update( array( 'cloud_token' => '' ) );
+
+			return new WP_Error( 'nili_cloud_token', __( 'This site needs to reconnect to Nili.', 'nili-ai-shopping-assistant' ) );
+		}
+
+		if ( $code >= 400 || ! is_array( $body ) ) {
+			return new WP_Error( 'nili_cloud_error', __( 'The Nili service returned an error.', 'nili-ai-shopping-assistant' ) );
+		}
+
+		Settings::update(
+			array(
+				'cloud_plan'       => isset( $body['plan'] ) ? (string) $body['plan'] : 'free',
+				'cloud_plan_label' => isset( $body['plan_label'] ) ? (string) $body['plan_label'] : '',
+				'cloud_allowance'  => isset( $body['limit'] ) ? (int) $body['limit'] : 0,
+				'cloud_used'       => isset( $body['used'] ) ? (int) $body['used'] : 0,
+				'cloud_embeddings' => ! empty( $body['embeddings'] ),
+				'cloud_features'   => self::features( $body ),
+			)
+		);
+
+		return $body;
+	}
+
+	/**
+	 * Claim a Freemius licence for this site.
+	 *
+	 * The service is the only thing that can say whether a key is real: it was
+	 * told by a signed webhook when the payment cleared. So this posts the key
+	 * with the site's own token and adopts whatever plan comes back.
+	 *
+	 * A 404 is the interesting case, and it has two causes that are
+	 * indistinguishable from here: the key is wrong, or the webhook has not
+	 * landed yet. Telling a customer who paid ninety seconds ago that their key
+	 * is invalid would be both wrong and infuriating, so the service's own
+	 * wording is passed through, which covers both.
+	 *
+	 * @param string $key Licence key.
+	 * @return array|WP_Error
+	 */
+	public function claim_license( $key ) {
+		$response = wp_remote_post(
+			$this->endpoint( '/license' ),
+			array(
+				'timeout' => 45,
+				'headers' => array_merge(
+					$this->auth_headers(),
+					array( 'Content-Type' => 'application/json' )
+				),
+				'body'    => wp_json_encode( array( 'license_key' => (string) $key ) ),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return new WP_Error(
+				'nili_cloud_unreachable',
+				sprintf(
+					/* translators: %s: the underlying network error. */
+					__( 'Could not reach the Nili service: %s', 'nili-ai-shopping-assistant' ),
+					$response->get_error_message()
+				)
+			);
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( $code >= 400 || ! is_array( $body ) ) {
+			return new WP_Error(
+				'nili_license_refused',
+				isset( $body['message'] )
+					? (string) $body['message']
+					: __( 'That licence could not be applied.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		Settings::update(
+			array(
+				'cloud_plan'       => isset( $body['plan'] ) ? (string) $body['plan'] : 'free',
+				'cloud_plan_label' => isset( $body['plan_label'] ) ? (string) $body['plan_label'] : '',
+				'cloud_allowance'  => isset( $body['limit'] ) ? (int) $body['limit'] : 0,
+				'cloud_features'   => self::features( $body ),
+			)
+		);
+
+		return $body;
+	}
+
+	/**
+	 * Read the feature list out of a service response.
+	 *
+	 * Checked against a known list rather than stored as sent. The service is
+	 * ours, but this value decides what the plugin unlocks, and anything that
+	 * arrives over the network and then grants something is worth treating as
+	 * untrusted whatever its return address claims. An unrecognised name is
+	 * dropped rather than kept, so a future plan cannot quietly turn on a
+	 * capability an older plugin does not understand how to bound.
+	 *
+	 * A response with no features key at all yields the free set, which is what
+	 * an older service or a partial reply should mean.
+	 *
+	 * @param array $body Decoded response body.
+	 * @return array<string>
+	 */
+	private static function features( $body ) {
+		if ( empty( $body['features'] ) || ! is_array( $body['features'] ) ) {
+			return array();
+		}
+
+		$known = array( Plan::REPORTS, Plan::HEALTH, Plan::HANDOFF, Plan::UNBADGED );
+
+		return array_values(
+			array_intersect(
+				$known,
+				array_map( 'strval', $body['features'] )
+			)
+		);
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return true|WP_Error
+	 */
+	public function validate_credentials() {
+		if ( '' === $this->api_key ) {
+			$result = $this->activate_site();
+
+			return is_wp_error( $result ) ? $result : true;
+		}
+
+		$status = $this->refresh_status();
+
+		if ( is_wp_error( $status ) && 'nili_cloud_token' === $status->get_error_code() ) {
+			$result = $this->activate_site();
+
+			return is_wp_error( $result ) ? $result : true;
+		}
+
+		return is_wp_error( $status ) ? $status : true;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param string $system   System prompt.
+	 * @param array  $messages Turns.
+	 * @param array  $options  Call options.
+	 * @return array|WP_Error
+	 */
+	public function generate_answer( $system, array $messages, array $options = array() ) {
+		$text  = '';
+		$error = null;
+
+		$result = $this->stream_answer(
+			$system,
+			$messages,
+			$options,
+			function ( $fragment ) use ( &$text ) {
+				$text .= $fragment;
+			}
+		);
+
+		if ( is_wp_error( $result ) ) {
+			$error = $result;
+		}
+
+		return $error ? $error : $result;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param string   $system   System prompt.
+	 * @param array    $messages Turns.
+	 * @param array    $options  Call options.
+	 * @param callable $on_delta Fragment callback.
+	 * @return array|WP_Error
+	 */
+	public function stream_answer( $system, array $messages, array $options, callable $on_delta ) {
+		$text     = '';
+		$failure  = null;
+		$question = '';
+
+		foreach ( array_reverse( $messages ) as $message ) {
+			if ( isset( $message['role'], $message['content'] ) && 'user' === $message['role'] ) {
+				$question = (string) $message['content'];
+				break;
+			}
+		}
+
+		$payload = array(
+			'system'   => (string) $system,
+			'messages' => $this->shape_messages( $messages ),
+			'question' => $question,
+			'vision'   => ! empty( $options['vision'] ),
+		);
+
+		/*
+		 * Tell the service whether the catalogue actually matched. Retrieval happens
+		 * here, so this side is the only one that can know. Without it the service
+		 * reads the finished answer for English refusal phrases, which is wrong for
+		 * every shop that does not sell in English.
+		 */
+		if ( isset( $options['grounded'] ) ) {
+			$payload['grounded'] = (bool) $options['grounded'];
+		}
+
+		$result = $this->post_stream(
+			$this->endpoint( '/chat' ),
+			$payload,
+			function ( array $event ) use ( &$text, &$failure, $on_delta ) {
+				if ( isset( $event['t'] ) ) {
+					$fragment = (string) $event['t'];
+					if ( '' !== $fragment ) {
+						$text .= $fragment;
+						call_user_func( $on_delta, $fragment );
+					}
+
+					return;
+				}
+
+				if ( isset( $event['message'] ) ) {
+					$failure = new WP_Error( 'nili_cloud_error', (string) $event['message'] );
+				}
+			}
+		);
+
+		if ( $failure ) {
+			return $failure;
+		}
+
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		return array(
+			'text'  => $text,
+			// The service meters usage; the site does not need token counts.
+			'usage' => array(
+				'in'  => 0,
+				'out' => 0,
+			),
+		);
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param array $texts   Strings to embed.
+	 * @param array $options Call options.
+	 * @return array|WP_Error
+	 */
+	/**
+	 * {@inheritDoc}
+	 *
+	 * The cloud pins this on its own side, so the width is known regardless of
+	 * which model it happens to be running. If that constant ever moves, sites
+	 * rebuild their vectors on the next refresh rather than silently losing
+	 * similarity search.
+	 *
+	 * @param string $model Ignored; the cloud chooses the model.
+	 * @return int
+	 */
+	public function expected_embedding_width( $model ) {
+		unset( $model );
+
+		return 512;
+	}
+
+	public function embed( array $texts, array $options = array() ) {
+		unset( $options );
+
+		if ( ! $texts ) {
+			return array(
+				'vectors' => array(),
+				'usage'   => array(
+					'in'  => 0,
+					'out' => 0,
+				),
+			);
+		}
+
+		$response = $this->post(
+			$this->endpoint( '/embed' ),
+			array(
+				'texts'    => array_values( $texts ),
+				'products' => 0,
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		// A null vector set means the service has no semantic matching right
+		// now. Retrieval falls back to keyword search rather than failing.
+		if ( ! isset( $response['vectors'] ) || ! is_array( $response['vectors'] ) ) {
+			Settings::update( array( 'cloud_embeddings' => false ) );
+
+			return new WP_Error(
+				'nili_no_embeddings',
+				__( 'Nili is matching by keyword for this store.', 'nili-ai-shopping-assistant' )
+			);
+		}
+
+		return array(
+			'vectors' => $response['vectors'],
+			'usage'   => array(
+				'in'  => 0,
+				'out' => 0,
+			),
+		);
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return array
+	 */
+	protected function auth_headers() {
+		return array( 'Authorization' => 'Bearer ' . $this->api_key );
+	}
+
+	/**
+	 * Build a service URL.
+	 *
+	 * @param string $path Route beginning with a slash.
+	 * @return string
+	 */
+	private function endpoint( $path ) {
+		$base = isset( $this->config['cloud_url'] ) ? (string) $this->config['cloud_url'] : '';
+		$base = untrailingslashit( trim( $base ) );
+
+		return $base . $path;
+	}
+
+	/**
+	 * Shape turns for transport, carrying any attached images with them.
+	 *
+	 * Images travel in the same envelope as the text they belong to. An earlier
+	 * version dropped them here on the assumption the service picked them up
+	 * elsewhere, which it did not: the model then received a prompt saying a
+	 * photo was attached, with no photo, and invented a description to match
+	 * whatever the catalogue search had returned. Confidently describing
+	 * something it cannot see is the worst failure this product has.
+	 *
+	 * @param array $messages Turns.
+	 * @return array
+	 */
+	private function shape_messages( array $messages ) {
+		$out = array();
+
+		foreach ( $messages as $message ) {
+			$turn = array(
+				'role'    => isset( $message['role'] ) && 'assistant' === $message['role'] ? 'assistant' : 'user',
+				'content' => isset( $message['content'] ) ? (string) $message['content'] : '',
+			);
+
+			if ( ! empty( $message['images'] ) && is_array( $message['images'] ) ) {
+				$images = array();
+
+				foreach ( $message['images'] as $image ) {
+					if ( ! empty( $image['mime'] ) && ! empty( $image['data'] ) ) {
+						$images[] = array(
+							'mime' => (string) $image['mime'],
+							'data' => (string) $image['data'],
+						);
+					}
+				}
+
+				if ( $images ) {
+					$turn['images'] = $images;
+				}
+			}
+
+			$out[] = $turn;
+		}
+
+		return $out;
+	}
+}

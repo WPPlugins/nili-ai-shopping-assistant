@@ -1,0 +1,322 @@
+<?php
+/**
+ * What a shop actually loads, and what each thing stores.
+ *
+ * A consent notice that lists categories is telling a visitor almost nothing.
+ * "Analytics" is not informed consent; "Google Analytics sets _ga for two years
+ * to tell one browser from another" is. That distinction is the whole reason
+ * merchants end up installing a second plugin, so it belongs here.
+ *
+ * The registry is a starting point rather than the truth. Third parties change
+ * their cookies, shops run services nobody has heard of, and a stale list is
+ * worse than an honest short one, so everything here is filterable, and the
+ * detector that uses it reports what it actually finds on the page rather than
+ * what this file expects to find.
+ *
+ * @package Nili
+ */
+
+namespace Nili\Frontend;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The known services, their cookies, and how to spot them.
+ */
+class Consent_Services {
+
+	/**
+	 * Every service Nili can describe.
+	 *
+	 * `match` is a list of substrings looked for in script and iframe sources.
+	 * Deliberately narrow: a pattern that catches too much would block a shop's
+	 * own scripts, and a blocked checkout is a far worse outcome than an
+	 * undeclared cookie.
+	 *
+	 * @return array<string,array>
+	 */
+	public static function all() {
+		$services = array(
+
+			/*
+			 * Nili's own storage, declared like anything else. None of it is optional:
+			 * without the session id there is no conversation, so it sits under
+			 * essential.
+			 */
+			'nili'       => array(
+				'name'     => __( 'Nili assistant', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => __( 'This site', 'nili-ai-shopping-assistant' ),
+				'url'      => '',
+				'about'    => __( 'Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice.', 'nili-ai-shopping-assistant' ),
+				'match'    => array(),
+				'cookies'  => array(
+					array(
+						'name'     => 'nili_consent',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Stores your answer to this cookie notice so you are not asked again.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '180 days', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'niliSession',
+						'kind'     => __( 'Session storage', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Until the tab closes', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'niliConsent',
+						'kind'     => __( 'Local storage', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Remembers that you agreed before your first message, so the assistant does not ask twice.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Until you clear your browser data', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'ga4'        => array(
+				'name'     => __( 'Google Analytics', 'nili-ai-shopping-assistant' ),
+				'category' => 'analytics',
+				'provider' => 'Google',
+				'url'      => 'https://policies.google.com/privacy',
+				'about'    => __( 'Measures how visitors use the site, so the shop can see which pages work and which do not.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'googletagmanager.com/gtag/js', 'google-analytics.com/analytics.js', 'google-analytics.com/ga.js' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_ga',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Tells one browser from another so returning visits are not counted twice.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '2 years', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => '_ga_*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps the state of your visit for a specific Analytics property.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '2 years', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => '_gid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Tells one browser from another for a single day of reporting.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '24 hours', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'gtm'        => array(
+				'name'     => __( 'Google Tag Manager', 'nili-ai-shopping-assistant' ),
+				'category' => 'analytics',
+				'provider' => 'Google',
+				'url'      => 'https://policies.google.com/privacy',
+				// Worth stating plainly: the container is the thing that loads
+				// everything else, so blocking it blocks whatever it carries.
+				'about'    => __( 'Loads other measurement and advertising tags on the site. It stores nothing itself, but decides what else runs.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'googletagmanager.com/gtm.js' ),
+				'cookies'  => array(),
+			),
+
+			'meta_pixel' => array(
+				'name'     => __( 'Meta Pixel', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Meta (Facebook)',
+				'url'      => 'https://www.facebook.com/privacy/policy',
+				'about'    => __( 'Measures the result of Facebook and Instagram adverts, and builds audiences for future ones.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'connect.facebook.net' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_fbp',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Identifies your browser so adverts can be attributed and targeted.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '3 months', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'google_ads' => array(
+				'name'     => __( 'Google Ads', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Google',
+				'url'      => 'https://policies.google.com/privacy',
+				'about'    => __( 'Measures which adverts led to a sale, and builds audiences for future adverts.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'googleadservices.com', 'doubleclick.net' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_gcl_au',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Records which advert brought you to the site, so a sale can be credited to it.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '90 days', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'youtube'    => array(
+				'name'     => __( 'YouTube', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Google',
+				'url'      => 'https://policies.google.com/privacy',
+				'about'    => __( 'Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'youtube.com/embed', 'youtube-nocookie.com/embed', 'youtube.com/iframe_api' ),
+				'cookies'  => array(
+					array(
+						'name'     => 'VISITOR_INFO1_LIVE',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Estimates your bandwidth and remembers player preferences.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '6 months', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'YSC',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Counts video views for the current browsing session.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Until the browser closes', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'clarity'    => array(
+				'name'     => __( 'Microsoft Clarity', 'nili-ai-shopping-assistant' ),
+				'category' => 'analytics',
+				'provider' => 'Microsoft',
+				'url'      => 'https://privacy.microsoft.com/privacystatement',
+				'about'    => __( 'Records how visitors move and click, so the shop can see where people get stuck.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'clarity.ms' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_clck',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps one identifier for your browser across visits.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 year', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => '_clsk',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Joins several page views into one recorded session.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 day', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'hotjar'     => array(
+				'name'     => __( 'Hotjar', 'nili-ai-shopping-assistant' ),
+				'category' => 'analytics',
+				'provider' => 'Hotjar',
+				'url'      => 'https://www.hotjar.com/legal/policies/privacy/',
+				'about'    => __( 'Records how visitors use pages, and shows surveys.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'static.hotjar.com', 'script.hotjar.com' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_hjSessionUser_*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps one identifier for your browser across visits.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 year', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => '_hjSession_*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Holds the current session so page views are joined together.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '30 minutes', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'linkedin'   => array(
+				'name'     => __( 'LinkedIn Insight', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'LinkedIn',
+				'url'      => 'https://www.linkedin.com/legal/privacy-policy',
+				'about'    => __( 'Measures the result of LinkedIn adverts and builds audiences.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'snap.licdn.com' ),
+				'cookies'  => array(
+					array(
+						'name'     => 'bcookie',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Identifies your browser to LinkedIn.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 year', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'lidc',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Routes your requests to the right LinkedIn data centre.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '24 hours', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'tiktok'     => array(
+				'name'     => __( 'TikTok Pixel', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'TikTok',
+				'url'      => 'https://www.tiktok.com/legal/privacy-policy',
+				'about'    => __( 'Measures the result of TikTok adverts and builds audiences.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'analytics.tiktok.com' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_ttp',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Identifies your browser so adverts can be attributed.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '13 months', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+		);
+
+		/**
+		 * Filter the services Nili knows how to describe and block.
+		 *
+		 * The registry will always be behind reality. A shop running something
+		 * unusual, or a third party that has changed its cookies, is handled
+		 * here rather than by waiting for a plugin update.
+		 *
+		 * @param array $services Service definitions keyed by id.
+		 */
+		return (array) apply_filters( 'nili_consent_services', $services );
+	}
+
+	/**
+	 * One service by id.
+	 *
+	 * @param string $id Service id.
+	 * @return array|null
+	 */
+	public static function get( $id ) {
+		$all = self::all();
+
+		return isset( $all[ $id ] ) ? $all[ $id ] : null;
+	}
+
+	/**
+	 * Services in one category.
+	 *
+	 * @param string $category essential|analytics|marketing.
+	 * @return array<string,array>
+	 */
+	public static function in_category( $category ) {
+		return array_filter(
+			self::all(),
+			static function ( $service ) use ( $category ) {
+				return $service['category'] === $category;
+			}
+		);
+	}
+
+	/**
+	 * Which service, if any, a script or iframe source belongs to.
+	 *
+	 * @param string $src A script src or iframe src.
+	 * @return string|null Service id.
+	 */
+	public static function identify( $src ) {
+		if ( '' === $src ) {
+			return null;
+		}
+
+		$haystack = strtolower( $src );
+
+		foreach ( self::all() as $id => $service ) {
+			foreach ( (array) $service['match'] as $needle ) {
+				if ( false !== strpos( $haystack, strtolower( $needle ) ) ) {
+					return $id;
+				}
+			}
+		}
+
+		return null;
+	}
+}

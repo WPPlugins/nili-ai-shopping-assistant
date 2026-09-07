@@ -1,0 +1,292 @@
+<?php
+/**
+ * Admin menu, assets and page routing.
+ *
+ * @package Nili
+ */
+
+namespace Nili\Admin;
+
+use Nili\Chat\Prompt_Builder;
+use Nili\Knowledge\Source_Files;
+use Nili\Knowledge\Source_Products;
+use Nili\Providers\Provider_Factory;
+use Nili\Rest\Rest_Router;
+use Nili\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Wires the WordPress admin surface.
+ */
+class Admin {
+
+	const SLUG = 'nili';
+
+	/**
+	 * Hook into the admin.
+	 */
+	public function __construct() {
+		add_action( 'admin_menu', array( $this, 'register_menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_action( 'admin_init', array( $this, 'maybe_redirect_to_setup' ) );
+		add_action( 'admin_notices', array( $this, 'multisite_notice' ) );
+		add_filter( 'plugin_action_links_' . NILI_BASENAME, array( $this, 'action_links' ) );
+	}
+
+	/**
+	 * Register the menu.
+	 *
+	 * @return void
+	 */
+	public function register_menu() {
+		$label = Settings::is_ready()
+			? __( 'Nili', 'nili-ai-shopping-assistant' )
+			: __( 'Nili Setup', 'nili-ai-shopping-assistant' );
+
+		add_menu_page(
+			__( 'Nili Assistant', 'nili-ai-shopping-assistant' ),
+			$label,
+			'manage_options',
+			self::SLUG,
+			array( $this, 'render' ),
+			self::menu_icon(),
+			58
+		);
+	}
+
+	/**
+	 * The menu icon, as a data URI.
+	 *
+	 * WordPress tints its own menu icons and changes the tint on hover and when
+	 * the menu is open, so the file is deliberately single-colour, anything
+	 * carrying its own palette fights the admin theme and looks wrong on half
+	 * the colour schemes a merchant might be using.
+	 *
+	 * Inlined rather than linked because WordPress applies that tint through a
+	 * CSS mask, which will not load a cross-origin file and renders nothing at
+	 * all when it cannot.
+	 *
+	 * @return string
+	 */
+	private static function menu_icon() {
+		$file = NILI_DIR . 'assets/img/nili-menu.svg';
+
+		if ( ! is_readable( $file ) ) {
+			// Never leave the menu without an icon; a blank space in the
+			// sidebar reads as a broken install.
+			return 'dashicons-format-chat';
+		}
+
+		$svg = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+	}
+
+	/**
+	 * Send a freshly activated plugin straight into setup.
+	 *
+	 * @return void
+	 */
+	public function maybe_redirect_to_setup() {
+		if ( ! get_transient( 'nili_activation_redirect' ) ) {
+			return;
+		}
+
+		delete_transient( 'nili_activation_redirect' );
+
+		// Never hijack a bulk activation; the admin is mid-task.
+		if ( isset( $_GET['activate-multi'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
+		exit;
+	}
+
+	/**
+	 * Add a settings shortcut on the plugins screen.
+	 *
+	 * @param array $links Existing links.
+	 * @return array
+	 */
+	public function action_links( $links ) {
+		$label = Settings::is_ready() ? __( 'Settings', 'nili-ai-shopping-assistant' ) : __( 'Set up', 'nili-ai-shopping-assistant' );
+
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ),
+				esc_html( $label )
+			)
+		);
+
+		return $links;
+	}
+
+	/**
+	 * Load admin assets on our screen only.
+	 *
+	 * @param string $hook Current admin page hook.
+	 * @return void
+	 */
+	public function enqueue( $hook ) {
+		if ( 'toplevel_page_' . self::SLUG !== $hook ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'nili-admin',
+			NILI_URL . 'assets/css/admin.css',
+			array(),
+			nili_asset_version( 'assets/css/admin.css' )
+		);
+
+		wp_enqueue_script(
+			'nili-admin',
+			NILI_URL . 'assets/js/admin.js',
+			array(),
+			nili_asset_version( 'assets/js/admin.js' ),
+			true
+		);
+
+		wp_localize_script(
+			'nili-admin',
+			'niliAdmin',
+			array(
+				'restUrl'  => esc_url_raw( rest_url( Rest_Router::NAMESPACE_V1 ) ),
+				'nonce'    => wp_create_nonce( 'wp_rest' ),
+				'settings' => $this->client_settings(),
+				'strings'  => array(
+					'licenseChecking' => __( 'Checking…', 'nili-ai-shopping-assistant' ),
+					'licenseApplied'  => __( 'Applied.', 'nili-ai-shopping-assistant' ),
+					'licensePaste'    => __( 'Thank you. Paste the licence key from your receipt to finish.', 'nili-ai-shopping-assistant' ),
+					'connecting'   => __( 'Checking your key…', 'nili-ai-shopping-assistant' ),
+					'connected'    => __( 'Connected.', 'nili-ai-shopping-assistant' ),
+					'scanning'     => __( 'Reading your store…', 'nili-ai-shopping-assistant' ),
+					'saved'        => __( 'Saved.', 'nili-ai-shopping-assistant' ),
+					'checking'     => __( 'Reading your catalogue…', 'nili-ai-shopping-assistant' ),
+					'saveFailed'   => __( 'Could not save. Please try again.', 'nili-ai-shopping-assistant' ),
+					'genericError' => __( 'Something went wrong.', 'nili-ai-shopping-assistant' ),
+					'uploading'    => __( 'Uploading…', 'nili-ai-shopping-assistant' ),
+					'confirmReset' => __( 'This clears everything Nili has learned about your store. You can scan again afterwards. Continue?', 'nili-ai-shopping-assistant' ),
+					'noResults'    => __( 'Nothing matched. Try different wording, or scan your store again.', 'nili-ai-shopping-assistant' ),
+					'deleteFile'   => __( 'Remove this file and everything learned from it?', 'nili-ai-shopping-assistant' ),
+					'seeTestPage'  => __( 'Open my test page', 'nili-ai-shopping-assistant' ),
+					'supportEmpty' => __( 'Please describe what is happening, so we know what to look at.', 'nili-ai-shopping-assistant' ),
+					'supportSending' => __( 'Sending…', 'nili-ai-shopping-assistant' ),
+					'supportSent'  => __( 'Thank you, we have it.', 'nili-ai-shopping-assistant' ),
+					'consentScanning'  => __( 'Looking at your site…', 'nili-ai-shopping-assistant' ),
+					'consentNone'      => __( 'Nothing found that needs consent.', 'nili-ai-shopping-assistant' ),
+					'consentExporting' => __( 'Preparing…', 'nili-ai-shopping-assistant' ),
+					'reading'          => __( 'Reading…', 'nili-ai-shopping-assistant' ),
+					'readingStarted'   => __( 'Starting to read your shop…', 'nili-ai-shopping-assistant' ),
+					'readingDone'      => __( 'Everything is up to date.', 'nili-ai-shopping-assistant' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Say plainly that multisite is not supported.
+	 *
+	 * On a network install the AI credential and the cloud URL are per-site
+	 * settings that any site administrator can edit, and a site administrator
+	 * is not the network owner. That makes an ordinary setting into a way to
+	 * spend somebody else's money and point the assistant at somebody else's
+	 * host. Rather than half-fix it, the plugin says so where it will be read.
+	 *
+	 * @return void
+	 */
+	public function multisite_notice() {
+		if ( ! is_multisite() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-warning"><p><strong>%s</strong> %s</p></div>',
+			esc_html__( 'Nili does not support multisite yet.', 'nili-ai-shopping-assistant' ),
+			esc_html__( 'It will run, but its connection settings are per-site and editable by any site administrator, so on a network they are not a safe place for a shared credential. Use it on single-site installs until this is addressed.', 'nili-ai-shopping-assistant' )
+		);
+	}
+
+	/**
+	 * Settings the admin JS needs, minus anything sensitive.
+	 *
+	 * @return array
+	 */
+	private function client_settings() {
+		// for_client() strips every credential, not just the API key. This used
+		// to unset api_key by name and quietly shipped cloud_token alongside it.
+		$settings = Settings::for_client();
+
+		$settings['has_key']     = '' !== Settings::api_key();
+		$settings['key_locked']  = Settings::key_is_locked();
+		$settings['has_woo']     = Source_Products::is_available();
+
+		return $settings;
+	}
+
+	/**
+	 * Render the plugin screen.
+	 *
+	 * @return void
+	 */
+	public function render() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$forced_setup = isset( $_GET['setup'] ) && '1' === $_GET['setup']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		echo '<div class="wrap nili-wrap">';
+
+		/*
+		 * Where other plugins' notices go. WordPress moves every admin notice to just
+		 * before the first element carrying `wp-header-end`, or after the first
+		 * heading when there is none. Ours lives inside the glass header, so this
+		 * gives them a home above our interface instead.
+		 */
+		echo '<hr class="wp-header-end" />';
+
+		if ( ! Settings::is_ready() || $forced_setup ) {
+			( new Wizard() )->render();
+		} else {
+			( new Settings_Page() )->render();
+		}
+
+		echo '</div>';
+	}
+
+	/**
+	 * Shared helper: provider choices for a select element.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function provider_choices() {
+		return Provider_Factory::choices();
+	}
+
+	/**
+	 * Shared helper: tone choices.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function tone_choices() {
+		return Prompt_Builder::tones();
+	}
+
+	/**
+	 * Shared helper: accepted upload extensions, formatted for display.
+	 *
+	 * @return string
+	 */
+	public static function upload_hint() {
+		return implode( ', ', array_map( 'strtoupper', Source_Files::allowed_extensions() ) );
+	}
+}

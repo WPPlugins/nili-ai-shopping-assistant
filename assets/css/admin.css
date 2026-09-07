@@ -1,0 +1,2443 @@
+/**
+ * Nili admin styles.
+ *
+ * Scoped under .nili-wrap so nothing leaks into the rest of wp-admin.
+ */
+
+.nili-wrap {
+	/*
+	 * Safavid palette.
+	 *
+	 * Indigo carries structure and type, so the brand
+	 * colour and the brand name are the same word. Turquoise is the single
+	 * action colour and appears only on things you can press. Gold is a
+	 * hairline and an accent, never a fill: at any size it reads cheap.
+	 * Emerald is reserved for "good", so it never competes with turquoise
+	 * for attention.
+	 */
+	--np-indigo:    #1E4E8C;
+	--np-turquoise: #2FA7A1;
+	--np-gold:      #C99A3A;
+	--np-plaster:   #F5F0E5;
+	--np-emerald:   #4D7C59;
+	--np-cream:     #D8C0A0;
+
+	--np-accent: var(--np-turquoise);
+	--np-text:   #17263a;
+	--np-muted:  #5f6d80;
+	--np-line:   rgba(30, 78, 140, 0.13);
+	--np-bg:     #ffffff;
+	--np-soft:   #f4f1e8;
+	--np-sunken: rgba(30, 78, 140, 0.05);
+	--np-card:   rgba(255, 255, 255, 0.86);
+	--np-ok:     var(--np-emerald);
+	--np-error:  #b91c1c;
+
+	/* The glass panel, defined once. Every card, the header and the tab row
+	   share it, which is what makes the screen read as one material. */
+	--np-glass: linear-gradient(155deg, rgba(255,255,255,.86), rgba(255,255,255,.68));
+	--np-glass-edge: rgba(255,255,255,.9);
+	--np-glass-shadow: 0 18px 44px -26px rgba(20, 36, 61, .34), inset 0 1px 0 rgba(255,255,255,.95);
+
+	max-width: 980px;
+	margin-right: 20px;
+	color: var(--np-text);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+/*
+ * The ground the glass floats on.
+ *
+ * Painted on the WordPress content area rather than our own wrapper, because a
+ * gradient that stops where our markup stops leaves a hard edge halfway down a
+ * long settings page. Three soft pools, far enough apart that no panel sits
+ * over a hard transition.
+ */
+body.toplevel_page_nili #wpbody-content {
+	background:
+		radial-gradient(900px 620px at 6% -8%,   rgba(47,167,161,.20), transparent 60%),
+		radial-gradient(820px 620px at 98% 2%,   rgba(30,78,140,.16),  transparent 58%),
+		radial-gradient(760px 700px at 52% 108%, rgba(201,154,58,.14), transparent 60%),
+		var(--np-plaster);
+	min-height: 100vh;
+}
+
+.nili-wrap h1 {
+	font-size: 26px;
+	font-weight: 640;
+	margin: 0 0 4px;
+	padding: 0;
+}
+
+.nili-wrap h2 {
+	font-size: 17px;
+	font-weight: 620;
+	margin: 0 0 6px;
+}
+
+/* Shop health, as a worklist.
+
+   The old screen stacked identical cards, so a problem costing sales and a
+   cosmetic one looked the same and both ended in a wall of chips. These are
+   numbered jobs in the order they are worth doing. */
+
+.np-health__stale {
+	margin: 0 0 10px;
+	padding: 7px 11px;
+	border-radius: 8px;
+	background: #f7edd9;
+	color: #8a6520;
+	font-size: 12.5px;
+}
+
+.np-health__read {
+	margin: 4px 0 12px;
+	color: var(--np-muted);
+	font-size: 13px;
+}
+
+/* Coverage: how much of the shop each job touches. The one thing a list
+   cannot show, and the difference between an afternoon and five minutes. */
+.np-coverage {
+	list-style: none;
+	margin: 18px 0 0;
+	padding: 18px 0 0;
+	border-top: 1px solid var(--np-line);
+	display: grid;
+	gap: 9px;
+}
+
+.np-coverage li {
+	display: grid;
+	grid-template-columns: minmax(96px, 150px) 1fr auto;
+	align-items: center;
+	gap: 12px;
+	font-size: 12.5px;
+}
+
+.np-coverage__label {
+	color: var(--np-fg, inherit);
+	font-weight: 540;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.np-coverage__track {
+	height: 8px;
+	border-radius: 4px;
+	background: var(--np-line);
+	overflow: hidden;
+}
+
+.np-coverage__fill {
+	display: block;
+	height: 100%;
+	border-radius: 4px;
+	transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.np-coverage__fill--high   { background: #b3261e; }
+.np-coverage__fill--medium { background: var(--np-gold); }
+.np-coverage__fill--low    { background: var(--np-indigo); }
+
+.np-coverage__value {
+	color: var(--np-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* A job. */
+.np-job {
+	margin-bottom: 12px;
+	border: 1px solid var(--np-glass-edge);
+	border-radius: 16px;
+	background: var(--np-glass);
+	backdrop-filter: blur(20px) saturate(150%);
+	-webkit-backdrop-filter: blur(20px) saturate(150%);
+	box-shadow: var(--np-glass-shadow);
+	overflow: hidden;
+}
+
+/* The severity stripe carries the ranking visually, so the eye lands on the
+   first job without reading a word. */
+/* Gold rather than amber for the middle band, so the warning colour belongs to
+   the palette instead of arriving from a default. Red stays red: a problem
+   costing sales should not be prettified. */
+.np-job--high   { border-left: 3px solid #b3261e; }
+.np-job--medium { border-left: 3px solid var(--np-gold); }
+.np-job--low    { border-left: 3px solid var(--np-indigo); }
+
+.np-job__head {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 18px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.np-job__head::-webkit-details-marker {
+	display: none;
+}
+
+.np-job__head:hover {
+	background: var(--np-sunken, #f8f9fb);
+}
+
+.np-job__rank {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--np-sunken, #f1f3f6);
+	font-size: 12.5px;
+	font-weight: 640;
+	font-variant-numeric: tabular-nums;
+}
+
+.np-job__titles {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: grid;
+	gap: 2px;
+}
+
+.np-job__titles strong {
+	font-size: 14.5px;
+	font-weight: 600;
+}
+
+.np-job__titles em {
+	color: var(--np-muted);
+	font-style: normal;
+	font-size: 12.5px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.np-job__badge {
+	flex: 0 0 auto;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 560;
+	white-space: nowrap;
+}
+
+.np-job__badge--high   { background: #fbe6e4; color: #8f1d17; }
+.np-job__badge--medium { background: #f7edd9; color: #8a6520; }
+.np-job__badge--low    { background: rgba(30,78,140,.08); color: var(--np-indigo); }
+
+.np-job__body {
+	padding: 0 18px 18px 58px;
+}
+
+.np-job__why {
+	margin: 0 0 14px;
+	color: var(--np-muted);
+	font-size: 13.5px;
+	max-width: 68ch;
+}
+
+.np-job__start {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	margin: 0 0 8px;
+	font-size: 13px;
+}
+
+.np-job__start span {
+	color: var(--np-muted);
+	font-size: 12.5px;
+}
+
+/* Five to start with, not twenty to survey. */
+.np-job__items {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.np-job__items li {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 4px 11px;
+	border: 1px solid var(--np-line);
+	border-radius: 999px;
+	background: var(--np-sunken, #f8f9fb);
+	font-size: 12.5px;
+	max-width: 100%;
+}
+
+.np-job__items li > a,
+.np-job__items li > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 30ch;
+}
+
+.np-job__items li em {
+	color: var(--np-muted);
+	font-style: normal;
+	font-size: 11.5px;
+}
+
+.np-job__more {
+	margin-top: 12px;
+}
+
+.np-job__more > summary {
+	color: var(--np-muted);
+	font-size: 12.5px;
+	cursor: pointer;
+	margin-bottom: 8px;
+}
+
+@media (max-width: 782px) {
+	.np-job__body { padding-left: 18px; }
+	.np-coverage li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.np-coverage__fill { transition: none; }
+}
+
+/* Cookie-notice shapes.
+
+   Each swatch is a little page with the notice sitting where it will really
+   sit, because the choice being made is about placement more than styling,
+   a description of "slim bar" against "corner card" is much harder to picture
+   than two rectangles in the right places. */
+.np-cookie-preview {
+	display: block;
+	position: relative;
+	/* The swatch is a column flexbox aligned to flex-start, so an empty block
+	   with nothing in it to give it width collapses to zero and the miniature
+	   vanishes. Everything inside is absolutely positioned, so there is no
+	   content to fall back on, the width has to be asked for. */
+	width: 100%;
+	align-self: stretch;
+	height: 74px;
+	margin-bottom: 10px;
+	border-radius: 8px;
+	background: linear-gradient(160deg, #eef0f4, #e2e5ec);
+	overflow: hidden;
+}
+
+.np-cookie-preview__box {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 6px;
+	border-radius: 5px;
+	background: #26262b;
+}
+
+.np-cookie-preview__text {
+	display: block;
+	height: 4px;
+	border-radius: 2px;
+	background: rgba(255, 255, 255, 0.5);
+}
+
+.np-cookie-preview__btn {
+	display: block;
+	width: 16px;
+	height: 8px;
+	border-radius: 3px;
+	background: #fff;
+	flex: 0 0 auto;
+}
+
+/* Slim bar: centred, floating clear of the very bottom. */
+.np-cookie-preview--bar .np-cookie-preview__box {
+	left: 14px;
+	right: 14px;
+	bottom: 8px;
+}
+
+.np-cookie-preview--bar .np-cookie-preview__text { flex: 1 1 auto; }
+
+/* Corner card: narrow, stacked, one side. */
+.np-cookie-preview--card .np-cookie-preview__box {
+	right: 10px;
+	bottom: 8px;
+	width: 46px;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+}
+
+.np-cookie-preview--card .np-cookie-preview__text { width: 100%; }
+
+/* Full-width banner: flush to the edges, no gap. */
+.np-cookie-preview--banner .np-cookie-preview__box {
+	left: 0;
+	right: 0;
+	bottom: 0;
+	border-radius: 0;
+	padding: 8px 10px;
+}
+
+.np-cookie-preview--banner .np-cookie-preview__text { flex: 1 1 auto; }
+
+/* Centred dialog: over a dimmed page. */
+.np-cookie-preview--modal::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.np-cookie-preview--modal .np-cookie-preview__box {
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1;
+	width: 62px;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	padding: 8px;
+}
+
+.np-cookie-preview--modal .np-cookie-preview__text { width: 100%; }
+.np-cookie-preview--modal .np-cookie-preview__btn { width: 100%; }
+
+.np-checks {
+	display: grid;
+	gap: 8px;
+	margin: 6px 0 10px;
+}
+
+/* What changed since the assistant last read the shop. Compact on purpose:
+   this sits inside a notice, and a long list would bury the action beside it. */
+.np-changed {
+	margin: 10px 0 6px;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.np-changed li {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 3px 9px;
+	border: 1px solid var(--np-line);
+	border-radius: 999px;
+	background: var(--np-card, #fff);
+	font-size: 12.5px;
+	max-width: 100%;
+}
+
+.np-changed li > a,
+.np-changed li > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 24ch;
+}
+
+.np-changed li em {
+	color: var(--np-muted);
+	font-style: normal;
+	font-size: 11.5px;
+}
+
+.np-changed__more {
+	font-size: 12.5px;
+}
+
+/* The live preview.
+
+   Given a fixed height and its own scroll: the frame holds a whole storefront,
+   and letting it grow to the page's height would push every control below it
+   off screen, the controls and the thing they change need to be visible at
+   once for the preview to be worth having. */
+.np-preview__frame {
+	position: relative;
+	height: 460px;
+	overflow: hidden;
+	border: 1px solid var(--np-line);
+	border-radius: 10px;
+	background: var(--np-sunken, #f6f7f9);
+}
+
+.np-preview__frame iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+/* Divides one card into sections, so "Where should it appear?" reads as its
+   own decision rather than another appearance setting. */
+.np-subhead {
+	margin: 26px 0 10px;
+	padding-top: 20px;
+	border-top: 1px solid var(--np-line);
+	font-size: 15px;
+	font-weight: 620;
+}
+
+.np-lead {
+	margin: 0 0 18px;
+	color: var(--np-muted);
+	font-size: 14px;
+	max-width: 64ch;
+}
+
+.np-card {
+	position: relative;
+	padding: 24px;
+	margin-bottom: 18px;
+	border: 1px solid var(--np-glass-edge);
+	border-radius: 20px;
+	background: var(--np-glass);
+	backdrop-filter: blur(26px) saturate(160%);
+	-webkit-backdrop-filter: blur(26px) saturate(160%);
+	box-shadow: var(--np-glass-shadow);
+}
+
+/* The highlight that makes a panel read as glass rather than fog. Confined to
+   the top edge, where a real one would fall, and kept faint enough that text
+   sitting near the top of a card does not lose contrast to it. */
+.np-card::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 42%;
+	border-radius: 20px 20px 40% 40%;
+	background: linear-gradient(to bottom, rgba(255,255,255,.45), transparent);
+	pointer-events: none;
+}
+
+/* Anything that draws its own edge inside a card sits above the highlight. */
+.np-card > * { position: relative; }
+
+/* ----------------------------------------------------------------------
+ * Wizard
+ * ------------------------------------------------------------------- */
+
+.np-wizard {
+	max-width: 760px;
+	margin-top: 24px;
+}
+
+.np-wizard__head {
+	margin-bottom: 26px;
+	text-align: center;
+}
+
+/* Centred and above the title: setup is the one screen where the mark is doing
+   introductions rather than labelling a page you already know you are on. */
+.np-wizard__mark {
+	display: block;
+	margin: 0 auto 14px;
+	border-radius: 16px;
+	box-shadow: 0 12px 26px -12px rgba(30, 78, 140, .6);
+}
+
+.np-wizard__head p {
+	margin: 0;
+	color: var(--np-muted);
+	font-size: 15px;
+}
+
+.np-steps {
+	display: flex;
+	gap: 6px;
+	margin: 0 0 22px;
+	padding: 0;
+	list-style: none;
+}
+
+.np-steps__item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--np-soft);
+	color: var(--np-muted);
+	font-size: 13px;
+	font-weight: 550;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.np-steps__item span {
+	display: grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #d6dae1;
+	color: #fff;
+	font-size: 12px;
+	flex-shrink: 0;
+}
+
+.np-steps__item.is-active {
+	background: color-mix(in srgb, var(--np-accent) 12%, #fff);
+	color: var(--np-accent);
+}
+
+.np-steps__item.is-active span {
+	background: var(--np-accent);
+}
+
+.np-steps__item.is-done span {
+	background: var(--np-ok);
+}
+
+.np-panel-step {
+	display: none;
+}
+
+.np-panel-step.is-active {
+	display: block;
+}
+
+/* ----------------------------------------------------------------------
+ * Fields
+ * ------------------------------------------------------------------- */
+
+.np-field {
+	display: block;
+	margin-bottom: 18px;
+}
+
+/* An author display value overrides the [hidden] attribute; restore it. */
+.np-field[hidden],
+.np-savebar[hidden],
+.np-progress[hidden],
+.np-firstlook[hidden] {
+	display: none;
+}
+
+.np-field__label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 570;
+	font-size: 13.5px;
+}
+
+.np-field__hint {
+	display: block;
+	margin-top: 5px;
+	color: var(--np-muted);
+	font-size: 12.5px;
+}
+
+/*
+ * Listed by type rather than as a bare `input` so checkboxes, radios and the
+ * switch are not caught by width:100%. The consequence is that a type missing
+ * from this list silently gets no styling at all: email was absent, which is
+ * why "Where should we reply?" on Help and "Send them to" on Advanced rendered
+ * as bare narrow boxes while every field around them looked right.
+ */
+.np-field input[type="text"],
+.np-field input[type="email"],
+.np-field input[type="url"],
+.np-field input[type="tel"],
+.np-field input[type="search"],
+.np-field input[type="password"],
+.np-field input[type="number"],
+.np-field select,
+.np-field textarea,
+.np-inline-form input {
+	width: 100%;
+	padding: 9px 12px;
+	border: 1px solid var(--np-line);
+	border-radius: 9px;
+	background: #fff;
+	color: var(--np-text);
+	font-size: 14px;
+	font-family: inherit;
+	line-height: 1.45;
+	transition: border-color 150ms, box-shadow 150ms;
+}
+
+.np-field input:focus,
+.np-field select:focus,
+.np-field textarea:focus,
+.np-inline-form input:focus {
+	border-color: var(--np-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--np-accent) 16%, transparent);
+	outline: none;
+}
+
+.np-field input[type="color"] {
+	width: 64px;
+	height: 40px;
+	padding: 3px;
+	border: 1px solid var(--np-line);
+	border-radius: 9px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.np-field textarea {
+	resize: vertical;
+	min-height: 84px;
+}
+
+.np-grid-2,
+.np-grid-3 {
+	display: grid;
+	gap: 16px;
+}
+
+.np-grid-2 {
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/*
+ * A grid item's automatic minimum is its min-content width, so a column
+ * holding a <select> with a long option ("My shop or the assistant is broken
+ * right now") refuses to shrink and eats its neighbour's share. That is why
+ * the Help tab's email field ended up half the width of the urgency menu
+ * despite both being 1fr.
+ */
+.np-grid-2 > *,
+.np-grid-3 > * {
+	min-width: 0;
+}
+
+.np-grid-2 select,
+.np-grid-2 input,
+.np-grid-3 select,
+.np-grid-3 input {
+	width: 100%;
+	max-width: 100%;
+}
+
+.np-grid-3 {
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.np-check,
+.np-toggle {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin-bottom: 12px;
+	cursor: pointer;
+}
+
+/*
+ * The box is sized explicitly rather than left to the admin theme.
+ *
+ * flex-shrink alone was not enough: on WordPress 7.1 the checkbox arrives with
+ * appearance:none and no intrinsic width, so as a flex item it took the whole
+ * row, 299px of blue bar with the label wrapping underneath and spilling out
+ * of the card. Found on a clean install rather than by reading this file.
+ */
+.np-check input,
+.np-toggle input {
+	margin-top: 3px;
+	flex: none;
+	width: 16px;
+	min-width: 16px;
+	height: 16px;
+}
+
+.np-toggle span {
+	display: block;
+}
+
+.np-toggle strong {
+	display: block;
+	font-weight: 570;
+}
+
+.np-toggle em {
+	display: block;
+	color: var(--np-muted);
+	font-style: normal;
+	font-size: 12.5px;
+}
+
+.np-sources {
+	padding: 16px;
+	margin-bottom: 18px;
+	border-radius: 11px;
+	background: var(--np-soft);
+}
+
+.np-sources .np-toggle:last-child {
+	margin-bottom: 0;
+}
+
+/* ----------------------------------------------------------------------
+ * Buttons
+ * ------------------------------------------------------------------- */
+
+.np-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 18px;
+	border: 1px solid transparent;
+	border-radius: 9px;
+	font-size: 14px;
+	font-weight: 570;
+	font-family: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	transition: filter 150ms, background 150ms;
+}
+
+.np-button--primary {
+	background: var(--np-turquoise);
+	color: #fff;
+	box-shadow: 0 8px 18px -8px rgba(47, 167, 161, .9);
+}
+
+.np-button--primary:hover:not(:disabled) {
+	filter: brightness(1.08);
+	color: #fff;
+}
+
+.np-button--ghost {
+	background: #fff;
+	border-color: var(--np-line);
+	color: var(--np-text);
+}
+
+.np-button--ghost:hover:not(:disabled) {
+	background: var(--np-soft);
+	color: var(--np-text);
+}
+
+.np-button--danger {
+	background: #fff;
+	border-color: #f0c2c2;
+	color: var(--np-error);
+}
+
+.np-button--danger:hover:not(:disabled) {
+	background: #fef2f2;
+}
+
+.np-button:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.np-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 20px;
+}
+
+.np-link-danger {
+	border: 0;
+	background: none;
+	color: var(--np-error);
+	font-size: 12.5px;
+	cursor: pointer;
+	text-decoration: underline;
+	padding: 0;
+}
+
+.np-status {
+	font-size: 13px;
+	color: var(--np-muted);
+}
+
+.np-status.is-ok {
+	color: var(--np-ok);
+}
+
+.np-status.is-error {
+	color: var(--np-error);
+}
+
+/* ----------------------------------------------------------------------
+ * Notes
+ * ------------------------------------------------------------------- */
+
+.np-note {
+	padding: 13px 15px;
+	margin-bottom: 18px;
+	border-radius: 10px;
+	background: var(--np-soft);
+	font-size: 13px;
+	color: var(--np-muted);
+}
+
+.np-note--ok {
+	background: #f0fdf4;
+	color: #166534;
+}
+
+.np-note summary {
+	cursor: pointer;
+	font-weight: 550;
+	color: var(--np-text);
+}
+
+.np-note p {
+	margin: 10px 0;
+}
+
+.np-note code {
+	display: block;
+	padding: 9px 11px;
+	border-radius: 7px;
+	background: #1d2129;
+	color: #e6e8ec;
+	font-size: 12.5px;
+	overflow-x: auto;
+}
+
+/* ----------------------------------------------------------------------
+ * Progress
+ * ------------------------------------------------------------------- */
+
+.np-progress {
+	margin: 18px 0 0;
+}
+
+.np-progress__bar {
+	height: 8px;
+	border-radius: 99px;
+	background: var(--np-line);
+	overflow: hidden;
+}
+
+.np-progress__bar i {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: 99px;
+	background: var(--np-accent);
+	transition: width 320ms ease;
+}
+
+.np-progress__label {
+	margin: 8px 0 0;
+	font-size: 13px;
+	color: var(--np-muted);
+}
+
+/* ----------------------------------------------------------------------
+ * Upload
+ * ------------------------------------------------------------------- */
+
+.np-upload {
+	padding: 18px;
+	margin-bottom: 18px;
+	border: 1px dashed var(--np-line);
+	border-radius: 11px;
+	text-align: center;
+}
+
+.np-upload p {
+	margin: 0 0 12px;
+	font-size: 13px;
+	color: var(--np-muted);
+}
+
+.np-filelist {
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.np-filelist li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 12px;
+	margin-bottom: 6px;
+	border-radius: 8px;
+	background: var(--np-soft);
+	font-size: 13px;
+	text-align: left;
+}
+
+.np-filelist li strong {
+	flex: 1;
+	font-weight: 550;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.np-filelist li span {
+	color: var(--np-muted);
+	font-size: 12.5px;
+}
+
+.np-filelist li.is-error {
+	background: #fef2f2;
+	color: var(--np-error);
+}
+
+.np-warn {
+	color: #b45309 !important;
+}
+
+/* ----------------------------------------------------------------------
+ * Done panel
+ * ------------------------------------------------------------------- */
+
+.np-done {
+	text-align: center;
+	padding: 40px 24px;
+}
+
+.np-done__mark {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	margin: 0 auto 16px;
+	border-radius: 50%;
+	background: #dcfce7;
+	color: var(--np-ok);
+	font-size: 27px;
+}
+
+.np-done__actions {
+	display: flex;
+	gap: 10px;
+	justify-content: center;
+	flex-wrap: wrap;
+	margin: 22px 0 18px;
+}
+
+.np-firstlook {
+	margin: 4px 0 20px;
+	padding: 20px 22px;
+	border: 1px solid var(--np-line);
+	border-radius: 12px;
+	background: var(--np-soft);
+	text-align: left;
+}
+
+.np-firstlook h3 {
+	margin: 0 0 10px;
+	font-size: 15.5px;
+	font-weight: 620;
+}
+
+.np-firstlook__score {
+	margin: 0 0 8px;
+	font-size: 13px;
+	color: var(--np-muted);
+}
+
+.np-firstlook ul {
+	margin: 0 0 14px;
+	padding-left: 20px;
+	font-size: 14px;
+}
+
+.np-firstlook li { margin-bottom: 5px; }
+
+.np-tip {
+	margin: 0;
+	font-size: 12.5px;
+	color: var(--np-muted);
+}
+
+/* ----------------------------------------------------------------------
+ * Settings screen
+ * ------------------------------------------------------------------- */
+
+.np-admin {
+	margin-top: 20px;
+}
+
+.np-admin__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+	padding: 18px 24px;
+	border: 1px solid var(--np-glass-edge);
+	border-radius: 20px;
+	background: var(--np-glass);
+	backdrop-filter: blur(26px) saturate(160%);
+	-webkit-backdrop-filter: blur(26px) saturate(160%);
+	box-shadow: var(--np-glass-shadow);
+}
+
+/* The mark, sitting in the header beside the name. */
+.np-admin__brand {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	min-width: 0;
+}
+
+.np-admin__mark {
+	flex: 0 0 auto;
+	width: 42px;
+	height: 42px;
+	border-radius: 13px;
+	box-shadow: 0 8px 18px -8px rgba(30, 78, 140, .55);
+}
+
+/* The wordmark sits inside the h1, so the heading's own type styling has to be
+   cleared or the SVG inherits a line-height meant for text and floats. */
+.np-admin__head h1 {
+	margin: 0 0 2px;
+	padding: 0;
+	line-height: 1;
+}
+
+.np-admin__wordmark {
+	display: block;
+	width: auto;
+	height: 28px;
+}
+
+.np-admin__head p {
+	margin: 0;
+	color: var(--np-muted);
+}
+
+.np-switch {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	cursor: pointer;
+	font-size: 13.5px;
+	font-weight: 550;
+}
+
+.np-switch input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.np-switch__track {
+	display: block;
+	width: 42px;
+	height: 24px;
+	padding: 3px;
+	border-radius: 99px;
+	background: #cbd2db;
+	transition: background 180ms;
+}
+
+.np-switch__track i {
+	display: block;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	transition: transform 180ms;
+}
+
+.np-switch input:checked + .np-switch__track {
+	background: var(--np-ok);
+}
+
+.np-switch input:checked + .np-switch__track i {
+	transform: translateX(18px);
+}
+
+.np-switch input:focus-visible + .np-switch__track {
+	outline: 2px solid var(--np-accent);
+	outline-offset: 2px;
+}
+
+/* A pill row rather than an underlined strip. The underline belonged to the
+   old flat theme; against glass it reads as a seam in the material. */
+.np-tabs {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 18px;
+	padding: 5px;
+	border: 1px solid var(--np-glass-edge);
+	border-radius: 16px;
+	background: var(--np-glass);
+	backdrop-filter: blur(26px) saturate(160%);
+	-webkit-backdrop-filter: blur(26px) saturate(160%);
+	box-shadow: var(--np-glass-shadow);
+	overflow-x: auto;
+}
+
+.np-tabs button {
+	padding: 9px 15px;
+	border: 0;
+	border-radius: 12px;
+	background: none;
+	color: var(--np-muted);
+	font-size: 13.5px;
+	font-weight: 550;
+	font-family: inherit;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background 140ms, color 140ms;
+}
+
+.np-tabs button:hover {
+	color: var(--np-text);
+}
+
+.np-tabs button.is-active {
+	background: rgba(255, 255, 255, .95);
+	color: var(--np-indigo);
+	font-weight: 640;
+	box-shadow: 0 3px 10px -4px rgba(20, 36, 61, .3);
+}
+
+.np-tab {
+	display: none;
+}
+
+.np-tab.is-active {
+	display: block;
+}
+
+/* Stats. */
+
+.np-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+.np-stats--small {
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	max-width: 340px;
+}
+
+.np-stat {
+	padding: 16px;
+	border: 1px solid var(--np-line);
+	border-radius: 12px;
+	background: var(--np-bg);
+}
+
+.np-stat strong {
+	display: block;
+	font-size: 25px;
+	font-weight: 640;
+	line-height: 1.2;
+}
+
+.np-stat span {
+	display: block;
+	margin-top: 3px;
+	color: var(--np-muted);
+	font-size: 12.5px;
+}
+
+/* Source list. */
+
+.np-sourcelist {
+	margin: 0 0 18px;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var(--np-line);
+	border-radius: 11px;
+	overflow: hidden;
+}
+
+.np-sourcelist li {
+	display: flex;
+	justify-content: space-between;
+	padding: 11px 15px;
+	margin: 0;
+	border-bottom: 1px solid var(--np-line);
+	font-size: 13.5px;
+}
+
+.np-sourcelist li:last-child {
+	border-bottom: 0;
+}
+
+.np-sourcelist span {
+	color: var(--np-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Preview. */
+
+.np-inline-form {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.np-preview-results {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.np-preview-results li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 12px;
+	margin-bottom: 5px;
+	border-radius: 8px;
+	background: var(--np-soft);
+	font-size: 13px;
+}
+
+.np-preview-results li.is-error {
+	background: #fef2f2;
+	color: var(--np-error);
+}
+
+.np-preview-results a {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.np-pill {
+	padding: 2px 8px;
+	border-radius: 99px;
+	background: #e6e9ee;
+	color: var(--np-muted);
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+/* Tables. */
+
+.np-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.np-table th {
+	padding: 9px 10px;
+	border-bottom: 1px solid var(--np-line);
+	text-align: left;
+	font-weight: 570;
+	color: var(--np-muted);
+	font-size: 12.5px;
+}
+
+.np-table td {
+	padding: 11px 10px;
+	border-bottom: 1px solid var(--np-line);
+	vertical-align: top;
+}
+
+.np-table__answer {
+	color: var(--np-muted);
+	max-width: 340px;
+}
+
+.np-errors {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+}
+
+.np-errors li {
+	padding: 9px 0;
+	border-bottom: 1px solid var(--np-line);
+	color: var(--np-muted);
+}
+
+.np-errors time {
+	display: inline-block;
+	min-width: 100px;
+	color: #98a1af;
+	font-variant-numeric: tabular-nums;
+}
+
+.np-empty {
+	padding: 20px;
+	border-radius: 10px;
+	background: var(--np-soft);
+	color: var(--np-muted);
+	text-align: center;
+	font-size: 13.5px;
+	margin: 0;
+}
+
+/* ----------------------------------------------------------------------
+ * Shop health
+ * ------------------------------------------------------------------- */
+
+.np-health__head {
+	display: flex;
+	align-items: center;
+	gap: 26px;
+	flex-wrap: wrap;
+}
+
+.np-score {
+	display: grid;
+	place-content: center;
+	width: 112px;
+	height: 112px;
+	border-radius: 50%;
+	text-align: center;
+	flex-shrink: 0;
+	/* The ring reads as a gauge without needing a chart library. */
+	background: conic-gradient(currentColor calc(var(--np-pct, 0) * 1%), var(--np-soft) 0);
+	position: relative;
+}
+
+.np-score::after {
+	content: "";
+	position: absolute;
+	inset: 9px;
+	border-radius: 50%;
+	background: var(--np-bg);
+}
+
+.np-score strong,
+.np-score span {
+	position: relative;
+	z-index: 1;
+}
+
+.np-score strong {
+	display: block;
+	font-size: 34px;
+	font-weight: 660;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--np-text);
+	font-variant-numeric: tabular-nums;
+}
+
+.np-score span {
+	display: block;
+	margin-top: 3px;
+	font-size: 10.5px;
+	color: var(--np-muted);
+}
+
+/* Colour only. The fill comes from the score itself, set inline where the ring
+   is rendered, these used to carry a percentage each, which is why every good
+   score drew an identical ring and 100 never closed. The fallback in the
+   gradient keeps an unstyled ring empty rather than wrongly full. */
+.np-score--good { color: var(--np-ok); }
+.np-score--fair { color: #b45309; }
+.np-score--poor { color: var(--np-error); }
+
+.np-health__summary { flex: 1; min-width: 220px; }
+
+.np-health__summary h2 { margin: 0 0 4px; font-size: 21px; }
+
+.np-health__summary p {
+	margin: 0 0 14px;
+	color: var(--np-muted);
+	font-size: 13.5px;
+}
+
+.np-finding {
+	border-left: 3px solid var(--np-line);
+}
+
+.np-finding--high { border-left-color: var(--np-error); }
+.np-finding--medium { border-left-color: #d97706; }
+.np-finding--low { border-left-color: var(--np-muted); }
+
+.np-finding h3 {
+	margin: 0 0 8px;
+	font-size: 16.5px;
+	font-weight: 620;
+}
+
+.np-finding__detail {
+	margin: 0 0 10px;
+	color: var(--np-muted);
+	max-width: 68ch;
+}
+
+.np-finding__action {
+	margin: 0;
+	font-size: 13.5px;
+	max-width: 68ch;
+}
+
+.np-finding__items {
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.np-finding__items li {
+	display: flex;
+	align-items: baseline;
+	gap: 7px;
+	padding: 6px 11px;
+	border-radius: 7px;
+	background: var(--np-soft);
+	font-size: 12.5px;
+}
+
+.np-finding__items em {
+	font-style: normal;
+	color: var(--np-muted);
+	font-size: 11.5px;
+}
+
+/* Save bar. */
+
+.np-savebar {
+	position: sticky;
+	bottom: 16px;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 13px 18px;
+	border: 1px solid var(--np-line);
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 8px 26px -8px rgba(16, 24, 40, 0.22);
+	font-size: 13.5px;
+}
+
+.np-savebar span:first-child {
+	flex: 1;
+	color: var(--np-muted);
+}
+
+/* ----------------------------------------------------------------------
+ * Dark scheme (wp-admin sets a dark body background in some themes)
+ * ------------------------------------------------------------------- */
+
+@media (max-width: 782px) {
+	.nili-wrap {
+		margin-right: 10px;
+	}
+
+	.np-steps {
+		flex-wrap: wrap;
+	}
+
+	.np-steps__item {
+		flex: 1 1 45%;
+	}
+}
+
+/* ----------------------------------------------------------------------
+ * Style pickers
+ * ------------------------------------------------------------------- */
+
+.np-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 12px;
+}
+
+.np-picker--tight {
+	grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+}
+
+.np-swatch {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	padding: 14px;
+	border: 2px solid var(--np-line);
+	border-radius: 12px;
+	background: var(--np-bg);
+	cursor: pointer;
+	text-align: left;
+	transition: border-color 150ms, transform 150ms;
+	font-family: inherit;
+}
+
+.np-swatch:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--np-accent) 45%, var(--np-line)); }
+.np-swatch.is-active { border-color: var(--np-accent); }
+
+.np-swatch strong { font-size: 13.5px; font-weight: 600; }
+.np-swatch em { font-style: normal; font-size: 11.5px; color: var(--np-muted); line-height: 1.4; }
+
+/* Launcher previews. */
+.np-swatch--launcher { align-items: center; text-align: center; }
+.np-swatch--launcher strong { font-size: 12.5px; }
+
+.np-launcher-preview {
+	display: block;
+	width: 46px;
+	height: 46px;
+	margin: 2px auto 8px;
+	border-radius: 50%;
+	background: var(--np-accent);
+}
+
+.np-launcher-preview--dots {
+	background:
+		radial-gradient(circle at 50% 50%, #fff 0 34%, transparent 35%),
+		repeating-conic-gradient(from 0deg, var(--np-accent) 0 8deg, transparent 8deg 20deg);
+	box-shadow: inset 0 0 0 1px var(--np-line);
+}
+
+.np-launcher-preview--orb {
+	background: radial-gradient(circle at 32% 28%, #fff6, transparent 45%), var(--np-accent);
+}
+
+.np-launcher-preview--bubble,
+.np-launcher-preview--robot,
+.np-launcher-preview--sparkle {
+	position: relative;
+}
+
+.np-launcher-preview--bubble::after { content: "💬"; }
+.np-launcher-preview--robot::after { content: "🤖"; }
+.np-launcher-preview--sparkle::after { content: "✨"; }
+
+.np-launcher-preview--bubble::after,
+.np-launcher-preview--robot::after,
+.np-launcher-preview--sparkle::after {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	font-size: 20px;
+}
+
+.np-launcher-preview--pill {
+	width: 100%;
+	height: 32px;
+	border-radius: 999px;
+	margin-top: 9px;
+}
+
+/* ----------------------------------------------------------------------
+ * Tiles, chart, opportunities
+ * ------------------------------------------------------------------- */
+
+.np-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+.np-tile {
+	position: relative;
+	padding: 16px 16px 14px;
+	border: 1px solid var(--np-line);
+	border-radius: 13px;
+	background: var(--np-bg);
+	overflow: hidden;
+}
+
+.np-tile::after {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 3px;
+	background: var(--tone, var(--np-accent));
+}
+
+.np-tile--accent { --tone: var(--np-accent); }
+.np-tile--good { --tone: var(--np-ok); }
+.np-tile--warn { --tone: #d97706; }
+
+.np-tile__icon {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	margin-bottom: 9px;
+	border-radius: 9px;
+	background: color-mix(in srgb, var(--tone, var(--np-accent)) 12%, transparent);
+	color: var(--tone, var(--np-accent));
+}
+
+.np-tile__icon svg { width: 17px; height: 17px; }
+
+.np-tile strong {
+	display: block;
+	font-size: 25px;
+	font-weight: 660;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+
+.np-tile__label {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	color: var(--np-muted);
+}
+
+/* Bar chart. */
+
+.np-chart {
+	display: flex;
+	align-items: flex-end;
+	gap: 5px;
+	height: 110px;
+	padding-top: 6px;
+}
+
+.np-bar {
+	position: relative;
+	flex: 1;
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+}
+
+.np-bar__fill {
+	display: block;
+	width: 100%;
+	height: var(--h, 4%);
+	border-radius: 5px 5px 2px 2px;
+	background: color-mix(in srgb, var(--np-accent) 78%, #fff);
+	transition: background 150ms;
+}
+
+.np-bar:hover .np-bar__fill { background: var(--np-accent); }
+
+.np-bar__tip {
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: #1d2129;
+	color: #fff;
+	font-size: 11px;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 120ms;
+}
+
+.np-bar:hover .np-bar__tip { opacity: 1; }
+
+.np-chart__foot {
+	margin: 10px 0 0;
+	font-size: 12px;
+	color: var(--np-muted);
+}
+
+/* Content opportunities. */
+
+.np-opportunities {
+	padding: 20px;
+	margin-bottom: 20px;
+	border: 1px solid color-mix(in srgb, var(--np-accent) 28%, var(--np-line));
+	border-radius: 13px;
+	background: color-mix(in srgb, var(--np-accent) 4%, #fff);
+}
+
+.np-opportunities h3 {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin: 0 0 6px;
+	font-size: 16px;
+	font-weight: 620;
+}
+
+.np-opportunities__icon {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 8px;
+	background: var(--np-accent);
+	color: #fff;
+}
+
+.np-opportunities__icon svg { width: 15px; height: 15px; }
+
+.np-opportunity {
+	padding: 13px 15px;
+	margin-bottom: 8px;
+	border-radius: 10px;
+	background: #fff;
+	border: 1px solid var(--np-line);
+}
+
+.np-opportunity__q {
+	margin: 0 0 9px;
+	font-size: 14.5px;
+	font-weight: 550;
+}
+
+.np-opportunity__acts { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.np-act {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 11px;
+	border-radius: 999px;
+	background: var(--np-soft);
+	color: var(--np-text);
+	font-size: 12.5px;
+	text-decoration: none;
+	transition: background 140ms;
+}
+
+.np-act:hover { background: color-mix(in srgb, var(--np-accent) 14%, #fff); color: var(--np-text); }
+.np-act svg { width: 14px; height: 14px; color: var(--np-accent); }
+
+.np-opportunity__tip {
+	margin: 12px 0 0;
+	font-size: 12.5px;
+	color: var(--np-muted);
+}
+
+/* ----------------------------------------------------------------------
+ * Stat cards
+ *
+ * Icon badge, trend pill, figure, label, sparkline. Semantic tone is carried
+ * on one custom property so a card is a single class plus a tone.
+ * ------------------------------------------------------------------- */
+
+.np-stat-card {
+	--tone: var(--np-accent);
+	position: relative;
+	padding: 16px 16px 0;
+	border: 1px solid var(--np-line);
+	border-radius: 14px;
+	background: var(--np-bg);
+	overflow: hidden;
+	transition: border-color 160ms, transform 160ms;
+}
+
+.np-stat-card:hover {
+	transform: translateY(-2px);
+	border-color: color-mix(in srgb, var(--tone) 40%, var(--np-line));
+}
+
+.np-stat-card--accent { --tone: var(--np-accent); }
+.np-stat-card--good   { --tone: #0e9f6e; }
+.np-stat-card--info   { --tone: #2f80ed; }
+.np-stat-card--warn   { --tone: #d97706; }
+
+.np-stat-card__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.np-stat-card__badge {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 12px;
+	color: #fff;
+	background: linear-gradient(140deg,
+		color-mix(in srgb, var(--tone) 92%, #fff),
+		color-mix(in srgb, var(--tone) 62%, #fff));
+	box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--tone) 70%, transparent);
+}
+
+.np-stat-card__badge svg { width: 19px; height: 19px; }
+
+.np-trend {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 4px 9px;
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.np-trend--up { background: #e7f7f0; color: #0e7a54; }
+.np-trend--down { background: #fdeceb; color: #b42318; }
+
+.np-stat-card__value {
+	display: block;
+	font-size: 28px;
+	font-weight: 660;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.np-stat-card__label {
+	display: block;
+	margin: 3px 0 12px;
+	font-size: 12.5px;
+	color: var(--np-muted);
+}
+
+.np-spark {
+	display: block;
+	width: calc(100% + 32px);
+	height: 42px;
+	margin: 0 -16px -1px;
+	color: var(--tone);
+}
+
+/* Cards without a sparkline still need bottom padding. */
+.np-stat-card:not(:has(.np-spark)) { padding-bottom: 16px; }
+
+@media (prefers-color-scheme: dark) {
+	.np-trend--up { background: rgba(14,159,110,.16); color: #6ee7b7; }
+	.np-trend--down { background: rgba(180,35,24,.18); color: #fca5a5; }
+}
+
+/* ----------------------------------------------------------------------
+ * Live skin previews
+ *
+ * A working miniature of the widget rather than a diagram: the same header,
+ * bubbles and composer, coloured by each skin's own tokens. Picking a look
+ * should mean looking at it.
+ * ------------------------------------------------------------------- */
+
+.np-mini {
+	--m-surface: #fff;
+	--m-line: rgba(15, 20, 30, .12);
+	--m-them: #f1f3f6;
+	--m-them-line: transparent;
+	--m-me: var(--np-accent);
+	--m-field: #fff;
+	--m-radius: 12px;
+	--m-headbg: transparent;
+	--m-sheen: 0;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	width: 100%;
+	height: 128px;
+	margin-bottom: 12px;
+	padding: 0;
+	border-radius: var(--m-radius);
+	border: 1px solid var(--m-line);
+	background: var(--m-surface);
+	overflow: hidden;
+	box-shadow: 0 8px 20px -12px rgba(16, 24, 40, .3);
+}
+
+/* The glass sheen, same idea as the real widget. */
+.np-mini::before {
+	content: "";
+	position: absolute;
+	inset: -30%;
+	opacity: var(--m-sheen);
+	filter: blur(18px);
+	pointer-events: none;
+	background:
+		radial-gradient(40% 40% at 25% 25%, color-mix(in srgb, var(--np-accent) 55%, transparent), transparent 70%),
+		radial-gradient(38% 36% at 78% 60%, color-mix(in srgb, var(--np-accent) 38%, transparent), transparent 70%);
+}
+
+.np-mini > * { position: relative; z-index: 1; }
+
+.np-mini__bar {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding: 7px 9px;
+	border-bottom: 1px solid var(--m-line);
+	background: var(--m-headbg);
+}
+
+.np-mini__dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; }
+.np-mini__name { width: 26px; height: 4px; border-radius: 2px; background: currentColor; opacity: .5; }
+
+.np-mini__body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 9px; }
+
+.np-mini__them,
+.np-mini__me { display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; }
+
+.np-mini__them {
+	align-self: flex-start;
+	width: 72%;
+	border-radius: 8px 8px 8px 2px;
+	background: var(--m-them);
+	border: 1px solid var(--m-them-line);
+}
+
+.np-mini__me {
+	align-self: flex-end;
+	width: 52%;
+	border-radius: 8px 8px 2px 8px;
+	background: var(--m-me);
+}
+
+.np-mini__them span { height: 3px; border-radius: 2px; background: currentColor; opacity: .32; }
+.np-mini__them span:nth-child(2) { width: 88%; }
+.np-mini__them span:nth-child(3) { width: 60%; }
+.np-mini__me span { height: 3px; border-radius: 2px; background: #fff; opacity: .75; }
+.np-mini__me span:nth-child(2) { width: 70%; }
+
+.np-mini__composer {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0 9px 9px;
+	padding: 5px;
+	border-radius: 9px;
+	border: 1px solid var(--m-line);
+	background: var(--m-field);
+}
+
+.np-mini__composer span { flex: 1; height: 4px; border-radius: 2px; background: currentColor; opacity: .22; }
+.np-mini__composer i { width: 15px; height: 15px; border-radius: 5px; background: var(--np-accent); flex-shrink: 0; }
+
+/* --- per skin --- */
+
+.np-swatch--glass .np-mini {
+	--m-radius: 18px;
+	--m-surface: linear-gradient(160deg, #ffffff9e, #ffffff70);
+	--m-line: rgba(255, 255, 255, .85);
+	--m-them: rgba(255, 255, 255, .72);
+	--m-them-line: rgba(255, 255, 255, .9);
+	--m-me: linear-gradient(135deg,
+		color-mix(in srgb, var(--np-accent) 34%, #fff),
+		color-mix(in srgb, var(--np-accent) 22%, #fff));
+	--m-field: rgba(120, 140, 130, .14);
+	--m-sheen: 1;
+	background-color: #eef2f7;
+}
+
+.np-swatch--glass .np-mini__me span { background: var(--np-text); opacity: .45; }
+
+.np-swatch--classic .np-mini {
+	--m-radius: 8px;
+	--m-line: rgba(15, 20, 30, .16);
+	--m-them: #f1f3f6;
+	--m-them-line: rgba(15, 20, 30, .08);
+}
+
+.np-swatch--classic .np-mini__them,
+.np-swatch--classic .np-mini__me { border-radius: 4px; }
+
+.np-swatch--modern .np-mini {
+	--m-radius: 16px;
+	--m-line: rgba(15, 20, 30, .07);
+	--m-them: color-mix(in srgb, var(--np-accent) 9%, #f6f7fa);
+	--m-headbg: var(--np-accent);
+	--m-field: color-mix(in srgb, var(--np-accent) 6%, #f4f5f8);
+}
+
+.np-swatch--modern .np-mini__bar { color: #fff; border-bottom-color: transparent; }
+.np-swatch--modern .np-mini__them,
+.np-swatch--modern .np-mini__me { border-radius: 10px; }
+
+/* The picker cards themselves get room to breathe. */
+.np-picker .np-swatch { padding: 16px; gap: 5px; }
+.np-swatch:hover .np-mini { transform: translateY(-1px); }
+.np-mini { transition: transform .18s; }
+
+/*
+ * Halo has no panel to miniaturise, so its preview shows what it actually is:
+ * bare lines of text over the page, and a pill resting at the bottom. Same
+ * markup as the other three, only the dressing changes.
+ */
+.np-swatch--halo .np-mini {
+	--m-radius: 14px;
+	--m-line: transparent;
+	--m-them: transparent;
+	--m-them-line: transparent;
+	--m-field: transparent;
+	background:
+		radial-gradient(60% 60% at 22% 18%, color-mix(in srgb, var(--np-accent) 34%, transparent), transparent 70%),
+		radial-gradient(52% 52% at 86% 78%, rgba(255, 138, 92, .38), transparent 70%),
+		#eceaf4;
+	justify-content: flex-end;
+}
+
+.np-swatch--halo .np-mini__bar { display: none; }
+
+.np-swatch--halo .np-mini__body { justify-content: flex-end; gap: 6px; }
+
+/* Bare text, centred, no plate. */
+.np-swatch--halo .np-mini__them {
+	align-self: center;
+	width: 84%;
+	padding: 0;
+	border: 0;
+	background: none;
+	align-items: center;
+}
+
+.np-swatch--halo .np-mini__them span { opacity: .5; }
+.np-swatch--halo .np-mini__them span:first-child { width: 92%; }
+
+/* The shopper's turn stays a small tinted pill so the two are distinguishable. */
+.np-swatch--halo .np-mini__me {
+	align-self: center;
+	width: 44%;
+	padding: 4px 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--np-accent) 82%, #fff);
+}
+
+.np-swatch--halo .np-mini__composer {
+	border-radius: 999px;
+	margin: 0 12px 10px;
+	border: 1px solid rgba(255, 255, 255, .8);
+	background: rgba(255, 255, 255, .5);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 6px 14px -8px rgba(40, 32, 70, .5);
+}
+
+.np-swatch--halo .np-mini__composer i { border-radius: 50%; }
+
+/*
+ * Quiet's preview has to show the one thing that makes it Quiet: the gap
+ * between the panel and the box you type into. Everything else about it is
+ * restraint, which does not photograph.
+ */
+.np-swatch--quiet .np-mini {
+	--m-radius: 14px;
+	--m-line: transparent;
+	--m-them: transparent;
+	--m-them-line: transparent;
+	--m-me: rgba(255, 255, 255, .22);
+	--m-field: transparent;
+	background: linear-gradient(155deg, #cfcbc6, #eae7e3);
+	gap: 6px;
+	padding-bottom: 2px;
+}
+
+/* Header and transcript share one translucent surface. */
+.np-swatch--quiet .np-mini__bar,
+.np-swatch--quiet .np-mini__body {
+	background: rgba(96, 92, 88, .72);
+	color: #f6f5f4;
+}
+
+.np-swatch--quiet .np-mini__bar {
+	border-radius: 10px 10px 0 0;
+	border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.np-swatch--quiet .np-mini__body {
+	border-radius: 0 0 10px 10px;
+	padding-bottom: 9px;
+}
+
+.np-swatch--quiet .np-mini__them {
+	width: 88%;
+	padding: 0 8px;
+	border: 0;
+	background: none;
+}
+
+.np-swatch--quiet .np-mini__them span { background: #fff; opacity: .5; }
+
+.np-swatch--quiet .np-mini__me {
+	width: 46%;
+	border-radius: 999px;
+	padding: 4px 8px;
+}
+
+/* The separated box: light, its own object, clear of the panel above it. */
+.np-swatch--quiet .np-mini__composer {
+	margin: 0 8px 8px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .95);
+	border: 1px solid rgba(20, 18, 16, .12);
+	box-shadow: 0 3px 8px -5px rgba(20, 18, 16, .6);
+	color: #23201e;
+}
+
+.np-swatch--quiet .np-mini__composer i { border-radius: 50%; }
+
+/* Stale-index notice: an offer, not an alarm. Nothing is broken, the
+   assistant simply has not read something yet. */
+.np-notice--action {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding: 14px 18px;
+	margin: 0 0 18px;
+	border-radius: 12px;
+	border: 1px solid color-mix(in srgb, var(--np-accent) 26%, transparent);
+	background: color-mix(in srgb, var(--np-accent) 7%, transparent);
+}
+
+.np-notice--action > div { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 2px; }
+.np-notice--action strong { font-size: 14.5px; font-weight: 620; }
+.np-notice--action span { font-size: 13px; color: var(--np-muted); }
+.np-notice--action .np-scan-status { flex-basis: 100%; font-size: 12.5px; color: var(--np-muted); }
+.np-notice--action .np-scan-status:empty { display: none; }
+
+/* A note that needs acting on rather than reading past. Used where a setting
+   is quietly doing something the owner may not realise, such as an assistant
+   that is invisible to everyone but them. */
+.np-note--warn {
+	border-left: 3px solid #f59e0b;
+	background: #fffbeb;
+}
+
+/* The Quiet + search bar nudge. Gold hairline rather than a warning colour:
+   nothing is wrong, there is just something worth knowing. */
+.np-pairing {
+	margin: 12px 0 0;
+	padding: 9px 13px;
+	border-left: 3px solid var(--np-gold);
+	border-radius: 4px;
+	background: #FCF6E8;
+	color: #8a6520;
+	font-size: 12.5px;
+}
+
+/* The marker WordPress uses to place other plugins' notices. It is a real
+   <hr> so WordPress can find it; there is nothing to draw. */
+.nili-wrap .wp-header-end {
+	visibility: hidden;
+	margin: 0;
+	border: 0;
+	height: 0;
+}
+
+/* Notices land above our interface now rather than inside it, so give them
+   room to sit as their own thing. */
+.nili-wrap > .notice,
+.nili-wrap > .updated,
+.nili-wrap > .error {
+	margin: 0 0 16px;
+	border-radius: 8px;
+}
+
+/* ----------------------------------------------------------------------
+ * Questions, the unanswered worklist
+ *
+ * Deliberately a list of checkboxes rather than a chart. Every row is a
+ * customer who asked for something the shop could not answer; the useful
+ * gesture is ticking it off once you have stocked it, written the page, or
+ * decided it does not matter. Shop health reads the same way.
+ * ------------------------------------------------------------------- */
+
+.np-worklist { list-style: none; margin: 14px 0 0; padding: 0; }
+
+.np-worklist__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	padding: 11px 2px;
+	border-bottom: 1px solid var(--np-line, rgba(20, 22, 28, .08));
+}
+
+.np-worklist__item:last-child { border-bottom: 0; }
+
+.np-worklist__item label {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	flex: 1 1 22rem;
+	cursor: pointer;
+}
+
+.np-worklist__q { font-size: 14.5px; line-height: 1.45; }
+
+/* Struck through rather than removed: a merchant who ticks the wrong row
+   should be able to see what they did and undo it. */
+.np-worklist__item.is-done .np-worklist__q { opacity: .45; text-decoration: line-through; }
+
+.np-worklist__meta { font-size: 12.5px; color: var(--np-muted, #6b7280); margin-left: auto; }
+.np-worklist__meta a { color: inherit; }
+
+.np-toplist { list-style: none; margin: 14px 0 0; padding: 0; }
+
+.np-toplist li {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 9px 2px;
+	border-bottom: 1px solid var(--np-line, rgba(20, 22, 28, .08));
+}
+
+.np-toplist li:last-child { border-bottom: 0; }
+.np-toplist__q { font-size: 14.5px; }
+.np-toplist__n { font-size: 12.5px; color: var(--np-muted, #6b7280); white-space: nowrap; }
+.np-toplist__n em { font-style: normal; color: var(--np-signal, #b4441c); margin-left: 6px; }
+
+/* --- A feature this plan does not include -------------------------------
+ *
+ * Deliberately quiet. A locked card sits in the same column as real ones and
+ * has to read as part of the page rather than as an advert dropped into it,
+ * so it keeps the card shape and loses the glass: flat, dimmer, and edged in
+ * a dashed line, which is the one border everyone already reads as "empty on
+ * purpose" rather than "broken".
+ */
+.np-card--locked {
+	border-style: dashed;
+	border-color: color-mix(in srgb, var(--np-indigo) 30%, transparent);
+	background: color-mix(in srgb, var(--np-indigo) 4%, transparent);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	box-shadow: none;
+}
+
+.np-card--locked h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+/* The label leads the heading rather than floating in a corner, so the reason
+   the card is empty is read before the thing it is empty of. */
+.np-locked__pill {
+	flex: none;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--np-indigo) 12%, transparent);
+	color: var(--np-indigo);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* --- The plan card -------------------------------------------------------
+ *
+ * Sits at the top of Overview, which is the first screen a merchant sees. It
+ * has two jobs that pull against each other: tell somebody on the free plan
+ * that paid plans exist, without turning the first thing they look at every
+ * morning into an advertisement. So the offers disappear the moment a licence
+ * is applied, and what remains is a usage bar and a field.
+ */
+.np-plan-card__now {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	margin-bottom: 14px;
+}
+.np-plan-card__name {
+	font-size: 21px;
+	font-weight: 600;
+	color: var(--np-indigo);
+}
+.np-plan-card__used { font-size: 13.5px; color: var(--np-muted); }
+/* Full width on its own line, so a long plan name never squeezes it. */
+.np-plan-card__bar {
+	flex: 0 0 100%;
+	height: 6px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--np-indigo) 10%, transparent);
+	overflow: hidden;
+}
+.np-plan-card__bar > span {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--np-turquoise);
+	transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.np-plan-card__offers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 10px;
+	margin: 14px 0 20px;
+}
+/*
+ * Each tier carries its own colour so the three are told apart at a glance
+ * rather than read word by word, and the middle one is marked because a row
+ * of identical boxes asks the owner to do the comparing themselves.
+ */
+.np-plan-card__offer {
+	--tone: var(--np-indigo);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	/* Top padding leaves room for the corner flag on the card that has one. */
+	padding: 26px 16px 16px;
+	border: 1px solid color-mix(in srgb, var(--tone) 26%, var(--np-line));
+	border-top: 3px solid var(--tone);
+	border-radius: 12px;
+	background: linear-gradient(color-mix(in srgb, var(--tone) 6%, #fff), var(--np-bg) 70%);
+	text-decoration: none;
+	color: var(--np-text);
+	transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1), border-color 0.18s, box-shadow 0.18s;
+}
+.np-plan-card__offer--starter { --tone: var(--np-turquoise); }
+.np-plan-card__offer--growth  { --tone: var(--np-indigo); }
+.np-plan-card__offer--pro     { --tone: var(--np-gold); }
+
+.np-plan-card__offer:hover {
+	transform: translateY(-2px);
+	border-color: var(--tone);
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--tone) 16%, transparent);
+}
+.np-plan-card__offer:focus-visible {
+	outline: 2px solid var(--tone);
+	outline-offset: 2px;
+}
+
+/* The recommended tier sits slightly proud of the two beside it. */
+.np-plan-card__offer.is-popular {
+	border-color: color-mix(in srgb, var(--tone) 45%, var(--np-line));
+	box-shadow: 0 2px 10px color-mix(in srgb, var(--tone) 12%, transparent);
+}
+/*
+ * Lifted out of the flow and into the corner. Sitting it above the plan name
+ * pushed only the middle card's name down, so the three headings no longer
+ * lined up and the row read as a mistake rather than as an emphasis.
+ */
+.np-plan-card__flag {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--tone) 14%, #fff);
+	color: var(--tone);
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+.np-plan-card__offer strong { font-size: 15px; }
+.np-plan-card__price { font-size: 13.5px; color: var(--tone); font-weight: 600; }
+.np-plan-card__note { font-size: 12.5px; line-height: 1.45; color: var(--np-muted); }
+
+.np-plan-card__row { display: flex; gap: 8px; align-items: center; }
+.np-plan-card__row input { flex: 1; min-width: 0; }
+.np-plan-card__row .np-button { flex: none; }
+.np-field__hint.is-good { color: var(--np-emerald); }
+.np-field__hint.is-bad { color: var(--np-error); }

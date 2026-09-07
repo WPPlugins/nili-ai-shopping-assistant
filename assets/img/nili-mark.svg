@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nili">
+  <!--
+    The girih star: two squares turned against each other. Both are the same
+    indigo, so the shape reads as one eight-pointed star rather than a diamond
+    laid on a square; colour arrives at the centre, where the squares agree.
+
+    Flat geometry rather than the glazed ceramic used on the website, because
+    at 42px in a WordPress header an interlace turns to mud. The admin menu
+    icon is a separate file, nili-menu.svg, because that menu recolours its
+    icons and needs a single silhouette.
+  -->
+  <rect width="64" height="64" rx="15" fill="#F5F0E5"/>
+
+  <g transform="translate(32 32)" fill="#1E4E8C">
+    <rect x="-19" y="-19" width="38" height="38" rx="3"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="3" transform="rotate(45)"/>
+  </g>
+
+  <g transform="translate(32 32)">
+    <rect x="-9" y="-9" width="18" height="18" rx="2.5" fill="#2FA7A1"/>
+    <circle r="3.4" fill="#C99A3A"/>
+  </g>
+</svg>
