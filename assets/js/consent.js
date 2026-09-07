@@ -255,7 +255,7 @@
 			shadow.appendChild( link );
 		}
 
-		root = el( 'div', 'nc nc--' + ( cfg.style || 'bar' ) );
+		root = el( 'div', 'nc nc--' + ( cfg.style || 'bar' ) + ' nc--' + ( cfg.theme || 'dark' ) );
 
 		if ( cfg.accent ) {
 			root.style.setProperty( '--nc-accent', cfg.accent );

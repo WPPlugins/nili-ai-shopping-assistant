@@ -438,3 +438,57 @@
 	.nc__table { font-size: 11px; }
 	.nc__table th:nth-child(1) { width: 34%; }
 }
+
+/* ---------- Themes ----------
+ *
+ * The theme is the look; the shape (bar/card/modal/banner) is the placement.
+ * Dark is the default and lives on .nc itself, so .nc--dark needs nothing here.
+ * Light and Glass only re-point the tokens, and Glass adds the frost. Placed
+ * last so the token overrides win over the base block by source order.
+ */
+
+/* Light: a bright card with a hairline, for shops that are light to begin with. */
+.nc--light {
+	--nc-bg: #ffffff;
+	--nc-fg: #16161a;
+	--nc-muted: #5b616c;
+	--nc-line: rgba(20, 22, 28, 0.14);
+	--nc-btn: #16161a;
+	--nc-btn-fg: #ffffff;
+}
+
+.nc--light .nc__box,
+.nc--light .nc__panel {
+	box-shadow: 0 12px 40px rgba(20, 30, 50, 0.16);
+}
+
+/* Glass: frosted and translucent, the same material the widget uses. */
+.nc--glass {
+	--nc-bg: rgba(255, 255, 255, 0.72);
+	--nc-fg: #16202e;
+	--nc-muted: #4c5563;
+	--nc-line: rgba(255, 255, 255, 0.7);
+	--nc-btn: #1e4e8c;
+	--nc-btn-fg: #ffffff;
+}
+
+.nc--glass .nc__box,
+.nc--glass .nc__panel {
+	border: 1px solid rgba(255, 255, 255, 0.85);
+	box-shadow: 0 18px 50px rgba(20, 30, 55, 0.22);
+	backdrop-filter: blur(20px) saturate(150%);
+	-webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+/* Where a backdrop-filter cannot run, glass falls back to a solid light card
+   rather than an unreadable see-through one. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	.nc--glass { --nc-bg: #f4f6f9; }
+}
+
+/* The reject button keeps equal weight in every theme (see .nc__btn--quiet). */
+.nc--light .nc__btn--quiet,
+.nc--glass .nc__btn--quiet {
+	color: var(--nc-fg);
+	border-color: var(--nc-line);
+}

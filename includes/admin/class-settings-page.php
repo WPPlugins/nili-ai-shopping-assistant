@@ -1523,7 +1523,8 @@ class Settings_Page {
 			// real shop. A shape chosen from four small rectangles is a guess
 			// until it is seen over the actual page it will cover.
 			Appearance_Fields::preview(
-				__( 'Your own shop, with the notice showing. Nothing you do here is recorded. It is only so you can see it.', 'nili-ai-shopping-assistant' )
+				__( 'Your own shop, with the notice showing. Nothing you do here is recorded. It is only so you can see it.', 'nili-ai-shopping-assistant' ),
+				true
 			);
 			?>
 
@@ -1547,6 +1548,28 @@ class Settings_Page {
 					<?php endforeach; ?>
 				</div>
 				<input type="hidden" data-np="cookie_style" value="<?php echo esc_attr( Settings::get( 'cookie_style' ) ); ?>" />
+			</div>
+
+			<div class="np-card">
+				<h2><?php esc_html_e( 'Colour', 'nili-ai-shopping-assistant' ); ?></h2>
+				<p class="np-lead"><?php esc_html_e( 'How the notice is coloured, whichever shape you chose above.', 'nili-ai-shopping-assistant' ); ?></p>
+
+				<div class="np-picker" data-np-picker="cookie_theme">
+					<?php foreach ( \Nili\Frontend\Consent::themes() as $id => $theme ) : ?>
+						<button type="button" class="np-swatch np-swatch--cookie <?php echo Settings::get( 'cookie_theme' ) === $id ? 'is-active' : ''; ?>" data-value="<?php echo esc_attr( $id ); ?>">
+							<?php // A miniature of the real notice, wearing this theme. ?>
+							<span class="np-cookie-preview np-cookie-preview--bar np-cookie-theme--<?php echo esc_attr( $id ); ?>" aria-hidden="true">
+								<span class="np-cookie-preview__box">
+									<span class="np-cookie-preview__text"></span>
+									<span class="np-cookie-preview__btn"></span>
+								</span>
+							</span>
+							<strong><?php echo esc_html( $theme['label'] ); ?></strong>
+							<em><?php echo esc_html( $theme['note'] ); ?></em>
+						</button>
+					<?php endforeach; ?>
+				</div>
+				<input type="hidden" data-np="cookie_theme" value="<?php echo esc_attr( Settings::get( 'cookie_theme' ) ); ?>" />
 			</div>
 
 			<div class="np-card">

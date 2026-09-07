@@ -1326,6 +1326,74 @@
 }
 
 /* ----------------------------------------------------------------------
+ * "Talk to Nili" launcher
+ *
+ * The brand on the left, a shopper question typing itself out on the right
+ * behind a glowing caret. Nili-branded, so it wears the indigo brand rather
+ * than the shop's accent, the way the orb wears the brand mark.
+ * ------------------------------------------------------------------- */
+
+.np-talk {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 20px;
+	border-radius: 999px;
+	background: linear-gradient(180deg, #22589c 0%, #1c4c8b 55%, #163f73 100%);
+	color: #f5f0e5;
+	font-size: 15px;
+	white-space: nowrap;
+	box-shadow: var(--np-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.np-talk__brand {
+	font-weight: 700;
+	letter-spacing: 0.2px;
+}
+
+.np-talk__sep {
+	width: 1px;
+	height: 18px;
+	background: rgba(245, 240, 229, 0.30);
+	flex: 0 0 auto;
+}
+
+.np-talk__typed {
+	color: #f3dca8;
+	font-weight: 500;
+	/* Room for the longest question so the pill does not resize as it types. */
+	min-width: 8.5em;
+	text-shadow: 0 0 6px rgba(235, 196, 116, 0.35);
+}
+
+.np-talk__caret {
+	display: inline-block;
+	width: 2.5px;
+	height: 16px;
+	margin-left: 1px;
+	border-radius: 2px;
+	background: #ebc474;
+	box-shadow: 0 0 6px rgba(235, 196, 116, 0.9), 0 0 12px rgba(201, 154, 58, 0.5);
+	animation: np-talk-blink 1.1s steps(1) infinite;
+}
+
+@keyframes np-talk-blink {
+	50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.np-talk__caret { animation: none; }
+}
+
+/* On a phone the widget goes full-bleed; the typed half would overflow, so it
+   collapses to just the brand. */
+@media (max-width: 560px) {
+	.np-talk__sep,
+	.np-talk__typed,
+	.np-talk__caret { display: none; }
+}
+
+/* ----------------------------------------------------------------------
  * Centred placement
  *
  * Anchored to the middle of the viewport rather than a corner. The panel

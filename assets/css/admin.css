@@ -416,6 +416,24 @@ body.toplevel_page_nili #wpbody-content {
 .np-cookie-preview--modal .np-cookie-preview__text { width: 100%; }
 .np-cookie-preview--modal .np-cookie-preview__btn { width: 100%; }
 
+/* Theme swatches: the same miniature, coloured like each theme. Dark is the
+   default (the box is already dark); light and glass re-tint it. */
+.np-cookie-theme--light .np-cookie-preview__box {
+	background: #ffffff;
+	box-shadow: inset 0 0 0 1px rgba(20, 22, 28, 0.15);
+}
+.np-cookie-theme--light .np-cookie-preview__text { background: rgba(20, 22, 28, 0.38); }
+.np-cookie-theme--light .np-cookie-preview__btn { background: #16161a; }
+
+.np-cookie-theme--glass .np-cookie-preview__box {
+	background: rgba(255, 255, 255, 0.55);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+	backdrop-filter: blur(3px);
+	-webkit-backdrop-filter: blur(3px);
+}
+.np-cookie-theme--glass .np-cookie-preview__text { background: rgba(20, 30, 50, 0.35); }
+.np-cookie-theme--glass .np-cookie-preview__btn { background: #1e4e8c; }
+
 .np-checks {
 	display: grid;
 	gap: 8px;
@@ -1607,8 +1625,38 @@ body.toplevel_page_nili #wpbody-content {
 	box-shadow: inset 0 0 0 1px var(--np-line);
 }
 
+/* Nili orb: frosted glass with the brand mark, not the shop's accent. */
 .np-launcher-preview--orb {
-	background: radial-gradient(circle at 32% 28%, #fff6, transparent 45%), var(--np-accent);
+	position: relative;
+	background:
+		radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 46%),
+		radial-gradient(circle at 64% 68%, rgba(47, 167, 161, 0.5), rgba(47, 167, 161, 0) 55%),
+		linear-gradient(160deg, #e9f0f8, #d3deec);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* The mark, small: an indigo square (the star, simplified) with a turquoise core. */
+.np-launcher-preview--orb::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 17px;
+	height: 17px;
+	border-radius: 4px;
+	background: #1e4e8c;
+}
+
+.np-launcher-preview--orb::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	z-index: 1;
+	width: 7px;
+	height: 7px;
+	border-radius: 2px;
+	background: #2fa7a1;
 }
 
 .np-launcher-preview--bubble,
@@ -1631,11 +1679,27 @@ body.toplevel_page_nili #wpbody-content {
 	font-size: 20px;
 }
 
+/* Talk to Nili: an indigo pill with a glowing gold caret. */
 .np-launcher-preview--pill {
+	position: relative;
 	width: 100%;
 	height: 32px;
 	border-radius: 999px;
 	margin-top: 9px;
+	background: linear-gradient(180deg, #22589c, #163f73);
+}
+
+.np-launcher-preview--pill::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 13px;
+	transform: translateY(-50%);
+	width: 2px;
+	height: 12px;
+	border-radius: 1px;
+	background: #ebc474;
+	box-shadow: 0 0 5px rgba(235, 196, 116, 0.9);
 }
 
 /* ----------------------------------------------------------------------

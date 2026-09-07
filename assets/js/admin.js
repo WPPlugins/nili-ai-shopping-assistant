@@ -123,9 +123,10 @@
 			accent:   ( val( root, 'accent_color' ) || '' ).replace( '#', '' ),
 			position: val( root, 'position' ),
 			scheme:   val( root, 'color_scheme' ),
-			// The cookie notice previews through the same frame, so its shape
-			// travels with the rest of the look.
-			cookie_style: val( root, 'cookie_style' )
+			// The cookie notice previews through its own frame, so its shape and
+			// colour travel with the rest of the look.
+			cookie_style: val( root, 'cookie_style' ),
+			cookie_theme: val( root, 'cookie_theme' )
 		};
 
 		var query = '';
@@ -141,7 +142,14 @@
 		window.clearTimeout( previewTimer );
 		previewTimer = window.setTimeout( function () {
 			frames.forEach( function ( frame ) {
-				frame.src = frame.getAttribute( 'data-src' ) + query;
+				// Only the cookie preview asks the notice to show itself; the
+				// widget appearance preview stays clear of it so the button and
+				// panel are visible.
+				var q = query;
+				if ( frame.hasAttribute( 'data-np-preview-cookie' ) ) {
+					q += '&cookie_preview=1';
+				}
+				frame.src = frame.getAttribute( 'data-src' ) + q;
 			} );
 		}, 250 );
 	}

@@ -89,6 +89,10 @@ class Settings_Sanitiser {
 					$clean[ $key ] = array_key_exists( $value, Consent::styles() ) ? $value : 'bar';
 					break;
 
+				case 'cookie_theme':
+					$clean[ $key ] = array_key_exists( $value, Consent::themes() ) ? $value : 'dark';
+					break;
+
 				case 'cookie_categories':
 					// Only categories we actually know how to ask about, or the
 					// notice renders a checkbox with nothing behind it.

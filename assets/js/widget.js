@@ -428,87 +428,85 @@
 		ctx.stroke();
 	};
 
+	/*
+	 * A rounded-rectangle path, for the mark drawn inside the orb. ctx.roundRect is
+	 * not on every browser the widget runs in, so the path is built by hand.
+	 */
+	function roundRectPath( ctx, x, y, w, h, r ) {
+		ctx.beginPath();
+		ctx.moveTo( x + r, y );
+		ctx.arcTo( x + w, y, x + w, y + h, r );
+		ctx.arcTo( x + w, y + h, x, y + h, r );
+		ctx.arcTo( x, y + h, x, y, r );
+		ctx.arcTo( x, y, x + w, y, r );
+		ctx.closePath();
+	}
+
+	/*
+	 * The Nili orb: the mark under a bead of liquid glass. Neutral frosted glass
+	 * with a faint brand refraction drifting inside it, the eight-point mark in
+	 * the centre, and a sheen that brightens while the assistant is writing.
+	 * No drawn rim, so the glass sits on the page rather than in a ring.
+	 */
 	Aura.prototype.drawOrb = function ( ctx, size, mid ) {
-		var blobs = [
-			{ phase: 0, radius: 0.42, hue: 0 },
-			{ phase: 2.1, radius: 0.34, hue: 28 },
-			{ phase: 4.2, radius: 0.29, hue: -24 }
-		];
+		var t = this.t, amp = this.amp;
 
 		ctx.save();
 		ctx.beginPath();
-		ctx.arc( mid, mid, mid - 1, 0, Math.PI * 2 );
+		ctx.arc( mid, mid, mid - 0.5, 0, Math.PI * 2 );
 		ctx.clip();
 
-		ctx.fillStyle = this.accent;
+		// Frosted base.
+		var base = ctx.createRadialGradient( mid, mid * 0.85, size * 0.08, mid, mid, mid );
+		base.addColorStop( 0, 'rgba(233,240,249,0.82)' );
+		base.addColorStop( 1, 'rgba(205,219,237,0.62)' );
+		ctx.fillStyle = base;
 		ctx.fillRect( 0, 0, size, size );
 
-		for ( var i = 0; i < blobs.length; i++ ) {
-			var blob = blobs[ i ];
-			var angle = this.t * 60 * ( 1 + i * 0.35 ) + blob.phase;
-			var x = mid + Math.cos( angle ) * size * ( 0.16 + this.amp * 0.05 );
-			var y = mid + Math.sin( angle * 1.3 ) * size * ( 0.16 + this.amp * 0.05 );
-			var r = size * blob.radius * ( 1 + this.amp * 0.12 );
-
-			var gradient = ctx.createRadialGradient( x, y, 0, x, y, r );
-			gradient.addColorStop( 0, 'hsla(' + ( this.hue + blob.hue ) + ', 90%, 72%, 0.85)' );
-			gradient.addColorStop( 1, 'hsla(' + ( this.hue + blob.hue ) + ', 90%, 60%, 0)' );
-
-			ctx.fillStyle = gradient;
-			ctx.fillRect( 0, 0, size, size );
-		}
-
-		/*
-		 * Punched with destination-out so they subtract rather than paint over, and
-		 * kept inside the rim: a hole touching the edge breaks the silhouette.
-		 */
-		ctx.globalCompositeOperation = 'destination-out';
-
-		var holes = [
-			{ phase: 1.1, orbit: 0.20, radius: 0.085, speed: 0.8 },
-			{ phase: 3.4, orbit: 0.26, radius: 0.055, speed: 1.25 },
-			{ phase: 5.2, orbit: 0.15, radius: 0.045, speed: 0.55 }
-		];
-
-		for ( var h = 0; h < holes.length; h++ ) {
-			var hole = holes[ h ];
-			var ha = this.t * 60 * hole.speed + hole.phase;
-			var hx = mid + Math.cos( ha ) * size * hole.orbit;
-			var hy = mid + Math.sin( ha * 1.15 ) * size * hole.orbit;
-			var hr = size * hole.radius * ( 1 - this.amp * 0.25 );
-
-			var cut = ctx.createRadialGradient( hx, hy, 0, hx, hy, hr );
-			cut.addColorStop( 0, 'rgba(0,0,0,0.85)' );
-			cut.addColorStop( 0.6, 'rgba(0,0,0,0.35)' );
-			cut.addColorStop( 1, 'rgba(0,0,0,0)' );
-
-			ctx.fillStyle = cut;
-			ctx.fillRect( 0, 0, size, size );
-		}
-
-		ctx.globalCompositeOperation = 'source-over';
-
-		/*
-		 * A radial highlight offset toward the top-left, which is what makes a flat
-		 * disc read as a sphere.
-		 */
-		var lit = ctx.createRadialGradient(
-			mid - size * 0.18, mid - size * 0.22, size * 0.04,
-			mid, mid, size * 0.62
+		// Brand refraction, drifting slowly under the glass.
+		var d1 = Math.sin( t * 34 ), d2 = Math.cos( t * 26 );
+		ctx.filter = 'blur(' + ( size * 0.09 ) + 'px)';
+		var g1 = ctx.createRadialGradient(
+			mid + d1 * size * 0.12, mid + d2 * size * 0.10, 0,
+			mid + d1 * size * 0.12, mid + d2 * size * 0.10, size * 0.42
 		);
-		lit.addColorStop( 0, 'rgba(255,255,255,0.42)' );
-		lit.addColorStop( 0.45, 'rgba(255,255,255,0.06)' );
-		lit.addColorStop( 1, 'rgba(0,0,0,0.20)' );
-		ctx.fillStyle = lit;
+		g1.addColorStop( 0, 'rgba(47,167,161,0.34)' );
+		g1.addColorStop( 1, 'rgba(47,167,161,0)' );
+		ctx.fillStyle = g1;
 		ctx.fillRect( 0, 0, size, size );
+		ctx.filter = 'none';
 
-		// A thin bright rim along the top edge: the giveaway that a shape is
-		// round rather than printed.
+		// The mark: two indigo squares crossed into an eight-point star, a
+		// turquoise square, a gold centre. Fixed brand colours, not the accent.
+		var a = size * 0.27, ts = size * 0.125, gr = size * 0.05, rr = size * 0.035;
+		ctx.save();
+		ctx.translate( mid, mid );
+		ctx.fillStyle = '#1E4E8C';
+		roundRectPath( ctx, -a, -a, 2 * a, 2 * a, rr );
+		ctx.fill();
+		ctx.save();
+		ctx.rotate( Math.PI / 4 );
+		roundRectPath( ctx, -a, -a, 2 * a, 2 * a, rr );
+		ctx.fill();
+		ctx.restore();
+		ctx.fillStyle = '#2FA7A1';
+		roundRectPath( ctx, -ts, -ts, 2 * ts, 2 * ts, size * 0.03 );
+		ctx.fill();
 		ctx.beginPath();
-		ctx.arc( mid, mid, mid - 1.5, Math.PI * 1.05, Math.PI * 1.95 );
-		ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-		ctx.lineWidth = 1.2;
-		ctx.stroke();
+		ctx.arc( 0, 0, gr, 0, Math.PI * 2 );
+		ctx.fillStyle = '#C99A3A';
+		ctx.fill();
+		ctx.restore();
+
+		// Sheen over the glass, offset top-left, brighter while writing.
+		var sx = mid - size * 0.13 + Math.sin( t * 30 ) * size * 0.05;
+		var sy = mid - size * 0.18 + Math.cos( t * 22 ) * size * 0.035;
+		var sp = ctx.createRadialGradient( sx, sy, 0, sx, sy, size * 0.5 );
+		sp.addColorStop( 0, 'rgba(255,255,255,' + ( 0.42 + amp * 0.24 ) + ')' );
+		sp.addColorStop( 0.5, 'rgba(255,255,255,0.06)' );
+		sp.addColorStop( 1, 'rgba(255,255,255,0)' );
+		ctx.fillStyle = sp;
+		ctx.fillRect( 0, 0, size, size );
 
 		ctx.restore();
 	};
@@ -603,12 +601,20 @@
 
 			this.typePlaceholder( fauxField );
 		} else if ( style === 'pill' ) {
-			this.launcher.classList.add( 'np-launcher--pill' );
-			var pill = el( 'span', 'np-pill' );
-			pill.style.background = accent;
-			pill.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + GLYPHS.bubble + '</svg>';
-			pill.appendChild( el( 'span', null, cfg.launcher || S.open || 'Ask us' ) );
-			this.launcher.appendChild( pill );
+			/*
+			 * "Talk to Nili": the brand on the left, then a shopper question that
+			 * types itself out after a glowing caret. The typing is what tells a
+			 * visitor the button leads somewhere they can ask a real question.
+			 */
+			this.launcher.classList.add( 'np-launcher--talk' );
+			var talk = el( 'span', 'np-talk' );
+			talk.appendChild( el( 'span', 'np-talk__brand', cfg.launcher || 'Talk to Nili' ) );
+			talk.appendChild( el( 'span', 'np-talk__sep' ) );
+			var typed = el( 'span', 'np-talk__typed' );
+			talk.appendChild( typed );
+			talk.appendChild( el( 'span', 'np-talk__caret' ) );
+			this.launcher.appendChild( talk );
+			this.typePlaceholder( typed, true );
 		} else if ( style === 'orb' || style === 'dots' ) {
 			/* No glyph over the liquid: the motion is what draws the eye. */
 			this.canvas = el( 'canvas', 'np-orb' );
@@ -797,15 +803,28 @@
 	 * Cycles the store's own suggested questions where it has set any, pauses long
 	 * enough for one to be read, and stops once the panel opens.
 	 */
-	Widget.prototype.typePlaceholder = function ( node ) {
-		/*
-		 * The name goes first: Halo hides the header, so this bar is the only thing a
-		 * shopper sees before they click.
-		 */
-		var lines = [ cfg.title || S.placeholder || 'Ask about our products' ];
+	Widget.prototype.typePlaceholder = function ( node, questionsOnly ) {
+		var lines;
 
-		if ( cfg.suggestions && cfg.suggestions.length ) {
-			lines = lines.concat( cfg.suggestions.slice( 0, 3 ) );
+		if ( questionsOnly ) {
+			/*
+			 * "Talk to Nili" already carries the name, so the typed half cycles
+			 * real questions instead. The shop's own suggestions where it has set
+			 * any, a short generic set otherwise.
+			 */
+			lines = ( cfg.suggestions && cfg.suggestions.length )
+				? cfg.suggestions.slice( 0, 4 )
+				: [ 'what’s in stock?', 'find me a gift', 'track my order' ];
+		} else {
+			/*
+			 * The name goes first: Halo hides the header, so this bar is the only
+			 * thing a shopper sees before they click.
+			 */
+			lines = [ cfg.title || S.placeholder || 'Ask about our products' ];
+
+			if ( cfg.suggestions && cfg.suggestions.length ) {
+				lines = lines.concat( cfg.suggestions.slice( 0, 3 ) );
+			}
 		}
 
 		// Nothing to cycle through: write the name and leave it there.

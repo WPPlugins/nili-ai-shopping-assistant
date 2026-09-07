@@ -48,10 +48,13 @@ class Appearance_Fields {
 	/**
 	 * The preview frame.
 	 *
-	 * @param string $lead Sentence describing what is being previewed.
+	 * @param string $lead   Sentence describing what is being previewed.
+	 * @param bool   $cookie Whether this frame previews the cookie notice. The
+	 *                       notice force-opens only here, so the widget appearance
+	 *                       preview is never covered by it.
 	 * @return void
 	 */
-	public static function preview( $lead = '' ) {
+	public static function preview( $lead = '', $cookie = false ) {
 		if ( '' === $lead ) {
 			$lead = __( 'Your own shop, with the assistant switched on. It answers from what it has already read, so you can try a real question before anyone else sees it.', 'nili-ai-shopping-assistant' );
 		}
@@ -71,6 +74,7 @@ class Appearance_Fields {
 				<iframe
 					title="<?php esc_attr_e( 'Preview of your shop with the assistant', 'nili-ai-shopping-assistant' ); ?>"
 					data-np-preview
+					<?php echo $cookie ? 'data-np-preview-cookie' : ''; ?>
 					data-src="<?php echo esc_url( self::preview_url() ); ?>"
 					loading="lazy"
 					referrerpolicy="same-origin"></iframe>

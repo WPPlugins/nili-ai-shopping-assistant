@@ -112,6 +112,7 @@ class Settings {
 			 */
 			'cookie_banner'          => false,
 			'cookie_style'           => 'bar',
+			'cookie_theme'           => 'dark',
 			'cookie_message'         => '',
 			'cookie_policy_url'      => '',
 			'cookie_categories'      => array( 'marketing', 'analytics' ),
@@ -375,8 +376,8 @@ class Settings {
 		/* Four marks, from seven. The rest were decoration, or the same idea twice. */
 		return array(
 			'bubble' => array( 'label' => __( 'Chat bubble', 'nili-ai-shopping-assistant' ) ),
-			'orb'    => array( 'label' => __( 'Liquid orb', 'nili-ai-shopping-assistant' ) ),
-			'pill'   => array( 'label' => __( 'Text button', 'nili-ai-shopping-assistant' ) ),
+			'orb'    => array( 'label' => __( 'Nili orb', 'nili-ai-shopping-assistant' ) ),
+			'pill'   => array( 'label' => __( 'Talk to Nili', 'nili-ai-shopping-assistant' ) ),
 			'bar'    => array( 'label' => __( 'Search bar', 'nili-ai-shopping-assistant' ) ),
 		);
 	}

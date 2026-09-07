@@ -109,18 +109,35 @@ class Consent {
 	}
 
 	/**
+	 * Whether this preview is specifically previewing the cookie notice.
+	 *
+	 * The widget appearance preview and the cookie preview load the same shop in
+	 * the same kind of frame, so they are told apart by a flag the cookie preview
+	 * carries and the widget one does not. Without it the notice forces itself
+	 * open over the widget preview and hides the very button and panel that
+	 * preview exists to show.
+	 *
+	 * @return bool
+	 */
+	public static function is_cookie_preview() {
+		// is_preview() has already checked the capability and the nonce.
+		return Widget_Loader::is_preview() && ! empty( $_GET['cookie_preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	}
+
+	/**
 	 * Whether the notice should run at all.
 	 *
 	 * @return bool
 	 */
 	public static function is_enabled() {
 		/*
-		 * A preview shows the notice whether or not it is switched on, because the
-		 * point is deciding what it should look like first. is_preview() requires
-		 * the capability and a nonce, so a link alone cannot trigger it.
+		 * A cookie preview shows the notice whether or not it is switched on, so
+		 * the owner can decide what it should look like first. Every other preview
+		 * is the widget appearance preview, and the notice stays out of its way so
+		 * the button and panel styles are visible.
 		 */
 		if ( Widget_Loader::is_preview() ) {
-			return true;
+			return self::is_cookie_preview();
 		}
 
 		return (bool) Settings::get( 'cookie_banner' );
@@ -141,6 +158,50 @@ class Consent {
 		}
 
 		return (string) Settings::get( 'cookie_style' );
+	}
+
+	/**
+	 * The visual themes the notice can wear, distinct from where it sits.
+	 *
+	 * Placement (styles()) decides where the notice appears; this decides how it
+	 * looks there, so any theme works with any placement.
+	 *
+	 * @return array<string,array>
+	 */
+	public static function themes() {
+		return array(
+			'dark'  => array(
+				'label' => __( 'Dark', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'A dark card that reads as chrome over any page. The default.', 'nili-ai-shopping-assistant' ),
+			),
+			'light' => array(
+				'label' => __( 'Light', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'A clean, bright card with a hairline border. Best on light shops.', 'nili-ai-shopping-assistant' ),
+			),
+			'glass' => array(
+				'label' => __( 'Glass', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'Frosted and translucent, to match the glass widget.', 'nili-ai-shopping-assistant' ),
+			),
+		);
+	}
+
+	/**
+	 * The theme to draw, letting a cookie preview try one without saving it.
+	 *
+	 * @return string
+	 */
+	private static function theme() {
+		if ( self::is_cookie_preview() && isset( $_GET['cookie_theme'] ) ) {
+			$theme = sanitize_key( wp_unslash( $_GET['cookie_theme'] ) );
+
+			if ( array_key_exists( $theme, self::themes() ) ) {
+				return $theme;
+			}
+		}
+
+		$stored = (string) Settings::get( 'cookie_theme' );
+
+		return array_key_exists( $stored, self::themes() ) ? $stored : 'dark';
 	}
 
 	/**
@@ -301,11 +362,13 @@ class Consent {
 			'version'    => self::VERSION,
 			'days'       => self::LIFETIME_DAYS,
 			'style'      => self::style(),
+			'theme'      => self::theme(),
 			/*
-			 * A preview shows the notice even to someone who answered months ago, or the
-			 * owner sees an empty page and cannot tell whether it is broken.
+			 * A cookie preview shows the notice even to someone who answered months
+			 * ago, or the owner sees an empty page and cannot tell whether it is
+			 * broken. The widget appearance preview does not force it open.
 			 */
-			'forceOpen'  => Widget_Loader::is_preview(),
+			'forceOpen'  => self::is_cookie_preview(),
 			'message'    => self::message(),
 			'policyUrl'  => (string) Settings::get( 'cookie_policy_url' ),
 			'categories' => $offer,
