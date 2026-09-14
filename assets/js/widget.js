@@ -814,13 +814,13 @@
 			 */
 			lines = ( cfg.suggestions && cfg.suggestions.length )
 				? cfg.suggestions.slice( 0, 4 )
-				: [ 'what’s in stock?', 'find me a gift', 'track my order' ];
+				: [ 'what do you offer?', 'how can you help?', 'how do I get in touch?' ];
 		} else {
 			/*
 			 * The name goes first: Halo hides the header, so this bar is the only
 			 * thing a shopper sees before they click.
 			 */
-			lines = [ cfg.title || S.placeholder || 'Ask about our products' ];
+			lines = [ cfg.title || S.placeholder || 'Ask us anything' ];
 
 			if ( cfg.suggestions && cfg.suggestions.length ) {
 				lines = lines.concat( cfg.suggestions.slice( 0, 3 ) );

@@ -2505,3 +2505,13 @@ body.toplevel_page_nili #wpbody-content {
 .np-plan-card__row .np-button { flex: none; }
 .np-field__hint.is-good { color: var(--np-emerald); }
 .np-field__hint.is-bad { color: var(--np-error); }
+
+/* Site check: the advisory panel shown above setup when the site around Nili
+   needs attention. Uses core notice colours; this only handles the framing. */
+.nili-site-check { margin: 0 0 22px; padding: 20px 22px; border: 1px solid var(--np-line, #e6e1d5); border-radius: 14px; background: var(--np-surface, #fff); }
+.nili-site-check__title { margin: 0 0 4px; font-size: 18px; }
+.nili-site-check__lead { margin: 0 0 14px; color: var(--np-muted, #6a6357); max-width: 60rem; }
+.nili-site-check__item { margin: 0 0 12px; border-radius: 10px; }
+.nili-site-check__item p { margin: 6px 0; }
+.nili-site-check__item ol, .nili-site-check__item ul { margin: 6px 0 8px 20px; }
+.nili-site-check__foot { margin: 4px 0 0; font-size: 13px; color: var(--np-muted, #6a6357); }

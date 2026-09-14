@@ -32,6 +32,11 @@ class Admin {
 		add_action( 'admin_init', array( $this, 'maybe_redirect_to_setup' ) );
 		add_action( 'admin_notices', array( $this, 'multisite_notice' ) );
 		add_filter( 'plugin_action_links_' . NILI_BASENAME, array( $this, 'action_links' ) );
+
+		// Watch the ground Nili stands on: config and neighbour plugins that a
+		// plugin change can tip over. Advisory only, and it also registers a
+		// WordPress Site Health test that keeps watching after setup.
+		Site_Check::register();
 	}
 
 	/**
@@ -253,6 +258,10 @@ class Admin {
 		 * gives them a home above our interface instead.
 		 */
 		echo '<hr class="wp-header-end" />';
+
+		// A problem on the site itself is worth seeing before anything else, so
+		// it is not buried under a five-minute setup on a site that is mid-break.
+		Site_Check::render_panel();
 
 		if ( ! Settings::is_ready() || $forced_setup ) {
 			( new Wizard() )->render();

@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,8 +36,6 @@ Most chat plugins hand your visitor's question straight to a general-purpose AI,
 
 There is no AI account to open and no key to find. Activate the plugin, press one button, and the assistant is connected. The free plan includes 50 answers a month, so you can see how it handles your own products before deciding anything. Nili also caps how many questions it answers per day, so a busy day cannot surprise you.
 
-Stores with their own AI contract can point Nili at their own OpenAI or Azure account instead, by defining `NILI_PROVIDER` and `NILI_API_KEY` in `wp-config.php`.
-
 **Built to stay out of the way**
 
 The widget renders in a shadow root, so your theme cannot break it and it cannot break your theme. No jQuery, no framework, no build step.
@@ -61,15 +59,6 @@ No, but it is much more useful with it. Without WooCommerce, Nili still answers 
 = How much does it cost to run? =
 
 The free plan includes 50 answers a month. Beyond that, paid plans cover what the assistant uses, so there is no separate AI bill to watch. Nili also has a daily cap so the total stays predictable, and an off switch on the main screen.
-
-= Can I use my own AI account? =
-
-Yes, though there is no setting for it. It is configured in `wp-config.php`:
-
-`define( 'NILI_PROVIDER', 'openai' );`
-`define( 'NILI_API_KEY', 'your-key-here' );`
-
-Keeping it there rather than in a settings field is deliberate: anyone who can administer a WordPress site can read a key saved in the database, whereas this keeps it in a file. Set a spending limit with your provider either way.
 
 = Will it recommend products that are out of stock? =
 
@@ -96,9 +85,29 @@ Nothing required. Two settings are worth knowing about:
 * If you have a page rule that caches everything, purge the cache once after installing or updating, so visitors get the current widget rather than a stored copy of the previous one.
 * Rocket Loader changes when scripts run. The widget is built to tolerate it, but if the assistant does not appear, switching Rocket Loader off for the page is the quickest way to confirm whether it is involved.
 
+= I build with Elementor and my site's styling broke right after installing. Is it Nili? =
+
+Almost certainly not, and the same thing happens when you install, update or remove any other plugin. Some Elementor sites that use custom breakpoints keep a set of generated stylesheets in their uploads folder, and Elementor deletes that whole folder whenever a plugin is added, updated or removed. It rebuilds most of it on the next page view, but not those custom-breakpoint files, so icons and headers can suddenly render enormous. Installing Nili is simply what happened to trigger it that time.
+
+The quickest fix is in Elementor itself: go to Elementor, then Tools, then Regenerate Files and Data. Your styling returns immediately. If it keeps recurring after every plugin change, the surer fix is to have Elementor rebuild those files automatically, or to reset your custom breakpoints to the defaults if you did not set them on purpose.
+
+One thing worth knowing if the site looks fine to you but broken to a visitor, or the reverse: a CDN can keep serving the old stylesheet for a while, so test with the cache cleared. There is a full write-up, including how to confirm it in one command, in docs/elementor-css-conflict.md in the plugin download.
+
+= I activated Nili and my site started redirecting in a loop. Did Nili break it? =
+
+Almost certainly not. Nili has no redirect of its own. This is a site-address problem that activating the plugin only made visible, and it shows up most often on brand-new hosting, where the site is already live on your real domain but WordPress still has the temporary domain your host gave you set as its address. Nili's live preview loads whatever address WordPress reports for itself, so it loads that temporary domain, which redirects to itself and shows "redirected you too many times".
+
+Fix it once. In Settings, then General, set both "WordPress Address (URL)" and "Site Address (URL)" to your real domain, with https. If your host puts the site behind a proxy or a CDN, which Hostinger and Cloudflare both do, also add these to `wp-config.php`, above the line that says "stop editing":
+
+`define( 'WP_HOME', 'https://yourdomain.com' );`
+`define( 'WP_SITEURL', 'https://yourdomain.com' );`
+`if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && false !== strpos( $_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) ) { $_SERVER['HTTPS'] = 'on'; }`
+
+Then clear every cache, your caching plugin and your CDN, and reload. To confirm it was never Nili, deactivate it and open the temporary domain directly: it still loops, because the loop comes from the address setting, not the plugin.
+
 == External services ==
 
-Nili sends data to one external service, Nili Cloud, operated by Sama Nova LLC at https://api.nili.chat. Nothing works without it unless you configure your own AI account, described under "Can I use my own AI account?" above.
+Nili sends data to one external service, Nili Cloud, operated by Sama Nova LLC at https://api.nili.chat. Nothing works without it.
 
 **When it is contacted**
 
@@ -123,15 +132,6 @@ Answers are generated by an enterprise AI provider under contract to Sama Nova L
 Terms of service: https://nili.chat/terms/
 Privacy policy: https://nili.chat/privacy/
 
-**Optional: your own AI account (OpenAI or Anthropic)**
-
-Nili Cloud is the default and is all most stores use. If you would rather run the assistant on your own AI contract, you can point it at OpenAI or Anthropic instead, as described under "Can I use my own AI account?" above. This is off by default and is used only when you set it up yourself with your own key.
-
-When configured this way, and only then, the plugin sends the shopper's question and the matched excerpts of your own catalogue directly to that provider to generate each answer, and sends your catalogue text to it during indexing. Nothing is sent to these providers unless you have entered your own key for one of them.
-
-* OpenAI. Terms of use: https://openai.com/policies/terms-of-use . Privacy policy: https://openai.com/policies/privacy-policy .
-* Anthropic. Terms of service: https://www.anthropic.com/legal/commercial-terms . Privacy policy: https://www.anthropic.com/legal/privacy .
-
 **A note on the cookie notice**
 
 The built-in consent manager recognises common third-party scripts, such as Google Analytics, Google Tag Manager and the Meta (Facebook) pixel, so it can hold them back until a visitor agrees. The plugin does not load or contact any of these itself, and does not send them your data. It only detects the ones your own site already uses, so that its cookie notice can gate them.
@@ -144,6 +144,11 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.0.5 =
+* Added a Site check that looks at the site around Nili and flags only what can actually break it, such as an Elementor custom-breakpoint stylesheet that other plugins delete, or a WordPress Address that does not match how the site is served. It is advisory and never changes another plugin. The same checks appear under Tools then Site Health.
+* The "Talk to Nili" launcher now types more general example questions, so it reads well on service and information sites, not only shops.
+* Tidied the setup and help text.
 
 = 1.0.4 =
 * The live preview no longer covers the assistant with the cookie notice, so the button and panel styles are visible while you choose them. The notice still previews on its own in the cookie settings.
