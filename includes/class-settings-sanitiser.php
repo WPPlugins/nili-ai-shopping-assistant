@@ -213,6 +213,10 @@ class Settings_Sanitiser {
 		$out = array();
 
 		foreach ( (array) $value as $item ) {
+			if ( ! is_scalar( $item ) ) {
+				continue;
+			}
+
 			$item = trim( sanitize_text_field( (string) $item ) );
 
 			if ( '' !== $item ) {

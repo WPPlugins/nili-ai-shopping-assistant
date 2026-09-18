@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,11 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.0.6 =
+* The Site check notice can now be dismissed once you have read it. It stays hidden per user and comes back on its own only if a new problem appears.
+* The dashboard now shows which version of Nili you are running.
+* Small reliability fixes.
 
 = 1.0.5 =
 * Added a Site check that looks at the site around Nili and flags only what can actually break it, such as an Elementor custom-breakpoint stylesheet that other plugins delete, or a WordPress Address that does not match how the site is served. It is advisory and never changes another plugin. The same checks appear under Tools then Site Health.

@@ -269,6 +269,15 @@ class Admin {
 			( new Settings_Page() )->render();
 		}
 
+		printf(
+			'<p class="nili-footer-version">%s</p>',
+			esc_html( sprintf(
+				/* translators: %s: plugin version number. */
+				__( 'Nili version %s', 'nili-ai-shopping-assistant' ),
+				NILI_VERSION
+			) )
+		);
+
 		echo '</div>';
 	}
 

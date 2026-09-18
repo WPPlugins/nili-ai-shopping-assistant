@@ -35,6 +35,10 @@ class Site_Check {
 	 */
 	const DOCS_URL = 'https://nili.chat/docs/';
 
+	const DISMISS_ACTION = 'nili_dismiss_site_check';
+
+	const DISMISS_META = 'nili_site_check_dismissed';
+
 	/**
 	 * Register the admin-side surfaces: a WordPress Site Health test that keeps
 	 * watching after setup, and a one-time cache so the same request does not
@@ -44,6 +48,31 @@ class Site_Check {
 	 */
 	public static function register() {
 		add_filter( 'site_status_tests', array( __CLASS__, 'site_health_tests' ) );
+		add_action( 'wp_ajax_' . self::DISMISS_ACTION, array( __CLASS__, 'dismiss' ) );
+	}
+
+	private static function findings_hash( $findings ) {
+		$parts = array();
+
+		foreach ( $findings as $finding ) {
+			$parts[] = $finding['id'] . ':' . $finding['severity'];
+		}
+
+		sort( $parts );
+
+		return md5( implode( '|', $parts ) );
+	}
+
+	public static function dismiss() {
+		if ( ! current_user_can( 'manage_options' ) || ! check_ajax_referer( self::DISMISS_ACTION, 'nonce', false ) ) {
+			wp_send_json_error( array(), 403 );
+		}
+
+		$hash = isset( $_POST['hash'] ) ? sanitize_text_field( wp_unslash( $_POST['hash'] ) ) : '';
+
+		update_user_meta( get_current_user_id(), self::DISMISS_META, $hash );
+
+		wp_send_json_success();
 	}
 
 	/**
@@ -219,6 +248,12 @@ class Site_Check {
 			return;
 		}
 
+		$hash = self::findings_hash( $findings );
+
+		if ( (string) get_user_meta( get_current_user_id(), self::DISMISS_META, true ) === $hash ) {
+			return;
+		}
+
 		$class = array(
 			'high'   => 'notice-error',
 			'medium' => 'notice-warning',
@@ -226,6 +261,13 @@ class Site_Check {
 		);
 
 		echo '<div class="nili-site-check">';
+		printf(
+			'<button type="button" class="nili-site-check__dismiss" data-nili-dismiss data-nonce="%s" data-hash="%s" aria-label="%s" title="%s">&times;</button>',
+			esc_attr( wp_create_nonce( self::DISMISS_ACTION ) ),
+			esc_attr( $hash ),
+			esc_attr__( 'Dismiss', 'nili-ai-shopping-assistant' ),
+			esc_attr__( 'Dismiss', 'nili-ai-shopping-assistant' )
+		);
 		echo '<h2 class="nili-site-check__title">' . esc_html__( 'Before you continue: a look at your site', 'nili-ai-shopping-assistant' ) . '</h2>';
 		echo '<p class="nili-site-check__lead">' . esc_html__( 'Nili checked the ground it is standing on and found something worth sorting out first. None of this is caused by Nili, but changing any plugin can surface it, so it is better seen now.', 'nili-ai-shopping-assistant' ) . '</p>';
 
@@ -260,6 +302,12 @@ class Site_Check {
 			'<a href="' . esc_url( self::DOCS_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Nili docs', 'nili-ai-shopping-assistant' ) . '</a>'
 		);
 		echo '</p>';
+
+		printf(
+			'<script>(function(){var s=document.currentScript,p=s.parentNode,b=p.querySelector("[data-nili-dismiss]");if(!b)return;b.addEventListener("click",function(){p.style.display="none";if(typeof ajaxurl==="undefined")return;fetch(ajaxurl,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"action=%s&nonce="+encodeURIComponent(b.getAttribute("data-nonce"))+"&hash="+encodeURIComponent(b.getAttribute("data-hash"))});});})();</script>',
+			esc_js( self::DISMISS_ACTION )
+		);
+
 		echo '</div>';
 	}
 

@@ -2515,3 +2515,9 @@ body.toplevel_page_nili #wpbody-content {
 .nili-site-check__item p { margin: 6px 0; }
 .nili-site-check__item ol, .nili-site-check__item ul { margin: 6px 0 8px 20px; }
 .nili-site-check__foot { margin: 4px 0 0; font-size: 13px; color: var(--np-muted, #6a6357); }
+
+.nili-footer-version{text-align:center;color:var(--np-muted,#8a8078);font-size:12px;letter-spacing:.02em;margin:26px 0 4px;opacity:.8}
+
+.nili-site-check{position:relative}
+.nili-site-check__dismiss{position:absolute;top:12px;right:12px;width:30px;height:30px;line-height:1;border:1px solid var(--np-line,#e6e1d5);background:#fff;border-radius:8px;color:var(--np-muted,#6a6357);font-size:20px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,color .15s}
+.nili-site-check__dismiss:hover{background:#f3eede;color:var(--np-ink,#12233f)}
