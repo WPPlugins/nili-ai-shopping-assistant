@@ -23,6 +23,12 @@ class Admin {
 
 	const SLUG = 'nili';
 
+	const REVIEW_META = 'nili_review_dismissed';
+
+	const REVIEW_MIN_TURNS = 25;
+
+	const REVIEW_URL = 'https://wordpress.org/support/plugin/nili-ai-shopping-assistant/reviews/#new-post';
+
 	/**
 	 * Hook into the admin.
 	 */
@@ -30,7 +36,9 @@ class Admin {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'admin_init', array( $this, 'maybe_redirect_to_setup' ) );
+		add_action( 'admin_init', array( $this, 'handle_review_dismiss' ) );
 		add_action( 'admin_notices', array( $this, 'multisite_notice' ) );
+		add_action( 'admin_notices', array( $this, 'review_nudge' ) );
 		add_filter( 'plugin_action_links_' . NILI_BASENAME, array( $this, 'action_links' ) );
 
 		// Watch the ground Nili stands on: config and neighbour plugins that a
@@ -218,6 +226,52 @@ class Admin {
 			esc_html__( 'Nili does not support multisite yet.', 'nili-ai-shopping-assistant' ),
 			esc_html__( 'It will run, but its connection settings are per-site and editable by any site administrator, so on a network they are not a safe place for a shared credential. Use it on single-site installs until this is addressed.', 'nili-ai-shopping-assistant' )
 		);
+	}
+
+	public function review_nudge() {
+		if ( ! current_user_can( 'manage_options' ) || is_multisite() ) {
+			return;
+		}
+
+		if ( ! Settings::is_ready() ) {
+			return;
+		}
+
+		if ( get_user_meta( get_current_user_id(), self::REVIEW_META, true ) ) {
+			return;
+		}
+
+		$summary = \Nili\Interactions::summary( 365 );
+
+		if ( (int) ( $summary['turns'] ?? 0 ) < self::REVIEW_MIN_TURNS ) {
+			return;
+		}
+
+		$dismiss = wp_nonce_url( add_query_arg( 'nili_review', 'dismiss' ), 'nili_review_dismiss' );
+
+		printf(
+			'<div class="notice notice-info"><p>%s</p><p><a href="%s" class="button button-primary" target="_blank" rel="noopener">%s</a> <a href="%s" class="button-link" style="margin-left:8px">%s</a></p></div>',
+			esc_html__( 'Nili has answered a good number of shopper questions on your store. If it has been helpful, a quick review on WordPress.org would mean a lot and helps other store owners find it.', 'nili-ai-shopping-assistant' ),
+			esc_url( self::REVIEW_URL ),
+			esc_html__( 'Leave a review', 'nili-ai-shopping-assistant' ),
+			esc_url( $dismiss ),
+			esc_html__( 'Do not show this again', 'nili-ai-shopping-assistant' )
+		);
+	}
+
+	public function handle_review_dismiss() {
+		if ( ! isset( $_GET['nili_review'], $_GET['_wpnonce'] ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'nili_review_dismiss' ) ) {
+			return;
+		}
+
+		update_user_meta( get_current_user_id(), self::REVIEW_META, 1 );
+
+		wp_safe_redirect( remove_query_arg( array( 'nili_review', '_wpnonce' ) ) );
+		exit;
 	}
 
 	/**

@@ -3,7 +3,7 @@
  * Plugin Name:       Nili AI Shopping Assistant
  * Plugin URI:        https://nili.chat
  * Description:       Answers shopper questions from your own products and pages, never the open web. Recommends real products with real links, and reads photos.
- * Version:           1.0.6
+ * Version:           1.0.7
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Nili
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NILI_VERSION', '1.0.6' );
+define( 'NILI_VERSION', '1.0.7' );
 define( 'NILI_FILE', __FILE__ );
 define( 'NILI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NILI_URL', plugin_dir_url( __FILE__ ) );
