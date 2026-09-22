@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,13 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.1.0 =
+* The assistant now fits mobile screens properly. When the keyboard opens, the conversation stays in view and the message box sits just above the keyboard instead of hiding behind it.
+* A refreshed launcher button with a lighter, modern look that adapts to light and dark storefronts.
+* New optional greeting: the assistant can gently offer help after a visitor has spent a little time on a page. It is off by default and can be switched on in the settings.
+* Stronger protection against misuse: a daily limit per visitor, so one person cannot use up the day's answers for everyone.
+* The assistant now reports simple events (opened, asked, answered, enquiry sent) to your website analytics, so you can measure it in Google Analytics or Tag Manager.
 
 = 1.0.7 =
 * After Nili has answered a good number of questions on your store, it now shows a gentle, dismissible note inviting you to leave a review. It appears once and never nags.

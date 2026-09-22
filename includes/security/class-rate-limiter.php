@@ -41,7 +41,44 @@ class Rate_Limiter {
 			return $daily;
 		}
 
+		$per_ip_day = self::check_daily_per_ip();
+		if ( is_wp_error( $per_ip_day ) ) {
+			return $per_ip_day;
+		}
+
 		return self::check_per_ip();
+	}
+
+	/**
+	 * Cap how much of the store-wide day one visitor may consume.
+	 *
+	 * The daily cap is store-wide, so without this one scripted caller could
+	 * exhaust it and leave real shoppers with no assistant. Keyed on the same
+	 * salted IP hash as the per-minute window, so clearing storage or fetching a
+	 * new session does not reset it.
+	 *
+	 * @return true|WP_Error
+	 */
+	private static function check_daily_per_ip() {
+		$limit = (int) Settings::get( 'rate_limit_daily_per_ip' );
+		if ( $limit <= 0 ) {
+			return true;
+		}
+
+		$key   = 'nili_rld_' . gmdate( 'Ymd' ) . '_' . self::client_hash();
+		$count = (int) get_transient( $key );
+
+		if ( $count >= $limit ) {
+			return new WP_Error(
+				'nili_ip_daily',
+				__( 'You have reached today\'s limit for the assistant. Please try again tomorrow.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 429 )
+			);
+		}
+
+		set_transient( $key, $count + 1, DAY_IN_SECONDS );
+
+		return true;
 	}
 
 	/**

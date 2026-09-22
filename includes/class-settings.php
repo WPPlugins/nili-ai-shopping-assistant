@@ -100,6 +100,11 @@ class Settings {
 			// Behaviour.
 			'suggestions'            => array(),
 			'vision_enabled'         => true,
+
+			// Proactive opener: a one-time nudge above the launcher.
+			'proactive_enabled'      => false,
+			'proactive_delay'        => 12,
+			'proactive_message'      => '',
 			'visibility'             => 'everyone',
 			'page_scope'             => 'all',
 			'scoped_pages'           => array(),
@@ -128,6 +133,7 @@ class Settings {
 			// Cost control.
 			'rate_limit_messages'    => 15,
 			'rate_limit_window'      => 300,
+			'rate_limit_daily_per_ip' => 60,
 			'daily_cap'              => 500,
 			'feedback_retention_days' => 90,
 

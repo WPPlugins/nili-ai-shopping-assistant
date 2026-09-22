@@ -121,6 +121,28 @@
 	}
 
 	/**
+	 * Emit an analytics event the host page can pick up.
+	 *
+	 * Pushes to the GTM/GA4 dataLayer when present and fires a DOM event, so a
+	 * store can measure the assistant in its own analytics without a key here.
+	 */
+	function track( name, data ) {
+		try {
+			var payload = { event: 'nili_' + name };
+			if ( data ) {
+				for ( var k in data ) {
+					if ( Object.prototype.hasOwnProperty.call( data, k ) ) {
+						payload[ k ] = data[ k ];
+					}
+				}
+			}
+			window.dataLayer = window.dataLayer || [];
+			window.dataLayer.push( payload );
+			document.dispatchEvent( new CustomEvent( 'nili:' + name, { detail: data || {} } ) );
+		} catch ( e ) {}
+	}
+
+	/**
 	 * A very small markdown subset: links, images, emphasis and lists.
 	 * Input is escaped first and only these constructs are reintroduced.
 	 */
@@ -601,18 +623,17 @@
 
 			this.typePlaceholder( fauxField );
 		} else if ( style === 'pill' ) {
-			/*
-			 * "Talk to Nili": the brand on the left, then a shopper question that
-			 * types itself out after a glowing caret. The typing is what tells a
-			 * visitor the button leads somewhere they can ask a real question.
-			 */
 			this.launcher.classList.add( 'np-launcher--talk' );
 			var talk = el( 'span', 'np-talk' );
-			talk.appendChild( el( 'span', 'np-talk__brand', cfg.launcher || 'Talk to Nili' ) );
-			talk.appendChild( el( 'span', 'np-talk__sep' ) );
+			talk.appendChild( el( 'span', 'np-talk__brand', cfg.name || 'Nili' ) );
+			var field = el( 'span', 'np-talk__field' );
 			var typed = el( 'span', 'np-talk__typed' );
-			talk.appendChild( typed );
-			talk.appendChild( el( 'span', 'np-talk__caret' ) );
+			field.appendChild( typed );
+			field.appendChild( el( 'span', 'np-talk__caret' ) );
+			talk.appendChild( field );
+			var send = el( 'span', 'np-talk__go' );
+			send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6" /><path d="M6 11.5L12 5.5l6 6" /></svg>';
+			talk.appendChild( send );
 			this.launcher.appendChild( talk );
 			this.typePlaceholder( typed, true );
 		} else if ( style === 'orb' || style === 'dots' ) {
@@ -814,7 +835,7 @@
 			 */
 			lines = ( cfg.suggestions && cfg.suggestions.length )
 				? cfg.suggestions.slice( 0, 4 )
-				: [ 'what do you offer?', 'how can you help?', 'how do I get in touch?' ];
+				: [ 'Gift ideas?', 'Track order', 'New arrivals?', 'Ship overseas?' ];
 		} else {
 			/*
 			 * The name goes first: Halo hides the header, so this bar is the only
@@ -1017,6 +1038,68 @@
 		}
 
 		this.bindViewport();
+		this.maybeProactive();
+	};
+
+	Widget.prototype.maybeProactive = function () {
+		if ( ! cfg.proactive || this.started ) {
+			return;
+		}
+
+		var seen = false;
+		try {
+			seen = window.sessionStorage.getItem( 'niliNudge' ) === '1';
+		} catch ( e ) {}
+
+		if ( seen ) {
+			return;
+		}
+
+		var self  = this;
+		var delay = ( cfg.proactiveDelay || 12 ) * 1000;
+
+		this.nudgeTimer = window.setTimeout( function () {
+			if ( ! self.open && ! self.started ) {
+				self.showNudge();
+			}
+		}, delay );
+	};
+
+	Widget.prototype.showNudge = function () {
+		var self  = this;
+		var nudge = el( 'div', 'np-nudge' );
+
+		var text = el( 'button', 'np-nudge__text', cfg.proactiveText || S.proactive || '' );
+		text.type = 'button';
+		text.addEventListener( 'click', function () {
+			self.dismissNudge();
+			self.toggle( true );
+		} );
+
+		var close = el( 'button', 'np-nudge__close' );
+		close.type = 'button';
+		close.setAttribute( 'aria-label', S.close || 'Close' );
+		close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+		close.addEventListener( 'click', function ( e ) {
+			e.stopPropagation();
+			self.dismissNudge();
+		} );
+
+		nudge.appendChild( text );
+		nudge.appendChild( close );
+		this.nudge = nudge;
+		this.wrap.appendChild( nudge );
+		track( 'proactive' );
+	};
+
+	Widget.prototype.dismissNudge = function () {
+		if ( this.nudge && this.nudge.parentNode ) {
+			this.nudge.parentNode.removeChild( this.nudge );
+		}
+		this.nudge = null;
+		try {
+			window.sessionStorage.setItem( 'niliNudge', '1' );
+		} catch ( e ) {}
 	};
 
 	/**
@@ -1041,19 +1124,54 @@
 			return;
 		}
 
-		var self = this;
-		var apply = function () {
-			if ( ! self.open ) {
-				return;
-			}
-
-			var overlap = Math.max( 0, window.innerHeight - vv.height - vv.offsetTop );
-			self.wrap.style.setProperty( '--np-keyboard', overlap + 'px' );
-		};
+		var apply = function () { self.layoutSheet(); };
 
 		vv.addEventListener( 'resize', apply );
 		vv.addEventListener( 'scroll', apply );
+		window.addEventListener( 'orientationchange', apply );
 		this.applyViewport = apply;
+	};
+
+	Widget.prototype.layoutSheet = function () {
+		var vv      = window.visualViewport;
+		var s       = this.panel.style;
+		var overlap = vv ? Math.max( 0, window.innerHeight - vv.height - vv.offsetTop ) : 0;
+
+		if ( vv ) {
+			this.wrap.style.setProperty( '--np-keyboard', overlap + 'px' );
+		}
+
+		var mobile = vv && vv.width <= 560;
+
+		if ( ! this.open || ! mobile || cfg.skin === 'halo' ) {
+			s.position = '';
+			s.left = '';
+			s.right = '';
+			s.top = '';
+			s.bottom = '';
+			s.height = '';
+			s.maxHeight = '';
+			return;
+		}
+
+		var kbOpen = overlap > 90;
+		var topGap = kbOpen ? 6 : Math.max( 72, Math.round( vv.height * 0.14 ) );
+		var h      = Math.max( 240, Math.round( vv.height - topGap ) );
+
+		s.position = 'fixed';
+		s.left = '0';
+		s.right = '0';
+		s.top = 'auto';
+		s.bottom = overlap + 'px';
+		s.height = h + 'px';
+		s.maxHeight = 'none';
+	};
+
+	Widget.prototype.lockScroll = function ( on ) {
+		try {
+			var vv = window.visualViewport;
+			document.documentElement.style.overflow = ( on && vv && vv.width <= 560 ) ? 'hidden' : '';
+		} catch ( e ) {}
 	};
 
 	Widget.prototype.toggle = function ( force ) {
@@ -1083,10 +1201,10 @@
 		if ( this.open ) {
 			this.fx.stop();
 			this.ensureStarted();
+			track( 'open' );
 
-			if ( this.applyViewport ) {
-				this.applyViewport();
-			}
+			this.layoutSheet();
+			this.lockScroll( true );
 
 			var self = this;
 			window.setTimeout( function () {
@@ -1096,7 +1214,8 @@
 			if ( ! document.hidden ) {
 				this.fx.start();
 			}
-			this.wrap.style.removeProperty( '--np-keyboard' );
+			this.layoutSheet();
+			this.lockScroll( false );
 		}
 	};
 
@@ -1551,6 +1670,7 @@
 		this.unprime();
 		this.chips.innerHTML = '';
 		this.lastQuestion = text;
+		track( 'message', { image: !! this.image } );
 
 		var userHtml = escapeHtml( text || '' );
 		if ( this.image ) {
@@ -1697,6 +1817,7 @@
 
 						if ( event.name === 'done' && event.data ) {
 						self.lastGrounded = event.data.grounded !== false;
+						track( 'answer', { grounded: self.lastGrounded } );
 					}
 
 					if ( event.name === 'done' && event.data && event.data.html ) {
@@ -1850,7 +1971,9 @@
 						el( 'p', 'np-handoff__ask', ( ok ? S.handoffSent : S.handoffFailed ) || '' )
 					);
 
-					if ( ! ok ) {
+					if ( ok ) {
+						track( 'enquiry', { withEmail: !! email.value } );
+					} else {
 						send.disabled = false;
 					}
 				} );

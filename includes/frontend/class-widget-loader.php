@@ -240,6 +240,9 @@ class Widget_Loader {
 				? 'bar'
 				: self::look( 'launcher_style' ),
 			'suggestions' => array_values( (array) Settings::get( 'suggestions' ) ),
+			'proactive'   => (bool) Settings::get( 'proactive_enabled' ),
+			'proactiveDelay' => max( 3, (int) Settings::get( 'proactive_delay' ) ),
+			'proactiveText'  => (string) Settings::get( 'proactive_message' ),
 			'vision'      => (bool) Settings::get( 'vision_enabled' ) && $provider->supports_vision(),
 			'consent'     => (bool) Settings::get( 'consent_required' ),
 			/*
@@ -315,6 +318,7 @@ class Widget_Loader {
 			// separately. poweredBy stays as the link's accessible label.
 			'poweredByLead' => __( 'Powered by', 'nili-ai-shopping-assistant' ),
 			'newChat'       => __( 'Start over', 'nili-ai-shopping-assistant' ),
+			'proactive'     => __( 'Questions? I can help.', 'nili-ai-shopping-assistant' ),
 			'handoffOffer'  => __( 'I could not find that in the shop. Would you like me to pass your question to the team?', 'nili-ai-shopping-assistant' ),
 			'handoffYes'    => __( 'Yes, pass it on', 'nili-ai-shopping-assistant' ),
 			'handoffEmail'  => __( 'Your email, if you would like a reply', 'nili-ai-shopping-assistant' ),
