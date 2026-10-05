@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,12 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.1.1 =
+* Security update, recommended for every store. Reconnecting a store to the Nili service now proves the request really comes from that store before anything is handed over. Update before you next reconnect.
+* The assistant will no longer mention a discount code unless it exists as a real, unexpired coupon in your store.
+* The service address field in settings now only accepts secure, public addresses.
+* A calmer, more compact site check. It now only appears for a problem that is happening right now, each note can be hidden for a week or for good with "Don't show again", and it disappears by itself once the problem is fixed. Advance warnings move to Tools, then Site Health.
 
 = 1.1.0 =
 * The assistant now fits mobile screens properly. When the keyboard opens, the conversation stays in view and the message box sits just above the keyboard instead of hiding behind it.

@@ -100,7 +100,7 @@ abstract class Abstract_Provider implements Provider_Interface {
 		while ( true ) {
 			$attempts++;
 
-			$response = wp_remote_post(
+			$response = wp_safe_remote_post(
 				$url,
 				array(
 					'timeout'     => $this->timeout,
@@ -245,7 +245,7 @@ abstract class Abstract_Provider implements Provider_Interface {
 
 		add_action( 'http_api_curl', $attach );
 
-		$response = wp_remote_post(
+		$response = wp_safe_remote_post(
 			$url,
 			array(
 				'headers'     => $request_headers,

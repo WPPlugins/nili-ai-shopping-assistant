@@ -127,7 +127,7 @@ class Support {
 			$payload['diagnostics'] = self::diagnostics();
 		}
 
-		$response = wp_remote_post(
+		$response = wp_safe_remote_post(
 			self::endpoint(),
 			array(
 				'timeout' => 20,

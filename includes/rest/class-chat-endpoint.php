@@ -9,6 +9,7 @@ namespace Nili\Rest;
 
 use Nili\Chat\Answer_Formatter;
 use Nili\Chat\Conversation;
+use Nili\Chat\Coupon_Guard;
 use Nili\Chat\Prompt_Builder;
 use Nili\Actions\Action_Directive;
 use Nili\Actions\Action_Registry;
@@ -220,6 +221,8 @@ class Chat_Endpoint {
 			}
 		}
 
+		$result['text'] = Coupon_Guard::scrub( $result['text'] );
+
 		$conversation->add( 'user', $message );
 		$conversation->add( 'assistant', $result['text'] );
 		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array() );
@@ -427,6 +430,8 @@ class Chat_Endpoint {
 			// Held characters that turned out to be an ordinary short answer.
 			$this->send( 'delta', array( 't' => $held ) );
 		}
+
+		$text = Coupon_Guard::scrub( $text );
 
 		$conversation->add( 'user', $message );
 		$conversation->add( 'assistant', $text );

@@ -2506,18 +2506,25 @@ body.toplevel_page_nili #wpbody-content {
 .np-field__hint.is-good { color: var(--np-emerald); }
 .np-field__hint.is-bad { color: var(--np-error); }
 
-/* Site check: the advisory panel shown above setup when the site around Nili
-   needs attention. Uses core notice colours; this only handles the framing. */
-.nili-site-check { margin: 0 0 22px; padding: 20px 22px; border: 1px solid var(--np-line, #e6e1d5); border-radius: 14px; background: var(--np-surface, #fff); }
-.nili-site-check__title { margin: 0 0 4px; font-size: 18px; }
-.nili-site-check__lead { margin: 0 0 14px; color: var(--np-muted, #6a6357); max-width: 60rem; }
-.nili-site-check__item { margin: 0 0 12px; border-radius: 10px; }
-.nili-site-check__item p { margin: 6px 0; }
-.nili-site-check__item ol, .nili-site-check__item ul { margin: 6px 0 8px 20px; }
-.nili-site-check__foot { margin: 4px 0 0; font-size: 13px; color: var(--np-muted, #6a6357); }
 
 .nili-footer-version{text-align:center;color:var(--np-muted,#8a8078);font-size:12px;letter-spacing:.02em;margin:26px 0 4px;opacity:.8}
 
-.nili-site-check{position:relative}
-.nili-site-check__dismiss{position:absolute;top:12px;right:12px;width:30px;height:30px;line-height:1;border:1px solid var(--np-line,#e6e1d5);background:#fff;border-radius:8px;color:var(--np-muted,#6a6357);font-size:20px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,color .15s}
-.nili-site-check__dismiss:hover{background:#f3eede;color:var(--np-ink,#12233f)}
+.nili-sc{display:grid;gap:8px;margin:0 0 18px}
+.nili-sc__item{display:flex;align-items:flex-start;gap:12px;padding:11px 12px 11px 14px;border:1px solid var(--np-line);border-radius:12px;background:var(--np-card);box-shadow:var(--np-glass-shadow)}
+.nili-sc__mark{flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--np-gold)}
+.nili-sc__item.is-high .nili-sc__mark{background:var(--np-error)}
+.nili-sc__body{flex:1;min-width:0}
+.nili-sc__title{margin:0;font-size:13px;font-weight:600;line-height:1.5;color:var(--np-text)}
+.nili-sc__detail{margin:1px 0 0;font-size:13px;line-height:1.5;color:var(--np-muted);max-width:64rem}
+.nili-sc__fix{margin-top:6px;font-size:13px;line-height:1.5;color:var(--np-text)}
+.nili-sc__fix summary{cursor:pointer;width:max-content;color:var(--np-indigo);font-weight:600}
+.nili-sc__fix ol{margin:6px 0 4px 18px}
+.nili-sc__fix li{margin:2px 0}
+.nili-sc__fix p{margin:4px 0 0}
+.nili-sc__actions{display:flex;align-items:center;gap:4px;flex:none}
+.nili-sc__never{padding:4px 6px;border:0;background:none;color:var(--np-muted);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.nili-sc__never:hover{color:var(--np-text)}
+.nili-sc__close{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--np-line);border-radius:8px;background:#fff;color:var(--np-muted);font-size:18px;line-height:1;cursor:pointer}
+.nili-sc__close:hover{background:var(--np-soft);color:var(--np-text)}
+.nili-sc__never:focus-visible,.nili-sc__close:focus-visible,.nili-sc__fix summary:focus-visible{outline:2px solid var(--np-indigo);outline-offset:2px}
+@media (max-width:600px){.nili-sc__item{flex-wrap:wrap}.nili-sc__actions{width:100%;justify-content:flex-end}}

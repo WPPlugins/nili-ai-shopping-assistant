@@ -16,6 +16,7 @@ use Nili\Knowledge\Source_Files;
 use Nili\Knowledge\Source_Products;
 use Nili\Knowledge\Vector_Store;
 use Nili\Providers\Provider_Factory;
+use Nili\Security\Endpoint_Guard;
 use Nili\Security\Rate_Limiter;
 use Nili\Frontend\Consent_Log;
 use Nili\Frontend\Consent_Scanner;
@@ -345,14 +346,23 @@ class Admin_Endpoint {
 		}
 
 		if ( 'nilicloud' === $provider ) {
-			$url = esc_url_raw( (string) $request->get_param( 'cloud_url' ) );
-			if ( '' !== $url ) {
+			$raw = trim( (string) $request->get_param( 'cloud_url' ) );
+			if ( '' !== $raw ) {
+				$url = Endpoint_Guard::clean( $raw );
+				if ( '' === $url ) {
+					return $this->unsafe_endpoint();
+				}
 				$changes['cloud_url'] = $url;
 			}
 		}
 
 		if ( 'azure' === $provider ) {
-			$changes['azure_endpoint']         = esc_url_raw( (string) $request->get_param( 'azure_endpoint' ) );
+			$raw = trim( (string) $request->get_param( 'azure_endpoint' ) );
+			$url = '' === $raw ? '' : Endpoint_Guard::clean( $raw );
+			if ( '' !== $raw && '' === $url ) {
+				return $this->unsafe_endpoint();
+			}
+			$changes['azure_endpoint']         = $url;
 			$changes['azure_chat_deployment']  = sanitize_text_field( (string) $request->get_param( 'azure_chat_deployment' ) );
 			$changes['azure_embed_deployment'] = sanitize_text_field( (string) $request->get_param( 'azure_embed_deployment' ) );
 
@@ -384,6 +394,14 @@ class Admin_Endpoint {
 				'plan'       => Settings::get( 'cloud_plan_label' ),
 				'allowance'  => (int) Settings::get( 'cloud_allowance' ),
 			)
+		);
+	}
+
+	private function unsafe_endpoint() {
+		return new WP_Error(
+			'nili_unsafe_endpoint',
+			__( 'That address cannot be used. It must start with https:// and point to a public server, not one on your own network.', 'nili-ai-shopping-assistant' ),
+			array( 'status' => 400 )
 		);
 	}
 

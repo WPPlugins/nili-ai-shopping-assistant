@@ -10,6 +10,7 @@ namespace Nili\Rest;
 use Nili\Activator;
 use Nili\Chat\Answer_Formatter;
 use Nili\Handoff;
+use Nili\Providers\Nilicloud_Provider;
 use Nili\Security\Rate_Limiter;
 use Nili\Frontend\Consent_Log;
 use Nili\Settings;
@@ -47,6 +48,16 @@ class Rest_Router {
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'handshake' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE_V1,
+			'/verify',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'site_challenge' ),
 				'permission_callback' => '__return_true',
 			)
 		);
@@ -225,6 +236,19 @@ class Rest_Router {
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response
 	 */
+	public function site_challenge( WP_REST_Request $request ) {
+		unset( $request );
+
+		nocache_headers();
+
+		$response = new WP_REST_Response(
+			array( 'challenge' => (string) get_transient( Nilicloud_Provider::CHALLENGE_KEY ) )
+		);
+		$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
+
+		return $response;
+	}
+
 	public function handshake( WP_REST_Request $request ) {
 		unset( $request );
 

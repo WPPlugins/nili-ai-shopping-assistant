@@ -9,6 +9,7 @@ namespace Nili;
 
 use Nili\Chat\Prompt_Builder;
 use Nili\Frontend\Consent;
+use Nili\Security\Endpoint_Guard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -129,8 +130,14 @@ class Settings_Sanitiser {
 					break;
 
 				case 'privacy_url':
-				case 'cloud_url':
 					$clean[ $key ] = esc_url_raw( (string) $value );
+					break;
+
+				case 'cloud_url':
+					$url = Endpoint_Guard::clean( $value );
+					if ( '' !== $url ) {
+						$clean[ $key ] = $url;
+					}
 					break;
 
 				case 'suggestions':

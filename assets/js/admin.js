@@ -1270,3 +1270,34 @@
 		}
 	} );
 } )();
+
+( function () {
+	document.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest ? event.target.closest( '[data-nili-sc]' ) : null;
+		if ( ! button ) {
+			return;
+		}
+
+		var item = button.closest( '[data-nili-sc-id]' );
+		var panel = button.closest( '[data-nili-sc-nonce]' );
+		if ( ! item || ! panel ) {
+			return;
+		}
+
+		var body = new URLSearchParams( {
+			action: 'nili_dismiss_site_check',
+			nonce: panel.getAttribute( 'data-nili-sc-nonce' ),
+			id: item.getAttribute( 'data-nili-sc-id' ),
+			mode: button.getAttribute( 'data-nili-sc' )
+		} );
+
+		item.remove();
+		if ( ! panel.querySelector( '[data-nili-sc-id]' ) ) {
+			panel.remove();
+		}
+
+		if ( typeof window.ajaxurl === 'string' ) {
+			fetch( window.ajaxurl, { method: 'POST', credentials: 'same-origin', body: body } );
+		}
+	} );
+}() );

@@ -51,16 +51,21 @@ class Site_Check {
 		add_action( 'wp_ajax_' . self::DISMISS_ACTION, array( __CLASS__, 'dismiss' ) );
 	}
 
-	private static function findings_hash( $findings ) {
-		$parts = array();
+	const IDS = array( 'elementor_css', 'site_address' );
 
-		foreach ( $findings as $finding ) {
-			$parts[] = $finding['id'] . ':' . $finding['severity'];
+	const SNOOZE_SECONDS = 7 * DAY_IN_SECONDS;
+
+	private static function dismissals() {
+		$state = get_user_meta( get_current_user_id(), self::DISMISS_META, true );
+
+		if ( ! is_array( $state ) ) {
+			$state = array();
 		}
 
-		sort( $parts );
-
-		return md5( implode( '|', $parts ) );
+		return array(
+			'hidden'  => isset( $state['hidden'] ) && is_array( $state['hidden'] ) ? $state['hidden'] : array(),
+			'snoozed' => isset( $state['snoozed'] ) && is_array( $state['snoozed'] ) ? $state['snoozed'] : array(),
+		);
 	}
 
 	public static function dismiss() {
@@ -68,9 +73,22 @@ class Site_Check {
 			wp_send_json_error( array(), 403 );
 		}
 
-		$hash = isset( $_POST['hash'] ) ? sanitize_text_field( wp_unslash( $_POST['hash'] ) ) : '';
+		$id   = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
+		$mode = isset( $_POST['mode'] ) && 'forever' === $_POST['mode'] ? 'forever' : 'snooze';
 
-		update_user_meta( get_current_user_id(), self::DISMISS_META, $hash );
+		if ( ! in_array( $id, self::IDS, true ) ) {
+			wp_send_json_error( array(), 400 );
+		}
+
+		$state = self::dismissals();
+
+		if ( 'forever' === $mode ) {
+			$state['hidden'][ $id ] = true;
+		} else {
+			$state['snoozed'][ $id ] = time() + self::SNOOZE_SECONDS;
+		}
+
+		update_user_meta( get_current_user_id(), self::DISMISS_META, $state );
 
 		wp_send_json_success();
 	}
@@ -156,21 +174,21 @@ class Site_Check {
 		$bundle  = trailingslashit( $uploads['basedir'] ) . 'elementor/css/custom-frontend.min.css';
 		$missing = ! file_exists( $bundle );
 
-		$fix  = '<p>' . esc_html__( 'This is an Elementor issue, not a Nili one, but changing any plugin is what sets it off. Two ways to protect the site:', 'nili-ai-shopping-assistant' ) . '</p>';
-		$fix .= '<ol>';
-		$fix .= '<li>' . esc_html__( 'In Elementor, open Tools then Regenerate Files & Data to rebuild the CSS now.', 'nili-ai-shopping-assistant' ) . '</li>';
-		$fix .= '<li>' . esc_html__( 'To stop it recurring, add the small must-use plugin from our docs that rebuilds the CSS automatically, or reset your Elementor breakpoints to the defaults if the custom ones were not deliberate.', 'nili-ai-shopping-assistant' ) . '</li>';
+		$fix  = '<ol>';
+		$fix .= '<li>' . esc_html__( 'In Elementor, go to Tools, then Regenerate Files & Data, and click Regenerate Files. Your site looks right again straight away.', 'nili-ai-shopping-assistant' ) . '</li>';
+		$fix .= '<li>' . esc_html__( 'To stop it coming back after future plugin updates, follow the short guide in our docs, or reset Elementor\'s screen sizes to the defaults if you never meant to change them.', 'nili-ai-shopping-assistant' ) . '</li>';
 		$fix .= '</ol>';
 
 		return array(
 			'id'       => 'elementor_css',
 			'severity' => $missing ? 'high' : 'medium',
+			'banner'   => $missing,
 			'title'    => $missing
-				? __( 'Elementor has lost its stylesheet', 'nili-ai-shopping-assistant' )
-				: __( 'Elementor may drop its stylesheet when plugins change', 'nili-ai-shopping-assistant' ),
+				? __( 'Elementor\'s styling files are missing', 'nili-ai-shopping-assistant' )
+				: __( 'Elementor may lose its styling when plugins change', 'nili-ai-shopping-assistant' ),
 			'detail'   => $missing
-				? __( 'Your site uses Elementor with custom breakpoints, and its generated CSS is currently missing, which shows as oversized icons and a broken layout. Elementor deletes this file whenever a plugin or theme changes and only rebuilds it when you save Site Settings.', 'nili-ai-shopping-assistant' )
-				: __( 'Your site uses Elementor with custom breakpoints. Elementor deletes its generated CSS whenever any plugin or theme is installed, updated or activated, and rebuilds it only when you save Site Settings. Until then icons render oversized and the layout collapses.', 'nili-ai-shopping-assistant' ),
+				? __( 'Parts of your site may look broken right now, such as very large icons or a collapsed menu. Elementor removes these files whenever any plugin is installed or updated. It is not caused by Nili.', 'nili-ai-shopping-assistant' )
+				: __( 'Your site uses custom screen sizes in Elementor. Elementor removes its styling files whenever any plugin or theme is installed or updated, until you regenerate them. Everything looks fine right now.', 'nili-ai-shopping-assistant' ),
 			'fix'      => $fix,
 		);
 	}
@@ -220,10 +238,11 @@ class Site_Check {
 		return array(
 			'id'       => 'site_address',
 			'severity' => $looks_temporary ? 'high' : 'medium',
-			'title'    => __( 'Your site address may not match how the site is served', 'nili-ai-shopping-assistant' ),
+			'banner'   => true,
+			'title'    => __( 'Your site address settings do not match', 'nili-ai-shopping-assistant' ),
 			/* translators: 1: the configured WordPress Address host, 2: the host currently being used. */
 			'detail'   => sprintf(
-				__( 'Your WordPress Address is set to %1$s, but you are viewing the site at %2$s. A mismatch like this can send the site into a redirect loop, which looks like a plugin breaking the site when in fact the address is misconfigured.', 'nili-ai-shopping-assistant' ),
+				__( 'Your WordPress Address is set to %1$s, but you are viewing the site at %2$s. This can send pages into a redirect loop. It is not caused by Nili.', 'nili-ai-shopping-assistant' ),
 				'<code>' . esc_html( $home_host ) . '</code>',
 				'<code>' . esc_html( $served_host ) . '</code>'
 			),
@@ -231,56 +250,47 @@ class Site_Check {
 		);
 	}
 
-	/**
-	 * Print the advisory panel, or nothing when there is nothing to say.
-	 *
-	 * Rendered above setup so a real problem is seen before the merchant spends
-	 * five minutes configuring an assistant on a site that is mid-break. It does
-	 * not block: Nili shows nothing to shoppers until setup finishes anyway, so
-	 * the safe thing is to inform loudly, not to bar the door.
-	 *
-	 * @return void
-	 */
 	public static function render_panel() {
-		$findings = self::findings();
+		$state = self::dismissals();
+		$shown = array();
 
-		if ( ! $findings ) {
+		foreach ( self::findings() as $finding ) {
+			$id = $finding['id'];
+
+			if ( empty( $finding['banner'] ) || ! empty( $state['hidden'][ $id ] ) ) {
+				continue;
+			}
+
+			if ( ! empty( $state['snoozed'][ $id ] ) && (int) $state['snoozed'][ $id ] > time() ) {
+				continue;
+			}
+
+			$shown[] = $finding;
+		}
+
+		if ( ! $shown ) {
 			return;
 		}
 
-		$hash = self::findings_hash( $findings );
-
-		if ( (string) get_user_meta( get_current_user_id(), self::DISMISS_META, true ) === $hash ) {
-			return;
-		}
-
-		$class = array(
-			'high'   => 'notice-error',
-			'medium' => 'notice-warning',
-			'low'    => 'notice-info',
-		);
-
-		echo '<div class="nili-site-check">';
 		printf(
-			'<button type="button" class="nili-site-check__dismiss" data-nili-dismiss data-nonce="%s" data-hash="%s" aria-label="%s" title="%s">&times;</button>',
-			esc_attr( wp_create_nonce( self::DISMISS_ACTION ) ),
-			esc_attr( $hash ),
-			esc_attr__( 'Dismiss', 'nili-ai-shopping-assistant' ),
-			esc_attr__( 'Dismiss', 'nili-ai-shopping-assistant' )
+			'<div class="nili-sc" role="region" aria-label="%s" data-nili-sc-nonce="%s">',
+			esc_attr__( 'Site check', 'nili-ai-shopping-assistant' ),
+			esc_attr( wp_create_nonce( self::DISMISS_ACTION ) )
 		);
-		echo '<h2 class="nili-site-check__title">' . esc_html__( 'Before you continue: a look at your site', 'nili-ai-shopping-assistant' ) . '</h2>';
-		echo '<p class="nili-site-check__lead">' . esc_html__( 'Nili checked the ground it is standing on and found something worth sorting out first. None of this is caused by Nili, but changing any plugin can surface it, so it is better seen now.', 'nili-ai-shopping-assistant' ) . '</p>';
 
-		foreach ( $findings as $finding ) {
-			$notice = isset( $class[ $finding['severity'] ] ) ? $class[ $finding['severity'] ] : 'notice-info';
-
-			echo '<div class="notice ' . esc_attr( $notice ) . ' inline nili-site-check__item">';
-			echo '<p><strong>' . esc_html( $finding['title'] ) . '</strong></p>';
-
-			// detail carries <code> spans this class built and escaped itself.
-			echo '<p>' . wp_kses( $finding['detail'], array( 'code' => array() ) ) . '</p>';
+		foreach ( $shown as $finding ) {
+			printf(
+				'<div class="nili-sc__item is-%s" data-nili-sc-id="%s">',
+				esc_attr( $finding['severity'] ),
+				esc_attr( $finding['id'] )
+			);
+			echo '<span class="nili-sc__mark" aria-hidden="true"></span>';
+			echo '<div class="nili-sc__body">';
+			echo '<p class="nili-sc__title">' . esc_html( $finding['title'] ) . '</p>';
+			echo '<p class="nili-sc__detail">' . wp_kses( $finding['detail'], array( 'code' => array() ) ) . '</p>';
 
 			if ( ! empty( $finding['fix'] ) ) {
+				echo '<details class="nili-sc__fix"><summary>' . esc_html__( 'How to fix it', 'nili-ai-shopping-assistant' ) . '</summary>';
 				echo wp_kses(
 					$finding['fix'],
 					array(
@@ -290,23 +300,27 @@ class Site_Check {
 						'li' => array(),
 					)
 				);
+				printf(
+					'<p><a href="%s" target="_blank" rel="noopener">%s</a></p>',
+					esc_url( self::DOCS_URL ),
+					esc_html__( 'Read the full guide', 'nili-ai-shopping-assistant' )
+				);
+				echo '</details>';
 			}
 
 			echo '</div>';
+			echo '<div class="nili-sc__actions">';
+			printf(
+				'<button type="button" class="nili-sc__never" data-nili-sc="forever">%s</button>',
+				esc_html__( 'Don\'t show again', 'nili-ai-shopping-assistant' )
+			);
+			printf(
+				'<button type="button" class="nili-sc__close" data-nili-sc="snooze" aria-label="%1$s" title="%1$s">&times;</button>',
+				esc_attr__( 'Hide for now', 'nili-ai-shopping-assistant' )
+			);
+			echo '</div>';
+			echo '</div>';
 		}
-
-		echo '<p class="nili-site-check__foot">';
-		printf(
-			/* translators: %s: link to the documentation. */
-			esc_html__( 'You can continue setting up Nili either way. For the full explanation of any of these, see the %s.', 'nili-ai-shopping-assistant' ),
-			'<a href="' . esc_url( self::DOCS_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Nili docs', 'nili-ai-shopping-assistant' ) . '</a>'
-		);
-		echo '</p>';
-
-		printf(
-			'<script>(function(){var s=document.currentScript,p=s.parentNode,b=p.querySelector("[data-nili-dismiss]");if(!b)return;b.addEventListener("click",function(){p.style.display="none";if(typeof ajaxurl==="undefined")return;fetch(ajaxurl,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"action=%s&nonce="+encodeURIComponent(b.getAttribute("data-nonce"))+"&hash="+encodeURIComponent(b.getAttribute("data-hash"))});});})();</script>',
-			esc_js( self::DISMISS_ACTION )
-		);
 
 		echo '</div>';
 	}

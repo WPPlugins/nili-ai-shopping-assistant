@@ -22,6 +22,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Nilicloud_Provider extends Abstract_Provider {
 
+	const CHALLENGE_KEY = 'nili_site_challenge';
+
 	/**
 	 * {@inheritDoc}
 	 *
@@ -76,19 +78,20 @@ class Nilicloud_Provider extends Abstract_Provider {
 			array(
 				'site_url'  => home_url(),
 				'site_name' => get_bloginfo( 'name' ),
+				'verify'    => true,
 			)
 		);
 
 		/*
 		 * Two attempts, and a timeout with room in it. The request that wakes a
-		 * sleeping service is the slowest it will ever serve. Retrying is safe
-		 * because activation is idempotent: a site we have seen gets its existing
-		 * tenant and the same token back. See db.activate().
+		 * sleeping service is the slowest it will ever serve. Retrying is safe:
+		 * a site the service already knows is asked to prove it owns the address
+		 * before any token is handed over.
 		 */
 		$response = null;
 
 		for ( $attempt = 1; $attempt <= 2; $attempt++ ) {
-			$response = wp_remote_post(
+			$response = wp_safe_remote_post(
 				$this->endpoint( '/activate' ),
 				array(
 					'timeout' => 45,
@@ -120,6 +123,40 @@ class Nilicloud_Provider extends Abstract_Provider {
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( 202 === $code && is_array( $body ) && ! empty( $body['challenge'] ) && ! empty( $body['secret'] ) ) {
+			set_transient( self::CHALLENGE_KEY, (string) $body['challenge'], 10 * MINUTE_IN_SECONDS );
+
+			$response = wp_safe_remote_post(
+				$this->endpoint( '/activate/confirm' ),
+				array(
+					'timeout' => 45,
+					'headers' => array( 'Content-Type' => 'application/json' ),
+					'body'    => wp_json_encode(
+						array(
+							'site_url' => home_url(),
+							'secret'   => (string) $body['secret'],
+						)
+					),
+				)
+			);
+
+			delete_transient( self::CHALLENGE_KEY );
+
+			if ( is_wp_error( $response ) ) {
+				return new WP_Error(
+					'nili_cloud_unreachable',
+					sprintf(
+						/* translators: %s: the underlying network error. */
+						__( 'Could not reach the Nili service: %s. If this site blocks outgoing requests, allow api.nili.chat.', 'nili-ai-shopping-assistant' ),
+						$response->get_error_message()
+					)
+				);
+			}
+
+			$code = (int) wp_remote_retrieve_response_code( $response );
+			$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		}
 
 		if ( $code >= 400 || ! is_array( $body ) || empty( $body['token'] ) ) {
 			return new WP_Error(
@@ -155,7 +192,7 @@ class Nilicloud_Provider extends Abstract_Provider {
 		// Same cold start as activation: fifteen seconds is under the time it
 		// takes to wake the service, so this reported an outage that was really
 		// a container starting up.
-		$response = wp_remote_get(
+		$response = wp_safe_remote_get(
 			$this->endpoint( '/status' ),
 			array(
 				'timeout' => 45,
@@ -220,7 +257,7 @@ class Nilicloud_Provider extends Abstract_Provider {
 	 * @return array|WP_Error
 	 */
 	public function claim_license( $key ) {
-		$response = wp_remote_post(
+		$response = wp_safe_remote_post(
 			$this->endpoint( '/license' ),
 			array(
 				'timeout' => 45,
