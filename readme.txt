@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,7 +107,7 @@ Then clear every cache, your caching plugin and your CDN, and reload. To confirm
 
 == External services ==
 
-Nili sends data to one external service, Nili Cloud, operated by Sama Nova LLC at https://api.nili.chat. Nothing works without it.
+Nili sends data to one external service by default, Nili Cloud, operated by Sama Nova LLC at https://api.nili.chat. Nothing works without it. If you instead define NILI_PROVIDER and NILI_API_KEY in wp-config.php, the same data goes to the provider you chose (OpenAI, Anthropic or Azure OpenAI) under your own account and their terms, and Nili Cloud is not contacted.
 
 **When it is contacted**
 
@@ -119,7 +119,7 @@ Nili sends data to one external service, Nili Cloud, operated by Sama Nova LLC a
 **What is sent**
 
 * On registration: your site URL and site name.
-* On each answer: the shopper's question, the handful of your own records the site has already matched to it, and an uploaded photo if the shopper attached one for that single request.
+* On each answer: the shopper's question, the last few turns of that conversation, the handful of your own records the site has already matched to it, an uploaded photo if the shopper attached one for that single request, and, when a signed-in customer asks about their own order, that order's status, items and total.
 * On indexing: the text of the products, pages and files you chose to include.
 * On a support message: what you typed, your reply address, and, only if you leave the box ticked, details about this installation such as WordPress and PHP versions.
 
@@ -144,6 +144,15 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.1.2 =
+* Security update, recommended for every store. Answers that contain unusual link and image formatting can no longer slip markup past the display code (found in our October audit; no store was affected).
+* The assistant only shows images hosted on your own site, and the request that refreshes the chat connection now only works from your own pages.
+* Invented discount codes are caught in far more phrasings, and are held back while the answer is still streaming rather than removed afterwards.
+* Old conversation and consent records are now cleared on their own daily schedule, even when automatic re-reading is switched off.
+* Credentials moved out of the autoloaded settings into their own option, and uninstall now removes every option, user note and schedule the plugin created.
+* Hidden products and custom fields are no longer read into the assistant unless you opt in with the nili_index_custom_fields filter; password-protected pages are always skipped.
+* Smaller hardening: a cap on handoff emails, a tighter check on service addresses, a safer cookie blocker on very large pages, and a limit on how much a PDF can expand while being read.
 
 = 1.1.1 =
 * Security update, recommended for every store. Reconnecting a store to the Nili service now proves the request really comes from that store before anything is handed over. Update before you next reconnect.

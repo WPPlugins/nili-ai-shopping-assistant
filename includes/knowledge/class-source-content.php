@@ -143,7 +143,7 @@ class Source_Content {
 	 * @return bool
 	 */
 	private static function is_excluded( $post ) {
-		if ( post_password_required( $post ) ) {
+		if ( '' !== (string) $post->post_password ) {
 			return true;
 		}
 

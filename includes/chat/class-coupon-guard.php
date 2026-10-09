@@ -9,52 +9,136 @@ defined( 'ABSPATH' ) || exit;
 
 class Coupon_Guard {
 
-	const PATTERN = '/\b(?:code|coupon|promo|promotion|voucher)\b[^A-Za-z0-9\n]{0,12}([A-Za-z0-9][A-Za-z0-9_-]{2,31})\b/iu';
+	const KEYWORDS = '/\b(?:codes?|coupons?|promo|promotions?|vouchers?|discounts?|rabatt(?:code)?|gutschein(?:code)?|c[oó]digo|cup[oó]n|sconto|r[eé]duction|remise|korting|kod)\b|%|\boff\b/iu';
 
-	public static function scrub( $text ) {
-		$text = (string) $text;
+	const TOKEN = '/(?<![A-Za-z0-9_-])([A-Za-z0-9][A-Za-z0-9_-]{2,31})(?![A-Za-z0-9_-])/u';
 
-		if ( ! preg_match_all( self::PATTERN, $text, $matches ) ) {
-			return $text;
-		}
+	const AFTER_KEYWORD = '/\b(?:codes?|coupons?|promo|vouchers?|rabattcode|gutscheincode|c[oó]digo|cup[oó]n|kod)\b[^A-Za-z0-9\n]{0,12}([A-Za-z0-9][A-Za-z0-9_-]{2,31})(?![A-Za-z0-9_-])/iu';
 
-		$fake = array();
+	const STOPWORDS = array( 'the', 'and', 'for', 'you', 'your', 'that', 'this', 'with', 'from', 'here', 'below', 'above', 'which', 'use', 'apply', 'enter', 'valid', 'available', 'not', 'any', 'our', 'can', 'will', 'was', 'were', 'are', 'has', 'have', 'may', 'also', 'but', 'into', 'then', 'when', 'where', 'field', 'box', 'checkout', 'cart', 'basket', 'order', 'store', 'shop', 'page', 'today', 'now', 'get', 'take', 'give', 'need', 'please', 'simply', 'just', 'only', 'one', 'two', 'per', 'off', 'all' );
 
-		foreach ( array_unique( $matches[1] ) as $candidate ) {
-			if ( self::looks_like_code( $candidate ) && ! self::is_real( $candidate ) ) {
-				$fake[] = $candidate;
-			}
-		}
-
-		if ( ! $fake ) {
-			return $text;
-		}
-
-		$kept = array();
-
-		foreach ( preg_split( '/(?<=[.!?])\s+|\n+/u', $text ) as $sentence ) {
-			foreach ( $fake as $code ) {
-				if ( false !== stripos( $sentence, $code ) ) {
-					continue 2;
-				}
-			}
-
-			if ( '' !== trim( $sentence ) ) {
-				$kept[] = $sentence;
-			}
-		}
-
-		$kept[] = __( 'I do not have a discount code to share. Any current offers are shown on the store\'s own pages.', 'nili-ai-shopping-assistant' );
-
-		return implode( ' ', $kept );
+	public static function note() {
+		return __( 'I do not have a discount code to share. Any current offers are shown on the store\'s own pages.', 'nili-ai-shopping-assistant' );
 	}
 
-	private static function looks_like_code( $candidate ) {
-		if ( preg_match( '/\d/', $candidate ) ) {
+	public static function scrub( $text ) {
+		$removed = false;
+		$clean   = self::scrub_part( $text, $removed );
+
+		if ( ! $removed ) {
+			return $clean;
+		}
+
+		return trim( $clean . ' ' . self::note() );
+	}
+
+	public static function scrub_part( $text, &$removed = false ) {
+		$text    = (string) $text;
+		$removed = false;
+
+		if ( '' === $text || ! preg_match( self::KEYWORDS, $text ) ) {
+			return $text;
+		}
+
+		$pieces = preg_split( '/((?<=[.!?])\s+|\n+)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( ! is_array( $pieces ) ) {
+			return $text;
+		}
+
+		$out = '';
+
+		for ( $i = 0, $n = count( $pieces ); $i < $n; $i += 2 ) {
+			$sentence  = $pieces[ $i ];
+			$delimiter = isset( $pieces[ $i + 1 ] ) ? $pieces[ $i + 1 ] : '';
+
+			if ( self::mentions_fake_code( $sentence ) ) {
+				$removed = true;
+				continue;
+			}
+
+			$out .= $sentence . $delimiter;
+		}
+
+		return $removed ? trim( $out ) : $text;
+	}
+
+	public static function split_complete( $text ) {
+		$text = (string) $text;
+
+		if ( ! preg_match_all( '/(?<=[.!?])\s|\n/u', $text, $m, PREG_OFFSET_CAPTURE ) ) {
+			return array( '', $text );
+		}
+
+		$last = end( $m[0] );
+		$cut  = $last[1] + strlen( $last[0] );
+
+		return array( substr( $text, 0, $cut ), substr( $text, $cut ) );
+	}
+
+	private static function mentions_fake_code( $sentence ) {
+		if ( ! preg_match( self::KEYWORDS, $sentence ) ) {
+			return false;
+		}
+
+		$plain = self::normalise( $sentence );
+
+		foreach ( self::candidates( $plain ) as $candidate ) {
+			if ( ! self::is_real( $candidate ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static function normalise( $sentence ) {
+		$plain = str_replace( array( '**', '__', '`', '*' ), '', (string) $sentence );
+
+		return (string) preg_replace_callback(
+			'/\b(?:[A-Za-z0-9][ \-]){3,}[A-Za-z0-9]\b/u',
+			static function ( $m ) {
+				return str_replace( array( ' ', '-' ), '', $m[0] );
+			},
+			$plain
+		);
+	}
+
+	private static function candidates( $plain ) {
+		$found = array();
+
+		if ( preg_match_all( self::AFTER_KEYWORD, $plain, $m ) ) {
+			foreach ( $m[1] as $token ) {
+				if ( ! self::is_stopword( $token ) && ! ctype_digit( $token ) ) {
+					$found[] = $token;
+				}
+			}
+		}
+
+		if ( preg_match_all( self::TOKEN, $plain, $m ) ) {
+			foreach ( $m[1] as $token ) {
+				if ( self::looks_like_code( $token ) ) {
+					$found[] = $token;
+				}
+			}
+		}
+
+		return array_values( array_unique( $found ) );
+	}
+
+	private static function is_stopword( $token ) {
+		return in_array( strtolower( $token ), self::STOPWORDS, true );
+	}
+
+	private static function looks_like_code( $token ) {
+		if ( ctype_digit( $token ) ) {
+			return false;
+		}
+
+		if ( preg_match( '/\d/', $token ) && preg_match( '/[A-Za-z]/', $token ) ) {
 			return true;
 		}
 
-		return strtoupper( $candidate ) === $candidate && (bool) preg_match( '/[A-Z]/', $candidate );
+		return strlen( $token ) >= 5 && strtoupper( $token ) === $token && (bool) preg_match( '/[A-Z]{2}/', $token );
 	}
 
 	private static function is_real( $code ) {
@@ -68,11 +152,19 @@ class Coupon_Guard {
 			return false;
 		}
 
+		if ( 'publish' !== get_post_status( $id ) ) {
+			return false;
+		}
+
 		if ( class_exists( 'WC_Coupon' ) ) {
 			$coupon  = new \WC_Coupon( $id );
 			$expires = $coupon->get_date_expires();
 
 			if ( $expires && $expires->getTimestamp() < time() ) {
+				return false;
+			}
+
+			if ( $coupon->get_email_restrictions() ) {
 				return false;
 			}
 		}

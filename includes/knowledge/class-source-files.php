@@ -364,7 +364,11 @@ class Source_Files {
 
 		if ( preg_match_all( '/stream\r?\n(.*?)\r?\nendstream/s', $raw, $matches ) ) {
 			foreach ( $matches[1] as $stream ) {
-				$decoded = @gzuncompress( $stream ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				if ( strlen( $text ) > 4 * MB_IN_BYTES ) {
+					break;
+				}
+
+				$decoded = @gzuncompress( $stream, 8 * MB_IN_BYTES ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 
 				if ( false === $decoded ) {
 					// Some producers leave streams uncompressed.

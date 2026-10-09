@@ -80,6 +80,7 @@ class Plugin {
 		 * Pruned on the schedule that already exists rather than a new one.
 		 */
 		add_action( Activator::CRON_REFRESH, array( 'Nili\\Frontend\\Consent_Log', 'prune' ) );
+		add_action( Activator::CRON_RETENTION, array( $this, 'run_retention' ) );
 
 		if ( is_admin() ) {
 			new Admin();
@@ -92,6 +93,12 @@ class Plugin {
 			new Consent();
 			new Consent_Blocker();
 		}
+	}
+
+	public function run_retention() {
+		Feedback_Log::purge_expired();
+		Interactions::purge_expired();
+		\Nili\Frontend\Consent_Log::prune();
 	}
 
 	/**

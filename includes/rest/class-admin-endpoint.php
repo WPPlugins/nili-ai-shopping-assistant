@@ -599,9 +599,19 @@ class Admin_Endpoint {
 
 		update_post_meta( $attachment_id, Source_Files::META_FLAG, '1' );
 
-		$path     = get_attached_file( $attachment_id );
-		$text     = $path ? Source_Files::extract( $path ) : '';
-		$readable = '' !== trim( $text );
+		$unfinished = (int) $attachment_id;
+		register_shutdown_function(
+			static function () use ( &$unfinished ) {
+				if ( $unfinished ) {
+					wp_delete_attachment( $unfinished, true );
+				}
+			}
+		);
+
+		$path       = get_attached_file( $attachment_id );
+		$text       = $path ? Source_Files::extract( $path ) : '';
+		$readable   = '' !== trim( $text );
+		$unfinished = 0;
 
 		/*
 		 * Keep the text, drop the file. An upload that produced no text is

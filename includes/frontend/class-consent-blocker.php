@@ -186,7 +186,7 @@ class Consent_Blocker {
 	 * @return string
 	 */
 	private function block_scripts( $html ) {
-		return (string) preg_replace_callback(
+		$out = preg_replace_callback(
 			'#<script\b([^>]*)>(.*?)</script>#is',
 			function ( $m ) {
 				$attrs = $m[1];
@@ -242,6 +242,8 @@ class Consent_Blocker {
 			},
 			$html
 		);
+
+		return null === $out ? $html : $out;
 	}
 
 	/**
@@ -256,7 +258,7 @@ class Consent_Blocker {
 	 * @return string
 	 */
 	private function block_iframes( $html ) {
-		return (string) preg_replace_callback(
+		$out = preg_replace_callback(
 			'#<iframe\b([^>]*)>\s*</iframe>#is',
 			function ( $m ) {
 				$attrs = $m[1];
@@ -295,5 +297,7 @@ class Consent_Blocker {
 			},
 			$html
 		);
+
+		return null === $out ? $html : $out;
 	}
 }

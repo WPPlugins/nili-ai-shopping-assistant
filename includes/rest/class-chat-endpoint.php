@@ -200,7 +200,7 @@ class Chat_Endpoint {
 		if ( is_wp_error( $result ) ) {
 			Rate_Limiter::record( array(), true );
 
-			return $result;
+			return self::public_error( $result );
 		}
 
 		/*
@@ -217,7 +217,7 @@ class Chat_Endpoint {
 			if ( is_wp_error( $result ) ) {
 				Rate_Limiter::record( array(), true );
 
-				return $result;
+				return self::public_error( $result );
 			}
 		}
 
@@ -334,6 +334,18 @@ class Chat_Endpoint {
 		return $second;
 	}
 
+	private static function public_error( $error ) {
+		$data = $error->get_error_data();
+
+		if ( ! is_array( $data ) || ! array_key_exists( 'detail', $data ) ) {
+			return $error;
+		}
+
+		unset( $data['detail'] );
+
+		return new WP_Error( $error->get_error_code(), $error->get_error_message(), $data );
+	}
+
 	/**
 	 * Stream an answer to the browser as Server-Sent Events.
 	 *
@@ -358,16 +370,37 @@ class Chat_Endpoint {
 		 * "[[nili:look_up_order" appear on screen. The marker is required to be
 		 * first precisely so a handful of characters is enough to decide.
 		 */
-		$held      = '';
-		$deciding  = true;
+		$held        = '';
+		$deciding    = true;
+		$pending     = '';
+		$cleaned_any = false;
+
+		$emit = function ( $chunk ) use ( &$pending, &$cleaned_any ) {
+			$pending .= $chunk;
+			list( $done, $tail ) = Coupon_Guard::split_complete( $pending );
+
+			if ( '' === $done ) {
+				return;
+			}
+
+			$removed     = false;
+			$out         = Coupon_Guard::scrub_part( $done, $removed );
+			$cleaned_any = $cleaned_any || $removed;
+
+			if ( '' !== $out ) {
+				$this->send( 'delta', array( 't' => $out ) );
+			}
+
+			$pending = $tail;
+		};
 
 		$result = $provider->stream_answer(
 			$system,
 			$messages,
 			$options,
-			function ( $fragment ) use ( &$held, &$deciding ) {
+			function ( $fragment ) use ( &$held, &$deciding, $emit ) {
 				if ( ! $deciding ) {
-					$this->send( 'delta', array( 't' => $fragment ) );
+					$emit( $fragment );
 
 					return;
 				}
@@ -382,12 +415,27 @@ class Chat_Endpoint {
 					}
 				}
 
-				// Not a directive after all: release everything at once.
+				// Not a directive after all: release through the sentence buffer.
 				$deciding = false;
-				$this->send( 'delta', array( 't' => $held ) );
+				$emit( $held );
 				$held = '';
 			}
 		);
+
+		if ( ! $deciding && '' !== $pending ) {
+			$removed     = false;
+			$tail        = Coupon_Guard::scrub_part( $pending, $removed );
+			$cleaned_any = $cleaned_any || $removed;
+			$pending     = '';
+
+			if ( '' !== $tail ) {
+				$this->send( 'delta', array( 't' => $tail ) );
+			}
+		}
+
+		if ( $cleaned_any ) {
+			$this->send( 'delta', array( 't' => ' ' . Coupon_Guard::note() ) );
+		}
 
 		if ( is_wp_error( $result ) ) {
 			Rate_Limiter::record( array(), true );
@@ -428,7 +476,7 @@ class Chat_Endpoint {
 			}
 		} elseif ( '' !== $held ) {
 			// Held characters that turned out to be an ordinary short answer.
-			$this->send( 'delta', array( 't' => $held ) );
+			$this->send( 'delta', array( 't' => Coupon_Guard::scrub( $held ) ) );
 		}
 
 		$text = Coupon_Guard::scrub( $text );

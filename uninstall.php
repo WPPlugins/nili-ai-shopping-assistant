@@ -36,10 +36,16 @@ function nili_uninstall_site() {
 	}
 
 	delete_option( 'nili_settings' );
+	delete_option( 'nili_secrets' );
 	delete_option( 'nili_index_state' );
 	delete_option( 'nili_recent_errors' );
 	delete_option( 'nili_health_report' );
+	delete_option( 'nili_consent_found' );
 	delete_transient( 'nili_activation_redirect' );
+	delete_metadata( 'user', 0, 'nili_review_dismissed', '', true );
+	delete_metadata( 'user', 0, 'nili_site_check_dismissed', '', true );
+	wp_clear_scheduled_hook( 'nili_refresh_knowledge' );
+	wp_clear_scheduled_hook( 'nili_retention' );
 
 	// Conversation and rate-limit transients are named per session, so they
 	// have to be matched rather than listed.

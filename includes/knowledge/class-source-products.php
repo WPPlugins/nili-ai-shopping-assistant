@@ -145,10 +145,11 @@ class Source_Products {
 		$request = new WP_REST_Request( 'GET', self::ROUTE );
 		$request->set_query_params(
 			array(
-				'page'     => max( 1, (int) $page ),
-				'per_page' => min( 100, max( 1, (int) $per_page ) ),
-				'orderby'  => 'id',
-				'order'    => 'asc',
+				'page'               => max( 1, (int) $page ),
+				'per_page'           => min( 100, max( 1, (int) $per_page ) ),
+				'orderby'            => 'id',
+				'order'              => 'asc',
+				'catalog_visibility' => 'visible',
 			)
 		);
 

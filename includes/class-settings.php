@@ -19,6 +19,8 @@ class Settings {
 
 	const OPTION = 'nili_settings';
 
+	const SECRETS_OPTION = 'nili_secrets';
+
 	/**
 	 * Runtime cache of the merged settings array.
 	 *
@@ -167,8 +169,11 @@ class Settings {
 	 */
 	public static function all() {
 		if ( null === self::$cache ) {
-			$stored      = get_option( self::OPTION, array() );
-			self::$cache = wp_parse_args( is_array( $stored ) ? $stored : array(), self::defaults() );
+			$stored  = get_option( self::OPTION, array() );
+			$secrets = get_option( self::SECRETS_OPTION, array() );
+			$merged  = array_merge( is_array( $stored ) ? $stored : array(), is_array( $secrets ) ? $secrets : array() );
+
+			self::$cache = wp_parse_args( $merged, self::defaults() );
 		}
 
 		return self::$cache;
@@ -180,7 +185,7 @@ class Settings {
 	 * @return array<string>
 	 */
 	public static function secret_keys() {
-		return array( 'api_key', 'cloud_token' );
+		return array( 'api_key', 'cloud_token', 'license_key' );
 	}
 
 	/**
@@ -244,8 +249,18 @@ class Settings {
 	 * @return void
 	 */
 	public static function update( array $changes ) {
-		$merged = array_merge( self::all(), $changes );
-		update_option( self::OPTION, $merged, true );
+		$merged  = array_merge( self::all(), $changes );
+		$secrets = array_intersect_key( $merged, array_flip( self::secret_keys() ) );
+		$public  = array_diff_key( $merged, $secrets );
+
+		update_option( self::OPTION, $public, true );
+
+		if ( false === get_option( self::SECRETS_OPTION, false ) ) {
+			add_option( self::SECRETS_OPTION, $secrets, '', false );
+		} else {
+			update_option( self::SECRETS_OPTION, $secrets, false );
+		}
+
 		self::$cache = $merged;
 	}
 

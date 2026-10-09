@@ -17,9 +17,11 @@ class Activator {
 	/**
 	 * Bump whenever a CREATE TABLE below changes so upgrades re-run dbDelta.
 	 */
-	const DB_VERSION = 4;
+	const DB_VERSION = 5;
 
 	const CRON_REFRESH = 'nili_refresh_knowledge';
+
+	const CRON_RETENTION = 'nili_retention';
 
 	/**
 	 * Run on activation.
@@ -60,9 +62,17 @@ class Activator {
 	 * @return void
 	 */
 	public static function deactivate() {
-		$timestamp = wp_next_scheduled( self::CRON_REFRESH );
-		if ( $timestamp ) {
-			wp_unschedule_event( $timestamp, self::CRON_REFRESH );
+		foreach ( array( self::CRON_REFRESH, self::CRON_RETENTION ) as $hook ) {
+			$timestamp = wp_next_scheduled( $hook );
+			if ( $timestamp ) {
+				wp_unschedule_event( $timestamp, $hook );
+			}
+		}
+	}
+
+	public static function schedule_retention() {
+		if ( ! wp_next_scheduled( self::CRON_RETENTION ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON_RETENTION );
 		}
 	}
 
@@ -80,6 +90,7 @@ class Activator {
 
 		self::install_tables();
 		self::migrate_settings( $from );
+		self::schedule_retention();
 
 		Settings::update( array( 'db_version' => self::DB_VERSION ) );
 	}
@@ -274,9 +285,12 @@ class Activator {
 
 		if ( 'off' === $schedule ) {
 			self::deactivate();
+			self::schedule_retention();
 
 			return;
 		}
+
+		self::schedule_retention();
 
 		if ( ! wp_next_scheduled( self::CRON_REFRESH ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, $schedule, self::CRON_REFRESH );

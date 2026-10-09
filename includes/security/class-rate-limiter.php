@@ -265,10 +265,17 @@ class Rate_Limiter {
 		// Only consult proxy headers when the site is actually behind one; any
 		// visitor can otherwise set them and reset their own limit at will.
 		if ( defined( 'NILI_TRUST_PROXY' ) && constant( 'NILI_TRUST_PROXY' ) ) {
-			foreach ( array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR' ) as $header ) {
+			$named   = is_string( constant( 'NILI_TRUST_PROXY' ) ) ? strtoupper( str_replace( '-', '_', constant( 'NILI_TRUST_PROXY' ) ) ) : '';
+			$headers = array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR' );
+
+			if ( '' !== $named && in_array( 'HTTP_' . $named, $headers, true ) ) {
+				$headers = array( 'HTTP_' . $named );
+			}
+
+			foreach ( $headers as $header ) {
 				if ( ! empty( $_SERVER[ $header ] ) ) {
-					$candidate = sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) );
-					$candidate = trim( explode( ',', $candidate )[0] );
+					$hops      = array_map( 'trim', explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) ) ) );
+					$candidate = (string) end( $hops );
 
 					if ( filter_var( $candidate, FILTER_VALIDATE_IP ) ) {
 						$ip = $candidate;

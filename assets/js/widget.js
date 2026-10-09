@@ -185,28 +185,41 @@
 		return html;
 	}
 
+	function imageAllowed( url ) {
+		try {
+			var host = new URL( url ).host.toLowerCase();
+			var hosts = ( cfg && cfg.imageHosts ) || [];
+			return host === window.location.host.toLowerCase() || hosts.indexOf( host ) !== -1;
+		} catch ( e ) {
+			return false;
+		}
+	}
+
 	function inline( escaped ) {
-		var out = escaped.replace( /!\[([^\]]*)\]\(([^)\s]+)\)/g, function ( m, alt, url ) {
+		var tokens = [];
+		var stash = function ( html ) {
+			tokens.push( html );
+			return '\u001A' + ( tokens.length - 1 ) + '\u001A';
+		};
+
+		var out = String( escaped ).replace( /\u001A/g, '' ).replace( /(!?)\[([^\[\]]*)\]\(([^)\s]+)\)/g, function ( m, bang, label, url ) {
 			var clean = safeUrl( url );
-			return clean
-				? '<img src="' + escapeHtml( clean ) + '" alt="' + alt + '" loading="lazy">'
-				: '';
+
+			if ( bang ) {
+				return clean && imageAllowed( clean )
+					? stash( '<img src="' + escapeHtml( clean ) + '" alt="' + label.replace( /<[^>]*>/g, '' ) + '" loading="lazy">' )
+					: label;
+			}
+
+			return clean && label ? stash( '<a href="' + escapeHtml( clean ) + '" rel="nofollow">' + label + '</a>' ) : label;
 		} );
 
-		out = out.replace( /\[([^\]]+)\]\(([^)\s]+)\)/g, function ( m, label, url ) {
-			var clean = safeUrl( url );
-			return clean
-				? '<a href="' + escapeHtml( clean ) + '" rel="nofollow">' + label + '</a>'
-				: label;
-		} );
-
-		// Bold first, so the single-asterisk pass below cannot need a lookbehind
-		// to avoid it, Safari before 16.4 throws on lookbehind at parse time,
-		// which would take the whole widget down rather than degrade it.
 		out = out.replace( /\*\*([^*]+)\*\*/g, '<strong>$1</strong>' );
 		out = out.replace( /\*([^*\n]+)\*/g, '<em>$1</em>' );
 
-		return out;
+		return out.replace( /\u001A(\d+)\u001A/g, function ( m, i ) {
+			return tokens[ +i ] || '';
+		} );
 	}
 
 

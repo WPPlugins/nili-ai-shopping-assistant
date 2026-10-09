@@ -121,6 +121,8 @@ class Conversation {
 	 * @return string
 	 */
 	private function key() {
-		return 'nili_chat_' . $this->session_id;
+		$scope = is_user_logged_in() ? 'u' . get_current_user_id() : 'c' . \Nili\Security\Rate_Limiter::client_hash();
+
+		return 'nili_chat_' . substr( hash( 'sha256', $this->session_id . '|' . $scope ), 0, 40 );
 	}
 }

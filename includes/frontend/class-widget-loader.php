@@ -7,6 +7,7 @@
 
 namespace Nili\Frontend;
 
+use Nili\Chat\Answer_Formatter;
 use Nili\Providers\Provider_Factory;
 use Nili\Rest\Rest_Router;
 use Nili\Settings;
@@ -210,6 +211,7 @@ class Widget_Loader {
 			// Printed for the first request; the widget refreshes it from the
 			// session route when a cached page hands it a stale one.
 			'nonce'       => wp_create_nonce( 'wp_rest' ),
+			'imageHosts'  => Answer_Formatter::image_hosts(),
 			'name'        => Settings::get( 'assistant_name' ),
 			/*
 			 * "Talk to Nili" rather than "Nili" alone: the header should invite rather

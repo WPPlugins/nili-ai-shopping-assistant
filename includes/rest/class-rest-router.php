@@ -75,6 +75,7 @@ class Rest_Router {
 					'message'    => array(
 						'required'          => true,
 						'type'              => 'string',
+						'validate_callback' => 'rest_validate_request_arg',
 						'sanitize_callback' => array( $this, 'sanitise_message' ),
 					),
 					'session_id' => array(
@@ -193,6 +194,33 @@ class Rest_Router {
 		( new Admin_Endpoint() )->register_routes();
 	}
 
+	public static function from_own_site() {
+		$origin = get_http_origin();
+
+		if ( $origin ) {
+			$allowed = array( self::origin_of( home_url() ), self::origin_of( site_url() ) );
+
+			return in_array( self::origin_of( $origin ), $allowed, true );
+		}
+
+		$fetch_site = isset( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ) ) : '';
+
+		return '' === $fetch_site || 'same-origin' === $fetch_site || 'none' === $fetch_site;
+	}
+
+	private static function origin_of( $url ) {
+		$parts = wp_parse_url( (string) $url );
+
+		if ( empty( $parts['host'] ) ) {
+			return '';
+		}
+
+		$scheme = isset( $parts['scheme'] ) ? strtolower( $parts['scheme'] ) : 'https';
+		$port   = isset( $parts['port'] ) ? ':' . (int) $parts['port'] : '';
+
+		return $scheme . '://' . strtolower( $parts['host'] ) . $port;
+	}
+
 	/**
 	 * A REST nonce the *next* request will actually accept.
 	 *
@@ -211,7 +239,7 @@ class Rest_Router {
 	private static function rest_nonce() {
 		$uid = wp_validate_auth_cookie( '', 'logged_in' );
 
-		if ( ! $uid ) {
+		if ( ! $uid || ! self::from_own_site() ) {
 			return wp_create_nonce( 'wp_rest' );
 		}
 
@@ -366,15 +394,25 @@ class Rest_Router {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function hand_off( WP_REST_Request $request ) {
+		if ( ! self::from_own_site() ) {
+			return new WP_Error( 'nili_cross_site', __( 'That request did not come from this site.', 'nili-ai-shopping-assistant' ), array( 'status' => 403 ) );
+		}
+
 		$verdict = Rate_Limiter::check();
 
 		if ( is_wp_error( $verdict ) ) {
 			return $verdict;
 		}
 
+		$allowed = Rate_Limiter::check_public_write( 'handoff', 10, DAY_IN_SECONDS );
+
+		if ( is_wp_error( $allowed ) ) {
+			return $allowed;
+		}
+
 		$result = Handoff::send(
 			array(
-				'question'   => (string) $request->get_param( 'question' ),
+				'question'   => mb_substr( (string) $request->get_param( 'question' ), 0, 2000 ),
 				'reply_to'   => (string) $request->get_param( 'reply_to' ),
 				'note'       => (string) $request->get_param( 'note' ),
 				'page_url'   => (string) $request->get_param( 'page_url' ),
@@ -399,6 +437,10 @@ class Rest_Router {
 	 */
 	public function record_feedback( WP_REST_Request $request ) {
 		global $wpdb;
+
+		if ( ! self::from_own_site() ) {
+			return new WP_Error( 'nili_cross_site', __( 'That request did not come from this site.', 'nili-ai-shopping-assistant' ), array( 'status' => 403 ) );
+		}
 
 		$limit = Rate_Limiter::check();
 		if ( is_wp_error( $limit ) ) {

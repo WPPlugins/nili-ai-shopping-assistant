@@ -190,6 +190,10 @@ class Content_Extractor {
 	private static function from_meta( $post ) {
 		$parts = array();
 
+		if ( ! apply_filters( 'nili_index_custom_fields', false, $post ) ) {
+			return '';
+		}
+
 		// ACF, when it is present. get_fields() returns only fields the site
 		// actually registered, already keyed by name.
 		if ( function_exists( 'get_fields' ) ) {
