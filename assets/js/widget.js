@@ -15,7 +15,7 @@
 	var S = cfg.strings || {};
 
 	/* Skins with no visible close button, where clicking the page must dismiss. */
-	var CHROMELESS = { halo: true };
+	var CHROMELESS = { halo: true, quiet: true };
 
 	/*
 	 * Skins with a middle state between shut and open: the bar stays where it is
@@ -315,7 +315,7 @@
 		this.canvas = canvas;
 		this.ctx = canvas.getContext( '2d' );
 		this.accent = accent;
-		this.mode = mode === 'orb' ? 'orb' : 'dots';
+		this.mode = ORB_MODES[ mode ] ? mode : 'dots';
 		this.hue = 250;
 		this.running = false;
 		this.amp = 0;
@@ -411,6 +411,11 @@
 			return;
 		}
 
+		if ( this.mode === 'liquid' ) {
+			this.drawLiquid( ctx, size, mid );
+			return;
+		}
+
 		// Soft glow behind everything.
 		var glow = ctx.createRadialGradient( mid, mid, 0, mid, mid, R );
 		glow.addColorStop( 0, 'hsla(' + this.hue + ', 85%, 62%, ' + ( 0.22 + this.amp * 0.25 ) + ')' );
@@ -477,71 +482,141 @@
 		ctx.closePath();
 	}
 
-	/*
-	 * The Nili orb: the mark under a bead of liquid glass. Neutral frosted glass
-	 * with a faint brand refraction drifting inside it, the eight-point mark in
-	 * the centre, and a sheen that brightens while the assistant is writing.
-	 * No drawn rim, so the glass sits on the page rather than in a ring.
-	 */
+	var ORB_MODES = { orb: true, liquid: true };
+
+	function starPath( ctx, half, radius ) {
+		roundRectPath( ctx, -half, -half, 2 * half, 2 * half, radius );
+	}
+
 	Aura.prototype.drawOrb = function ( ctx, size, mid ) {
-		var t = this.t, amp = this.amp;
+		var s = this.t / 0.36, amp = this.amp;
 
 		ctx.save();
 		ctx.beginPath();
 		ctx.arc( mid, mid, mid - 0.5, 0, Math.PI * 2 );
 		ctx.clip();
 
-		// Frosted base.
-		var base = ctx.createRadialGradient( mid, mid * 0.85, size * 0.08, mid, mid, mid );
-		base.addColorStop( 0, 'rgba(233,240,249,0.82)' );
-		base.addColorStop( 1, 'rgba(205,219,237,0.62)' );
-		ctx.fillStyle = base;
+		var bead = ctx.createRadialGradient( mid * 0.8, mid * 0.7, size * 0.04, mid, mid, mid );
+		bead.addColorStop( 0, '#2d63ab' );
+		bead.addColorStop( 0.6, '#1E4E8C' );
+		bead.addColorStop( 1, '#0f2c55' );
+		ctx.fillStyle = bead;
 		ctx.fillRect( 0, 0, size, size );
 
-		// Brand refraction, drifting slowly under the glass.
-		var d1 = Math.sin( t * 34 ), d2 = Math.cos( t * 26 );
-		ctx.filter = 'blur(' + ( size * 0.09 ) + 'px)';
-		var g1 = ctx.createRadialGradient(
-			mid + d1 * size * 0.12, mid + d2 * size * 0.10, 0,
-			mid + d1 * size * 0.12, mid + d2 * size * 0.10, size * 0.42
-		);
-		g1.addColorStop( 0, 'rgba(47,167,161,0.34)' );
-		g1.addColorStop( 1, 'rgba(47,167,161,0)' );
-		ctx.fillStyle = g1;
-		ctx.fillRect( 0, 0, size, size );
-		ctx.filter = 'none';
+		var turn = s * 0.12;
+		var part = amp * ( 0.35 + 0.25 * Math.sin( s * 2.4 ) );
+		var spin = turn + part;
+		var sway = Math.sin( s * 0.7 ) * 0.04;
+		var breathe = 1 + Math.sin( s * 1.6 ) * 0.025 + amp * 0.05;
+		var half = size * 0.25 * breathe;
 
-		// The mark: two indigo squares crossed into an eight-point star, a
-		// turquoise square, a gold centre. Fixed brand colours, not the accent.
-		var a = size * 0.27, ts = size * 0.125, gr = size * 0.05, rr = size * 0.035;
 		ctx.save();
 		ctx.translate( mid, mid );
-		ctx.fillStyle = '#1E4E8C';
-		roundRectPath( ctx, -a, -a, 2 * a, 2 * a, rr );
-		ctx.fill();
+
 		ctx.save();
-		ctx.rotate( Math.PI / 4 );
-		roundRectPath( ctx, -a, -a, 2 * a, 2 * a, rr );
+		ctx.rotate( spin + sway );
+		starPath( ctx, half, size * 0.04 );
+		ctx.fillStyle = 'rgba(255,255,255,0.10)';
+		ctx.fill();
+		ctx.lineWidth = Math.max( 1, size * 0.024 );
+		ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+		ctx.stroke();
+		ctx.restore();
+
+		ctx.save();
+		ctx.rotate( Math.PI / 4 + turn - part + sway );
+		starPath( ctx, half, size * 0.04 );
+		ctx.fillStyle = 'rgba(255,255,255,0.10)';
+		ctx.fill();
+		ctx.lineWidth = Math.max( 1, size * 0.024 );
+		ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+		ctx.stroke();
+		ctx.restore();
+
+		ctx.save();
+		ctx.rotate( turn * 2 - part * 0.6 );
+		starPath( ctx, size * 0.105, size * 0.025 );
+		ctx.fillStyle = '#2FA7A1';
 		ctx.fill();
 		ctx.restore();
-		ctx.fillStyle = '#2FA7A1';
-		roundRectPath( ctx, -ts, -ts, 2 * ts, 2 * ts, size * 0.03 );
-		ctx.fill();
+
+		var glow = ctx.createRadialGradient( 0, 0, 0, 0, 0, size * ( 0.12 + amp * 0.1 ) );
+		glow.addColorStop( 0, 'rgba(240,196,98,' + ( 0.55 + amp * 0.35 ) + ')' );
+		glow.addColorStop( 1, 'rgba(240,196,98,0)' );
+		ctx.fillStyle = glow;
 		ctx.beginPath();
-		ctx.arc( 0, 0, gr, 0, Math.PI * 2 );
+		ctx.arc( 0, 0, size * 0.22, 0, Math.PI * 2 );
+		ctx.fill();
+
+		ctx.beginPath();
+		ctx.arc( 0, 0, size * 0.045, 0, Math.PI * 2 );
 		ctx.fillStyle = '#C99A3A';
 		ctx.fill();
 		ctx.restore();
 
-		// Sheen over the glass, offset top-left, brighter while writing.
-		var sx = mid - size * 0.13 + Math.sin( t * 30 ) * size * 0.05;
-		var sy = mid - size * 0.18 + Math.cos( t * 22 ) * size * 0.035;
-		var sp = ctx.createRadialGradient( sx, sy, 0, sx, sy, size * 0.5 );
-		sp.addColorStop( 0, 'rgba(255,255,255,' + ( 0.42 + amp * 0.24 ) + ')' );
-		sp.addColorStop( 0.5, 'rgba(255,255,255,0.06)' );
-		sp.addColorStop( 1, 'rgba(255,255,255,0)' );
-		ctx.fillStyle = sp;
+		var sheen = ctx.createRadialGradient( mid * 0.62, mid * 0.5, 0, mid * 0.62, mid * 0.5, size * 0.42 );
+		sheen.addColorStop( 0, 'rgba(255,255,255,0.28)' );
+		sheen.addColorStop( 1, 'rgba(255,255,255,0)' );
+		ctx.fillStyle = sheen;
 		ctx.fillRect( 0, 0, size, size );
+
+		ctx.restore();
+	};
+
+	Aura.prototype.drawLiquid = function ( ctx, size, mid ) {
+		var s = this.t / 0.36, amp = this.amp, hue = this.hue;
+
+		ctx.save();
+		ctx.beginPath();
+		ctx.arc( mid, mid, mid - 0.5, 0, Math.PI * 2 );
+		ctx.clip();
+
+		var ink = ctx.createRadialGradient( mid, mid * 1.1, size * 0.05, mid, mid, mid );
+		ink.addColorStop( 0, 'hsl(' + hue + ', 32%, 16%)' );
+		ink.addColorStop( 1, 'hsl(' + hue + ', 38%, 7%)' );
+		ctx.fillStyle = ink;
+		ctx.fillRect( 0, 0, size, size );
+
+		var lights = [
+			{ h: hue, l: 62, o: 0 },
+			{ h: hue + 42, l: 60, o: 2.1 },
+			{ h: hue - 48, l: 66, o: 4.2 }
+		];
+		var pace = 0.5 + amp * 1.6;
+
+		ctx.globalCompositeOperation = 'screen';
+		for ( var i = 0; i < lights.length; i++ ) {
+			var L = lights[ i ];
+			var a = s * pace * ( 1 + i * 0.22 ) + L.o;
+			var r = size * ( 0.16 + 0.05 * Math.sin( s * 0.9 + L.o ) );
+			var x = mid + Math.cos( a ) * r;
+			var y = mid + Math.sin( a * 1.13 ) * r;
+			var g = ctx.createRadialGradient( x, y, 0, x, y, size * ( 0.36 + amp * 0.06 ) );
+			g.addColorStop( 0, 'hsla(' + L.h + ', 90%, ' + ( L.l + 6 ) + '%, ' + ( 0.95 + amp * 0.05 ) + ')' );
+			g.addColorStop( 0.55, 'hsla(' + L.h + ', 90%, ' + L.l + '%, 0.34)' );
+			g.addColorStop( 1, 'hsla(' + L.h + ', 88%, ' + L.l + '%, 0)' );
+			ctx.fillStyle = g;
+			ctx.fillRect( 0, 0, size, size );
+		}
+		ctx.globalCompositeOperation = 'source-over';
+
+		var sheen = ctx.createRadialGradient( mid * 0.66, mid * 0.48, 0, mid * 0.66, mid * 0.48, size * 0.34 );
+		sheen.addColorStop( 0, 'rgba(255,255,255,' + ( 0.42 + amp * 0.12 ) + ')' );
+		sheen.addColorStop( 1, 'rgba(255,255,255,0)' );
+		ctx.fillStyle = sheen;
+		ctx.fillRect( 0, 0, size, size );
+
+		var edge = ctx.createRadialGradient( mid, mid, mid * 0.72, mid, mid, mid );
+		edge.addColorStop( 0, 'hsla(' + hue + ', 85%, 70%, 0)' );
+		edge.addColorStop( 1, 'hsla(' + hue + ', 85%, 72%, ' + ( 0.32 + amp * 0.2 ) + ')' );
+		ctx.fillStyle = edge;
+		ctx.fillRect( 0, 0, size, size );
+
+		ctx.beginPath();
+		ctx.arc( mid, mid, mid - 1, 0, Math.PI * 2 );
+		ctx.lineWidth = 1.2;
+		ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+		ctx.stroke();
 
 		ctx.restore();
 	};
@@ -638,18 +713,23 @@
 		} else if ( style === 'pill' ) {
 			this.launcher.classList.add( 'np-launcher--talk' );
 			var talk = el( 'span', 'np-talk' );
-			talk.appendChild( el( 'span', 'np-talk__brand', cfg.name || 'Nili' ) );
+			var mark = el( 'span', 'np-talk__mark' );
+			mark.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.6"/><rect x="6.5" y="6.5" width="11" height="11" rx="1.6" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.1"/></svg>';
+			talk.appendChild( mark );
+			var words = el( 'span', 'np-talk__text' );
+			words.appendChild( el( 'span', 'np-talk__brand', cfg.title || cfg.name || 'Nili' ) );
 			var field = el( 'span', 'np-talk__field' );
 			var typed = el( 'span', 'np-talk__typed' );
 			field.appendChild( typed );
 			field.appendChild( el( 'span', 'np-talk__caret' ) );
-			talk.appendChild( field );
+			words.appendChild( field );
+			talk.appendChild( words );
 			var send = el( 'span', 'np-talk__go' );
 			send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6" /><path d="M6 11.5L12 5.5l6 6" /></svg>';
 			talk.appendChild( send );
 			this.launcher.appendChild( talk );
 			this.typePlaceholder( typed, true );
-		} else if ( style === 'orb' || style === 'dots' ) {
+		} else if ( ORB_MODES[ style ] || style === 'dots' ) {
 			/* No glyph over the liquid: the motion is what draws the eye. */
 			this.canvas = el( 'canvas', 'np-orb' );
 			this.launcher.appendChild( this.canvas );
@@ -840,25 +920,14 @@
 	Widget.prototype.typePlaceholder = function ( node, questionsOnly ) {
 		var lines;
 
-		if ( questionsOnly ) {
-			/*
-			 * "Talk to Nili" already carries the name, so the typed half cycles
-			 * real questions instead. The shop's own suggestions where it has set
-			 * any, a short generic set otherwise.
-			 */
-			lines = ( cfg.suggestions && cfg.suggestions.length )
-				? cfg.suggestions.slice( 0, 4 )
-				: [ 'Gift ideas?', 'Track order', 'New arrivals?', 'Ship overseas?' ];
-		} else {
-			/*
-			 * The name goes first: Halo hides the header, so this bar is the only
-			 * thing a shopper sees before they click.
-			 */
-			lines = [ cfg.title || S.placeholder || 'Ask us anything' ];
+		var own = ( cfg.launcherQuestions && cfg.launcherQuestions.length )
+			? cfg.launcherQuestions
+			: ( cfg.suggestions || [] );
 
-			if ( cfg.suggestions && cfg.suggestions.length ) {
-				lines = lines.concat( cfg.suggestions.slice( 0, 3 ) );
-			}
+		if ( questionsOnly ) {
+			lines = own.length ? own.slice( 0, 4 ) : [ S.askAnything || 'Ask me anything' ];
+		} else {
+			lines = [ cfg.title || S.placeholder || 'Ask us anything' ].concat( own.slice( 0, 3 ) );
 		}
 
 		// Nothing to cycle through: write the name and leave it there.
@@ -921,8 +990,19 @@
 
 		var sample;
 
+		var skin = this.wrap.getAttribute( 'data-skin' ) || cfg.skin || 'glass';
+
 		if ( vw > 1 && vh > 1 ) {
-			sample = backdropAt( Math.round( vw / 2 ), Math.max( 1, vh - 90 ) );
+			var sx = vw / 2;
+			var sy = vh - 90;
+
+			if ( skin === 'quiet' ) {
+				var area = this.wrap.getBoundingClientRect();
+				sx = area.width ? area.left + area.width / 2 : vw - 200;
+				sy = vh - 240;
+			}
+
+			sample = backdropAt( Math.round( sx ), Math.max( 1, Math.round( sy ) ) );
 		} else {
 			/*
 			 * Some embedded contexts report a zero viewport. Read the page background
@@ -945,7 +1025,13 @@
 
 		// Halo alone has text sitting directly on the page with nothing behind
 		// it, so it also needs the ink and the glow set outright.
-		if ( ( cfg.skin || 'glass' ) === 'halo' ) {
+		if ( skin === 'quiet' ) {
+			this.wrap.style.setProperty( '--np-text', light ? '#1b1a19' : '#f6f4f2' );
+			this.wrap.style.setProperty( '--np-muted', light ? 'rgba(27,26,25,.62)' : 'rgba(246,244,242,.68)' );
+			this.wrap.style.setProperty( '--np-quiet-glow', light ? 'rgba(255,255,255,.9)' : 'rgba(10,9,8,.85)' );
+		}
+
+		if ( skin === 'halo' ) {
 			this.wrap.style.setProperty( '--np-text', light ? '#14161c' : '#f4f2fc' );
 			this.wrap.style.setProperty( '--np-muted', light ? '#4a4560' : '#cfcae4' );
 			this.wrap.style.setProperty( '--np-halo-glow', light ? 'rgba(255,255,255,.85)' : 'rgba(8,6,16,.85)' );
@@ -959,6 +1045,12 @@
 		this.launcher.addEventListener( 'click', function () {
 			self.toggle();
 		} );
+
+		this.log.addEventListener( 'scroll', function () {
+			var log = self.log;
+			self.pinned = log.scrollHeight - log.scrollTop - log.clientHeight < 48;
+			self.queueFocus();
+		}, { passive: true } );
 
 		this.closeBtn.addEventListener( 'click', function () {
 			self.toggle( false );
@@ -1220,9 +1312,14 @@
 			this.lockScroll( true );
 
 			var self = this;
-			window.setTimeout( function () {
-				self.input.focus();
-			}, 220 );
+
+			if ( CHROMELESS[ this.wrap.getAttribute( 'data-skin' ) ] ) {
+				this.input.focus( { preventScroll: true } );
+			} else {
+				window.setTimeout( function () {
+					self.input.focus();
+				}, 220 );
+			}
 		} else {
 			if ( ! document.hidden ) {
 				this.fx.start();
@@ -1476,10 +1573,9 @@
 				rail.appendChild( card );
 			} );
 
-			// Placed where the first recommendation was, so any sentence
-			// introducing it still reads as an introduction.
 			var anchor = group[0].link;
 			anchor.parentNode.insertBefore( rail, anchor );
+			carousel( rail );
 
 			group.forEach( function ( product ) {
 				var br = product.link.nextSibling;
@@ -1490,6 +1586,72 @@
 
 				product.link.parentNode.removeChild( product.link );
 			} );
+		} );
+	}
+
+	function carousel( rail ) {
+		var cards = rail.children;
+		var ticking = false;
+
+		function active() {
+			return window.getComputedStyle( rail ).getPropertyValue( '--np-coverflow' ).trim() === '1';
+		}
+
+		function mark() {
+			var box = rail.getBoundingClientRect();
+			var middle = box.left + box.width / 2;
+			var best = null;
+			var bestGap = Infinity;
+
+			Array.prototype.forEach.call( cards, function ( card ) {
+				var r = card.getBoundingClientRect();
+				var gap = Math.abs( r.left + r.width / 2 - middle );
+
+				if ( gap < bestGap ) {
+					bestGap = gap;
+					best = card;
+				}
+			} );
+
+			Array.prototype.forEach.call( cards, function ( card ) {
+				card.classList.toggle( 'is-center', card === best );
+			} );
+		}
+
+		function center( card, smooth ) {
+			rail.scrollTo( {
+				left: card.offsetLeft - ( rail.clientWidth - card.offsetWidth ) / 2,
+				behavior: smooth ? 'smooth' : 'auto'
+			} );
+		}
+
+		rail.addEventListener( 'scroll', function () {
+			if ( ticking ) {
+				return;
+			}
+
+			ticking = true;
+			window.requestAnimationFrame( function () {
+				ticking = false;
+				mark();
+			} );
+		}, { passive: true } );
+
+		rail.addEventListener( 'click', function ( event ) {
+			var card = event.target.closest( '.np-product' );
+
+			if ( card && active() && ! card.classList.contains( 'is-center' ) ) {
+				event.preventDefault();
+				center( card, true );
+			}
+		} );
+
+		window.requestAnimationFrame( function () {
+			if ( active() && cards.length ) {
+				center( cards[ Math.floor( ( cards.length - 1 ) / 2 ) ], false );
+			}
+
+			mark();
 		} );
 	}
 
@@ -1507,7 +1669,63 @@
 	};
 
 	Widget.prototype.scroll = function () {
-		this.log.scrollTop = this.log.scrollHeight;
+		if ( this.pinned !== false ) {
+			this.log.scrollTop = this.log.scrollHeight;
+		}
+
+		this.queueFocus();
+	};
+
+	Widget.prototype.queueFocus = function () {
+		var self = this;
+
+		if ( this.focusQueued || this.wrap.getAttribute( 'data-skin' ) !== 'quiet' ) {
+			return;
+		}
+
+		this.focusQueued = true;
+
+		window.requestAnimationFrame( function () {
+			self.focusQueued = false;
+			self.focusLines();
+		} );
+	};
+
+	Widget.prototype.focusLines = function () {
+		var box = this.log.getBoundingClientRect();
+
+		if ( ! box.height ) {
+			return;
+		}
+
+		var units = [];
+
+		Array.prototype.forEach.call( this.log.children, function ( row ) {
+			var bubble = row.querySelector( '.np-bubble' );
+
+			if ( bubble && row.classList.contains( 'np-msg--assistant' ) && bubble.children.length ) {
+				Array.prototype.forEach.call( bubble.children, function ( part ) {
+					if ( part.tagName === 'UL' || part.tagName === 'OL' ) {
+						Array.prototype.forEach.call( part.children, function ( item ) {
+							units.push( item );
+						} );
+					} else if ( part.tagName !== 'BR' ) {
+						units.push( part );
+					}
+				} );
+			} else {
+				units.push( bubble || row );
+			}
+		} );
+
+		units.forEach( function ( unit ) {
+			var r = unit.getBoundingClientRect();
+			var rise = ( box.bottom - ( r.top + r.height / 2 ) ) / box.height;
+			var depth = Math.max( 0, Math.min( 1, ( rise - 0.45 ) / 0.55 ) );
+
+			unit.classList.add( 'np-unit' );
+			unit.style.setProperty( '--np-depth', depth.toFixed( 3 ) );
+		} );
 	};
 
 	/* ---------------------------------------------------------------------
@@ -1679,6 +1897,7 @@
 		}
 
 		this.busy = true;
+		this.pinned = true;
 		this.sendBtn.disabled = true;
 		this.unprime();
 		this.chips.innerHTML = '';

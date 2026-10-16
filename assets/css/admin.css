@@ -1627,36 +1627,20 @@ body.toplevel_page_nili #wpbody-content {
 
 /* Nili orb: frosted glass with the brand mark, not the shop's accent. */
 .np-launcher-preview--orb {
-	position: relative;
 	background:
-		radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 46%),
-		radial-gradient(circle at 64% 68%, rgba(47, 167, 161, 0.5), rgba(47, 167, 161, 0) 55%),
-		linear-gradient(160deg, #e9f0f8, #d3deec);
-	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cg fill='rgba(255,255,255,0.12)' stroke='white' stroke-width='1.6'%3E%3Crect x='12.5' y='12.5' width='21' height='21' rx='2.2'/%3E%3Crect x='12.5' y='12.5' width='21' height='21' rx='2.2' transform='rotate(45 23 23)'/%3E%3C/g%3E%3Crect x='19' y='19' width='8' height='8' rx='1.2' fill='%232FA7A1'/%3E%3Ccircle cx='23' cy='23' r='2' fill='%23C99A3A'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+		radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 45%),
+		radial-gradient(circle at 40% 35%, #2d63ab, #1e4e8c 60%, #0f2c55);
 }
 
-/* The mark, small: an indigo square (the star, simplified) with a turquoise core. */
-.np-launcher-preview--orb::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	margin: auto;
-	width: 17px;
-	height: 17px;
-	border-radius: 4px;
-	background: #1e4e8c;
-}
-
-.np-launcher-preview--orb::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	margin: auto;
-	z-index: 1;
-	width: 7px;
-	height: 7px;
-	border-radius: 2px;
-	background: #2fa7a1;
+.np-launcher-preview--liquid {
+	background:
+		radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 34%),
+		radial-gradient(circle at 62% 62%, rgba(56, 189, 248, 0.85), rgba(56, 189, 248, 0) 46%),
+		radial-gradient(circle at 40% 64%, rgba(129, 140, 248, 0.9), rgba(129, 140, 248, 0) 50%),
+		radial-gradient(circle at 64% 34%, rgba(217, 70, 239, 0.75), rgba(217, 70, 239, 0) 48%),
+		radial-gradient(circle at 50% 55%, #1b1830, #0c0a16);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
 .np-launcher-preview--bubble,
@@ -1680,28 +1664,6 @@ body.toplevel_page_nili #wpbody-content {
 }
 
 /* Talk to Nili: an indigo pill with a glowing gold caret. */
-.np-launcher-preview--pill {
-	position: relative;
-	width: 100%;
-	height: 32px;
-	border-radius: 999px;
-	margin-top: 9px;
-	background: linear-gradient(180deg, #22589c, #163f73);
-}
-
-.np-launcher-preview--pill::after {
-	content: "";
-	position: absolute;
-	top: 50%;
-	right: 13px;
-	transform: translateY(-50%);
-	width: 2px;
-	height: 12px;
-	border-radius: 1px;
-	background: #ebc474;
-	box-shadow: 0 0 5px rgba(235, 196, 116, 0.9);
-}
-
 /* ----------------------------------------------------------------------
  * Tiles, chart, opportunities
  * ------------------------------------------------------------------- */
@@ -2528,3 +2490,163 @@ body.toplevel_page_nili #wpbody-content {
 .nili-sc__close:hover{background:var(--np-soft);color:var(--np-text)}
 .nili-sc__never:focus-visible,.nili-sc__close:focus-visible,.nili-sc__fix summary:focus-visible{outline:2px solid var(--np-indigo);outline-offset:2px}
 @media (max-width:600px){.nili-sc__item{flex-wrap:wrap}.nili-sc__actions{width:100%;justify-content:flex-end}}
+
+.np-scope {
+	display: grid;
+	gap: 10px;
+	margin: 18px 0;
+}
+
+.np-scope__option {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 14px 16px;
+	border: 2px solid var(--np-line);
+	border-radius: 12px;
+	background: var(--np-bg);
+	cursor: pointer;
+	transition: border-color 150ms;
+}
+
+.np-scope__option:hover {
+	border-color: color-mix(in srgb, var(--np-accent) 45%, var(--np-line));
+}
+
+.np-scope__option:has(input:checked) {
+	border-color: var(--np-accent);
+	background: color-mix(in srgb, var(--np-accent) 5%, var(--np-bg));
+}
+
+.np-scope__option input {
+	margin: 3px 0 0;
+	accent-color: var(--np-accent);
+	flex: none;
+}
+
+.np-scope__body {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+}
+
+.np-scope__body strong {
+	font-size: 14px;
+	color: var(--np-text);
+}
+
+.np-scope__body > span {
+	flex-basis: 100%;
+	font-size: 13px;
+	color: var(--np-muted);
+	line-height: 1.45;
+}
+
+.np-scope__badge {
+	font-style: normal;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--np-accent) 14%, transparent);
+	color: color-mix(in srgb, var(--np-accent) 70%, var(--np-text));
+}
+
+.np-scope__pages {
+	margin-bottom: 18px;
+}
+
+.np-actions--tight {
+	margin: 0 0 12px;
+}
+
+.np-swatch--quiet .np-mini {
+	background: linear-gradient(155deg, #e9e4dc, #f6f3ee);
+}
+
+.np-swatch--quiet .np-mini__bar {
+	display: none;
+}
+
+.np-swatch--quiet .np-mini__body {
+	background: none;
+	border-radius: 0;
+	color: #1b1a19;
+}
+
+.np-swatch--quiet .np-mini__them span {
+	background: #1b1a19;
+	opacity: 0.55;
+}
+
+.np-swatch--quiet .np-mini__them span:first-child {
+	opacity: 0.22;
+	filter: blur(0.6px);
+}
+
+.np-swatch--quiet .np-mini__me {
+	background: #ffffff;
+	border: 1px solid rgba(20, 18, 16, 0.12);
+}
+
+.np-launcher-preview--pill,
+.np-launcher-preview--bar {
+	position: relative;
+	width: 92px;
+	height: 34px;
+	border-radius: 999px;
+	background: #ffffff;
+	border: 1px solid rgba(18, 35, 63, 0.12);
+	box-shadow: 0 6px 14px -9px rgba(15, 22, 40, 0.5);
+	animation: none;
+}
+
+.np-launcher-preview--pill::before {
+	content: "";
+	position: absolute;
+	left: 5px;
+	top: 5px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #2d63ab, #1e4e8c 60%, #143a6b);
+}
+
+.np-launcher-preview--pill::after {
+	content: "";
+	position: absolute;
+	left: 33px;
+	top: 10px;
+	right: auto;
+	transform: none;
+	box-shadow: none;
+	width: 34px;
+	height: 12px;
+	background:
+		linear-gradient(#12233f, #12233f) 0 0 / 30px 4px no-repeat,
+		linear-gradient(#9aa5b4, #9aa5b4) 0 8px / 34px 3px no-repeat;
+	border-radius: 2px;
+}
+
+.np-launcher-preview--bar::before {
+	content: "";
+	position: absolute;
+	left: 12px;
+	top: 15px;
+	width: 44px;
+	height: 3px;
+	border-radius: 2px;
+	background: #9aa5b4;
+}
+
+.np-launcher-preview--pill > *,
+.np-launcher-preview--bar > * {
+	display: none;
+}
+
+.np-launcher-preview--pill,
+.np-launcher-preview--bar {
+	background-image: radial-gradient(circle at calc(100% - 17px) 50%, var(--np-accent) 0 11px, transparent 11.5px);
+}

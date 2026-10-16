@@ -2,282 +2,238 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nili AI Shopping Assistant 1.1.2\n"
+"Project-Id-Version: Nili AI Shopping Assistant 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nili-ai-shopping-assistant/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-09T03:36:39+00:00\n"
+"POT-Creation-Date: 2026-10-16T04:19:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: nili-ai-shopping-assistant\n"
 
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:144
-msgid "Every feature is already yours. A plan adds more answers a month."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:46
-msgid "500 answers a month. Every feature included."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:53
-msgid "2,500 answers a month, faster answers. Every feature included."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:60
-msgid "6,000 answers a month, our fastest answers, and priority support. Every feature included."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:159
-msgid "This is an Elementor issue, not a Nili one, but changing any plugin is what sets it off. Two ways to protect the site:"
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:161
-msgid "In Elementor, open Tools then Regenerate Files & Data to rebuild the CSS now."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:162
-msgid "To stop it recurring, add the small must-use plugin from our docs that rebuilds the CSS automatically, or reset your Elementor breakpoints to the defaults if the custom ones were not deliberate."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:169
-msgid "Elementor has lost its stylesheet"
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:170
-msgid "Elementor may drop its stylesheet when plugins change"
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:172
-msgid "Your site uses Elementor with custom breakpoints, and its generated CSS is currently missing, which shows as oversized icons and a broken layout. Elementor deletes this file whenever a plugin or theme changes and only rebuilds it when you save Site Settings."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:173
-msgid "Your site uses Elementor with custom breakpoints. Elementor deletes its generated CSS whenever any plugin or theme is installed, updated or activated, and rebuilds it only when you save Site Settings. Until then icons render oversized and the layout collapses."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:223
-msgid "Your site address may not match how the site is served"
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:226
-msgid "Your WordPress Address is set to %1$s, but you are viewing the site at %2$s. A mismatch like this can send the site into a redirect loop, which looks like a plugin breaking the site when in fact the address is misconfigured."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:268 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:269
-msgid "Dismiss"
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:271
-msgid "Before you continue: a look at your site"
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:272
-msgid "Nili checked the ground it is standing on and found something worth sorting out first. None of this is caused by Nili, but changing any plugin can surface it, so it is better seen now."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:301
-msgid "You can continue setting up Nili either way. For the full explanation of any of these, see the %s."
-msgstr ""
-
-#: .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:302
-msgid "Nili docs"
-msgstr ""
-
-#: includes/actions/class-action-registry.php:117 .claude/worktrees/kind-merkle-531502/includes/actions/class-action-registry.php:117
+#: includes/actions/class-action-registry.php:117
 msgid "You will need to sign in before I can look that up."
 msgstr ""
 
-#: includes/actions/class-action-registry.php:127 .claude/worktrees/kind-merkle-531502/includes/actions/class-action-registry.php:127
+#: includes/actions/class-action-registry.php:127
 msgid "I could not complete that just now."
 msgstr ""
 
-#: includes/actions/class-action-registry.php:155 .claude/worktrees/kind-merkle-531502/includes/actions/class-action-registry.php:155
+#: includes/actions/class-action-registry.php:155
 msgid "I need a little more detail before I can do that."
 msgstr ""
 
-#: includes/actions/class-action-registry.php:99 .claude/worktrees/kind-merkle-531502/includes/actions/class-action-registry.php:99
+#: includes/actions/class-action-registry.php:99
 msgid "That is not something I can do here."
 msgstr ""
 
-#: includes/admin/class-admin.php:131 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:131
+#: includes/admin/class-admin.php:129
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:131 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:131
+#: includes/admin/class-admin.php:129
 msgid "Set up"
 msgstr ""
 
-#: includes/admin/class-admin.php:179 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:179
+#: includes/admin/class-admin.php:177
 msgid "Checking…"
 msgstr ""
 
-#: includes/admin/class-admin.php:180 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:180
+#: includes/admin/class-admin.php:178
 msgid "Applied."
 msgstr ""
 
-#: includes/admin/class-admin.php:181 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:181
+#: includes/admin/class-admin.php:179
 msgid "Thank you. Paste the licence key from your receipt to finish."
 msgstr ""
 
-#: includes/admin/class-admin.php:182 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:182
+#: includes/admin/class-admin.php:180
 msgid "Checking your key…"
 msgstr ""
 
-#: includes/admin/class-admin.php:183 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:183
+#: includes/admin/class-admin.php:181
 msgid "Connected."
 msgstr ""
 
-#: includes/admin/class-admin.php:184 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:184
+#: includes/admin/class-admin.php:182
 msgid "Reading your store…"
 msgstr ""
 
-#: includes/admin/class-admin.php:185 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:185
+#: includes/admin/class-admin.php:183
 msgid "Saved."
 msgstr ""
 
-#: includes/admin/class-admin.php:186 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:186
+#: includes/admin/class-admin.php:184
 msgid "Reading your catalogue…"
 msgstr ""
 
-#: includes/admin/class-admin.php:187 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:187
+#: includes/admin/class-admin.php:185
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: includes/admin/class-admin.php:188 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:188
+#: includes/admin/class-admin.php:186
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/admin/class-admin.php:189 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:189
+#: includes/admin/class-admin.php:187
 msgid "Uploading…"
 msgstr ""
 
-#: includes/admin/class-admin.php:190 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:190
+#: includes/admin/class-admin.php:188
 msgid "This clears everything Nili has learned about your store. You can scan again afterwards. Continue?"
 msgstr ""
 
-#: includes/admin/class-admin.php:191 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:191
+#: includes/admin/class-admin.php:189
 msgid "Nothing matched. Try different wording, or scan your store again."
 msgstr ""
 
-#: includes/admin/class-admin.php:192 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:192
+#: includes/admin/class-admin.php:190
 msgid "Remove this file and everything learned from it?"
 msgstr ""
 
-#: includes/admin/class-admin.php:193 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:193
+#: includes/admin/class-admin.php:191
 msgid "Open my test page"
 msgstr ""
 
-#: includes/admin/class-admin.php:195 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:195
+#: includes/admin/class-admin.php:192
+msgid "Done. Your private test page is picked below."
+msgstr ""
+
+#: includes/admin/class-admin.php:193
+msgid "Nili is ready for you to try"
+msgstr ""
+
+#: includes/admin/class-admin.php:194 includes/admin/class-wizard.php:361
+msgid "Your assistant is live"
+msgstr ""
+
+#: includes/admin/class-admin.php:195
+msgid "Pick at least one page, or create the private test page."
+msgstr ""
+
+#: includes/admin/class-admin.php:197
 msgid "Sending…"
 msgstr ""
 
-#: includes/admin/class-admin.php:196 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:196
+#: includes/admin/class-admin.php:198
 msgid "Thank you, we have it."
 msgstr ""
 
-#: includes/admin/class-admin.php:197 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:197
+#: includes/admin/class-admin.php:199
 msgid "Looking at your site…"
 msgstr ""
 
-#: includes/admin/class-admin.php:198 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:198
+#: includes/admin/class-admin.php:200
 msgid "Nothing found that needs consent."
 msgstr ""
 
-#: includes/admin/class-admin.php:199 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:199
+#: includes/admin/class-admin.php:201
 msgid "Preparing…"
 msgstr ""
 
-#: includes/admin/class-admin.php:200 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:200
+#: includes/admin/class-admin.php:202
 msgid "Reading…"
 msgstr ""
 
-#: includes/admin/class-admin.php:201 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:201
+#: includes/admin/class-admin.php:203
 msgid "Starting to read your shop…"
 msgstr ""
 
-#: includes/admin/class-admin.php:202 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:202
+#: includes/admin/class-admin.php:204
 msgid "Everything is up to date."
 msgstr ""
 
-#: includes/admin/class-admin.php:226 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:226
+#: includes/admin/class-admin.php:228
 msgid "Nili does not support multisite yet."
 msgstr ""
 
-#: includes/admin/class-admin.php:227 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:227
+#: includes/admin/class-admin.php:229
 msgid "It will run, but its connection settings are per-site and editable by any site administrator, so on a network they are not a safe place for a shared credential. Use it on single-site installs until this is addressed."
 msgstr ""
 
-#: includes/admin/class-admin.php:254 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:254
-msgid "Nili has answered a good number of shopper questions on your store. If it has been helpful, a quick review on WordPress.org would mean a lot and helps other store owners find it."
+#: includes/admin/class-admin.php:254
+msgid "Nili has now answered 20 shopper questions from your own products and pages. If it has been helpful, a quick review on WordPress.org would mean a lot and helps other store owners find it."
 msgstr ""
 
-#: includes/admin/class-admin.php:256 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:256
+#: includes/admin/class-admin.php:256
 msgid "Leave a review"
 msgstr ""
 
-#: includes/admin/class-admin.php:258 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:258
+#: includes/admin/class-admin.php:258
 msgid "Do not show this again"
 msgstr ""
 
-#: includes/admin/class-admin.php:330 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:330
+#: includes/admin/class-admin.php:330
 msgid "Nili version %s"
 msgstr ""
 
-#: includes/admin/class-admin.php:57 includes/admin/class-site-check.php:357 includes/admin/class-site-check.php:378 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:57 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:343 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:364
+#: includes/admin/class-admin.php:55 includes/admin/class-site-check.php:357 includes/admin/class-site-check.php:378
 msgid "Nili"
 msgstr ""
 
-#: includes/admin/class-admin.php:58 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:58
+#: includes/admin/class-admin.php:56
 msgid "Nili Setup"
 msgstr ""
 
-#: includes/admin/class-admin.php:61 includes/admin/class-settings-page.php:50 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:61 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:50
+#: includes/admin/class-admin.php:59 includes/admin/class-settings-page.php:50
 msgid "Nili Assistant"
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:100 includes/admin/class-appearance-fields.php:102 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:100 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:102
+#: includes/admin/class-appearance-fields.php:100 includes/admin/class-appearance-fields.php:102
 msgid "Panel style"
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:105 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:105
+#: includes/admin/class-appearance-fields.php:105
 msgid "How the chat window itself looks."
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:153 includes/admin/class-appearance-fields.php:155 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:153 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:155
+#: includes/admin/class-appearance-fields.php:153 includes/admin/class-appearance-fields.php:155
 msgid "Button style"
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:158 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:158
+#: includes/admin/class-appearance-fields.php:158
 msgid "What visitors tap to open the chat."
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:178 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:178
+#: includes/admin/class-appearance-fields.php:171
+msgid "Questions the button shows"
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:172
+msgid "What services do you offer?\nHow can I book an appointment?"
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:173
+msgid "One per line, up to four. The button types these out to show visitors what they can ask. Write ones that fit your site, whether it is a shop, a service or an information site. Leave it empty to use your suggested questions instead. With neither, the button simply says \"Ask me anything\"."
+msgstr ""
+
+#: includes/admin/class-appearance-fields.php:184
 msgid "The Quiet panel and the search bar were designed as a pair. They look best together."
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:59 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:59
+#: includes/admin/class-appearance-fields.php:59
 msgid "Your own shop, with the assistant switched on. It answers from what it has already read, so you can try a real question before anyone else sees it."
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:63 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:63
+#: includes/admin/class-appearance-fields.php:63
 msgid "Live preview"
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:75 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:75
+#: includes/admin/class-appearance-fields.php:75
 msgid "Preview of your shop with the assistant"
 msgstr ""
 
-#: includes/admin/class-appearance-fields.php:84 .claude/worktrees/kind-merkle-531502/includes/admin/class-appearance-fields.php:84
+#: includes/admin/class-appearance-fields.php:84
 msgid "Only you can see this. Nothing here changes what your shoppers see until you save."
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:121 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:121
+#: includes/admin/class-plan-panel.php:121
 msgid "Your plan"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:130 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:130
+#: includes/admin/class-plan-panel.php:130
 msgid "%1$s of %2$s answers used this month"
 msgstr ""
 
@@ -285,47 +241,47 @@ msgstr ""
 msgid "More answers a month, and the reports that tell you what your shop is missing."
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:153 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:153
+#: includes/admin/class-plan-panel.php:153
 msgid "Most shops pick this"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:169 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:169
+#: includes/admin/class-plan-panel.php:169
 msgid "This shop is on the %1$s plan. Licence %2$s."
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:177 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:177
+#: includes/admin/class-plan-panel.php:177
 msgid "Change licence key"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:180 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:180
+#: includes/admin/class-plan-panel.php:180
 msgid "Paste a different key"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:183 includes/admin/class-plan-panel.php:199 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:183 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:199
+#: includes/admin/class-plan-panel.php:183 includes/admin/class-plan-panel.php:199
 msgid "Apply"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:187 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:187
+#: includes/admin/class-plan-panel.php:187
 msgid "Your plan changes on its own when your subscription does. Paste a key here only to move this shop onto a different licence."
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:193 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:193
+#: includes/admin/class-plan-panel.php:193
 msgid "Licence key"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:196 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:196
+#: includes/admin/class-plan-panel.php:196
 msgid "Paste the key from your receipt"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:203 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:203
+#: includes/admin/class-plan-panel.php:203
 msgid "After you pay, paste the key here to switch this shop onto the plan."
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:44 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:44
+#: includes/admin/class-plan-panel.php:44
 msgid "Starter"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:45 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:45
+#: includes/admin/class-plan-panel.php:45
 msgid "$15 a month"
 msgstr ""
 
@@ -333,11 +289,11 @@ msgstr ""
 msgid "500 answers, and the questions your shop could not answer."
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:51 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:51
+#: includes/admin/class-plan-panel.php:51
 msgid "Growth"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:52 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:52
+#: includes/admin/class-plan-panel.php:52
 msgid "$25 a month"
 msgstr ""
 
@@ -345,11 +301,11 @@ msgstr ""
 msgid "2,500 answers, Shop Health, and handing questions to a person."
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:58 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:58
+#: includes/admin/class-plan-panel.php:58
 msgid "Pro"
 msgstr ""
 
-#: includes/admin/class-plan-panel.php:59 .claude/worktrees/kind-merkle-531502/includes/admin/class-plan-panel.php:59
+#: includes/admin/class-plan-panel.php:59
 msgid "$45 a month"
 msgstr ""
 
@@ -357,909 +313,909 @@ msgstr ""
 msgid "6,000 answers, our fastest, and priority support."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1003 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1003
+#: includes/admin/class-settings-page.php:1003
 msgid "Check for changes now"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1004 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1004
+#: includes/admin/class-settings-page.php:1004
 msgid "Read everything again"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1010 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1010
+#: includes/admin/class-settings-page.php:1010
 msgid "Your files"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1015 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1015
+#: includes/admin/class-settings-page.php:1015
 msgid "Price lists, spec sheets, FAQs, %s."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1022 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1022
+#: includes/admin/class-settings-page.php:1022
 msgid "Add a file"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1032 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1032
+#: includes/admin/class-settings-page.php:1032
 msgid "%d piece read"
 msgid_plural "%d pieces read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings-page.php:1037 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1037
+#: includes/admin/class-settings-page.php:1037
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:106 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:106
+#: includes/admin/class-settings-page.php:106
 msgid "Switched off. Visitors do not see the assistant."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1088 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1088
+#: includes/admin/class-settings-page.php:1088
 msgid "Keeping a record of what shoppers asked is switched off, so there is nothing to show here. Turn it on under Privacy and this fills up on its own."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1093 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1093
+#: includes/admin/class-settings-page.php:1093
 msgid "The last 30 days"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1098 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1098
+#: includes/admin/class-settings-page.php:1098
 msgid "Questions asked"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1102 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1102
+#: includes/admin/class-settings-page.php:1102
 msgid "Conversations"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1106 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1106
+#: includes/admin/class-settings-page.php:1106
 msgid "Could not answer"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:111 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:111
+#: includes/admin/class-settings-page.php:111
 msgid "Answering from %1$s things it learned about your store, using %2$s."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1111 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1111
+#: includes/admin/class-settings-page.php:1111
 msgid "Orders after a chat"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1119 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1119
+#: includes/admin/class-settings-page.php:1119
 msgid "Questions you could not answer"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1121 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1121
+#: includes/admin/class-settings-page.php:1121
 msgid "Nothing in your shop matched these. Each one is either something to stock, something to explain on a page, or a question worth answering yourself."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1125 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1125
+#: includes/admin/class-settings-page.php:1125
 msgid "Nothing here. Every question so far found something to answer from."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1139 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1139
+#: includes/admin/class-settings-page.php:1139
 msgid "%s ago"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1145 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1145
+#: includes/admin/class-settings-page.php:1145
 msgid "the page they were on"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1155 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1155
+#: includes/admin/class-settings-page.php:1155
 msgid "Asked most often"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1157 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1157
+#: includes/admin/class-settings-page.php:1157
 msgid "Real questions in your customers own words. Better than any keyword tool, because these people were already in your shop."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1161 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1161
+#: includes/admin/class-settings-page.php:1161
 msgid "Nothing yet. This fills up as people use the assistant."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1170 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1170
+#: includes/admin/class-settings-page.php:1170
 msgid "%s unanswered"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1189 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1189
+#: includes/admin/class-settings-page.php:1189
 msgid "What shoppers thought"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1194 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1194
+#: includes/admin/class-settings-page.php:1194
 msgid "Helpful"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1198 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1198
+#: includes/admin/class-settings-page.php:1198
 msgid "Not helpful"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1217 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1217
+#: includes/admin/class-settings-page.php:1217
 msgid "Turn these into content"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1220 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1220
+#: includes/admin/class-settings-page.php:1220
 msgid "These are real questions your customers asked in their own words. Better than any keyword tool, because these people were ready to buy. Every one is a page you could publish."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1227 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1227
+#: includes/admin/class-settings-page.php:1227
 msgid "Write a page answering it"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1228 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1228
+#: includes/admin/class-settings-page.php:1228
 msgid "Add it to a product description"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1229 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1229
+#: includes/admin/class-settings-page.php:1229
 msgid "See what it matched"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1235 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1235
+#: includes/admin/class-settings-page.php:1235
 msgid "Publishing these as a FAQ page also earns search traffic: they are the exact phrases people type into Google."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1241 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1241
+#: includes/admin/class-settings-page.php:1241
 msgid "No feedback yet. Ratings appear here as shoppers use the chat."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1246 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1246
+#: includes/admin/class-settings-page.php:1246
 msgid "When"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1247 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1247
+#: includes/admin/class-settings-page.php:1247
 msgid "Rating"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1248 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1248
+#: includes/admin/class-settings-page.php:1248
 msgid "They asked"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1249 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1249
+#: includes/admin/class-settings-page.php:1249
 msgid "It answered"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1284 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1284
+#: includes/admin/class-settings-page.php:1284
 msgid "Ask visitors to agree before their first message"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1288 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1288
+#: includes/admin/class-settings-page.php:1288
 msgid "Privacy policy link"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1294 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1294
+#: includes/admin/class-settings-page.php:1294
 msgid "Let shoppers search by uploading a photo"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1299 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1299
+#: includes/admin/class-settings-page.php:1299
 msgid "When it cannot answer"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1301 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1301
+#: includes/admin/class-settings-page.php:1301
 msgid "Sometimes nothing in your shop matches what someone asked. Rather than leave them with a dead end, the assistant can offer to pass the question to you."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1306 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1306
+#: includes/admin/class-settings-page.php:1306
 msgid "Offer to pass unanswered questions to a person"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1310 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1310
+#: includes/admin/class-settings-page.php:1310
 msgid "Send them to"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1313 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1313
+#: includes/admin/class-settings-page.php:1313
 msgid "Leave this empty and they go to your site’s admin address. The address is never shown to shoppers. The message is sent from your own site."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1326 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1326
+#: includes/admin/class-settings-page.php:1326
 msgid "Answering"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1331 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1331
+#: includes/admin/class-settings-page.php:1331
 msgid "Powered by %s. There is nothing to configure. We keep it on a current model for you."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1338 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1338
+#: includes/admin/class-settings-page.php:1338
 msgid "How much it reads before answering"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1340 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1340
+#: includes/admin/class-settings-page.php:1340
 msgid "Higher is more thorough but uses more of your monthly allowance per answer."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1345 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1345
+#: includes/admin/class-settings-page.php:1345
 msgid "Diagnostics"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1348 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1348
+#: includes/admin/class-settings-page.php:1348
 msgid "No recent problems."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:135 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:135
+#: includes/admin/class-settings-page.php:135
 msgid "Nili reads your catalogue and tells you what would stop a shopper finding what they want. Nothing here costs anything to run."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1361 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1361
+#: includes/admin/class-settings-page.php:1361
 msgid "Make it forget everything"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:137 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:137
+#: includes/admin/class-settings-page.php:137
 msgid "Check my shop"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1385 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1385
+#: includes/admin/class-settings-page.php:1385
 msgid "Get help from us"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1387 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1387
+#: includes/admin/class-settings-page.php:1387
 msgid "Tell us what is happening and we will pick it up. Anything marked as breaking your shop goes to the front of the queue."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1392 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1392
+#: includes/admin/class-settings-page.php:1392
 msgid "How urgent is it?"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1401 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1401
+#: includes/admin/class-settings-page.php:1401
 msgid "Where should we reply?"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1407 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1407
+#: includes/admin/class-settings-page.php:1407
 msgid "Subject"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1408 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1408
+#: includes/admin/class-settings-page.php:1408
 msgid "A few words about it"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1412 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1412
+#: includes/admin/class-settings-page.php:1412
 msgid "What is happening?"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1413 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1413
+#: includes/admin/class-settings-page.php:1413
 msgid "What you did, what you expected, and what happened instead."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1424 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1424
+#: includes/admin/class-settings-page.php:1424
 msgid "Include details about this installation (recommended, it usually saves a round of questions)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1428 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1428
+#: includes/admin/class-settings-page.php:1428
 msgid "Exactly what that sends"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1430 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1430
+#: includes/admin/class-settings-page.php:1430
 msgid "Nili version"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1431 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1431
+#: includes/admin/class-settings-page.php:1431
 msgid "WordPress"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1432 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1432
+#: includes/admin/class-settings-page.php:1432
 msgid "PHP"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1433 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1433
+#: includes/admin/class-settings-page.php:1433
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1433 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1433
+#: includes/admin/class-settings-page.php:1433
 msgid "not active"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1434 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1434
+#: includes/admin/class-settings-page.php:1434
 msgid "Theme"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1435 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1435
+#: includes/admin/class-settings-page.php:1435
 msgid "Things it knows"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1436 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1436
+#: includes/admin/class-settings-page.php:1436
 msgid "Recent problems"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1439 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1439
+#: includes/admin/class-settings-page.php:1439
 msgid "Nothing about your shoppers, your orders or your conversations is included, and never your API key."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1445 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1445
+#: includes/admin/class-settings-page.php:1445
 msgid "Send to Nili"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1452 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1452
+#: includes/admin/class-settings-page.php:1452
 msgid "Before you write"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1453 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1453
+#: includes/admin/class-settings-page.php:1453
 msgid "Two things fix most problems on the spot."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1456 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1456
+#: includes/admin/class-settings-page.php:1456
 msgid "The assistant does not know about something new."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1457 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1457
+#: includes/admin/class-settings-page.php:1457
 msgid "It answers only from what it has read. Open \"What it knows\" and read your shop again."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1460 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1460
+#: includes/admin/class-settings-page.php:1460
 msgid "You changed something and cannot see it on your site."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1461 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1461
+#: includes/admin/class-settings-page.php:1461
 msgid "If you use a caching plugin or Cloudflare, clear the cache once and reload the page."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1484 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1484
+#: includes/admin/class-settings-page.php:1484
 msgid "Cookie notice"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1486 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1486
+#: includes/admin/class-settings-page.php:1486
 msgid "Ask visitors what they are happy for your shop to store, and remember their answer. You do not need a separate cookie plugin for this."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1491 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1491
+#: includes/admin/class-settings-page.php:1491
 msgid "Show a cookie notice on my shop"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1502 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1502
+#: includes/admin/class-settings-page.php:1502
 msgid "What this does:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1503 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1503
+#: includes/admin/class-settings-page.php:1503
 msgid "it asks the question, records the answer, and remembers it for six months. Anything you or your developer want to hold back until a visitor agrees can check that answer."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1506 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1506
+#: includes/admin/class-settings-page.php:1506
 msgid "What it does not do:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1507 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1507
+#: includes/admin/class-settings-page.php:1507
 msgid "it does not go through your theme switching other companies' scripts off by itself. A plugin that quietly disabled your analytics or your ad pixels would cause more harm than it prevents, so connecting those up is a deliberate step."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1510 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1510
+#: includes/admin/class-settings-page.php:1510
 msgid "How to hold a script back until someone agrees"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1511 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1511
+#: includes/admin/class-settings-page.php:1511
 msgid "In a template or a snippet:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1513 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1513
+#: includes/admin/class-settings-page.php:1513
 msgid "Or in JavaScript, which also fires the moment someone agrees:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1515 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1515
+#: includes/admin/class-settings-page.php:1515
 msgid "To let people change their mind later, point a link in your footer at:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1526 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1526
+#: includes/admin/class-settings-page.php:1526
 msgid "Your own shop, with the notice showing. Nothing you do here is recorded. It is only so you can see it."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1532 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1532
+#: includes/admin/class-settings-page.php:1532
 msgid "How it looks"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1533 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1533
+#: includes/admin/class-settings-page.php:1533
 msgid "The shape of the notice. All of them open the same preferences panel."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1554 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1554
+#: includes/admin/class-settings-page.php:1554
 msgid "Colour"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1555 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1555
+#: includes/admin/class-settings-page.php:1555
 msgid "How the notice is coloured, whichever shape you chose above."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1576 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1576
+#: includes/admin/class-settings-page.php:1576
 msgid "Hold trackers until people agree"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1578 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1578
+#: includes/admin/class-settings-page.php:1578
 msgid "This is the part that does something. Without it a notice asks permission after the tracking has already happened."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1583 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1583
+#: includes/admin/class-settings-page.php:1583
 msgid "Stop known trackers and embeds loading until the visitor agrees"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1594 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1594
+#: includes/admin/class-settings-page.php:1594
 msgid "Check what my site loads"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1605 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1605
+#: includes/admin/class-settings-page.php:1605
 msgid "Only services Nili recognises are held back, and anything it does not recognise is left completely alone. That is the safer way round: missing a tracker is a gap, but breaking a checkout costs you money."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:161 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:161
+#: includes/admin/class-settings-page.php:161
 msgid "out of 100"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1611 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1611
+#: includes/admin/class-settings-page.php:1611
 msgid "Proof of consent"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1613 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1613
+#: includes/admin/class-settings-page.php:1613
 msgid "If anyone ever asks, the question is not whether you had a banner, it is whether you can show that a visitor agreed, and to what."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1618 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1618
+#: includes/admin/class-settings-page.php:1618
 msgid "Keep a record of every answer"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1629 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1629
+#: includes/admin/class-settings-page.php:1629
 msgid "%1$s answers recorded, oldest %2$s. No names, no addresses, a one-way hash of the IP, the answer, and the date."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1634 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1634
+#: includes/admin/class-settings-page.php:1634
 msgid "Nothing recorded yet. No names or addresses are kept, only a one-way hash of the IP, the answer, and the date."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1642 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1642
+#: includes/admin/class-settings-page.php:1642
 msgid "Download the record"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1650 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1650
+#: includes/admin/class-settings-page.php:1650
 msgid "Who sees the notice"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1654 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1654
+#: includes/admin/class-settings-page.php:1654
 msgid "Only show it to visitors in Europe and the UK"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1664 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1664
+#: includes/admin/class-settings-page.php:1664
 msgid "Worked out from the visitor's time zone, not their location, so it needs no lookup service and works on cached pages. It is not exact. Anyone Nili cannot place is shown the notice, which is the safe way to be wrong."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1669 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1669
+#: includes/admin/class-settings-page.php:1669
 msgid "What it says"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1672 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1672
+#: includes/admin/class-settings-page.php:1672
 msgid "Wording"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1674 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1674
+#: includes/admin/class-settings-page.php:1674
 msgid "Leave blank to use your shop name. The link to your policy is added after it."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1678 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1678
+#: includes/admin/class-settings-page.php:1678
 msgid "Link to your cookie or privacy policy"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1682 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1682
+#: includes/admin/class-settings-page.php:1682
 msgid "What to ask about"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1693 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1693
+#: includes/admin/class-settings-page.php:1693
 msgid "Essentials are always on and are stated rather than offered. A box nobody can untick is not a choice."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:170 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:170
+#: includes/admin/class-settings-page.php:170
 msgid "%1$s job, %2$s things to change."
 msgid_plural "%1$s jobs, %2$s things to change."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings-page.php:1704 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1704
+#: includes/admin/class-settings-page.php:1704
 msgid "Show a \"Reject\" button beside \"Accept\" (required in the EU and the UK)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:175 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:175
+#: includes/admin/class-settings-page.php:175
 msgid "Worked through in order, the first one buys you the most."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:177 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:177
+#: includes/admin/class-settings-page.php:177
 msgid "Nothing is holding your assistant back. Good catalogue."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:184 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:184
+#: includes/admin/class-settings-page.php:184
 msgid "Read %1$s products and %2$s pages."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:193 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:193
+#: includes/admin/class-settings-page.php:193
 msgid "This report was made by an earlier version of Nili. Check again to use the current checks."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:197 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:197
+#: includes/admin/class-settings-page.php:197
 msgid "Check again"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:220 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:220
+#: includes/admin/class-settings-page.php:220
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:262 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:262
+#: includes/admin/class-settings-page.php:262
 msgid "Start with these"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:275 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:275
+#: includes/admin/class-settings-page.php:275
 msgid "%s more after that"
 msgid_plural "%s more after that"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings-page.php:305 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:305
+#: includes/admin/class-settings-page.php:305
 msgid "Show %1$s more (of %2$s)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:347 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:347
+#: includes/admin/class-settings-page.php:347
 msgid "Thin descriptions"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:348 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:348
+#: includes/admin/class-settings-page.php:348
 msgid "Missing details"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:349 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:349
+#: includes/admin/class-settings-page.php:349
 msgid "Near-duplicates"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:350 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:350
+#: includes/admin/class-settings-page.php:350
 msgid "No image"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:351 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:351
+#: includes/admin/class-settings-page.php:351
 msgid "Unanswered topics"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:365 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:365
+#: includes/admin/class-settings-page.php:365
 msgid "Costing you sales"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:366 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:366
+#: includes/admin/class-settings-page.php:366
 msgid "Worth doing"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:367 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:367
+#: includes/admin/class-settings-page.php:367
 msgid "Tidy-up"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:555 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:555
+#: includes/admin/class-settings-page.php:555
 msgid "Busiest day: %s questions"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:58 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:58
+#: includes/admin/class-settings-page.php:58
 msgid "Live on my site"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:609 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:609
+#: includes/admin/class-settings-page.php:609
 msgid "These will be picked up at the next automatic reading. Read them now if you would rather not wait."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:611 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:611
+#: includes/admin/class-settings-page.php:611
 msgid "Read them now so it can answer questions about them."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:630 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:630
+#: includes/admin/class-settings-page.php:630
 msgid "See everything it knows"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:636 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:636
+#: includes/admin/class-settings-page.php:636
 msgid "Read them now"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:64 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:64
+#: includes/admin/class-settings-page.php:64
 msgid "Overview"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:65 includes/admin/class-settings-page.php:134 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:65 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:134
+#: includes/admin/class-settings-page.php:65 includes/admin/class-settings-page.php:134
 msgid "Shop health"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:66 includes/admin/class-settings-page.php:1086 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:66 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1086
+#: includes/admin/class-settings-page.php:66 includes/admin/class-settings-page.php:1086
 msgid "Questions"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:666 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:666
+#: includes/admin/class-settings-page.php:666
 msgid "Answered today"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:67 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:67
+#: includes/admin/class-settings-page.php:67
 msgid "Appearance"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:677 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:677
+#: includes/admin/class-settings-page.php:677
 msgid "Products it knows"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:68 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:68
+#: includes/admin/class-settings-page.php:68
 msgid "What it knows"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:686 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:686
+#: includes/admin/class-settings-page.php:686
 msgid "Pages and files"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:69 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:69
+#: includes/admin/class-settings-page.php:69
 msgid "Feedback"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:697 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:697
+#: includes/admin/class-settings-page.php:697
 msgid "%1$s of %2$s daily"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:698 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:698
+#: includes/admin/class-settings-page.php:698
 msgid "No daily limit"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:70 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:70
+#: includes/admin/class-settings-page.php:70
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:706 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:706
+#: includes/admin/class-settings-page.php:706
 msgid "Questions over the last two weeks"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:71 includes/admin/class-settings-page.php:1280 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:71 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:1280
+#: includes/admin/class-settings-page.php:71 includes/admin/class-settings-page.php:1280
 msgid "Privacy"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:712 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:712
+#: includes/admin/class-settings-page.php:712
 msgid "Keeping costs predictable"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:713 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:713
+#: includes/admin/class-settings-page.php:713
 msgid "Every answer costs a small amount on your AI account. These limits make sure a busy day, or someone abusing the chat, cannot run up a surprise bill."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:717 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:717
+#: includes/admin/class-settings-page.php:717
 msgid "Most questions to answer per day"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:719 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:719
+#: includes/admin/class-settings-page.php:719
 msgid "Set to 0 for no limit. The assistant politely pauses once it is reached."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:72 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:72
+#: includes/admin/class-settings-page.php:72
 msgid "Help"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:723 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:723
+#: includes/admin/class-settings-page.php:723
 msgid "Most questions from one visitor"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:729 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:729
+#: includes/admin/class-settings-page.php:729
 msgid "Within %d seconds."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:739 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:739
+#: includes/admin/class-settings-page.php:739
 msgid "Try a question"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:740 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:740
+#: includes/admin/class-settings-page.php:740
 msgid "See what your assistant would look at before answering. If the wrong things come back, the answer will be wrong too. Add a file or rewrite the product description."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:743 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:743
+#: includes/admin/class-settings-page.php:743
 msgid "e.g. do you have anything waterproof?"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:744 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:744
+#: includes/admin/class-settings-page.php:744
 msgid "Check"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:761 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:761
+#: includes/admin/class-settings-page.php:761
 msgid "Personality"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:772 includes/admin/class-wizard.php:216 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:772 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:216
+#: includes/admin/class-settings-page.php:772 includes/admin/class-wizard.php:217
 msgid "Assistant name"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:774 includes/admin/class-wizard.php:218 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:774 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:218
+#: includes/admin/class-settings-page.php:774 includes/admin/class-wizard.php:219
 msgid "Your shoppers talk to Nili. Renaming it will be part of a future white-label plan."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:778 includes/admin/class-wizard.php:222 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:778 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:222
+#: includes/admin/class-settings-page.php:778 includes/admin/class-wizard.php:223
 msgid "Tone"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:788 includes/admin/class-wizard.php:234 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:788 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:234
+#: includes/admin/class-settings-page.php:788 includes/admin/class-wizard.php:235
 msgid "First thing it says"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:790 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:790
+#: includes/admin/class-settings-page.php:790
 msgid "Write this in any language you like. Whatever language a shopper writes in, the assistant answers in that one."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:794 includes/admin/class-wizard.php:239 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:794 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:239
+#: includes/admin/class-settings-page.php:794 includes/admin/class-wizard.php:240
 msgid "Suggested questions"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:796 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:796
+#: includes/admin/class-settings-page.php:796
 msgid "One per line, up to six."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:800 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:800
+#: includes/admin/class-settings-page.php:800
 msgid "House rules (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:801 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:801
+#: includes/admin/class-settings-page.php:801
 msgid "e.g. Always mention that orders over $50 ship free. Never promise a delivery date."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:802 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:802
+#: includes/admin/class-settings-page.php:802
 msgid "Extra guidance in plain English. It cannot override the rule that answers come only from your store."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:814 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:814
+#: includes/admin/class-settings-page.php:814
 msgid "Colour and placement"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:818 includes/admin/class-wizard.php:246 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:818 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:246
+#: includes/admin/class-settings-page.php:818 includes/admin/class-wizard.php:247
 msgid "Accent colour"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:823 includes/admin/class-wizard.php:251 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:823 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:251
+#: includes/admin/class-settings-page.php:823 includes/admin/class-wizard.php:252
 msgid "Corner"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:825 includes/admin/class-wizard.php:253 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:825 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:253
+#: includes/admin/class-settings-page.php:825 includes/admin/class-wizard.php:254
 msgid "Bottom right"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:826 includes/admin/class-wizard.php:254 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:826 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:254
+#: includes/admin/class-settings-page.php:826 includes/admin/class-wizard.php:255
 msgid "Bottom left"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:827 includes/admin/class-wizard.php:255 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:827 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:255
+#: includes/admin/class-settings-page.php:827 includes/admin/class-wizard.php:256
 msgid "Bottom centre"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:832 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:832
+#: includes/admin/class-settings-page.php:832
 msgid "Light or dark"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:834 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:834
+#: includes/admin/class-settings-page.php:834
 msgid "Match the visitor"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:835 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:835
+#: includes/admin/class-settings-page.php:835
 msgid "Always light"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:836 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:836
+#: includes/admin/class-settings-page.php:836
 msgid "Always dark"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:842 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:842
+#: includes/admin/class-settings-page.php:842
 msgid "Button text (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:843 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:843
+#: includes/admin/class-settings-page.php:843
 msgid "Leave blank for just the orb"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:848 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:848
+#: includes/admin/class-settings-page.php:848
 msgid "Show a small \"Powered by Nili\" credit in the chat"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:851 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:851
+#: includes/admin/class-settings-page.php:851
 msgid "Off by default. Tick this only if you would like to display the credit on your storefront; it is entirely optional and unlocks nothing."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:856 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:856
+#: includes/admin/class-settings-page.php:856 includes/admin/class-wizard.php:47
 msgid "Where it appears"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:866 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:866
+#: includes/admin/class-settings-page.php:866
 msgid "Show on"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:868 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:868
+#: includes/admin/class-settings-page.php:868 includes/admin/class-wizard.php:286
 msgid "Every page"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:869 includes/admin/class-wizard.php:283 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:869 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:283
+#: includes/admin/class-settings-page.php:869 includes/admin/class-wizard.php:285
 msgid "Shop and product pages only"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:870 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:870
+#: includes/admin/class-settings-page.php:870 includes/admin/class-wizard.php:284
 msgid "Only the pages I choose"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:88 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:88
+#: includes/admin/class-settings-page.php:88
 msgid "You have unsaved changes."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:883 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:883
+#: includes/admin/class-settings-page.php:883
 msgid "Only you can see the assistant at the moment."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:884 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:884
+#: includes/admin/class-settings-page.php:884
 msgid "That setting is being retired, because it relies on recognising you on your own shopfront and stops working reliably behind a cache, usually by showing you an error instead of the assistant."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:887 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:887
+#: includes/admin/class-settings-page.php:887
 msgid "Nothing has changed yet. Testing on a single quiet page does the same job without the surprise."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:89 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:89
+#: includes/admin/class-settings-page.php:89
 msgid "Save changes"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:891 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:891
+#: includes/admin/class-settings-page.php:891
 msgid "Show it to everyone"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:900 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:900
+#: includes/admin/class-settings-page.php:900
 msgid "Trying Nili for the first time?"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:901 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:901
+#: includes/admin/class-settings-page.php:901
 msgid "The safest way to start is on a page nobody visits yet."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:904 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:904
-msgid "Create a page called something like \"Test Nili\" and publish it, but leave it out of your menus so it is not linked from anywhere. Choose \"Only the pages I choose\" above and pick it. Only someone with the address can reach it, so you can ask the assistant anything you like without a single shopper seeing it."
+#: includes/admin/class-settings-page.php:904
+msgid "Create a private page called something like \"Try Nili\". Private pages are visible only to you and other administrators while signed in, never to shoppers, and they stay out of your menus. Choose \"Only the pages I choose\" above and pick it, then ask the assistant anything you like."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:907 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:907
+#: includes/admin/class-settings-page.php:907
 msgid "When you are happy with the answers, come back and switch to \"Every page\"."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:927 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:927
+#: includes/admin/class-settings-page.php:927 includes/admin/class-wizard.php:338
 msgid "Which pages"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:935 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:935
+#: includes/admin/class-settings-page.php:935
 msgid "Hold Command or Control to pick more than one. Handy for trying the assistant on a single page first."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:952 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:952
+#: includes/admin/class-settings-page.php:952
 msgid "What your assistant has read"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:953 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:953
+#: includes/admin/class-settings-page.php:953
 msgid "It answers only from these. Anything it has not read, it will say it does not know."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:957 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:957
+#: includes/admin/class-settings-page.php:957
 msgid "Products"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:961 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:961
+#: includes/admin/class-settings-page.php:961
 msgid "Pages and posts"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:965 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:965
+#: includes/admin/class-settings-page.php:965
 msgid "Uploaded files"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:973 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:973
+#: includes/admin/class-settings-page.php:973
 msgid "Read my products"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:977 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:977
+#: includes/admin/class-settings-page.php:977
 msgid "Read my pages"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:981 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:981
+#: includes/admin/class-settings-page.php:981
 msgid "Read my blog posts"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:986 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:986
+#: includes/admin/class-settings-page.php:986
 msgid "Check for changes"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:988 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:988
+#: includes/admin/class-settings-page.php:988
 msgid "Every hour"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:989 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:989
+#: includes/admin/class-settings-page.php:989
 msgid "Twice a day"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:990 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:990
+#: includes/admin/class-settings-page.php:990
 msgid "Once a day"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:991 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:991
+#: includes/admin/class-settings-page.php:991
 msgid "Once a week"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:992 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:992
+#: includes/admin/class-settings-page.php:992
 msgid "Never, I will do it myself"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:994 .claude/worktrees/kind-merkle-531502/includes/admin/class-settings-page.php:994
+#: includes/admin/class-settings-page.php:994
 msgid "Only new and changed items are re-read, so this stays cheap."
 msgstr ""
 
@@ -1287,7 +1243,7 @@ msgstr ""
 msgid "Your site uses custom screen sizes in Elementor. Elementor removes its styling files whenever any plugin or theme is installed or updated, until you regenerate them. Everything looks fine right now."
 msgstr ""
 
-#: includes/admin/class-site-check.php:236 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:218
+#: includes/admin/class-site-check.php:236
 msgid "Open Settings then General and set both WordPress Address and Site Address to the address you actually use, or define WP_HOME and WP_SITEURL in wp-config.php. On a host that terminates HTTPS at a proxy, also honour the forwarded protocol so WordPress does not fight the proxy."
 msgstr ""
 
@@ -1319,247 +1275,259 @@ msgstr ""
 msgid "Hide for now"
 msgstr ""
 
-#: includes/admin/class-site-check.php:337 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:323
+#: includes/admin/class-site-check.php:337
 msgid "Nili environment checks"
 msgstr ""
 
-#: includes/admin/class-site-check.php:354 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:340
+#: includes/admin/class-site-check.php:354
 msgid "Nili found no site problems"
 msgstr ""
 
-#: includes/admin/class-site-check.php:360 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:346
+#: includes/admin/class-site-check.php:360
 msgid "The site configuration and neighbouring plugins look fine for Nili."
 msgstr ""
 
-#: includes/admin/class-site-check.php:375 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:361
+#: includes/admin/class-site-check.php:375
 msgid "Nili found something to look at on your site"
 msgstr ""
 
-#: includes/admin/class-site-check.php:385 .claude/worktrees/kind-merkle-531502/includes/admin/class-site-check.php:371
+#: includes/admin/class-site-check.php:385
 msgid "How to fix these"
 msgstr ""
 
-#: includes/admin/class-wizard.php:115 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:115
+#: includes/admin/class-wizard.php:116
 msgid "Switch it on"
 msgstr ""
 
-#: includes/admin/class-wizard.php:123 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:123
+#: includes/admin/class-wizard.php:124
 msgid "Let Nili read your store"
 msgstr ""
 
-#: includes/admin/class-wizard.php:125 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:125
+#: includes/admin/class-wizard.php:126
 msgid "Nili will go through your products and pages so it can answer from them and nothing else. You can add price lists or FAQs as files too."
 msgstr ""
 
-#: includes/admin/class-wizard.php:132 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:132
+#: includes/admin/class-wizard.php:133
 msgid "My products"
 msgstr ""
 
-#: includes/admin/class-wizard.php:138 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:138
+#: includes/admin/class-wizard.php:139
 msgid "%d product found"
 msgid_plural "%d products found"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-wizard.php:142 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:142
+#: includes/admin/class-wizard.php:143
 msgid "WooCommerce is not active, so there is no catalogue to read."
 msgstr ""
 
-#: includes/admin/class-wizard.php:152 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:152
+#: includes/admin/class-wizard.php:153
 msgid "My pages"
 msgstr ""
 
-#: includes/admin/class-wizard.php:157 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:157
+#: includes/admin/class-wizard.php:158
 msgid "%d page found, shipping, returns, sizing and so on"
 msgid_plural "%d pages found, shipping, returns, sizing and so on"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-wizard.php:168 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:168
+#: includes/admin/class-wizard.php:169
 msgid "My blog posts"
 msgstr ""
 
-#: includes/admin/class-wizard.php:169 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:169
+#: includes/admin/class-wizard.php:170
 msgid "Useful for buying guides. Leave off if your blog is mostly news."
 msgstr ""
 
-#: includes/admin/class-wizard.php:176 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:176
+#: includes/admin/class-wizard.php:177
 msgid "Add a file (optional)"
 msgstr ""
 
-#: includes/admin/class-wizard.php:180 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:180
+#: includes/admin/class-wizard.php:181
 msgid "Price list, spec sheet, FAQ, %s"
 msgstr ""
 
-#: includes/admin/class-wizard.php:186 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:186
+#: includes/admin/class-wizard.php:187
 msgid "Choose a file"
 msgstr ""
 
-#: includes/admin/class-wizard.php:197 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:197
+#: includes/admin/class-wizard.php:198
 msgid "Read my store"
 msgstr ""
 
-#: includes/admin/class-wizard.php:205 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:205
+#: includes/admin/class-wizard.php:206
 msgid "Make it yours"
 msgstr ""
 
-#: includes/admin/class-wizard.php:240 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:240
+#: includes/admin/class-wizard.php:241
 msgid "What is your return policy?\nHelp me choose a size"
 msgstr ""
 
-#: includes/admin/class-wizard.php:241 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:241
+#: includes/admin/class-wizard.php:242
 msgid "One per line, up to six. These appear as buttons when the chat opens."
 msgstr ""
 
-#: includes/admin/class-wizard.php:277 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:277
-msgid "Where should it appear?"
-msgstr ""
-
-#: includes/admin/class-wizard.php:280 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:280
-msgid "Show it on"
-msgstr ""
-
-#: includes/admin/class-wizard.php:282 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:282
-msgid "My whole site"
-msgstr ""
-
-#: includes/admin/class-wizard.php:284 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:284
-msgid "Just the pages I choose, to try it out"
-msgstr ""
-
-#: includes/admin/class-wizard.php:296 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:296
-msgid "Not sure? Try it somewhere quiet first."
-msgstr ""
-
-#: includes/admin/class-wizard.php:299 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:299
-msgid "Create a page called something like \"Test Nili\" and publish it, but leave it out of your menus so nothing links to it. Choose \"Just the pages I choose\" above and pick it. Only someone with the address can reach it, so you can try the assistant properly without a single shopper seeing it, and every other page of your site behaves exactly as it does now."
-msgstr ""
-
-#: includes/admin/class-wizard.php:302 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:302
-msgid "When you are happy, come back to Settings and switch it to your whole site."
-msgstr ""
-
-#: includes/admin/class-wizard.php:322 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:322
-msgid "Which page"
-msgstr ""
-
-#: includes/admin/class-wizard.php:331 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:331
-msgid "Hold Command or Control to pick more than one."
-msgstr ""
-
-#: includes/admin/class-wizard.php:336 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:336
+#: includes/admin/class-wizard.php:269 includes/admin/class-wizard.php:352
 msgid "Continue"
 msgstr ""
 
-#: includes/admin/class-wizard.php:345 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:345
-msgid "Your assistant is live"
+#: includes/admin/class-wizard.php:276
+msgid "Where should Nili appear?"
 msgstr ""
 
-#: includes/admin/class-wizard.php:355 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:355
+#: includes/admin/class-wizard.php:277
+msgid "Nili starts answering real shoppers on every page you choose here. Pick a small start if you would like to try it yourself first."
+msgstr ""
+
+#: includes/admin/class-wizard.php:281
+msgid "Where Nili appears"
+msgstr ""
+
+#: includes/admin/class-wizard.php:284
+msgid "Best for a first try. Test Nili on a private page that only you can see."
+msgstr ""
+
+#: includes/admin/class-wizard.php:285
+msgid "Shoppers meet Nili where they are choosing what to buy."
+msgstr ""
+
+#: includes/admin/class-wizard.php:286
+msgid "Nili is on your whole site, ready for any question."
+msgstr ""
+
+#: includes/admin/class-wizard.php:295
+msgid "Recommended to start"
+msgstr ""
+
+#: includes/admin/class-wizard.php:305
+msgid "Why this matters."
+msgstr ""
+
+#: includes/admin/class-wizard.php:306
+msgid "This is your chance to see how Nili answers before any shopper does. Start it on one private test page, ask it the questions your customers usually ask, and check the answers. Your shoppers will not see Nili, and the rest of your site stays exactly as it is."
+msgstr ""
+
+#: includes/admin/class-wizard.php:309
+msgid "You can change this at any time."
+msgstr ""
+
+#: includes/admin/class-wizard.php:310
+msgid "When you are happy with the answers, go to Nili, open the Appearance tab, and under \"Where it appears\" choose Every page or Shop and product pages only. Nothing else needs to be set up again."
+msgstr ""
+
+#: includes/admin/class-wizard.php:332
+msgid "Create a private test page for me"
+msgstr ""
+
+#: includes/admin/class-wizard.php:346
+msgid "Hold Command or Control to pick more than one."
+msgstr ""
+
+#: includes/admin/class-wizard.php:371
 msgid "It is now answering questions across your site, using only what it read from your store."
 msgstr ""
 
-#: includes/admin/class-wizard.php:356 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:356
+#: includes/admin/class-wizard.php:372
 msgid "It is now answering questions on your shop and product pages, using only what it read from your store."
 msgstr ""
 
-#: includes/admin/class-wizard.php:357 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:357
-msgid "It is answering only on the pages you chose, using only what it read from your store. The rest of your site is untouched."
+#: includes/admin/class-wizard.php:373
+msgid "It is answering only on the pages you chose, using only what it read from your store. The rest of your site is untouched. When you are ready for shoppers, open the Appearance tab and choose Every page under \"Where it appears\"."
 msgstr ""
 
-#: includes/admin/class-wizard.php:358 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:358
+#: includes/admin/class-wizard.php:374
 msgid "For now only you can see it, so you can try it in peace, your shoppers will not until you say so in Settings."
 msgstr ""
 
-#: includes/admin/class-wizard.php:369 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:369
+#: includes/admin/class-wizard.php:385
 msgid "One more thing, here is what I noticed about your shop"
 msgstr ""
 
-#: includes/admin/class-wizard.php:372 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:372
+#: includes/admin/class-wizard.php:388
 msgid "See the full report"
 msgstr ""
 
-#: includes/admin/class-wizard.php:379 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:379
-msgid "See it on my site"
-msgstr ""
-
-#: includes/admin/class-wizard.php:382 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:382
-msgid "Open settings"
-msgstr ""
-
-#: includes/admin/class-wizard.php:387 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:387
-msgid "Tip: set a spending limit in your AI account. Nili also caps how many questions it answers per day, you can change that in Settings."
-msgstr ""
-
-#: includes/admin/class-wizard.php:39 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:39
+#: includes/admin/class-wizard.php:39
 msgid "Set up your store assistant"
 msgstr ""
 
-#: includes/admin/class-wizard.php:40 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:40
-msgid "Four short steps. Most stores are finished in under five minutes."
+#: includes/admin/class-wizard.php:395
+msgid "See it on my site"
 msgstr ""
 
-#: includes/admin/class-wizard.php:44 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:44
+#: includes/admin/class-wizard.php:398
+msgid "Open settings"
+msgstr ""
+
+#: includes/admin/class-wizard.php:40
+msgid "Five short steps. Most stores are finished in under five minutes."
+msgstr ""
+
+#: includes/admin/class-wizard.php:403
+msgid "Tip: set a spending limit in your AI account. Nili also caps how many questions it answers per day, you can change that in Settings."
+msgstr ""
+
+#: includes/admin/class-wizard.php:44
 msgid "Connect"
 msgstr ""
 
-#: includes/admin/class-wizard.php:45 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:45
+#: includes/admin/class-wizard.php:45
 msgid "Learn your store"
 msgstr ""
 
-#: includes/admin/class-wizard.php:46 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:46
+#: includes/admin/class-wizard.php:46
 msgid "Personalise"
 msgstr ""
 
-#: includes/admin/class-wizard.php:47 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:47
+#: includes/admin/class-wizard.php:48
 msgid "Go live"
 msgstr ""
 
-#: includes/admin/class-wizard.php:52 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:52
+#: includes/admin/class-wizard.php:53
 msgid "Switch on the assistant"
 msgstr ""
 
-#: includes/admin/class-wizard.php:56 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:56
+#: includes/admin/class-wizard.php:57
 msgid "There is nothing to sign up for and no key to find. Press the button and your assistant is connected."
 msgstr ""
 
-#: includes/admin/class-wizard.php:59 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:59
+#: includes/admin/class-wizard.php:60
 msgid "Your free plan includes 50 answers a month, so you can see how it handles your own products before deciding anything."
 msgstr ""
 
-#: includes/admin/class-wizard.php:67 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:67
+#: includes/admin/class-wizard.php:68
 msgid "Using your own AI account instead. You control the spend directly with your provider, and nothing runs through us."
 msgstr ""
 
-#: includes/admin/class-wizard.php:71 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:71
+#: includes/admin/class-wizard.php:72
 msgid "Your key"
 msgstr ""
 
-#: includes/admin/class-wizard.php:78 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:78
+#: includes/admin/class-wizard.php:79
 msgid "Saved, leave blank to keep it"
 msgstr ""
 
-#: includes/admin/class-wizard.php:78 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:78
+#: includes/admin/class-wizard.php:79
 msgid "Paste your key here"
 msgstr ""
 
-#: includes/admin/class-wizard.php:81 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:81
+#: includes/admin/class-wizard.php:82
 msgid "Create a key in your AI provider's dashboard, then paste it here."
 msgstr ""
 
-#: includes/admin/class-wizard.php:87 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:87
+#: includes/admin/class-wizard.php:88
 msgid "Your key is set in wp-config.php, which is the most secure option. To change it, edit that file."
 msgstr ""
 
-#: includes/admin/class-wizard.php:91 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:91
+#: includes/admin/class-wizard.php:92
 msgid "Who can see this key?"
 msgstr ""
 
-#: includes/admin/class-wizard.php:93 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:93
+#: includes/admin/class-wizard.php:94
 msgid "Anyone who can administer this WordPress site can retrieve a key saved here, even though the field shows it masked. That is true of every plugin that stores a key in settings. If that matters to you, define it in wp-config.php instead:"
 msgstr ""
 
-#: includes/admin/class-wizard.php:97 .claude/worktrees/kind-merkle-531502/includes/admin/class-wizard.php:97
+#: includes/admin/class-wizard.php:98
 msgid "Either way, set a spending limit in your AI account and rotate the key if you ever suspect it has leaked."
 msgstr ""
 
@@ -1567,1036 +1535,1060 @@ msgstr ""
 msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
 msgstr ""
 
-#: includes/chat/class-prompt-builder.php:198 .claude/worktrees/kind-merkle-531502/includes/chat/class-prompt-builder.php:198
+#: includes/chat/class-prompt-builder.php:198
 msgid "Friendly"
 msgstr ""
 
-#: includes/chat/class-prompt-builder.php:199 .claude/worktrees/kind-merkle-531502/includes/chat/class-prompt-builder.php:199
+#: includes/chat/class-prompt-builder.php:199
 msgid "Professional"
 msgstr ""
 
-#: includes/chat/class-prompt-builder.php:200 .claude/worktrees/kind-merkle-531502/includes/chat/class-prompt-builder.php:200
+#: includes/chat/class-prompt-builder.php:200
 msgid "Concise"
 msgstr ""
 
-#: includes/chat/class-prompt-builder.php:201 .claude/worktrees/kind-merkle-531502/includes/chat/class-prompt-builder.php:201
+#: includes/chat/class-prompt-builder.php:201
 msgid "Enthusiastic"
 msgstr ""
 
-#: includes/class-activator.php:42 .claude/worktrees/kind-merkle-531502/includes/class-activator.php:40
+#: includes/class-activator.php:42
 msgid "Nili cannot be network activated. Its connection settings are per site and editable by any site administrator, which is not a safe home for a shared credential. Activate it on individual sites instead."
 msgstr ""
 
-#: includes/class-activator.php:43 .claude/worktrees/kind-merkle-531502/includes/class-activator.php:41
+#: includes/class-activator.php:43
 msgid "Network activation not supported"
 msgstr ""
 
-#: includes/class-handoff.php:101 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:101
+#: includes/class-handoff.php:101
 msgid "Someone asked your shop assistant a question it could not answer."
 msgstr ""
 
-#: includes/class-handoff.php:103 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:103
+#: includes/class-handoff.php:103
 msgid "They asked:"
 msgstr ""
 
-#: includes/class-handoff.php:109 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:109
+#: includes/class-handoff.php:109
 msgid "They added:"
 msgstr ""
 
-#: includes/class-handoff.php:115 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:115
+#: includes/class-handoff.php:115
 msgid "They were on:"
 msgstr ""
 
-#: includes/class-handoff.php:121 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:121
+#: includes/class-handoff.php:121
 msgid "Reply to them at: %s"
 msgstr ""
 
-#: includes/class-handoff.php:122 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:122
+#: includes/class-handoff.php:122
 msgid "They did not leave an address, so there is no way to reply, but the question is still worth knowing about."
 msgstr ""
 
-#: includes/class-handoff.php:136 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:136
+#: includes/class-handoff.php:136
 msgid "A question your assistant could not answer, %s"
 msgstr ""
 
-#: includes/class-handoff.php:148 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:148
+#: includes/class-handoff.php:148
 msgid "That could not be sent just now. Please try again shortly."
 msgstr ""
 
-#: includes/class-handoff.php:71 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:71
+#: includes/class-handoff.php:71
 msgid "This shop is not taking questions by email right now."
 msgstr ""
 
-#: includes/class-handoff.php:81 .claude/worktrees/kind-merkle-531502/includes/class-handoff.php:81
+#: includes/class-handoff.php:81
 msgid "There is no question to pass on."
 msgstr ""
 
-#: includes/class-plan.php:102 .claude/worktrees/kind-merkle-531502/includes/class-plan.php:102
+#: includes/class-plan.php:102
 msgid "Your own account"
 msgstr ""
 
-#: includes/class-plan.php:107 .claude/worktrees/kind-merkle-531502/includes/class-plan.php:107
+#: includes/class-plan.php:107
 msgid "Free"
 msgstr ""
 
-#: includes/class-settings.php:363 includes/frontend/class-consent.php:182 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:348 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:182
+#: includes/class-settings.php:364 includes/frontend/class-consent.php:182
 msgid "Glass"
 msgstr ""
 
-#: includes/class-settings.php:364 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:349
+#: includes/class-settings.php:365
 msgid "Frosted and translucent. Modern and light-touch."
 msgstr ""
 
-#: includes/class-settings.php:367 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:352
+#: includes/class-settings.php:368
 msgid "Soft"
 msgstr ""
 
-#: includes/class-settings.php:368 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:353
+#: includes/class-settings.php:369
 msgid "Rounded, warm and friendly, with a coloured header."
 msgstr ""
 
-#: includes/class-settings.php:371 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:356
+#: includes/class-settings.php:372
 msgid "Quiet"
 msgstr ""
 
-#: includes/class-settings.php:372 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:357
-msgid "A muted panel that floats clear of its own composer. Calm on busy pages."
+#: includes/class-settings.php:373
+msgid "No panel at all. The conversation floats over your page above a slim typing bar, and a click anywhere closes it."
 msgstr ""
 
-#: includes/class-settings.php:383 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:368
+#: includes/class-settings.php:384
 msgid "Halo"
 msgstr ""
 
-#: includes/class-settings.php:384 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:369
+#: includes/class-settings.php:385
 msgid "A slim bar across the foot of the page. Still being worked on."
 msgstr ""
 
-#: includes/class-settings.php:399 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:384
+#: includes/class-settings.php:400
 msgid "Chat bubble"
 msgstr ""
 
-#: includes/class-settings.php:400 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:385
+#: includes/class-settings.php:401
 msgid "Nili orb"
 msgstr ""
 
-#: includes/class-settings.php:401 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:386
+#: includes/class-settings.php:402
+msgid "Liquid"
+msgstr ""
+
+#: includes/class-settings.php:403
 msgid "Talk to Nili"
 msgstr ""
 
-#: includes/class-settings.php:402 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:387
+#: includes/class-settings.php:404
 msgid "Search bar"
 msgstr ""
 
-#: includes/class-settings.php:419 .claude/worktrees/kind-merkle-531502/includes/class-settings.php:404
+#: includes/class-settings.php:421
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr ""
 
-#: includes/class-support.php:103 .claude/worktrees/kind-merkle-531502/includes/class-support.php:103
+#: includes/class-support.php:103
 msgid "Please give us an email address we can reply to."
 msgstr ""
 
-#: includes/class-support.php:145 .claude/worktrees/kind-merkle-531502/includes/class-support.php:145
+#: includes/class-support.php:145
 msgid "We could not reach Nili support just now. Please check your connection and try again."
 msgstr ""
 
-#: includes/class-support.php:156 .claude/worktrees/kind-merkle-531502/includes/class-support.php:156
+#: includes/class-support.php:156
 msgid "We could not send that just now. Please try again in a moment."
 msgstr ""
 
-#: includes/class-support.php:163 .claude/worktrees/kind-merkle-531502/includes/class-support.php:163
+#: includes/class-support.php:163
 msgid "Thank you, we have it. We will reply to the address you gave."
 msgstr ""
 
-#: includes/class-support.php:40 .claude/worktrees/kind-merkle-531502/includes/class-support.php:40
+#: includes/class-support.php:40
 msgid "My shop or the assistant is broken right now"
 msgstr ""
 
-#: includes/class-support.php:41 .claude/worktrees/kind-merkle-531502/includes/class-support.php:41
+#: includes/class-support.php:41
 msgid "Something is not working properly"
 msgstr ""
 
-#: includes/class-support.php:42 .claude/worktrees/kind-merkle-531502/includes/class-support.php:42
+#: includes/class-support.php:42
 msgid "I have a question"
 msgstr ""
 
-#: includes/class-support.php:43 .claude/worktrees/kind-merkle-531502/includes/class-support.php:43
+#: includes/class-support.php:43
 msgid "I have an idea or a request"
 msgstr ""
 
-#: includes/class-support.php:95 includes/admin/class-admin.php:194 .claude/worktrees/kind-merkle-531502/includes/class-support.php:95 .claude/worktrees/kind-merkle-531502/includes/admin/class-admin.php:194
+#: includes/class-support.php:95 includes/admin/class-admin.php:196
 msgid "Please describe what is happening, so we know what to look at."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:105 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:105
+#: includes/frontend/class-consent-services.php:105
 msgid "Google Tag Manager"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:111 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:111
+#: includes/frontend/class-consent-services.php:111
 msgid "Loads other measurement and advertising tags on the site. It stores nothing itself, but decides what else runs."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:117 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:117
+#: includes/frontend/class-consent-services.php:117
 msgid "Meta Pixel"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:121 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:121
+#: includes/frontend/class-consent-services.php:121
 msgid "Measures the result of Facebook and Instagram adverts, and builds audiences for future ones."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:127 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:127
+#: includes/frontend/class-consent-services.php:127
 msgid "Identifies your browser so adverts can be attributed and targeted."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:128 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:128
+#: includes/frontend/class-consent-services.php:128
 msgid "3 months"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:134 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:134
+#: includes/frontend/class-consent-services.php:134
 msgid "Google Ads"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:138 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:138
+#: includes/frontend/class-consent-services.php:138
 msgid "Measures which adverts led to a sale, and builds audiences for future adverts."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:144 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:144
+#: includes/frontend/class-consent-services.php:144
 msgid "Records which advert brought you to the site, so a sale can be credited to it."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:145 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:145
+#: includes/frontend/class-consent-services.php:145
 msgid "90 days"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:151 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:151
+#: includes/frontend/class-consent-services.php:151
 msgid "YouTube"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:155 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:155
+#: includes/frontend/class-consent-services.php:155
 msgid "Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:161 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:161
+#: includes/frontend/class-consent-services.php:161
 msgid "Estimates your bandwidth and remembers player preferences."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:162 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:162
+#: includes/frontend/class-consent-services.php:162
 msgid "6 months"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:167 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:167
+#: includes/frontend/class-consent-services.php:167
 msgid "Counts video views for the current browsing session."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:168 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:168
+#: includes/frontend/class-consent-services.php:168
 msgid "Until the browser closes"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:174 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:174
+#: includes/frontend/class-consent-services.php:174
 msgid "Microsoft Clarity"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:178 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:178
+#: includes/frontend/class-consent-services.php:178
 msgid "Records how visitors move and click, so the shop can see where people get stuck."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:184 includes/frontend/class-consent-services.php:207 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:184 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:207
+#: includes/frontend/class-consent-services.php:184 includes/frontend/class-consent-services.php:207
 msgid "Keeps one identifier for your browser across visits."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:185 includes/frontend/class-consent-services.php:208 includes/frontend/class-consent-services.php:231 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:185 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:208 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:231
+#: includes/frontend/class-consent-services.php:185 includes/frontend/class-consent-services.php:208 includes/frontend/class-consent-services.php:231
 msgid "1 year"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:190 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:190
+#: includes/frontend/class-consent-services.php:190
 msgid "Joins several page views into one recorded session."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:191 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:191
+#: includes/frontend/class-consent-services.php:191
 msgid "1 day"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:197 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:197
+#: includes/frontend/class-consent-services.php:197
 msgid "Hotjar"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:201 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:201
+#: includes/frontend/class-consent-services.php:201
 msgid "Records how visitors use pages, and shows surveys."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:213 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:213
+#: includes/frontend/class-consent-services.php:213
 msgid "Holds the current session so page views are joined together."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:214 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:214
+#: includes/frontend/class-consent-services.php:214
 msgid "30 minutes"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:220 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:220
+#: includes/frontend/class-consent-services.php:220
 msgid "LinkedIn Insight"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:224 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:224
+#: includes/frontend/class-consent-services.php:224
 msgid "Measures the result of LinkedIn adverts and builds audiences."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:230 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:230
+#: includes/frontend/class-consent-services.php:230
 msgid "Identifies your browser to LinkedIn."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:236 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:236
+#: includes/frontend/class-consent-services.php:236
 msgid "Routes your requests to the right LinkedIn data centre."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:243 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:243
+#: includes/frontend/class-consent-services.php:243
 msgid "TikTok Pixel"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:247 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:247
+#: includes/frontend/class-consent-services.php:247
 msgid "Measures the result of TikTok adverts and builds audiences."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:253 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:253
+#: includes/frontend/class-consent-services.php:253
 msgid "Identifies your browser so adverts can be attributed."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:254 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:254
+#: includes/frontend/class-consent-services.php:254
 msgid "13 months"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:47 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:47
+#: includes/frontend/class-consent-services.php:47
 msgid "Nili assistant"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:49 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:49
+#: includes/frontend/class-consent-services.php:49
 msgid "This site"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:51 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:51
+#: includes/frontend/class-consent-services.php:51
 msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:56 includes/frontend/class-consent-services.php:85 includes/frontend/class-consent-services.php:91 includes/frontend/class-consent-services.php:97 includes/frontend/class-consent-services.php:126 includes/frontend/class-consent-services.php:143 includes/frontend/class-consent-services.php:160 includes/frontend/class-consent-services.php:166 includes/frontend/class-consent-services.php:183 includes/frontend/class-consent-services.php:189 includes/frontend/class-consent-services.php:206 includes/frontend/class-consent-services.php:212 includes/frontend/class-consent-services.php:229 includes/frontend/class-consent-services.php:235 includes/frontend/class-consent-services.php:252 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:56 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:85 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:91 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:97 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:126 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:143 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:160 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:166 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:183 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:189 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:206 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:212 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:229 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:235 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:252
+#: includes/frontend/class-consent-services.php:56 includes/frontend/class-consent-services.php:85 includes/frontend/class-consent-services.php:91 includes/frontend/class-consent-services.php:97 includes/frontend/class-consent-services.php:126 includes/frontend/class-consent-services.php:143 includes/frontend/class-consent-services.php:160 includes/frontend/class-consent-services.php:166 includes/frontend/class-consent-services.php:183 includes/frontend/class-consent-services.php:189 includes/frontend/class-consent-services.php:206 includes/frontend/class-consent-services.php:212 includes/frontend/class-consent-services.php:229 includes/frontend/class-consent-services.php:235 includes/frontend/class-consent-services.php:252
 msgid "Cookie"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:57 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:57
+#: includes/frontend/class-consent-services.php:57
 msgid "Stores your answer to this cookie notice so you are not asked again."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:58 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:58
+#: includes/frontend/class-consent-services.php:58
 msgid "180 days"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:62 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:62
+#: includes/frontend/class-consent-services.php:62
 msgid "Session storage"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:63 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:63
+#: includes/frontend/class-consent-services.php:63
 msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:64 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:64
+#: includes/frontend/class-consent-services.php:64
 msgid "Until the tab closes"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:68 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:68
+#: includes/frontend/class-consent-services.php:68
 msgid "Local storage"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:69 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:69
+#: includes/frontend/class-consent-services.php:69
 msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:70 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:70
+#: includes/frontend/class-consent-services.php:70
 msgid "Until you clear your browser data"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:76 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:76
+#: includes/frontend/class-consent-services.php:76
 msgid "Google Analytics"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:80 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:80
+#: includes/frontend/class-consent-services.php:80
 msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:86 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:86
+#: includes/frontend/class-consent-services.php:86
 msgid "Tells one browser from another so returning visits are not counted twice."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:87 includes/frontend/class-consent-services.php:93 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:87 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:93
+#: includes/frontend/class-consent-services.php:87 includes/frontend/class-consent-services.php:93
 msgid "2 years"
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:92 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:92
+#: includes/frontend/class-consent-services.php:92
 msgid "Keeps the state of your visit for a specific Analytics property."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:98 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:98
+#: includes/frontend/class-consent-services.php:98
 msgid "Tells one browser from another for a single day of reporting."
 msgstr ""
 
-#: includes/frontend/class-consent-services.php:99 includes/frontend/class-consent-services.php:237 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:99 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent-services.php:237
+#: includes/frontend/class-consent-services.php:99 includes/frontend/class-consent-services.php:237
 msgid "24 hours"
 msgstr ""
 
-#: includes/frontend/class-consent.php:101 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:101
+#: includes/frontend/class-consent.php:101
 msgid "Centred dialog"
 msgstr ""
 
-#: includes/frontend/class-consent.php:102 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:102
+#: includes/frontend/class-consent.php:102
 msgid "Sits over the page and asks before anything else. The most explicit."
 msgstr ""
 
-#: includes/frontend/class-consent.php:105 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:105
+#: includes/frontend/class-consent.php:105
 msgid "Full-width banner"
 msgstr ""
 
-#: includes/frontend/class-consent.php:106 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:106
+#: includes/frontend/class-consent.php:106
 msgid "A solid band across the foot, with room for longer wording."
 msgstr ""
 
-#: includes/frontend/class-consent.php:174 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:174
+#: includes/frontend/class-consent.php:174
 msgid "Dark"
 msgstr ""
 
-#: includes/frontend/class-consent.php:175 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:175
+#: includes/frontend/class-consent.php:175
 msgid "A dark card that reads as chrome over any page. The default."
 msgstr ""
 
-#: includes/frontend/class-consent.php:178 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:178
+#: includes/frontend/class-consent.php:178
 msgid "Light"
 msgstr ""
 
-#: includes/frontend/class-consent.php:179 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:179
+#: includes/frontend/class-consent.php:179
 msgid "A clean, bright card with a hairline border. Best on light shops."
 msgstr ""
 
-#: includes/frontend/class-consent.php:183 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:183
+#: includes/frontend/class-consent.php:183
 msgid "Frosted and translucent, to match the glass widget."
 msgstr ""
 
-#: includes/frontend/class-consent.php:389 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:389
+#: includes/frontend/class-consent.php:389
 msgid "cookie policy"
 msgstr ""
 
-#: includes/frontend/class-consent.php:390 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:390
+#: includes/frontend/class-consent.php:390
 msgid "Accept"
 msgstr ""
 
-#: includes/frontend/class-consent.php:391 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:391
+#: includes/frontend/class-consent.php:391
 msgid "Reject"
 msgstr ""
 
-#: includes/frontend/class-consent.php:392 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:392
+#: includes/frontend/class-consent.php:392
 msgid "Manage preferences"
 msgstr ""
 
-#: includes/frontend/class-consent.php:393 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:393
+#: includes/frontend/class-consent.php:393
 msgid "Manage Consent Preferences"
 msgstr ""
 
-#: includes/frontend/class-consent.php:394 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:394
+#: includes/frontend/class-consent.php:394
 msgid "Essentials"
 msgstr ""
 
-#: includes/frontend/class-consent.php:395 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:395
+#: includes/frontend/class-consent.php:395
 msgid "Always active"
 msgstr ""
 
-#: includes/frontend/class-consent.php:396 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:396
+#: includes/frontend/class-consent.php:396
 msgid "Necessary for the site to function. Always on."
 msgstr ""
 
-#: includes/frontend/class-consent.php:397 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:397
+#: includes/frontend/class-consent.php:397
 msgid "Save"
 msgstr ""
 
-#: includes/frontend/class-consent.php:398 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:398
+#: includes/frontend/class-consent.php:398
 msgid "Accept all"
 msgstr ""
 
-#: includes/frontend/class-consent.php:399 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:399
+#: includes/frontend/class-consent.php:399
 msgid "Provider"
 msgstr ""
 
-#: includes/frontend/class-consent.php:400 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:400
+#: includes/frontend/class-consent.php:400
 msgid "What it stores"
 msgstr ""
 
-#: includes/frontend/class-consent.php:401 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:401
+#: includes/frontend/class-consent.php:401
 msgid "Name"
 msgstr ""
 
-#: includes/frontend/class-consent.php:402 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:402
+#: includes/frontend/class-consent.php:402
 msgid "Purpose"
 msgstr ""
 
-#: includes/frontend/class-consent.php:403 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:403
+#: includes/frontend/class-consent.php:403
 msgid "Kept for"
 msgstr ""
 
-#: includes/frontend/class-consent.php:404 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:404
+#: includes/frontend/class-consent.php:404
 msgid "Stores nothing itself."
 msgstr ""
 
-#: includes/frontend/class-consent.php:405 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:405
+#: includes/frontend/class-consent.php:405
 msgid "Details"
 msgstr ""
 
-#: includes/frontend/class-consent.php:406 includes/frontend/class-widget-loader.php:296 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:406 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:294
+#: includes/frontend/class-consent.php:406 includes/frontend/class-widget-loader.php:297
 msgid "Close"
 msgstr ""
 
-#: includes/frontend/class-consent.php:425 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:425
+#: includes/frontend/class-consent.php:425
 msgid "By using %s, you accept our"
 msgstr ""
 
-#: includes/frontend/class-consent.php:75 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:75
+#: includes/frontend/class-consent.php:75
 msgid "Marketing"
 msgstr ""
 
-#: includes/frontend/class-consent.php:76 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:76
+#: includes/frontend/class-consent.php:76
 msgid "Used for targeted advertising"
 msgstr ""
 
-#: includes/frontend/class-consent.php:79 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:79
+#: includes/frontend/class-consent.php:79
 msgid "Analytics"
 msgstr ""
 
-#: includes/frontend/class-consent.php:80 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:80
+#: includes/frontend/class-consent.php:80
 msgid "Measures usage and improves your experience"
 msgstr ""
 
-#: includes/frontend/class-consent.php:93 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:93
+#: includes/frontend/class-consent.php:93
 msgid "Slim bar"
 msgstr ""
 
-#: includes/frontend/class-consent.php:94 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:94
+#: includes/frontend/class-consent.php:94
 msgid "A single line across the foot of the page. The least intrusive."
 msgstr ""
 
-#: includes/frontend/class-consent.php:97 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:97
+#: includes/frontend/class-consent.php:97
 msgid "Corner card"
 msgstr ""
 
-#: includes/frontend/class-consent.php:98 .claude/worktrees/kind-merkle-531502/includes/frontend/class-consent.php:98
+#: includes/frontend/class-consent.php:98
 msgid "A small panel in the corner, out of the way of your content."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:222 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:220
+#: includes/frontend/class-widget-loader.php:222
 msgid "Talk to %s"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:295 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:293
+#: includes/frontend/class-widget-loader.php:296
 msgid "Open the assistant"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:297 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:295
+#: includes/frontend/class-widget-loader.php:298
 msgid "Ask about our products…"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:298 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:296
+#: includes/frontend/class-widget-loader.php:298
+msgid "Ask me anything…"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:299
+msgid "Ask me anything"
+msgstr ""
+
+#: includes/frontend/class-widget-loader.php:300
 msgid "Send"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:299 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:297
+#: includes/frontend/class-widget-loader.php:301
 msgid "Search with a photo"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:300 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:298
+#: includes/frontend/class-widget-loader.php:302
 msgid "Remove photo"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:301 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:299
+#: includes/frontend/class-widget-loader.php:303
 msgid "Thinking…"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:306 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:304
+#: includes/frontend/class-widget-loader.php:308
 msgid "AI can make mistakes."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:307 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:305
+#: includes/frontend/class-widget-loader.php:309
 msgid "Before we start"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:308 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:306
+#: includes/frontend/class-widget-loader.php:310
 msgid "Your messages are sent to an AI service to generate answers. Do not share payment details or passwords."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:309 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:307
+#: includes/frontend/class-widget-loader.php:311
 msgid "Start chatting"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:310 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:308
+#: includes/frontend/class-widget-loader.php:312
 msgid "Privacy policy"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:311 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:309
+#: includes/frontend/class-widget-loader.php:313
 msgid "This was helpful"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:312 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:310
+#: includes/frontend/class-widget-loader.php:314
 msgid "This was not helpful"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:313 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:311
+#: includes/frontend/class-widget-loader.php:315
 msgid "Thanks for the feedback."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:314 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:312
+#: includes/frontend/class-widget-loader.php:316
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:315 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:313
+#: includes/frontend/class-widget-loader.php:317
 msgid "You appear to be offline."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:316 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:314
+#: includes/frontend/class-widget-loader.php:318
 msgid "That image is too large."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:317 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:315
+#: includes/frontend/class-widget-loader.php:319
 msgid "Please choose a JPEG, PNG, WebP or GIF image."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:318 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:316
+#: includes/frontend/class-widget-loader.php:320
 msgid "Powered by Nili"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:321 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:319
+#: includes/frontend/class-widget-loader.php:323
 msgid "Powered by"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:322 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:320
+#: includes/frontend/class-widget-loader.php:324
 msgid "Start over"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:323 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:321
+#: includes/frontend/class-widget-loader.php:325
 msgid "Questions? I can help."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:324 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:322
+#: includes/frontend/class-widget-loader.php:326
 msgid "I could not find that in the shop. Would you like me to pass your question to the team?"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:325 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:323
+#: includes/frontend/class-widget-loader.php:327
 msgid "Yes, pass it on"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:326 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:324
+#: includes/frontend/class-widget-loader.php:328
 msgid "Your email, if you would like a reply"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:327 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:325
+#: includes/frontend/class-widget-loader.php:329
 msgid "Anything else they should know? (optional)"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:328 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:326
+#: includes/frontend/class-widget-loader.php:330
 msgid "Send to the shop"
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:329 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:327
+#: includes/frontend/class-widget-loader.php:331
 msgid "Sent. Someone will take a look."
 msgstr ""
 
-#: includes/frontend/class-widget-loader.php:330 .claude/worktrees/kind-merkle-531502/includes/frontend/class-widget-loader.php:328
+#: includes/frontend/class-widget-loader.php:332
 msgid "That could not be sent. Please try again shortly."
 msgstr ""
 
-#: includes/knowledge/class-freshness.php:171 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-freshness.php:171
+#: includes/knowledge/class-freshness.php:171
 msgid "(no title)"
 msgstr ""
 
-#: includes/knowledge/class-freshness.php:212 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-freshness.php:212
+#: includes/knowledge/class-freshness.php:212
 msgid "and"
 msgstr ""
 
-#: includes/knowledge/class-freshness.php:216 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-freshness.php:216
+#: includes/knowledge/class-freshness.php:216
 msgid "%s have changed since the assistant last read your shop."
 msgstr ""
 
-#: includes/knowledge/class-freshness.php:39 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-freshness.php:39
+#: includes/knowledge/class-freshness.php:39
 msgid "products"
 msgstr ""
 
-#: includes/knowledge/class-freshness.php:43 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-freshness.php:43
+#: includes/knowledge/class-freshness.php:43
 msgid "pages"
 msgstr ""
 
-#: includes/knowledge/class-freshness.php:47 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-freshness.php:47
+#: includes/knowledge/class-freshness.php:47
 msgid "posts"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:229 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:229
+#: includes/knowledge/class-health-check.php:229
 msgid "Ready to sell"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:233 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:233
+#: includes/knowledge/class-health-check.php:233
 msgid "Good, with gaps"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:237 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:237
+#: includes/knowledge/class-health-check.php:237
 msgid "Needs some work"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:240 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:240
+#: includes/knowledge/class-health-check.php:240
 msgid "Needs attention"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:260 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:260
+#: includes/knowledge/class-health-check.php:260
 msgid "%d word"
 msgid_plural "%d words"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/knowledge/class-health-check.php:274 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:274
+#: includes/knowledge/class-health-check.php:274
 msgid "%d product barely describes itself"
 msgid_plural "%d products barely describe themselves"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/knowledge/class-health-check.php:277 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:277
+#: includes/knowledge/class-health-check.php:277
 msgid "When someone asks for \"something waterproof for hiking\", the assistant matches their words against your descriptions. A product described in three words has almost nothing to match, so it will rarely be recommended, however good it is."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:278 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:278
+#: includes/knowledge/class-health-check.php:278
 msgid "Add two or three sentences saying what it is made of, who it suits, and when you would use it."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:374 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:374
+#: includes/knowledge/class-health-check.php:374
 msgid "%1$d products do not say their %2$s"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:381 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:381
+#: includes/knowledge/class-health-check.php:381
 msgid "Most of your catalogue lists %1$s, so shoppers will expect it everywhere and will ask when it is absent. Other gaps: %2$s."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:387 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:387
+#: includes/knowledge/class-health-check.php:387
 msgid "Most of your catalogue lists %s, so shoppers will expect it everywhere and will ask when it is absent."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:392 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:392
+#: includes/knowledge/class-health-check.php:392
 msgid "Add the %s attribute to these products, or mention it in the description."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:434 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:434
+#: includes/knowledge/class-health-check.php:434
 msgid "%d pair of products looks like a duplicate"
 msgid_plural "%d pairs of products look like duplicates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/knowledge/class-health-check.php:437 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:437
+#: includes/knowledge/class-health-check.php:437
 msgid "Near-identical products split your shoppers between two pages, and the assistant may recommend the one with less stock or an older price."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:438 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:438
+#: includes/knowledge/class-health-check.php:438
 msgid "Merge them, or make the difference explicit in the name so both you and the assistant can tell them apart."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:468 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:468
+#: includes/knowledge/class-health-check.php:468
 msgid "%d product has no photo"
 msgid_plural "%d products have no photo"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/knowledge/class-health-check.php:471 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:471
+#: includes/knowledge/class-health-check.php:471
 msgid "The assistant shows a picture with every recommendation. Products without one look unfinished next to the rest, and cannot be found by photo search."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:472 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:472
+#: includes/knowledge/class-health-check.php:472
 msgid "Add a main image to each of these."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:511 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:511
+#: includes/knowledge/class-health-check.php:511
 msgid "nothing found"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:526 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:526
+#: includes/knowledge/class-health-check.php:526
 msgid "%d thing shoppers ask about is not written down anywhere"
 msgid_plural "%d things shoppers ask about are not written down anywhere"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/knowledge/class-health-check.php:529 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:529
+#: includes/knowledge/class-health-check.php:529
 msgid "The assistant only answers from what you have published. Where there is no page, it will say it does not know, which is honest, but it is a sale you did not have to lose."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:53 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:53
+#: includes/knowledge/class-health-check.php:53
 msgid "Delivery and shipping"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:530 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:530
+#: includes/knowledge/class-health-check.php:530
 msgid "Write a short page for each. A few sentences is enough."
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:58 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:58
+#: includes/knowledge/class-health-check.php:58
 msgid "Returns and refunds"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:63 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:63
+#: includes/knowledge/class-health-check.php:63
 msgid "Sizing and fit"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:68 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:68
+#: includes/knowledge/class-health-check.php:68
 msgid "Warranty and repairs"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:73 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:73
+#: includes/knowledge/class-health-check.php:73
 msgid "International orders"
 msgstr ""
 
-#: includes/knowledge/class-health-check.php:78 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-health-check.php:78
+#: includes/knowledge/class-health-check.php:78
 msgid "How to contact you"
 msgstr ""
 
-#: includes/knowledge/class-indexer.php:500 .claude/worktrees/kind-merkle-531502/includes/knowledge/class-indexer.php:500
+#: includes/knowledge/class-indexer.php:500
 msgid "Nili could not save what it read. This usually means the database rejected the write, check the diagnostics panel."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:125 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:125
+#: includes/providers/abstract-provider.php:125
 msgid "Could not reach the AI service. Check the site can make outbound requests."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:147 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:147
+#: includes/providers/abstract-provider.php:147
 msgid "The AI service returned a response Nili could not read."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:170 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:170
+#: includes/providers/abstract-provider.php:170
 msgid "Streaming is unavailable on this server."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:264 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:264
+#: includes/providers/abstract-provider.php:264
 msgid "The connection to the AI service dropped."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:320 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:320
+#: includes/providers/abstract-provider.php:320
 msgid "The AI service rejected the key. Check it was pasted in full and is still active."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:330 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:330
+#: includes/providers/abstract-provider.php:330
 msgid "The AI service is rate limiting this key. Wait a moment and try again."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:340 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:340
+#: includes/providers/abstract-provider.php:340
 msgid "The AI account has run out of credit. Top it up to keep the assistant running."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:350 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:350
+#: includes/providers/abstract-provider.php:350
 msgid "That model was not found on this account. Pick a different one in settings."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:360 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:360
+#: includes/providers/abstract-provider.php:360
 msgid "The AI service returned an error."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:92 includes/providers/abstract-provider.php:174 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:92 .claude/worktrees/kind-merkle-531502/includes/providers/abstract-provider.php:174
+#: includes/providers/abstract-provider.php:92 includes/providers/abstract-provider.php:174
 msgid "No AI key has been saved yet."
 msgstr ""
 
-#: includes/providers/class-anthropic-provider.php:189 .claude/worktrees/kind-merkle-531502/includes/providers/class-anthropic-provider.php:189
+#: includes/providers/class-anthropic-provider.php:189
 msgid "This AI provider does not offer embeddings, so Nili uses keyword search over your catalogue instead."
 msgstr ""
 
-#: includes/providers/class-anthropic-provider.php:37 .claude/worktrees/kind-merkle-531502/includes/providers/class-anthropic-provider.php:37
+#: includes/providers/class-anthropic-provider.php:37
 msgid "Anthropic (Claude)"
 msgstr ""
 
-#: includes/providers/class-azure-provider.php:35 .claude/worktrees/kind-merkle-531502/includes/providers/class-azure-provider.php:35
+#: includes/providers/class-azure-provider.php:35
 msgid "Azure OpenAI"
 msgstr ""
 
-#: includes/providers/class-azure-provider.php:61 .claude/worktrees/kind-merkle-531502/includes/providers/class-azure-provider.php:61
+#: includes/providers/class-azure-provider.php:61
 msgid "Enter the Azure OpenAI endpoint URL before connecting."
 msgstr ""
 
-#: includes/providers/class-azure-provider.php:68 .claude/worktrees/kind-merkle-531502/includes/providers/class-azure-provider.php:68
+#: includes/providers/class-azure-provider.php:68
 msgid "Enter the name of the chat deployment before connecting."
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:118 includes/providers/class-nilicloud-provider.php:151 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:115
+#: includes/providers/class-nilicloud-provider.php:118 includes/providers/class-nilicloud-provider.php:151
 msgid "Could not reach the Nili service: %s. If this site blocks outgoing requests, allow api.nili.chat."
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:164 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:127
+#: includes/providers/class-nilicloud-provider.php:164
 msgid "The Nili service refused this site."
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:208 includes/providers/class-nilicloud-provider.php:277 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:171 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:240
+#: includes/providers/class-nilicloud-provider.php:208 includes/providers/class-nilicloud-provider.php:277
 msgid "Could not reach the Nili service: %s"
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:222 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:185
+#: includes/providers/class-nilicloud-provider.php:222
 msgid "This site needs to reconnect to Nili."
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:226 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:189
+#: includes/providers/class-nilicloud-provider.php:226
 msgid "The Nili service returned an error."
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:291 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:254
+#: includes/providers/class-nilicloud-provider.php:291
 msgid "That licence could not be applied."
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:42 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:40
+#: includes/providers/class-nilicloud-provider.php:42
 msgid "Nili (included)"
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:522 .claude/worktrees/kind-merkle-531502/includes/providers/class-nilicloud-provider.php:485
+#: includes/providers/class-nilicloud-provider.php:522
 msgid "Nili is matching by keyword for this store."
 msgstr ""
 
-#: includes/providers/class-openai-provider.php:42 .claude/worktrees/kind-merkle-531502/includes/providers/class-openai-provider.php:42
+#: includes/providers/class-openai-provider.php:42
 msgid "OpenAI"
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:300 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:299
+#: includes/rest/class-admin-endpoint.php:310
 msgid "You do not have permission to configure the assistant."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:309 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:308
+#: includes/rest/class-admin-endpoint.php:319
 msgid "Your session expired. Reload the page and try again."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:330 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:329
+#: includes/rest/class-admin-endpoint.php:343
+msgid "Try Nili"
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:344
+msgid "This private page is only visible to you and other site administrators while signed in. Use it to try Nili before your shoppers see it. You can delete it at any time."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:350
+msgid "The test page could not be created. You can create a private page yourself and pick it below."
+msgstr ""
+
+#: includes/rest/class-admin-endpoint.php:372
 msgid "Unknown AI provider."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:403
+#: includes/rest/class-admin-endpoint.php:445
 msgid "That address cannot be used. It must start with https:// and point to a public server, not one on your own network."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:457 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:439
+#: includes/rest/class-admin-endpoint.php:499
 msgid "Unrecognised action."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:513 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:495
+#: includes/rest/class-admin-endpoint.php:555
 msgid "No file was received."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:530 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:512
+#: includes/rest/class-admin-endpoint.php:572
 msgid "Nili can read these file types: %s"
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:553 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:535
+#: includes/rest/class-admin-endpoint.php:595
 msgid "That file is too large. The most Nili can read is %s."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:631 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:603
+#: includes/rest/class-admin-endpoint.php:673
 msgid "Nili could not find any text in that file, so it has not been kept. If it is a scanned PDF, the pages are images rather than text."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:643 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:615
+#: includes/rest/class-admin-endpoint.php:685
 msgid "Nili could not find any text in that file. If it is a scanned PDF, the pages are images rather than text."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:660 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:632
+#: includes/rest/class-admin-endpoint.php:702
 msgid "That file is not one of the assistant's sources."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:748 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:720
+#: includes/rest/class-admin-endpoint.php:790
 msgid "Paste the licence key from your receipt."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:758 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:730
+#: includes/rest/class-admin-endpoint.php:800
 msgid "This site uses its own AI account, so there is no plan to apply."
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:823 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:795
+#: includes/rest/class-admin-endpoint.php:865
 msgid "Reading your products…"
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:824 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:796
+#: includes/rest/class-admin-endpoint.php:866
 msgid "Reading your pages…"
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:825 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:797
+#: includes/rest/class-admin-endpoint.php:867
 msgid "Reading your uploaded files…"
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:826 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:798
+#: includes/rest/class-admin-endpoint.php:868
 msgid "Tidying up…"
 msgstr ""
 
-#: includes/rest/class-admin-endpoint.php:836 .claude/worktrees/kind-merkle-531502/includes/rest/class-admin-endpoint.php:808
+#: includes/rest/class-admin-endpoint.php:878
 msgid "Your assistant is ready."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:105 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:104
+#: includes/rest/class-chat-endpoint.php:106
 msgid "This assistant cannot read photos."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:172 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:171
+#: includes/rest/class-chat-endpoint.php:173
 msgid "What is this? Do you have anything like it?"
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:474 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:423
+#: includes/rest/class-chat-endpoint.php:477
 msgid "Sorry, something went wrong while looking that up. Please try asking again."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:666 includes/rest/class-chat-endpoint.php:689 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:613 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:636
+#: includes/rest/class-chat-endpoint.php:669 includes/rest/class-chat-endpoint.php:692
 msgid "That image could not be read."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:675 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:622
+#: includes/rest/class-chat-endpoint.php:678
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:697 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:644
+#: includes/rest/class-chat-endpoint.php:700
 msgid "That image is too large. Please use one under 4 MB."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:708 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:655
+#: includes/rest/class-chat-endpoint.php:711
 msgid "That file does not look like an image."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:71 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:70
+#: includes/rest/class-chat-endpoint.php:72
 msgid "The assistant has not been set up yet."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:86 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:85
+#: includes/rest/class-chat-endpoint.php:87
 msgid "Please type a question."
 msgstr ""
 
-#: includes/rest/class-chat-endpoint.php:94 .claude/worktrees/kind-merkle-531502/includes/rest/class-chat-endpoint.php:93
+#: includes/rest/class-chat-endpoint.php:95
 msgid "Photo search is switched off for this store."
 msgstr ""
 
-#: includes/rest/class-rest-router.php:331 .claude/worktrees/kind-merkle-531502/includes/rest/class-rest-router.php:279
+#: includes/rest/class-rest-router.php:332
 msgid "Your session expired. Refreshing…"
 msgstr ""
 
-#: includes/rest/class-rest-router.php:339 .claude/worktrees/kind-merkle-531502/includes/rest/class-rest-router.php:287
+#: includes/rest/class-rest-router.php:340
 msgid "The assistant is not available."
 msgstr ""
 
-#: includes/rest/class-rest-router.php:398 includes/rest/class-rest-router.php:442
+#: includes/rest/class-rest-router.php:399 includes/rest/class-rest-router.php:443
 msgid "That request did not come from this site."
 msgstr ""
 
-#: includes/rest/class-rest-router.php:454 .claude/worktrees/kind-merkle-531502/includes/rest/class-rest-router.php:388
+#: includes/rest/class-rest-router.php:455
 msgid "Unrecognised rating."
 msgstr ""
 
-#: includes/security/class-rate-limiter.php:102 .claude/worktrees/kind-merkle-531502/includes/security/class-rate-limiter.php:102
+#: includes/security/class-rate-limiter.php:102
 msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
 msgstr ""
 
-#: includes/security/class-rate-limiter.php:143 .claude/worktrees/kind-merkle-531502/includes/security/class-rate-limiter.php:143
+#: includes/security/class-rate-limiter.php:143
 msgid "Too many requests. Please wait a moment."
 msgstr ""
 
-#: includes/security/class-rate-limiter.php:167 .claude/worktrees/kind-merkle-531502/includes/security/class-rate-limiter.php:167
+#: includes/security/class-rate-limiter.php:167
 msgid "The assistant has reached its limit for today and will be back tomorrow."
 msgstr ""
 
-#: includes/security/class-rate-limiter.php:34 .claude/worktrees/kind-merkle-531502/includes/security/class-rate-limiter.php:34
+#: includes/security/class-rate-limiter.php:34
 msgid "The assistant is currently switched off."
 msgstr ""
 
-#: includes/security/class-rate-limiter.php:74 .claude/worktrees/kind-merkle-531502/includes/security/class-rate-limiter.php:74
+#: includes/security/class-rate-limiter.php:74
 msgid "You have reached today's limit for the assistant. Please try again tomorrow."
 msgstr ""
 
-#: nili.php:81 .claude/worktrees/kind-merkle-531502/nili.php:81
+#: nili.php:81
 msgid "Nili requires PHP 7.4 or newer. This site is running PHP %s, so the plugin has not been loaded."
 msgstr ""

@@ -144,6 +144,10 @@ class Settings_Sanitiser {
 					$clean[ $key ] = self::suggestions( $value );
 					break;
 
+				case 'launcher_questions':
+					$clean[ $key ] = array_slice( self::suggestions( $value ), 0, 4 );
+					break;
+
 				case 'scoped_pages':
 					$clean[ $key ] = array_values(
 						array_unique(

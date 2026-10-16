@@ -13,6 +13,7 @@ use Nili\Chat\Coupon_Guard;
 use Nili\Chat\Prompt_Builder;
 use Nili\Actions\Action_Directive;
 use Nili\Actions\Action_Registry;
+use Nili\Good_Answers;
 use Nili\Interactions;
 use Nili\Knowledge\Retriever;
 use Nili\Logger;
@@ -257,6 +258,8 @@ class Chat_Endpoint {
 	 * @return void
 	 */
 	private function log_turn( WP_REST_Request $request, $question, $answer, $grounded, $measured = true ) {
+		Good_Answers::record( $measured ? (bool) $grounded : null );
+
 		if ( ! Interactions::enabled() ) {
 			return;
 		}

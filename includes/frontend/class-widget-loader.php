@@ -181,7 +181,7 @@ class Widget_Loader {
 		if ( 'selected' === $scope ) {
 			$allowed = array_map( 'absint', (array) Settings::get( 'scoped_pages' ) );
 
-			if ( ! $allowed || ! in_array( (int) get_queried_object_id(), $allowed, true ) ) {
+			if ( ! $allowed || is_404() || ! in_array( (int) get_queried_object_id(), $allowed, true ) ) {
 				return false;
 			}
 		}
@@ -242,6 +242,7 @@ class Widget_Loader {
 				? 'bar'
 				: self::look( 'launcher_style' ),
 			'suggestions' => array_values( (array) Settings::get( 'suggestions' ) ),
+			'launcherQuestions' => array_values( (array) Settings::get( 'launcher_questions' ) ),
 			'proactive'   => (bool) Settings::get( 'proactive_enabled' ),
 			'proactiveDelay' => max( 3, (int) Settings::get( 'proactive_delay' ) ),
 			'proactiveText'  => (string) Settings::get( 'proactive_message' ),
@@ -294,7 +295,8 @@ class Widget_Loader {
 		return array(
 			'open'          => __( 'Open the assistant', 'nili-ai-shopping-assistant' ),
 			'close'         => __( 'Close', 'nili-ai-shopping-assistant' ),
-			'placeholder'   => __( 'Ask about our products…', 'nili-ai-shopping-assistant' ),
+			'placeholder'   => class_exists( 'WooCommerce' ) ? __( 'Ask about our products…', 'nili-ai-shopping-assistant' ) : __( 'Ask me anything…', 'nili-ai-shopping-assistant' ),
+			'askAnything'   => __( 'Ask me anything', 'nili-ai-shopping-assistant' ),
 			'send'          => __( 'Send', 'nili-ai-shopping-assistant' ),
 			'attach'        => __( 'Search with a photo', 'nili-ai-shopping-assistant' ),
 			'removeImage'   => __( 'Remove photo', 'nili-ai-shopping-assistant' ),

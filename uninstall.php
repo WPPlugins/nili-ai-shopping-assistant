@@ -41,6 +41,8 @@ function nili_uninstall_site() {
 	delete_option( 'nili_recent_errors' );
 	delete_option( 'nili_health_report' );
 	delete_option( 'nili_consent_found' );
+	delete_option( 'nili_good_answers' );
+	delete_option( 'nili_test_page' );
 	delete_transient( 'nili_activation_redirect' );
 	delete_metadata( 'user', 0, 'nili_review_dismissed', '', true );
 	delete_metadata( 'user', 0, 'nili_site_check_dismissed', '', true );

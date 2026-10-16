@@ -101,6 +101,7 @@ class Settings {
 
 			// Behaviour.
 			'suggestions'            => array(),
+			'launcher_questions'     => array(),
 			'vision_enabled'         => true,
 
 			// Proactive opener: a one-time nudge above the launcher.
@@ -369,7 +370,7 @@ class Settings {
 			),
 			'quiet'  => array(
 				'label' => __( 'Quiet', 'nili-ai-shopping-assistant' ),
-				'note'  => __( 'A muted panel that floats clear of its own composer. Calm on busy pages.', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'No panel at all. The conversation floats over your page above a slim typing bar, and a click anywhere closes it.', 'nili-ai-shopping-assistant' ),
 			),
 		);
 
@@ -398,6 +399,7 @@ class Settings {
 		return array(
 			'bubble' => array( 'label' => __( 'Chat bubble', 'nili-ai-shopping-assistant' ) ),
 			'orb'    => array( 'label' => __( 'Nili orb', 'nili-ai-shopping-assistant' ) ),
+			'liquid' => array( 'label' => __( 'Liquid', 'nili-ai-shopping-assistant' ) ),
 			'pill'   => array( 'label' => __( 'Talk to Nili', 'nili-ai-shopping-assistant' ) ),
 			'bar'    => array( 'label' => __( 'Search bar', 'nili-ai-shopping-assistant' ) ),
 		);

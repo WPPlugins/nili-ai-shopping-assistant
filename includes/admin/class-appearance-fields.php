@@ -167,6 +167,12 @@ class Appearance_Fields {
 		</div>
 		<input type="hidden" data-np="launcher_style" value="<?php echo esc_attr( Settings::get( 'launcher_style' ) ); ?>" />
 
+		<label class="np-field" data-np-button-questions <?php echo in_array( Settings::get( 'launcher_style' ), array( 'pill', 'bar' ), true ) ? '' : 'hidden'; ?>>
+			<span class="np-field__label"><?php esc_html_e( 'Questions the button shows', 'nili-ai-shopping-assistant' ); ?></span>
+			<textarea data-np="launcher_questions" rows="4" placeholder="<?php esc_attr_e( "What services do you offer?\nHow can I book an appointment?", 'nili-ai-shopping-assistant' ); ?>"><?php echo esc_textarea( implode( "\n", (array) Settings::get( 'launcher_questions' ) ) ); ?></textarea>
+			<span class="np-field__hint"><?php esc_html_e( 'One per line, up to four. The button types these out to show visitors what they can ask. Write ones that fit your site, whether it is a shop, a service or an information site. Leave it empty to use your suggested questions instead. With neither, the button simply says "Ask me anything".', 'nili-ai-shopping-assistant' ); ?></span>
+		</label>
+
 		<?php
 		/*
 		 * Quiet and the search bar were designed together: the bar is the composer

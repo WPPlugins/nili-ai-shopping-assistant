@@ -9,6 +9,7 @@ namespace Nili\Rest;
 
 use Nili\Activator;
 use Nili\Chat\Answer_Formatter;
+use Nili\Good_Answers;
 use Nili\Handoff;
 use Nili\Providers\Nilicloud_Provider;
 use Nili\Security\Rate_Limiter;
@@ -468,6 +469,10 @@ class Rest_Router {
 				'ip_hash'    => Rate_Limiter::client_hash(),
 			)
 		);
+
+		if ( $rating < 0 ) {
+			Good_Answers::forget();
+		}
 
 		return new WP_REST_Response( array( 'recorded' => true ) );
 	}

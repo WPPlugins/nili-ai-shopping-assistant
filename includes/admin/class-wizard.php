@@ -37,14 +37,15 @@ class Wizard {
 			<div class="np-wizard__head">
 				<img class="np-wizard__mark" src="<?php echo esc_url( NILI_URL . 'assets/img/nili-mark.svg' ); ?>" width="54" height="54" alt="" />
 				<h1><?php esc_html_e( 'Set up your store assistant', 'nili-ai-shopping-assistant' ); ?></h1>
-				<p><?php esc_html_e( 'Four short steps. Most stores are finished in under five minutes.', 'nili-ai-shopping-assistant' ); ?></p>
+				<p><?php esc_html_e( 'Five short steps. Most stores are finished in under five minutes.', 'nili-ai-shopping-assistant' ); ?></p>
 			</div>
 
 			<ol class="np-steps" data-np-steps>
 				<li class="np-steps__item is-active" data-step="1"><span>1</span><?php esc_html_e( 'Connect', 'nili-ai-shopping-assistant' ); ?></li>
 				<li class="np-steps__item" data-step="2"><span>2</span><?php esc_html_e( 'Learn your store', 'nili-ai-shopping-assistant' ); ?></li>
 				<li class="np-steps__item" data-step="3"><span>3</span><?php esc_html_e( 'Personalise', 'nili-ai-shopping-assistant' ); ?></li>
-				<li class="np-steps__item" data-step="4"><span>4</span><?php esc_html_e( 'Go live', 'nili-ai-shopping-assistant' ); ?></li>
+				<li class="np-steps__item" data-step="4"><span>4</span><?php esc_html_e( 'Where it appears', 'nili-ai-shopping-assistant' ); ?></li>
+				<li class="np-steps__item" data-step="5"><span>5</span><?php esc_html_e( 'Go live', 'nili-ai-shopping-assistant' ); ?></li>
 			</ol>
 
 			<?php // Step 1, connect. ?>
@@ -258,78 +259,10 @@ class Wizard {
 				</div>
 
 				<?php
-				/*
-				 * Where it appears belongs in setup, not only in Settings. Otherwise the only
-				 * route to trying it on one page first runs through finishing the wizard,
-				 * which puts the assistant on every page of a live shop.
-				 */
-				?>
-				<?php
-				/*
-				 * Choosing the look here costs one scroll, and is the difference between an
-				 * assistant that looks bolted on and one that looks part of the shop.
-				 */
 				Appearance_Fields::panel_style( false );
 				Appearance_Fields::button_style( false );
 				Appearance_Fields::preview();
 				?>
-
-				<h3 class="np-subhead"><?php esc_html_e( 'Where should it appear?', 'nili-ai-shopping-assistant' ); ?></h3>
-
-				<label class="np-field">
-					<span class="np-field__label"><?php esc_html_e( 'Show it on', 'nili-ai-shopping-assistant' ); ?></span>
-					<select data-np="page_scope" data-np-scope>
-						<option value="all" <?php selected( Settings::get( 'page_scope' ), 'all' ); ?>><?php esc_html_e( 'My whole site', 'nili-ai-shopping-assistant' ); ?></option>
-						<option value="products" <?php selected( Settings::get( 'page_scope' ), 'products' ); ?>><?php esc_html_e( 'Shop and product pages only', 'nili-ai-shopping-assistant' ); ?></option>
-						<option value="selected" <?php selected( Settings::get( 'page_scope' ), 'selected' ); ?>><?php esc_html_e( 'Just the pages I choose, to try it out', 'nili-ai-shopping-assistant' ); ?></option>
-					</select>
-				</label>
-
-				<?php
-				/*
-				 * One question, not two. Asking "where" and "who" together made the cautious
-				 * answer a combination, and the "who" half broke on cached sites.
-				 */
-				?>
-				<div class="np-note">
-					<p>
-						<strong><?php esc_html_e( 'Not sure? Try it somewhere quiet first.', 'nili-ai-shopping-assistant' ); ?></strong>
-					</p>
-					<p>
-						<?php esc_html_e( 'Create a page called something like "Test Nili" and publish it, but leave it out of your menus so nothing links to it. Choose "Just the pages I choose" above and pick it. Only someone with the address can reach it, so you can try the assistant properly without a single shopper seeing it, and every other page of your site behaves exactly as it does now.', 'nili-ai-shopping-assistant' ); ?>
-					</p>
-					<p>
-						<?php esc_html_e( 'When you are happy, come back to Settings and switch it to your whole site.', 'nili-ai-shopping-assistant' ); ?>
-					</p>
-				</div>
-
-				<?php
-				$chosen = array_map( 'absint', (array) Settings::get( 'scoped_pages' ) );
-				$pages  = get_posts(
-					array(
-						'post_type'              => array( 'page', 'post' ),
-						'post_status'            => 'publish',
-						'posts_per_page'         => 200,
-						'orderby'                => 'title',
-						'order'                  => 'ASC',
-						'no_found_rows'          => true,
-						'update_post_meta_cache' => false,
-						'update_post_term_cache' => false,
-					)
-				);
-				?>
-				<label class="np-field" data-np-pagepicker <?php echo 'selected' === Settings::get( 'page_scope' ) ? '' : 'hidden'; ?>>
-					<span class="np-field__label"><?php esc_html_e( 'Which page', 'nili-ai-shopping-assistant' ); ?></span>
-					<select data-np="scoped_pages" multiple size="8">
-						<?php foreach ( $pages as $page ) : ?>
-							<?php // The address rides along so the last step can offer to open the page they picked. ?>
-							<option value="<?php echo esc_attr( $page->ID ); ?>" data-url="<?php echo esc_url( (string) get_permalink( $page ) ); ?>" <?php echo in_array( (int) $page->ID, $chosen, true ) ? 'selected' : ''; ?>>
-								<?php echo esc_html( get_the_title( $page ) ); ?>
-							</option>
-						<?php endforeach; ?>
-					</select>
-					<span class="np-field__hint"><?php esc_html_e( 'Hold Command or Control to pick more than one.', 'nili-ai-shopping-assistant' ); ?></span>
-				</label>
 
 				<div class="np-actions">
 					<button type="button" class="np-button np-button--primary" data-np-save-step="3">
@@ -339,8 +272,91 @@ class Wizard {
 				</div>
 			</section>
 
-			<?php // Step 4, go live. ?>
-			<section class="np-card np-panel-step np-done" data-panel="4">
+			<section class="np-card np-panel-step" data-panel="4">
+				<h2><?php esc_html_e( 'Where should Nili appear?', 'nili-ai-shopping-assistant' ); ?></h2>
+				<p class="np-lead"><?php esc_html_e( 'Nili starts answering real shoppers on every page you choose here. Pick a small start if you would like to try it yourself first.', 'nili-ai-shopping-assistant' ); ?></p>
+
+				<?php $np_scope = Settings::get( 'page_scope' ); ?>
+				<input type="hidden" data-np="page_scope" data-np-scope value="<?php echo esc_attr( $np_scope ); ?>" />
+				<div class="np-scope" role="radiogroup" aria-label="<?php esc_attr_e( 'Where Nili appears', 'nili-ai-shopping-assistant' ); ?>">
+					<?php
+					$np_choices = array(
+						'selected' => array( __( 'Only the pages I choose', 'nili-ai-shopping-assistant' ), __( 'Best for a first try. Test Nili on a private page that only you can see.', 'nili-ai-shopping-assistant' ), true ),
+						'products' => array( __( 'Shop and product pages only', 'nili-ai-shopping-assistant' ), __( 'Shoppers meet Nili where they are choosing what to buy.', 'nili-ai-shopping-assistant' ), false ),
+						'all'      => array( __( 'Every page', 'nili-ai-shopping-assistant' ), __( 'Nili is on your whole site, ready for any question.', 'nili-ai-shopping-assistant' ), false ),
+					);
+					foreach ( $np_choices as $np_value => $np_choice ) :
+						?>
+						<label class="np-scope__option">
+							<input type="radio" name="np_page_scope" value="<?php echo esc_attr( $np_value ); ?>" <?php checked( $np_scope, $np_value ); ?> data-np-scope-choice />
+							<span class="np-scope__body">
+								<strong><?php echo esc_html( $np_choice[0] ); ?></strong>
+								<?php if ( $np_choice[2] ) : ?>
+									<em class="np-scope__badge"><?php esc_html_e( 'Recommended to start', 'nili-ai-shopping-assistant' ); ?></em>
+								<?php endif; ?>
+								<span><?php echo esc_html( $np_choice[1] ); ?></span>
+							</span>
+						</label>
+					<?php endforeach; ?>
+				</div>
+
+				<div class="np-note">
+					<p>
+						<strong><?php esc_html_e( 'Why this matters.', 'nili-ai-shopping-assistant' ); ?></strong>
+						<?php esc_html_e( 'This is your chance to see how Nili answers before any shopper does. Start it on one private test page, ask it the questions your customers usually ask, and check the answers. Your shoppers will not see Nili, and the rest of your site stays exactly as it is.', 'nili-ai-shopping-assistant' ); ?>
+					</p>
+					<p>
+						<strong><?php esc_html_e( 'You can change this at any time.', 'nili-ai-shopping-assistant' ); ?></strong>
+						<?php esc_html_e( 'When you are happy with the answers, go to Nili, open the Appearance tab, and under "Where it appears" choose Every page or Shop and product pages only. Nothing else needs to be set up again.', 'nili-ai-shopping-assistant' ); ?>
+					</p>
+				</div>
+
+				<?php
+				$chosen = array_map( 'absint', (array) Settings::get( 'scoped_pages' ) );
+				$pages  = get_posts(
+					array(
+						'post_type'              => array( 'page', 'post' ),
+						'post_status'            => array( 'publish', 'private' ),
+						'posts_per_page'         => 200,
+						'orderby'                => 'title',
+						'order'                  => 'ASC',
+						'no_found_rows'          => true,
+						'update_post_meta_cache' => false,
+						'update_post_term_cache' => false,
+					)
+				);
+				?>
+				<div class="np-scope__pages" data-np-pagepicker <?php echo 'selected' === $np_scope ? '' : 'hidden'; ?>>
+					<div class="np-actions np-actions--tight">
+						<button type="button" class="np-button np-button--ghost" data-np-test-page>
+							<?php esc_html_e( 'Create a private test page for me', 'nili-ai-shopping-assistant' ); ?>
+						</button>
+						<span class="np-status" data-np-test-page-status></span>
+					</div>
+
+					<label class="np-field">
+						<span class="np-field__label"><?php esc_html_e( 'Which pages', 'nili-ai-shopping-assistant' ); ?></span>
+						<select data-np="scoped_pages" multiple size="7">
+							<?php foreach ( $pages as $page ) : ?>
+								<option value="<?php echo esc_attr( $page->ID ); ?>" data-url="<?php echo esc_url( (string) get_permalink( $page ) ); ?>" <?php echo in_array( (int) $page->ID, $chosen, true ) ? 'selected' : ''; ?>>
+									<?php echo esc_html( get_the_title( $page ) ); ?>
+								</option>
+							<?php endforeach; ?>
+						</select>
+						<span class="np-field__hint"><?php esc_html_e( 'Hold Command or Control to pick more than one.', 'nili-ai-shopping-assistant' ); ?></span>
+					</label>
+				</div>
+
+				<div class="np-actions">
+					<button type="button" class="np-button np-button--primary" data-np-save-step="4">
+						<?php esc_html_e( 'Continue', 'nili-ai-shopping-assistant' ); ?>
+					</button>
+					<span class="np-status" data-np-scope-status></span>
+				</div>
+			</section>
+
+			<?php // Step 5, go live. ?>
+			<section class="np-card np-panel-step np-done" data-panel="5">
 				<div class="np-done__mark" aria-hidden="true">✓</div>
 				<h2 data-np-live-title><?php esc_html_e( 'Your assistant is live', 'nili-ai-shopping-assistant' ); ?></h2>
 
@@ -354,7 +370,7 @@ class Wizard {
 				<p class="np-lead">
 					<span data-np-live="all"><?php esc_html_e( 'It is now answering questions across your site, using only what it read from your store.', 'nili-ai-shopping-assistant' ); ?></span>
 					<span data-np-live="products" hidden><?php esc_html_e( 'It is now answering questions on your shop and product pages, using only what it read from your store.', 'nili-ai-shopping-assistant' ); ?></span>
-					<span data-np-live="selected" hidden><?php esc_html_e( 'It is answering only on the pages you chose, using only what it read from your store. The rest of your site is untouched.', 'nili-ai-shopping-assistant' ); ?></span>
+					<span data-np-live="selected" hidden><?php esc_html_e( 'It is answering only on the pages you chose, using only what it read from your store. The rest of your site is untouched. When you are ready for shoppers, open the Appearance tab and choose Every page under "Where it appears".', 'nili-ai-shopping-assistant' ); ?></span>
 					<span data-np-live-admins hidden><?php esc_html_e( 'For now only you can see it, so you can try it in peace, your shoppers will not until you say so in Settings.', 'nili-ai-shopping-assistant' ); ?></span>
 				</p>
 

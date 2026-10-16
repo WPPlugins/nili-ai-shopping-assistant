@@ -369,6 +369,12 @@
 		var bar   = val( root, 'launcher_style' ) === 'bar';
 
 		hint.hidden = quiet === bar;
+
+		var questions = $( '[data-np-button-questions]', root );
+		if ( questions ) {
+			var style = val( root, 'launcher_style' );
+			questions.hidden = style !== 'pill' && style !== 'bar';
+		}
 	}
 
 	/**
@@ -394,7 +400,7 @@
 				out[ key ] = node.value.split( ',' ).map( function ( name ) {
 					return name.trim();
 				} ).filter( Boolean );
-			} else if ( node.tagName === 'TEXTAREA' && key === 'suggestions' ) {
+			} else if ( node.tagName === 'TEXTAREA' && ( key === 'suggestions' || key === 'launcher_questions' ) ) {
 				out[ key ] = node.value.split( '\n' ).map( function ( line ) {
 					return line.trim();
 				} ).filter( Boolean );
@@ -702,8 +708,57 @@
 		var wizPicker = $( '[data-np-pagepicker]', root );
 
 		if ( wizScope && wizPicker ) {
-			wizScope.addEventListener( 'change', function () {
-				wizPicker.hidden = wizScope.value !== 'selected';
+			var pagesList = $( 'select', wizPicker );
+			if ( pagesList ) {
+				pagesList.addEventListener( 'change', function () {
+					status( $( '[data-np-scope-status]', root ), '' );
+				} );
+			}
+
+			$$( '[data-np-scope-choice]', root ).forEach( function ( radio ) {
+				radio.addEventListener( 'change', function () {
+					if ( ! radio.checked ) {
+						return;
+					}
+					wizScope.value = radio.value;
+					wizPicker.hidden = radio.value !== 'selected';
+				} );
+			} );
+		}
+
+		var testPageBtn = $( '[data-np-test-page]', root );
+		var testPageStatus = $( '[data-np-test-page-status]', root );
+
+		if ( testPageBtn && wizPicker ) {
+			testPageBtn.addEventListener( 'click', function () {
+				var list = $( 'select', wizPicker );
+				testPageBtn.disabled = true;
+				status( testPageStatus, '' );
+
+				api( '/admin/test-page', { method: 'POST' } ).then( function ( page ) {
+					var option = list && Array.prototype.filter.call( list.options, function ( o ) {
+						return parseInt( o.value, 10 ) === page.id;
+					} )[ 0 ];
+
+					if ( list && ! option ) {
+						option = document.createElement( 'option' );
+						option.value = String( page.id );
+						option.textContent = page.title;
+						list.insertBefore( option, list.firstChild );
+					}
+
+					if ( option ) {
+						option.setAttribute( 'data-url', page.url );
+						option.selected = true;
+					}
+
+					status( testPageStatus, ( S.testPageReady || 'Done. Your private test page is picked below.' ), 'ok' );
+					status( $( '[data-np-scope-status]', root ), '' );
+				} ).catch( function ( error ) {
+					status( testPageStatus, error.message, 'error' );
+				} ).then( function () {
+					testPageBtn.disabled = false;
+				} );
 			} );
 		}
 
@@ -724,6 +779,13 @@
 			$$( '[data-np-live]', root ).forEach( function ( node ) {
 				node.hidden = node.getAttribute( 'data-np-live' ) !== scope;
 			} );
+
+			var title = $( '[data-np-live-title]', root );
+			if ( title ) {
+				title.textContent = scope === 'selected'
+					? ( S.readyToTry || 'Nili is ready for you to try' )
+					: ( S.liveTitle || 'Your assistant is live' );
+			}
 
 			var quiet = $( '[data-np-live-admins]', root );
 			if ( quiet ) {
@@ -787,12 +849,41 @@
 					method: 'POST',
 					body: { settings: collect( $( '[data-panel="3"]', root ) ) }
 				} ).then( function () {
-					describeLaunch();
 					goTo( 4 );
 				} ).catch( function ( error ) {
 					status( personaliseStatus, error.message, 'error' );
 				} ).then( function () {
 					saveStep.disabled = false;
+				} );
+			} );
+		}
+
+		var saveScope = $( '[data-np-save-step="4"]', root );
+		var scopeStatus = $( '[data-np-scope-status]', root );
+
+		if ( saveScope ) {
+			saveScope.addEventListener( 'click', function () {
+				var panel = $( '[data-panel="4"]', root );
+				var settings = collect( panel );
+
+				if ( settings.page_scope === 'selected' && ! ( settings.scoped_pages || [] ).length ) {
+					status( scopeStatus, S.pickAPage || 'Pick at least one page, or create the private test page.', 'error' );
+					return;
+				}
+
+				saveScope.disabled = true;
+				status( scopeStatus, '' );
+
+				api( '/admin/settings', {
+					method: 'POST',
+					body: { settings: settings }
+				} ).then( function () {
+					describeLaunch();
+					goTo( 5 );
+				} ).catch( function ( error ) {
+					status( scopeStatus, error.message, 'error' );
+				} ).then( function () {
+					saveScope.disabled = false;
 				} );
 			} );
 		}

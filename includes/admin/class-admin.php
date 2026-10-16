@@ -25,8 +25,6 @@ class Admin {
 
 	const REVIEW_META = 'nili_review_dismissed';
 
-	const REVIEW_MIN_TURNS = 25;
-
 	const REVIEW_URL = 'https://wordpress.org/support/plugin/nili-ai-shopping-assistant/reviews/#new-post';
 
 	/**
@@ -191,6 +189,10 @@ class Admin {
 					'noResults'    => __( 'Nothing matched. Try different wording, or scan your store again.', 'nili-ai-shopping-assistant' ),
 					'deleteFile'   => __( 'Remove this file and everything learned from it?', 'nili-ai-shopping-assistant' ),
 					'seeTestPage'  => __( 'Open my test page', 'nili-ai-shopping-assistant' ),
+					'testPageReady' => __( 'Done. Your private test page is picked below.', 'nili-ai-shopping-assistant' ),
+					'readyToTry'   => __( 'Nili is ready for you to try', 'nili-ai-shopping-assistant' ),
+					'liveTitle'    => __( 'Your assistant is live', 'nili-ai-shopping-assistant' ),
+					'pickAPage'    => __( 'Pick at least one page, or create the private test page.', 'nili-ai-shopping-assistant' ),
 					'supportEmpty' => __( 'Please describe what is happening, so we know what to look at.', 'nili-ai-shopping-assistant' ),
 					'supportSending' => __( 'Sending…', 'nili-ai-shopping-assistant' ),
 					'supportSent'  => __( 'Thank you, we have it.', 'nili-ai-shopping-assistant' ),
@@ -241,9 +243,7 @@ class Admin {
 			return;
 		}
 
-		$summary = \Nili\Interactions::summary( 365 );
-
-		if ( (int) ( $summary['turns'] ?? 0 ) < self::REVIEW_MIN_TURNS ) {
+		if ( ! \Nili\Good_Answers::reached() ) {
 			return;
 		}
 
@@ -251,7 +251,7 @@ class Admin {
 
 		printf(
 			'<div class="notice notice-info"><p>%s</p><p><a href="%s" class="button button-primary" target="_blank" rel="noopener">%s</a> <a href="%s" class="button-link" style="margin-left:8px">%s</a></p></div>',
-			esc_html__( 'Nili has answered a good number of shopper questions on your store. If it has been helpful, a quick review on WordPress.org would mean a lot and helps other store owners find it.', 'nili-ai-shopping-assistant' ),
+			esc_html__( 'Nili has now answered 20 shopper questions from your own products and pages. If it has been helpful, a quick review on WordPress.org would mean a lot and helps other store owners find it.', 'nili-ai-shopping-assistant' ),
 			esc_url( self::REVIEW_URL ),
 			esc_html__( 'Leave a review', 'nili-ai-shopping-assistant' ),
 			esc_url( $dismiss ),

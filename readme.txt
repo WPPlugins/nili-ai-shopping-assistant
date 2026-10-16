@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,15 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.1.3 =
+* Setup has a new step, "Where it appears", with a one-click private test page so you can try Nili yourself before any shopper sees it. You can switch it to your whole site later under Appearance.
+* The Quiet style no longer has a panel: the conversation floats over your page above a slim typing bar, older lines soften as new ones arrive, product photos show as a carousel, and a click anywhere closes it.
+* A new Liquid button that takes on your accent colour, a refreshed Nili orb, and a cleaner Talk to Nili button.
+* Choose the questions the Talk to Nili and search bar buttons show, so they fit service and information sites as well as shops. With none set they simply say "Ask me anything".
+* After 20 good answers to real shoppers, a small note asks if you would leave a review. Dismiss it once and it never returns.
+* The assistant no longer appears on a "Page not found" screen when a private page is chosen as a test page.
+* The translation template no longer carries stray strings.
 
 = 1.1.2 =
 * Security update, recommended for every store. Answers that contain unusual link and image formatting can no longer slip markup past the display code (found in our October audit; no store was affected).

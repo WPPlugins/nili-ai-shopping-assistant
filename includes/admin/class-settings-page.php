@@ -901,7 +901,7 @@ class Settings_Page {
 						<?php esc_html_e( 'The safest way to start is on a page nobody visits yet.', 'nili-ai-shopping-assistant' ); ?>
 					</p>
 					<p>
-						<?php esc_html_e( 'Create a page called something like "Test Nili" and publish it, but leave it out of your menus so it is not linked from anywhere. Choose "Only the pages I choose" above and pick it. Only someone with the address can reach it, so you can ask the assistant anything you like without a single shopper seeing it.', 'nili-ai-shopping-assistant' ); ?>
+						<?php esc_html_e( 'Create a private page called something like "Try Nili". Private pages are visible only to you and other administrators while signed in, never to shoppers, and they stay out of your menus. Choose "Only the pages I choose" above and pick it, then ask the assistant anything you like.', 'nili-ai-shopping-assistant' ); ?>
 					</p>
 					<p>
 						<?php esc_html_e( 'When you are happy with the answers, come back and switch to "Every page".', 'nili-ai-shopping-assistant' ); ?>
@@ -913,7 +913,7 @@ class Settings_Page {
 				$pages  = get_posts(
 					array(
 						'post_type'              => array( 'page', 'post' ),
-						'post_status'            => 'publish',
+						'post_status'            => array( 'publish', 'private' ),
 						'posts_per_page'         => 200,
 						'orderby'                => 'title',
 						'order'                  => 'ASC',

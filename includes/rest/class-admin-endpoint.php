@@ -120,6 +120,16 @@ class Admin_Endpoint {
 
 		register_rest_route(
 			$namespace,
+			'/admin/test-page',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'test_page' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
 			'/admin/license',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -320,6 +330,38 @@ class Admin_Endpoint {
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
 	 */
+	public function test_page() {
+		$existing = (int) get_option( 'nili_test_page', 0 );
+
+		if ( $existing && 'page' === get_post_type( $existing ) && in_array( get_post_status( $existing ), array( 'private', 'publish' ), true ) ) {
+			$id = $existing;
+		} else {
+			$id = wp_insert_post(
+				array(
+					'post_type'    => 'page',
+					'post_status'  => 'private',
+					'post_title'   => __( 'Try Nili', 'nili-ai-shopping-assistant' ),
+					'post_content' => '<!-- wp:paragraph --><p>' . esc_html__( 'This private page is only visible to you and other site administrators while signed in. Use it to try Nili before your shoppers see it. You can delete it at any time.', 'nili-ai-shopping-assistant' ) . '</p><!-- /wp:paragraph -->',
+				),
+				true
+			);
+
+			if ( is_wp_error( $id ) ) {
+				return new WP_Error( 'nili_test_page', __( 'The test page could not be created. You can create a private page yourself and pick it below.', 'nili-ai-shopping-assistant' ), array( 'status' => 500 ) );
+			}
+
+			update_option( 'nili_test_page', (int) $id, false );
+		}
+
+		return new WP_REST_Response(
+			array(
+				'id'    => (int) $id,
+				'title' => get_the_title( $id ),
+				'url'   => (string) get_permalink( $id ),
+			)
+		);
+	}
+
 	public function connect( WP_REST_Request $request ) {
 		$provider = sanitize_key( (string) $request->get_param( 'provider' ) );
 		$choices  = Provider_Factory::choices();
