@@ -181,6 +181,8 @@ class Admin {
 					'connected'    => __( 'Connected.', 'nili-ai-shopping-assistant' ),
 					'scanning'     => __( 'Reading your store…', 'nili-ai-shopping-assistant' ),
 					'saved'        => __( 'Saved.', 'nili-ai-shopping-assistant' ),
+					/* translators: %s: names of the caching plugins that were cleared. */
+					'savedCleared' => __( 'Saved. Cleared %s so shoppers see the change.', 'nili-ai-shopping-assistant' ),
 					'checking'     => __( 'Reading your catalogue…', 'nili-ai-shopping-assistant' ),
 					'saveFailed'   => __( 'Could not save. Please try again.', 'nili-ai-shopping-assistant' ),
 					'genericError' => __( 'Something went wrong.', 'nili-ai-shopping-assistant' ),
@@ -197,7 +199,8 @@ class Admin {
 					'supportSending' => __( 'Sending…', 'nili-ai-shopping-assistant' ),
 					'supportSent'  => __( 'Thank you, we have it.', 'nili-ai-shopping-assistant' ),
 					'consentScanning'  => __( 'Looking at your site…', 'nili-ai-shopping-assistant' ),
-					'consentNone'      => __( 'Nothing found that needs consent.', 'nili-ai-shopping-assistant' ),
+					/* translators: 1: number of services Nili recognises, 2: number of pages checked. */
+					'consentNone'      => __( 'None of the %1$s services Nili recognises were found on the %2$s pages checked. Services Nili does not recognise are not listed, so if your site uses anything else that stores cookies, mention it in your cookie policy.', 'nili-ai-shopping-assistant' ),
 					'consentExporting' => __( 'Preparing…', 'nili-ai-shopping-assistant' ),
 					'reading'          => __( 'Reading…', 'nili-ai-shopping-assistant' ),
 					'readingStarted'   => __( 'Starting to read your shop…', 'nili-ai-shopping-assistant' ),

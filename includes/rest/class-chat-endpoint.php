@@ -10,6 +10,7 @@ namespace Nili\Rest;
 use Nili\Chat\Answer_Formatter;
 use Nili\Chat\Conversation;
 use Nili\Chat\Coupon_Guard;
+use Nili\Chat\Product_Links;
 use Nili\Chat\Prompt_Builder;
 use Nili\Actions\Action_Directive;
 use Nili\Actions\Action_Registry;
@@ -230,10 +231,12 @@ class Chat_Endpoint {
 
 		$this->log_turn( $request, $message, $result['text'], $grounded, $measured );
 
+		$shown = Product_Links::enrich( $result['text'], $records );
+
 		return new WP_REST_Response(
 			array(
-				'text'     => Answer_Formatter::strip_citations( $result['text'] ),
-				'html'     => Answer_Formatter::to_html( $result['text'] ),
+				'text'     => Answer_Formatter::strip_citations( $shown ),
+				'html'     => Answer_Formatter::to_html( $shown ),
 				/*
 				 * The widget uses this to decide whether to offer a person. Sent rather than
 				 * inferred in the browser, which cannot see how well the catalogue matched.
@@ -494,11 +497,13 @@ class Chat_Endpoint {
 			$this->log_turn( $request, $message, $text, $grounded, $measured );
 		}
 
+		$shown = Product_Links::enrich( $text, $records );
+
 		$this->send(
 			'done',
 			array(
-				'html'     => Answer_Formatter::to_html( $text ),
-				'text'     => Answer_Formatter::strip_citations( $text ),
+				'html'     => Answer_Formatter::to_html( $shown ),
+				'text'     => Answer_Formatter::strip_citations( $shown ),
 				'grounded' => (bool) $grounded,
 			)
 		);

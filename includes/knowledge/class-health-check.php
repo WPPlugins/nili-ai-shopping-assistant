@@ -60,8 +60,8 @@ class Health_Check {
 				'shop'  => true,
 			),
 			'sizing'        => array(
-				'label' => __( 'Sizing and fit', 'nili-ai-shopping-assistant' ),
-				'words' => array( 'size guide', 'sizing', 'measurement', 'fit guide', 'chest', 'waist' ),
+				'label' => __( 'Sizes and dimensions', 'nili-ai-shopping-assistant' ),
+				'words' => array( 'size guide', 'size chart', 'sizing', 'measurement', 'dimension', 'width', 'height', 'fit guide', 'chest', 'waist' ),
 				'shop'  => true,
 			),
 			'warranty'      => array(

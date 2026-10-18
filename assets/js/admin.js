@@ -283,7 +283,7 @@
 					list.innerHTML = '';
 
 					if ( ! result.found.length ) {
-						status( scanOut, S.consentNone || 'Nothing found that needs consent.', 'ok' );
+						status( scanOut, ( S.consentNone || 'None of the %1$s services Nili recognises were found on the %2$s pages checked.' ).replace( '%1$s', result.known || '' ).replace( '%2$s', result.scanned || '' ), 'ok' );
 						wrap.hidden = true;
 						return;
 					}
@@ -896,6 +896,15 @@
 	 * --------------------------------------------------------------- */
 
 	function initAdmin( root ) {
+		var capMode = $( '[data-np-cap-mode]', root );
+		var capNumber = $( '[data-np-cap-number]', root );
+
+		if ( capMode && capNumber ) {
+			capMode.addEventListener( 'change', function () {
+				capNumber.hidden = capMode.value !== 'custom';
+			} );
+		}
+
 		/* --- Licence -------------------------------------------------- */
 		var licenseInput = $( '[data-np-license]', root );
 		var licenseBtn = $( '[data-np-license-apply]', root );
@@ -1093,14 +1102,15 @@
 				api( '/admin/settings', {
 					method: 'POST',
 					body: { settings: collect( root ) }
-				} ).then( function () {
-					status( saveStatus, S.saved, 'ok' );
+				} ).then( function ( data ) {
+					var cleared = data && data.caches_cleared && data.caches_cleared.length ? data.caches_cleared.join( ', ' ) : '';
+					status( saveStatus, cleared ? ( S.savedCleared || 'Saved. Cleared %s so shoppers see the change.' ).replace( '%s', cleared ) : S.saved, 'ok' );
 					window.setTimeout( function () {
 						if ( savebar ) {
 							savebar.hidden = true;
 						}
 						status( saveStatus, '' );
-					}, 1600 );
+					}, cleared ? 4000 : 1600 );
 				} ).catch( function ( error ) {
 					status( saveStatus, error.message || S.saveFailed, 'error' );
 				} ).then( function () {

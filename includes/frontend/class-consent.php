@@ -54,9 +54,39 @@ class Consent {
 	/**
 	 * Hook into the front end.
 	 */
+	const REGIONS = array( 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH' );
+
 	public function __construct() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'wp_footer', array( $this, 'render' ), 5 );
+		add_action( 'wp_head', array( $this, 'consent_defaults' ), 1 );
+		add_filter( 'wp_consent_api_registered_' . NILI_BASENAME, array( $this, 'registered' ) );
+		add_filter( 'wp_get_consent_type', array( $this, 'consent_type' ) );
+	}
+
+	public function registered( $registered ) {
+		return self::is_enabled() ? true : $registered;
+	}
+
+	public function consent_type( $type ) {
+		return self::is_enabled() ? 'optin' : $type;
+	}
+
+	public function consent_defaults() {
+		if ( is_admin() || ! self::is_enabled() || ! Settings::get( 'cookie_consent_mode' ) ) {
+			return;
+		}
+
+		$config = array(
+			'cookie'  => self::COOKIE,
+			'version' => self::VERSION,
+			'europe'  => (bool) Settings::get( 'cookie_eu_only' ),
+			'regions' => self::REGIONS,
+		);
+
+		$script = '(function(c){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};var a=null;try{var m=document.cookie.match(new RegExp("(?:^|; )"+c.cookie+"=([^;]*)"));if(m){var p=JSON.parse(decodeURIComponent(m[1]));if(p&&String(p.v)===String(c.version)){a=p;}}}catch(e){}function g(k){return a&&a[k]?"granted":"denied";}var d={analytics_storage:g("analytics"),ad_storage:g("marketing"),ad_user_data:g("marketing"),ad_personalization:g("marketing"),functionality_storage:"granted",security_storage:"granted",wait_for_update:500};if(c.europe&&!a){window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",functionality_storage:"granted",security_storage:"granted"});d.region=c.regions;}window.gtag("consent","default",d);window.gtag("set","ads_data_redaction",true);})(' . wp_json_encode( $config ) . ');';
+
+		wp_print_inline_script_tag( $script, array( 'id' => 'nili-consent-mode' ) );
 	}
 
 	/**
@@ -345,6 +375,7 @@ class Consent {
 			'cookie'     => self::COOKIE,
 			'services'   => $detail,
 			'blocking'   => (bool) Settings::get( 'cookie_blocking' ),
+			'consentMode' => (bool) Settings::get( 'cookie_consent_mode' ),
 			// Where to post proof of the answer, and whether to bother.
 			'logUrl'     => Consent_Log::is_enabled()
 				? esc_url_raw( rest_url( 'nili/v1/consent' ) )
@@ -381,7 +412,7 @@ class Consent {
 			 * until write() records an answer, so this governs the starting position of
 			 * the checkboxes, not tracking that has already happened. Filterable.
 			 */
-			'defaultOn'  => (bool) apply_filters( 'nili_consent_default_on', true ),
+			'defaultOn'  => (bool) apply_filters( 'nili_consent_default_on', false ),
 			'showReject' => (bool) Settings::get( 'cookie_show_reject' ),
 			'accent'     => (string) Settings::get( 'accent_color' ),
 			'answered'   => self::has_answered(),

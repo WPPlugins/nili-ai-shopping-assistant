@@ -400,6 +400,10 @@ class Wizard {
 				</div>
 
 				<p class="np-tip">
+					<?php esc_html_e( 'Good to know: before their first question, shoppers see a short "Start chatting" step with your privacy link. You can change this under Advanced, then Privacy.', 'nili-ai-shopping-assistant' ); ?>
+				</p>
+
+				<p class="np-tip">
 					<?php esc_html_e( 'Tip: set a spending limit in your AI account. Nili also caps how many questions it answers per day, you can change that in Settings.', 'nili-ai-shopping-assistant' ); ?>
 				</p>
 			</section>

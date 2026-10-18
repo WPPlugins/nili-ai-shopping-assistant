@@ -130,6 +130,7 @@ class Settings {
 			 * switch from the notice.
 			 */
 			'cookie_blocking'        => false,
+			'cookie_consent_mode'    => true,
 			'cookie_log_consent'     => true,
 			'cookie_eu_only'         => false,
 
@@ -138,6 +139,7 @@ class Settings {
 			'rate_limit_window'      => 300,
 			'rate_limit_daily_per_ip' => 60,
 			'daily_cap'              => 500,
+			'daily_cap_mode'         => '',
 			'feedback_retention_days' => 90,
 
 			/*

@@ -42,6 +42,10 @@ function nili_uninstall_site() {
 	delete_option( 'nili_health_report' );
 	delete_option( 'nili_consent_found' );
 	delete_option( 'nili_good_answers' );
+	$nili_test_page = (int) get_option( 'nili_test_page', 0 );
+	if ( $nili_test_page && 'page' === get_post_type( $nili_test_page ) ) {
+		wp_delete_post( $nili_test_page, true );
+	}
 	delete_option( 'nili_test_page' );
 	delete_transient( 'nili_activation_redirect' );
 	delete_metadata( 'user', 0, 'nili_review_dismissed', '', true );

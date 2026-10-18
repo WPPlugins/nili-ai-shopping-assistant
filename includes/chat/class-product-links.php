@@ -1,0 +1,159 @@
+<?php
+/**
+ * @package Nili
+ */
+
+namespace Nili\Chat;
+
+defined( 'ABSPATH' ) || exit;
+
+class Product_Links {
+
+	const MAX_CARDS = 4;
+
+	const GENERIC = array( 'custom', 'customized', 'customised', 'personalized', 'personalised', 'printed', 'box', 'boxes', 'packaging', 'package', 'packages', 'the', 'a', 'an', 'and', 'for', 'with', 'of', 'in', 'on', 'by', 'our', 'your', 'new', 'best' );
+
+	public static function enrich( $text, array $records ) {
+		$text = (string) $text;
+
+		if ( '' === trim( $text ) || ! $records ) {
+			return $text;
+		}
+
+		$candidates = array();
+		$seen       = array();
+
+		foreach ( array_values( $records ) as $rank => $record ) {
+			$title = trim( wp_strip_all_tags( (string) ( $record['title'] ?? '' ) ) );
+			$url   = trim( (string) ( $record['url'] ?? '' ) );
+
+			if ( '' === $title || '' === $url || isset( $seen[ $url ] ) || ! preg_match( '#^https?://#i', $url ) ) {
+				continue;
+			}
+
+			$seen[ $url ] = true;
+			$type         = (string) ( $record['source_type'] ?? '' );
+			$image        = trim( (string) ( $record['image_url'] ?? ( $record['image'] ?? '' ) ) );
+
+			$candidates[] = array(
+				'title'   => $title,
+				'url'     => $url,
+				'image'   => preg_match( '#^https?://#i', $image ) ? $image : '',
+				'product' => 'product' === $type,
+				'rank'    => $rank,
+				'phrases' => self::phrases( $title, 'product' === $type ),
+			);
+		}
+
+		usort(
+			$candidates,
+			static function ( $a, $b ) {
+				return mb_strlen( $b['phrases'][0] ?? '' ) <=> mb_strlen( $a['phrases'][0] ?? '' );
+			}
+		);
+
+		$mentioned = array();
+
+		foreach ( $candidates as $candidate ) {
+			if ( false !== strpos( $text, '](' . $candidate['url'] . ')' ) ) {
+				$mentioned[] = $candidate;
+				continue;
+			}
+
+			foreach ( $candidate['phrases'] as $phrase ) {
+				$linked = self::link_first( $text, $phrase, $candidate['url'] );
+
+				if ( null !== $linked ) {
+					$text        = $linked;
+					$mentioned[] = $candidate;
+					break;
+				}
+			}
+		}
+
+		usort(
+			$mentioned,
+			static function ( $a, $b ) {
+				return $a['rank'] <=> $b['rank'];
+			}
+		);
+
+		$cards = array();
+
+		foreach ( $mentioned as $candidate ) {
+			if ( ! $candidate['product'] || '' === $candidate['image'] || false !== strpos( $text, '](' . $candidate['image'] . ')' ) ) {
+				continue;
+			}
+
+			$name    = str_replace( array( '[', ']' ), '', $candidate['title'] );
+			$cards[] = '[' . $name . '](' . $candidate['url'] . ")\n![" . $name . '](' . $candidate['image'] . ')';
+
+			if ( count( $cards ) >= self::MAX_CARDS ) {
+				break;
+			}
+		}
+
+		if ( $cards ) {
+			$text = rtrim( $text ) . "\n\n" . implode( "\n", $cards );
+		}
+
+		return $text;
+	}
+
+	public static function phrases( $title, $product = true ) {
+		$title   = trim( preg_replace( '/\s+/u', ' ', $title ) );
+		$phrases = array( $title );
+		$words   = preg_split( '/\s+/u', $title );
+		$core    = array();
+
+		foreach ( $words as $word ) {
+			if ( ! in_array( mb_strtolower( trim( $word, ".,:;!?()'\"" ) ), self::GENERIC, true ) ) {
+				$core[] = $word;
+			} elseif ( $core ) {
+				break;
+			}
+		}
+
+		$core = trim( implode( ' ', $core ) );
+
+		if ( $product && '' !== $core && $core !== $title && mb_strlen( $core ) >= 4 ) {
+			$phrases[] = $core;
+		}
+
+		if ( ! $product && mb_strlen( $title ) < 5 ) {
+			return array();
+		}
+
+		return array_values( array_unique( $phrases ) );
+	}
+
+	private static function link_first( $text, $phrase, $url ) {
+		if ( mb_strlen( $phrase ) < 3 ) {
+			return null;
+		}
+
+		$parts = preg_split( '/(!?\[[^\]]*\]\([^)]*\)|https?:\/\/\S+)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+
+		if ( ! is_array( $parts ) ) {
+			return null;
+		}
+
+		$pattern = '/(?<![\p{L}\p{N}])' . preg_quote( $phrase, '/' ) . '(?:e?s)?(?![\p{L}\p{N}])/iu';
+
+		foreach ( $parts as $i => $part ) {
+			if ( 1 === $i % 2 ) {
+				continue;
+			}
+
+			if ( preg_match( $pattern, $part, $match, PREG_OFFSET_CAPTURE ) ) {
+				$found       = $match[0][0];
+				$at          = $match[0][1];
+				$parts[ $i ] = substr( $part, 0, $at ) . '[' . $found . '](' . $url . ')' . substr( $part, $at + strlen( $found ) );
+
+				return implode( '', $parts );
+			}
+		}
+
+		return null;
+	}
+}

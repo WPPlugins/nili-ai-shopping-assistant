@@ -71,8 +71,35 @@
 			window.dispatchEvent( new CustomEvent( 'nili_consent', { detail: answer } ) );
 		} catch ( e ) {}
 
+		signals( answer, true );
 		release();
 		record( answer );
+	}
+
+	function signals( answer, changed ) {
+		var analytics = !! ( answer && answer.analytics );
+		var marketing = !! ( answer && answer.marketing );
+
+		if ( changed && cfg.consentMode && typeof window.gtag === 'function' ) {
+			try {
+				window.gtag( 'consent', 'update', {
+					analytics_storage: analytics ? 'granted' : 'denied',
+					ad_storage: marketing ? 'granted' : 'denied',
+					ad_user_data: marketing ? 'granted' : 'denied',
+					ad_personalization: marketing ? 'granted' : 'denied'
+				} );
+			} catch ( e ) {}
+		}
+
+		if ( typeof window.wp_set_consent === 'function' ) {
+			try {
+				window.wp_set_consent( 'functional', 'allow' );
+				window.wp_set_consent( 'preferences', analytics ? 'allow' : 'deny' );
+				window.wp_set_consent( 'statistics', analytics ? 'allow' : 'deny' );
+				window.wp_set_consent( 'statistics-anonymous', analytics ? 'allow' : 'deny' );
+				window.wp_set_consent( 'marketing', marketing ? 'allow' : 'deny' );
+			} catch ( e ) {}
+		}
 	}
 
 	/**
@@ -234,6 +261,30 @@
 		return node;
 	}
 
+	function lift() {
+		window.requestAnimationFrame( function () {
+			var height = 0;
+
+			if ( root && root.classList.contains( 'is-open' ) && ! root.classList.contains( 'is-prefs' ) ) {
+				var style = window.getComputedStyle( root );
+				var bottom = parseFloat( style.bottom );
+				var view = window.innerHeight || document.documentElement.clientHeight || 0;
+
+				if ( 'fixed' === style.position && ! isNaN( bottom ) && root.offsetHeight && root.offsetHeight < view / 2 ) {
+					height = Math.round( root.offsetHeight + bottom + 8 );
+				}
+			}
+
+			document.documentElement.style.setProperty( '--nili-notice-lift', height + 'px' );
+		} );
+	}
+
+	window.addEventListener( 'resize', function () {
+		if ( root ) {
+			lift();
+		}
+	} );
+
 	function mount() {
 		var host = document.querySelector( '[data-nili-consent-root]' );
 
@@ -252,6 +303,7 @@
 		// cannot reach it still inherits nothing catastrophic, but inside the
 		// root it has to be linked explicitly.
 		if ( cfg.cssUrl ) {
+			link.addEventListener( 'load', lift );
 			shadow.appendChild( link );
 		}
 
@@ -326,6 +378,8 @@
 		box.appendChild( actions );
 		root.appendChild( box );
 		root.classList.add( 'is-open' );
+		lift();
+		window.setTimeout( lift, 600 );
 	}
 
 	/* ------------------------------------------------------------------
@@ -335,6 +389,7 @@
 	function showPreferences() {
 		root.innerHTML = '';
 		root.classList.add( 'is-prefs', 'is-open' );
+		lift();
 
 		var panel = el( 'div', 'nc__panel' );
 		var head = el( 'div', 'nc__head' );
@@ -519,6 +574,7 @@
 		// set independently of `is-open`, so removing only `is-open` left the
 		// whole page dimmed and unclickable after Save. Both come off together.
 		root.classList.remove( 'is-open', 'is-prefs' );
+		lift();
 		window.setTimeout( function () {
 			root.innerHTML = '';
 
@@ -563,6 +619,10 @@
 
 		// A returning visitor answered on an earlier page load, so what they
 		// agreed to has to be let through again on this one.
+		if ( read() ) {
+			signals( read(), false );
+		}
+
 		release();
 
 		// Someone who has already answered is not asked again; they can reopen it

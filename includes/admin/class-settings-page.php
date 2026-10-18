@@ -577,7 +577,7 @@ class Settings_Page {
 	private function overview() {
 		$counts = Vector_Store::counts_by_type();
 		$today  = Rate_Limiter::messages_today();
-		$cap    = (int) Settings::get( 'daily_cap' );
+		$cap    = Rate_Limiter::daily_cap();
 		?>
 		<section class="np-tab is-active" data-panel="overview">
 
@@ -713,11 +713,24 @@ class Settings_Page {
 				<p class="np-lead"><?php esc_html_e( 'Every answer costs a small amount on your AI account. These limits make sure a busy day, or someone abusing the chat, cannot run up a surprise bill.', 'nili-ai-shopping-assistant' ); ?></p>
 
 				<div class="np-grid-2">
-					<label class="np-field">
-						<span class="np-field__label"><?php esc_html_e( 'Most questions to answer per day', 'nili-ai-shopping-assistant' ); ?></span>
-						<input type="number" min="0" max="100000" data-np="daily_cap" value="<?php echo esc_attr( $cap ); ?>" />
-						<span class="np-field__hint"><?php esc_html_e( 'Set to 0 for no limit. The assistant politely pauses once it is reached.', 'nili-ai-shopping-assistant' ); ?></span>
-					</label>
+					<div class="np-field">
+						<label class="np-field__label" for="np-daily-cap-mode"><?php esc_html_e( 'Most questions to answer per day', 'nili-ai-shopping-assistant' ); ?></label>
+						<?php $np_cap_mode = Rate_Limiter::daily_cap_mode(); ?>
+						<select id="np-daily-cap-mode" data-np="daily_cap_mode" data-np-cap-mode>
+							<option value="auto" <?php selected( $np_cap_mode, 'auto' ); ?>>
+								<?php
+								printf(
+									/* translators: %d: automatic daily number of answers. */
+									esc_html__( 'Automatic, %d a day (recommended)', 'nili-ai-shopping-assistant' ),
+									(int) \Nili\Plan::daily_default()
+								);
+								?>
+							</option>
+							<option value="custom" <?php selected( $np_cap_mode, 'custom' ); ?>><?php esc_html_e( 'My own number', 'nili-ai-shopping-assistant' ); ?></option>
+						</select>
+						<input type="number" min="0" max="100000" data-np="daily_cap" data-np-cap-number value="<?php echo esc_attr( (int) Settings::get( 'daily_cap' ) ); ?>" <?php echo 'custom' === $np_cap_mode ? '' : 'hidden'; ?> />
+						<span class="np-field__hint"><?php esc_html_e( 'Automatic follows your plan, so no single day can use up more than a third of your monthly answers. With your own number, 0 means no daily limit. Either way, the assistant politely pauses once it is reached.', 'nili-ai-shopping-assistant' ); ?></span>
+					</div>
 
 					<label class="np-field">
 						<span class="np-field__label"><?php esc_html_e( 'Most questions from one visitor', 'nili-ai-shopping-assistant' ); ?></span>
@@ -1283,6 +1296,7 @@ class Settings_Page {
 					<input type="checkbox" data-np="consent_required" <?php checked( Settings::get( 'consent_required' ) ); ?> />
 					<span><?php esc_html_e( 'Ask visitors to agree before their first message', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
+				<span class="np-field__hint"><?php esc_html_e( 'When this is on, shoppers see a short "Start chatting" step with your privacy link before their first question. It is on by default because each message is sent to the AI service to be answered. Switch it off only if your privacy policy already explains the chat.', 'nili-ai-shopping-assistant' ); ?></span>
 
 				<label class="np-field">
 					<span class="np-field__label"><?php esc_html_e( 'Privacy policy link', 'nili-ai-shopping-assistant' ); ?></span>
@@ -1582,6 +1596,12 @@ class Settings_Page {
 					<input type="checkbox" data-np="cookie_blocking" <?php checked( Settings::get( 'cookie_blocking' ) ); ?> />
 					<span><?php esc_html_e( 'Stop known trackers and embeds loading until the visitor agrees', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
+
+				<label class="np-check">
+					<input type="checkbox" data-np="cookie_consent_mode" <?php checked( Settings::get( 'cookie_consent_mode' ) ); ?> />
+					<span><?php esc_html_e( 'Tell Google tags what each visitor chose (Google Consent Mode v2)', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
+				<span class="np-field__hint"><?php esc_html_e( 'Google Analytics and Google Ads then wait for consent before storing anything, even when they are not held back. If the WP Consent API plugin is installed, Nili also shares each answer with it, so other plugins that support it follow the same choice.', 'nili-ai-shopping-assistant' ); ?></span>
 
 				<?php
 				/*

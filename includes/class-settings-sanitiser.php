@@ -82,6 +82,10 @@ class Settings_Sanitiser {
 					$clean[ $key ] = in_array( $value, array( 'everyone', 'admins' ), true ) ? $value : 'everyone';
 					break;
 
+				case 'daily_cap_mode':
+					$clean[ $key ] = in_array( $value, array( 'auto', 'custom' ), true ) ? $value : 'auto';
+					break;
+
 				case 'page_scope':
 					$clean[ $key ] = in_array( $value, array( 'all', 'products', 'selected' ), true ) ? $value : 'all';
 					break;
@@ -166,6 +170,7 @@ class Settings_Sanitiser {
 				case 'cookie_banner':
 				case 'cookie_show_reject':
 				case 'cookie_blocking':
+				case 'cookie_consent_mode':
 				case 'cookie_log_consent':
 				case 'cookie_eu_only':
 				case 'handoff_enabled':

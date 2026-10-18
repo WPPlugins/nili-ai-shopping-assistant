@@ -255,6 +255,377 @@ class Consent_Services {
 					),
 				),
 			),
+
+			'recaptcha' => array(
+				'name'     => __( 'Google reCAPTCHA', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Google',
+				'url'      => 'https://policies.google.com/privacy',
+				'about'    => __( 'Tells people from automated programs, so forms on the site are protected from spam and abuse.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'google.com/recaptcha', 'gstatic.com/recaptcha', 'recaptcha.net/recaptcha' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_GRECAPTCHA',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Remembers the result of the spam check so you are not asked again.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '6 months', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'turnstile' => array(
+				'name'     => __( 'Cloudflare Turnstile', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Cloudflare',
+				'url'      => 'https://www.cloudflare.com/privacypolicy/',
+				'about'    => __( 'Checks that a form is being filled in by a person rather than an automated program.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'challenges.cloudflare.com/turnstile' ),
+				'cookies'  => array(),
+			),
+
+			'stripe' => array(
+				'name'     => __( 'Stripe', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Stripe',
+				'url'      => 'https://stripe.com/privacy',
+				'about'    => __( 'Processes card payments securely and helps prevent fraud at checkout.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'js.stripe.com' ),
+				'cookies'  => array(
+					array(
+						'name'     => '__stripe_mid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Helps detect fraud during payment.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 year', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => '__stripe_sid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Helps detect fraud during a single visit.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '30 minutes', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'paypal' => array(
+				'name'     => __( 'PayPal', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'PayPal',
+				'url'      => 'https://www.paypal.com/privacy',
+				'about'    => __( 'Shows PayPal payment buttons and processes payments made with PayPal.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'paypal.com/sdk/js', 'paypalobjects.com' ),
+				'cookies'  => array(),
+			),
+
+			'tawk' => array(
+				'name'     => __( 'Tawk.to live chat', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'tawk.to',
+				'url'      => 'https://www.tawk.to/privacy-policy/',
+				'about'    => __( 'The shop\'s live chat, so you can talk to a person.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'embed.tawk.to' ),
+				'chat'     => true,
+				'cookies'  => array(
+					array(
+						'name'     => 'twk_uuid_*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps your chat going as you move between pages.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '6 months', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'TawkConnectionTime',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps the chat connection open during your visit.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Session', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'tidio' => array(
+				'name'     => __( 'Tidio live chat', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Tidio',
+				'url'      => 'https://www.tidio.com/privacy-policy/',
+				'about'    => __( 'The shop\'s live chat, so you can talk to a person.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'code.tidio.co' ),
+				'chat'     => true,
+				'cookies'  => array(
+					array(
+						'name'     => 'tidio_state_*',
+						'kind'     => __( 'Local storage', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps your chat going as you move between pages.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Until you clear your browser data', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'crisp' => array(
+				'name'     => __( 'Crisp live chat', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Crisp',
+				'url'      => 'https://crisp.chat/en/privacy/',
+				'about'    => __( 'The shop\'s live chat, so you can talk to a person.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'client.crisp.chat' ),
+				'chat'     => true,
+				'cookies'  => array(
+					array(
+						'name'     => 'crisp-client/session/*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps your chat going as you move between pages.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '6 months', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'intercom' => array(
+				'name'     => __( 'Intercom chat', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Intercom',
+				'url'      => 'https://www.intercom.com/legal/privacy',
+				'about'    => __( 'The shop\'s chat and help messages.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'widget.intercom.io', 'js.intercomcdn.com' ),
+				'chat'     => true,
+				'cookies'  => array(
+					array(
+						'name'     => 'intercom-id-*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser so earlier conversations are kept.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '9 months', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'intercom-session-*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps your chat going during your visit.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 week', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'zendesk' => array(
+				'name'     => __( 'Zendesk chat', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Zendesk',
+				'url'      => 'https://www.zendesk.com/company/agreements-and-terms/privacy-notice/',
+				'about'    => __( 'The shop\'s live chat and help messages.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'static.zdassets.com' ),
+				'chat'     => true,
+				'cookies'  => array(
+					array(
+						'name'     => '__zlcmid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser so earlier conversations are kept.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 year', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'livechat' => array(
+				'name'     => __( 'LiveChat', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'LiveChat',
+				'url'      => 'https://www.livechat.com/legal/privacy-policy/',
+				'about'    => __( 'The shop\'s live chat, so you can talk to a person.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'cdn.livechatinc.com' ),
+				'chat'     => true,
+				'cookies'  => array(
+					array(
+						'name'     => '__lc_cid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser so earlier conversations are kept.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '2 years', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => '__lc_cst',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps your chat secure.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '2 years', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'hubspot' => array(
+				'name'     => __( 'HubSpot', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'HubSpot',
+				'url'      => 'https://legal.hubspot.com/privacy-policy',
+				'about'    => __( 'Tracks visits and form fills for the shop\'s marketing, and can show a chat window.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'js.hs-scripts.com', 'js.hsforms.net', 'js.usemessages.com' ),
+				'chat'     => true,
+				'cookies'  => array(
+					array(
+						'name'     => '__hstc',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Tracks visits for marketing reports.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '6 months', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'hubspotutk',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser when you fill in a form.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '6 months', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'pinterest' => array(
+				'name'     => __( 'Pinterest Tag', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Pinterest',
+				'url'      => 'https://policy.pinterest.com/privacy-policy',
+				'about'    => __( 'Measures visits from Pinterest ads and helps show you relevant ads there.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 's.pinimg.com/ct/core.js' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_pin_unauth',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser for Pinterest ad measurement.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 year', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'snapchat' => array(
+				'name'     => __( 'Snap Pixel', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Snap',
+				'url'      => 'https://values.snap.com/privacy/privacy-policy',
+				'about'    => __( 'Measures visits from Snapchat ads and helps show you relevant ads there.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'sc-static.net/scevent.min.js' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_scid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser for Snapchat ad measurement.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '13 months', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'x_pixel' => array(
+				'name'     => __( 'X (Twitter) Pixel', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'X Corp',
+				'url'      => 'https://x.com/en/privacy',
+				'about'    => __( 'Measures visits from X ads and helps show you relevant ads there.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'static.ads-twitter.com' ),
+				'cookies'  => array(
+					array(
+						'name'     => 'muc_ads',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser for X ad measurement.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '2 years', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'bing_ads' => array(
+				'name'     => __( 'Microsoft Advertising', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Microsoft',
+				'url'      => 'https://privacy.microsoft.com/privacystatement',
+				'about'    => __( 'Measures visits from Microsoft and Bing ads.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'bat.bing.com' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_uetsid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Links your visit to an ad click.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '1 day', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => '_uetvid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser across visits for ad measurement.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '13 months', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'klaviyo' => array(
+				'name'     => __( 'Klaviyo', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Klaviyo',
+				'url'      => 'https://www.klaviyo.com/legal/privacy-notice',
+				'about'    => __( 'Connects your visits to the shop\'s email and text marketing.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'static.klaviyo.com' ),
+				'cookies'  => array(
+					array(
+						'name'     => '__kla_id',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Recognises your browser for email marketing.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '2 years', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'mailchimp' => array(
+				'name'     => __( 'Mailchimp', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Intuit Mailchimp',
+				'url'      => 'https://www.intuit.com/privacy/statement/',
+				'about'    => __( 'Signup forms and tracking for the shop\'s email marketing.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'chimpstatic.com' ),
+				'cookies'  => array(),
+			),
+
+			'vimeo' => array(
+				'name'     => __( 'Vimeo', 'nili-ai-shopping-assistant' ),
+				'category' => 'analytics',
+				'provider' => 'Vimeo',
+				'url'      => 'https://vimeo.com/privacy',
+				'about'    => __( 'Plays videos embedded on the site and counts views.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'player.vimeo.com' ),
+				'cookies'  => array(
+					array(
+						'name'     => 'vuid',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Counts video views.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '2 years', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'google_maps' => array(
+				'name'     => __( 'Google Maps', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => 'Google',
+				'url'      => 'https://policies.google.com/privacy',
+				'about'    => __( 'Shows maps embedded on the site. Google may use them to learn about your interests.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'maps.googleapis.com/maps/api/js', 'google.com/maps/embed' ),
+				'cookies'  => array(),
+			),
+
+			'jetpack_stats' => array(
+				'name'     => __( 'Jetpack Stats', 'nili-ai-shopping-assistant' ),
+				'category' => 'analytics',
+				'provider' => 'Automattic',
+				'url'      => 'https://automattic.com/privacy/',
+				'about'    => __( 'Counts page views for the site\'s own statistics.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'stats.wp.com' ),
+				'cookies'  => array(),
+			),
+
+			'matomo' => array(
+				'name'     => __( 'Matomo Analytics', 'nili-ai-shopping-assistant' ),
+				'category' => 'analytics',
+				'provider' => 'Matomo',
+				'url'      => 'https://matomo.org/privacy-policy/',
+				'about'    => __( 'Measures how visitors use the site.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'matomo.js', 'piwik.js' ),
+				'cookies'  => array(
+					array(
+						'name'     => '_pk_id.*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Tells one browser from another.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '13 months', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => '_pk_ses.*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps the state of your visit.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '30 minutes', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
 		);
 
 		/**

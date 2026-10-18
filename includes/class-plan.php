@@ -97,6 +97,20 @@ class Plan {
 	 *
 	 * @return string
 	 */
+	public static function daily_default() {
+		if ( self::own_account() ) {
+			return 500;
+		}
+
+		$monthly = (int) Settings::get( 'cloud_allowance' );
+
+		if ( $monthly <= 0 ) {
+			return 500;
+		}
+
+		return max( 10, (int) ceil( $monthly / 3 ) );
+	}
+
 	public static function label() {
 		if ( self::own_account() ) {
 			return __( 'Your own account', 'nili-ai-shopping-assistant' );

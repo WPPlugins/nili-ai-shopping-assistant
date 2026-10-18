@@ -155,8 +155,22 @@ class Rate_Limiter {
 	 *
 	 * @return true|WP_Error
 	 */
+	public static function daily_cap_mode() {
+		$mode = (string) Settings::get( 'daily_cap_mode' );
+
+		if ( in_array( $mode, array( 'auto', 'custom' ), true ) ) {
+			return $mode;
+		}
+
+		return 500 === (int) Settings::get( 'daily_cap' ) ? 'auto' : 'custom';
+	}
+
+	public static function daily_cap() {
+		return 'auto' === self::daily_cap_mode() ? \Nili\Plan::daily_default() : (int) Settings::get( 'daily_cap' );
+	}
+
 	private static function check_daily_cap() {
-		$cap = (int) Settings::get( 'daily_cap' );
+		$cap = self::daily_cap();
 		if ( $cap <= 0 ) {
 			return true;
 		}

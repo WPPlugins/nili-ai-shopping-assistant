@@ -24,7 +24,7 @@
 	--nc-btn-fg: #16161a;
 
 	position: fixed;
-	z-index: 2147482000;
+	z-index: 2147483500;
 	inset: auto 0 0 0;
 	display: none;
 	box-sizing: border-box;

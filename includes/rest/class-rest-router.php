@@ -274,8 +274,22 @@ class Rest_Router {
 			array( 'challenge' => (string) get_transient( Nilicloud_Provider::CHALLENGE_KEY ) )
 		);
 		$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
+		self::no_page_cache( $response );
 
 		return $response;
+	}
+
+	public static function no_page_cache( $response = null ) {
+		do_action( 'litespeed_control_set_nocache', 'nili session' );
+
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+
+		if ( $response instanceof WP_REST_Response ) {
+			$response->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
+			$response->header( 'CDN-Cache-Control', 'no-store' );
+		}
 	}
 
 	public function handshake( WP_REST_Request $request ) {
@@ -294,6 +308,7 @@ class Rest_Router {
 
 		$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
 		$response->header( 'Pragma', 'no-cache' );
+		self::no_page_cache( $response );
 
 		return $response;
 	}

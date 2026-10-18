@@ -54,6 +54,10 @@ class Retriever {
 	 */
 	const FLOOR = 0.45;
 
+	const AGREED_FLOOR = 0.35;
+
+	private $agreed = false;
+
 	/**
 	 * Best raw cosine from the last search, or null when nothing was measured.
 	 *
@@ -105,7 +109,11 @@ class Retriever {
 		 */
 		$floor = (float) apply_filters( 'nili_grounded_floor', self::FLOOR );
 
-		return $this->confidence >= $floor;
+		if ( $this->confidence >= $floor ) {
+			return true;
+		}
+
+		return $this->agreed && $this->confidence >= min( $floor, (float) apply_filters( 'nili_grounded_agreed_floor', self::AGREED_FLOOR ) );
 	}
 
 	/**
@@ -129,6 +137,26 @@ class Retriever {
 	 *
 	 * @return bool
 	 */
+	public static function agrees( array $vector, array $lexical ) {
+		if ( ! $vector || ! $lexical ) {
+			return false;
+		}
+
+		$top = (int) ( $vector[0]['id'] ?? 0 );
+
+		if ( ! $top ) {
+			return false;
+		}
+
+		foreach ( array_slice( array_values( $lexical ), 0, 3 ) as $row ) {
+			if ( (int) ( $row['id'] ?? 0 ) === $top ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	public function measured() {
 		return null !== $this->confidence;
 	}
@@ -154,6 +182,7 @@ class Retriever {
 		// not inherit the first one's confidence.
 		$this->confidence = null;
 		$this->matched    = false;
+		$this->agreed     = false;
 
 		if ( '' === $query ) {
 			return array();
@@ -178,6 +207,7 @@ class Retriever {
 		 */
 		if ( $vector ) {
 			$this->confidence = (float) $vector[0]['score'];
+			$this->agreed     = self::agrees( $vector, $lexical );
 		}
 
 		$this->matched = (bool) ( $vector || $lexical );

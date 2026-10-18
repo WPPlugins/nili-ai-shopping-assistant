@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,12 @@ Nothing required. Two settings are worth knowing about:
 * If you have a page rule that caches everything, purge the cache once after installing or updating, so visitors get the current widget rather than a stored copy of the previous one.
 * Rocket Loader changes when scripts run. The widget is built to tolerate it, but if the assistant does not appear, switching Rocket Loader off for the page is the quickest way to confirm whether it is involved.
 
+= I use LiteSpeed Cache or another caching plugin. Is there anything to set? =
+
+Nili clears the page cache of LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, SiteGround Optimizer, WP Fastest Cache, Breeze, Autoptimize, Hummingbird, WP-Optimize and Nginx Helper whenever you save its settings, so a new colour or corner reaches shoppers straight away.
+
+If LiteSpeed Cache's Guest Mode, JS Combine or delayed JavaScript is switched on, the chat button may only appear after a visitor first scrolls or taps. To show it straight away, go to LiteSpeed Cache, then Page Optimization, then Tuning, and add `nili-ai-shopping-assistant` to the JS Excludes and JS Deferred/Delayed Excludes lists. If your host also runs a CDN, such as the Hostinger CDN or Cloudflare, purge it after changing how Nili looks.
+
 = I build with Elementor and my site's styling broke right after installing. Is it Nili? =
 
 Almost certainly not, and the same thing happens when you install, update or remove any other plugin. Some Elementor sites that use custom breakpoints keep a set of generated stylesheets in their uploads folder, and Elementor deletes that whole folder whenever a plugin is added, updated or removed. It rebuilds most of it on the next page view, but not those custom-breakpoint files, so icons and headers can suddenly render enormous. Installing Nili is simply what happened to trigger it that time.
@@ -144,6 +150,16 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.1.4 =
+* Products the assistant mentions are now always linked and shown as picture cards under the answer. Pages it refers to, such as a shipping or returns policy, are linked too.
+* A warning when another chat or WhatsApp button, such as Tawk.to, Tidio or Joinchat, may sit in the same corner as Nili, with how to move it.
+* Saving settings now clears LiteSpeed Cache, WP Rocket and other popular page caches, so changes reach shoppers straight away. The chat connection is never cached by LiteSpeed.
+* The cookie notice now sits above the chat button, which moves up out of its way while the notice shows. Preference switches start unticked, the notice sends Google Consent Mode v2 signals, works with the WP Consent API, and recognises 31 services including reCAPTCHA, Stripe, PayPal and popular live chats.
+* The daily limit can now follow your plan automatically.
+* Answers taken from FAQ and policy pages are no longer counted as unanswered.
+* Uninstalling now also removes the private "Try Nili" test page.
+* "Sizing and fit" in Shop Health is now "Sizes and dimensions", and the privacy step before the first question is explained in setup and Settings.
 
 = 1.1.3 =
 * Setup has a new step, "Where it appears", with a one-click private test page so you can try Nili yourself before any shopper sees it. You can switch it to your whole site later under Appearance.

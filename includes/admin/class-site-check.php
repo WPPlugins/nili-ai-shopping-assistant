@@ -51,7 +51,7 @@ class Site_Check {
 		add_action( 'wp_ajax_' . self::DISMISS_ACTION, array( __CLASS__, 'dismiss' ) );
 	}
 
-	const IDS = array( 'elementor_css', 'site_address' );
+	const IDS = array( 'elementor_css', 'site_address', 'chat_overlap' );
 
 	const SNOOZE_SECONDS = 7 * DAY_IN_SECONDS;
 
@@ -117,7 +117,7 @@ class Site_Check {
 		 * merchant about, least of all a shop that does not sell products, so
 		 * this list stays short on purpose.
 		 */
-		foreach ( array( 'check_elementor_css', 'check_site_address' ) as $detector ) {
+		foreach ( array( 'check_elementor_css', 'check_site_address', 'check_chat_overlap' ) as $detector ) {
 			try {
 				$result = self::$detector();
 
@@ -247,6 +247,81 @@ class Site_Check {
 				'<code>' . esc_html( $served_host ) . '</code>'
 			),
 			'fix'      => $fix,
+		);
+	}
+
+	const CHAT_PLUGINS = array(
+		'tawkto-live-chat'                 => 'Tawk.to',
+		'tidio-live-chat'                  => 'Tidio',
+		'crisp'                            => 'Crisp',
+		'wp-live-chat-support'             => '3CX Live Chat',
+		'wp-livechat-software-for-wordpress' => 'LiveChat',
+		'leadin'                           => 'HubSpot',
+		'intercom'                         => 'Intercom',
+		'zopim-live-chat'                  => 'Zendesk Chat',
+		'zendesk-chat'                     => 'Zendesk Chat',
+		'smartsupp-live-chat'              => 'Smartsupp',
+		'creame-whatsapp-me'               => 'Joinchat',
+		'click-to-chat-for-whatsapp'       => 'Click to Chat',
+		'wp-whatsapp-chat'                 => 'Social Chat',
+		'wp-whatsapp'                      => 'WP Chat App',
+		'chaty'                            => 'Chaty',
+		'facebook-messenger-customer-chat' => 'Messenger chat',
+	);
+
+	public static function other_chats() {
+		$names = array();
+
+		foreach ( (array) get_option( 'active_plugins', array() ) as $file ) {
+			$folder = strtolower( strtok( (string) $file, '/' ) );
+
+			if ( isset( self::CHAT_PLUGINS[ $folder ] ) ) {
+				$names[] = self::CHAT_PLUGINS[ $folder ];
+			}
+		}
+
+		$scan = \Nili\Frontend\Consent_Scanner::latest();
+
+		if ( $scan && ! empty( $scan['found'] ) ) {
+			foreach ( array_keys( (array) $scan['found'] ) as $id ) {
+				$service = \Nili\Frontend\Consent_Services::get( $id );
+
+				if ( $service && ! empty( $service['chat'] ) ) {
+					$names[] = preg_replace( '/\s+(live\s+)?chat$/i', '', (string) $service['name'] );
+				}
+			}
+		}
+
+		return array_values( array_unique( $names ) );
+	}
+
+	private static function check_chat_overlap() {
+		$others = self::other_chats();
+
+		if ( ! $others ) {
+			return null;
+		}
+
+		$corners = array(
+			'bottom-right'  => __( 'bottom right', 'nili-ai-shopping-assistant' ),
+			'bottom-left'   => __( 'bottom left', 'nili-ai-shopping-assistant' ),
+			'bottom-center' => __( 'bottom centre', 'nili-ai-shopping-assistant' ),
+		);
+		$position = (string) \Nili\Settings::get( 'position' );
+		$corner   = isset( $corners[ $position ] ) ? $corners[ $position ] : $corners['bottom-right'];
+
+		return array(
+			'id'       => 'chat_overlap',
+			'severity' => 'medium',
+			'banner'   => true,
+			'title'    => __( 'Another chat button may sit where Nili does', 'nili-ai-shopping-assistant' ),
+			'detail'   => sprintf(
+				/* translators: 1: names of other chat tools, 2: the corner Nili is in. */
+				esc_html__( 'Your site also shows %1$s. Nili is in the %2$s corner, and if the other button is there too, one will cover the other and shoppers may not reach your team.', 'nili-ai-shopping-assistant' ),
+				esc_html( implode( ', ', $others ) ),
+				esc_html( $corner )
+			),
+			'fix'      => '<p>' . esc_html__( 'Open your site and check both buttons are visible. If they overlap, go to Nili, open the Appearance tab and choose another Corner, or move the other button in its own settings.', 'nili-ai-shopping-assistant' ) . '</p>',
 		);
 	}
 

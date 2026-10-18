@@ -252,6 +252,7 @@ class Admin_Endpoint {
 
 		return array(
 			'found'   => $named,
+			'known'   => max( 0, count( Consent_Services::all() ) - 1 ),
 			'scanned' => count( $report['scanned'] ),
 			'at'      => $report['at'],
 		);
@@ -522,8 +523,9 @@ class Admin_Endpoint {
 
 		return new WP_REST_Response(
 			array(
-				'saved'    => true,
-				'settings' => Settings::for_client(),
+				'saved'          => true,
+				'settings'       => Settings::for_client(),
+				'caches_cleared' => \Nili\Cache_Purge::all(),
 			)
 		);
 	}
