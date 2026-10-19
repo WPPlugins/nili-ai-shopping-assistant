@@ -308,6 +308,12 @@ class Indexer {
 		// what greets the owner the moment the scan finishes.
 		Health_Check::run();
 
+		$provider = Provider_Factory::current();
+
+		if ( method_exists( $provider, 'index_finished' ) ) {
+			$provider->index_finished();
+		}
+
 		return self::save(
 			array(
 				'status'   => 'done',
@@ -441,7 +447,13 @@ class Indexer {
 					},
 					$batch
 				);
-				$result = $provider->embed( $texts, array( 'model' => $model ) );
+				$result = $provider->embed(
+					$texts,
+					array(
+						'model'   => $model,
+						'purpose' => 'index',
+					)
+				);
 
 				if ( is_wp_error( $result ) ) {
 					// A bad key or an empty account will not fix itself; stop.

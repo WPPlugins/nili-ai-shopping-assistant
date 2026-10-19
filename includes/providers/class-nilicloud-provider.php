@@ -232,8 +232,9 @@ class Nilicloud_Provider extends Abstract_Provider {
 				'cloud_plan_label' => isset( $body['plan_label'] ) ? (string) $body['plan_label'] : '',
 				'cloud_allowance'  => isset( $body['limit'] ) ? (int) $body['limit'] : 0,
 				'cloud_used'       => isset( $body['used'] ) ? (int) $body['used'] : 0,
-				'cloud_embeddings' => ! empty( $body['embeddings'] ),
-				'cloud_features'   => self::features( $body ),
+				'cloud_embeddings'    => ! empty( $body['embeddings'] ),
+				'cloud_features'      => self::features( $body ),
+				'cloud_search_latest' => isset( $body['search'] ) && isset( self::SPACES[ $body['search'] ] ) ? (string) $body['search'] : (string) Settings::get( 'cloud_search_latest' ),
 			)
 		);
 
@@ -470,25 +471,46 @@ class Nilicloud_Provider extends Abstract_Provider {
 	 * @param array $options Call options.
 	 * @return array|WP_Error
 	 */
-	/**
-	 * {@inheritDoc}
-	 *
-	 * The cloud pins this on its own side, so the width is known regardless of
-	 * which model it happens to be running. If that constant ever moves, sites
-	 * rebuild their vectors on the next refresh rather than silently losing
-	 * similarity search.
-	 *
-	 * @param string $model Ignored; the cloud chooses the model.
-	 * @return int
-	 */
+	const SPACES = array(
+		'v1' => 1536,
+		'v2' => 1024,
+	);
+
+	public static function active_space() {
+		$space = (string) Settings::get( 'cloud_search' );
+
+		return isset( self::SPACES[ $space ] ) ? $space : 'v1';
+	}
+
+	public static function target_space() {
+		$latest = (string) Settings::get( 'cloud_search_latest' );
+
+		return isset( self::SPACES[ $latest ] ) ? $latest : self::active_space();
+	}
+
+	public static function upgrade_pending() {
+		return self::target_space() !== self::active_space();
+	}
+
 	public function expected_embedding_width( $model ) {
 		unset( $model );
 
-		return 512;
+		return self::SPACES[ self::target_space() ];
+	}
+
+	public function index_finished() {
+		if ( ! self::upgrade_pending() ) {
+			return;
+		}
+
+		if ( 0 === \Nili\Knowledge\Vector_Store::count_dimensions( self::SPACES[ self::active_space() ] ) ) {
+			Settings::update( array( 'cloud_search' => self::target_space() ) );
+		}
 	}
 
 	public function embed( array $texts, array $options = array() ) {
-		unset( $options );
+		$indexing = isset( $options['purpose'] ) && 'index' === $options['purpose'];
+		$space    = $indexing ? self::target_space() : self::active_space();
 
 		if ( ! $texts ) {
 			return array(
@@ -505,11 +527,16 @@ class Nilicloud_Provider extends Abstract_Provider {
 			array(
 				'texts'    => array_values( $texts ),
 				'products' => 0,
+				'space'    => $space,
 			)
 		);
 
 		if ( is_wp_error( $response ) ) {
 			return $response;
+		}
+
+		if ( ! $indexing && isset( $response['latest'] ) && isset( self::SPACES[ $response['latest'] ] ) && $response['latest'] !== Settings::get( 'cloud_search_latest' ) ) {
+			Settings::update( array( 'cloud_search_latest' => (string) $response['latest'] ) );
 		}
 
 		// A null vector set means the service has no semantic matching right

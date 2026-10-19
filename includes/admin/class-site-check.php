@@ -51,7 +51,7 @@ class Site_Check {
 		add_action( 'wp_ajax_' . self::DISMISS_ACTION, array( __CLASS__, 'dismiss' ) );
 	}
 
-	const IDS = array( 'elementor_css', 'site_address', 'chat_overlap' );
+	const IDS = array( 'elementor_css', 'site_address', 'chat_overlap', 'search_upgrade' );
 
 	const SNOOZE_SECONDS = 7 * DAY_IN_SECONDS;
 
@@ -117,7 +117,7 @@ class Site_Check {
 		 * merchant about, least of all a shop that does not sell products, so
 		 * this list stays short on purpose.
 		 */
-		foreach ( array( 'check_elementor_css', 'check_site_address', 'check_chat_overlap' ) as $detector ) {
+		foreach ( array( 'check_elementor_css', 'check_site_address', 'check_chat_overlap', 'check_search_upgrade' ) as $detector ) {
 			try {
 				$result = self::$detector();
 
@@ -322,6 +322,29 @@ class Site_Check {
 				esc_html( $corner )
 			),
 			'fix'      => '<p>' . esc_html__( 'Open your site and check both buttons are visible. If they overlap, go to Nili, open the Appearance tab and choose another Corner, or move the other button in its own settings.', 'nili-ai-shopping-assistant' ) . '</p>',
+		);
+	}
+
+	private static function check_search_upgrade() {
+		if ( ! \Nili\Providers\Provider_Factory::current() instanceof \Nili\Providers\Nilicloud_Provider ) {
+			return null;
+		}
+
+		if ( ! \Nili\Settings::get( 'cloud_embeddings' ) || ! \Nili\Providers\Nilicloud_Provider::upgrade_pending() || ! \Nili\Knowledge\Vector_Store::count() ) {
+			return null;
+		}
+
+		$scheduled = 'off' !== (string) \Nili\Settings::get( 'refresh_schedule' );
+
+		return array(
+			'id'       => 'search_upgrade',
+			'severity' => 'low',
+			'banner'   => true,
+			'title'    => __( 'Nili has a better way to find your products', 'nili-ai-shopping-assistant' ),
+			'detail'   => $scheduled
+				? esc_html__( 'Nili now finds the right product more often, especially when shoppers write in another language. Your store switches over by itself at its next scheduled refresh.', 'nili-ai-shopping-assistant' )
+				: esc_html__( 'Nili now finds the right product more often, especially when shoppers write in another language. Your store switches over once Nili reads it again.', 'nili-ai-shopping-assistant' ),
+			'fix'      => '<p>' . esc_html__( 'To switch now, open Nili, go to What it knows and press Read everything again. It takes a few minutes, and Nili keeps answering while it reads.', 'nili-ai-shopping-assistant' ) . '</p>',
 		);
 	}
 

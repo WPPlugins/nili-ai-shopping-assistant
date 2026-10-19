@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nili AI Shopping Assistant 1.1.3\n"
+"Project-Id-Version: Nili AI Shopping Assistant 1.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nili-ai-shopping-assistant/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-18T02:04:50+00:00\n"
+"POT-Creation-Date: 2026-10-19T05:14:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: nili-ai-shopping-assistant\n"
 
@@ -173,7 +173,7 @@ msgstr ""
 msgid "Nili version %s"
 msgstr ""
 
-#: includes/admin/class-admin.php:55 includes/admin/class-site-check.php:432 includes/admin/class-site-check.php:453
+#: includes/admin/class-admin.php:55 includes/admin/class-site-check.php:455 includes/admin/class-site-check.php:476
 msgid "Nili"
 msgstr ""
 
@@ -1303,43 +1303,59 @@ msgstr ""
 msgid "Open your site and check both buttons are visible. If they overlap, go to Nili, open the Appearance tab and choose another Corner, or move the other button in its own settings."
 msgstr ""
 
-#: includes/admin/class-site-check.php:352
+#: includes/admin/class-site-check.php:343
+msgid "Nili has a better way to find your products"
+msgstr ""
+
+#: includes/admin/class-site-check.php:345
+msgid "Nili now finds the right product more often, especially when shoppers write in another language. Your store switches over by itself at its next scheduled refresh."
+msgstr ""
+
+#: includes/admin/class-site-check.php:346
+msgid "Nili now finds the right product more often, especially when shoppers write in another language. Your store switches over once Nili reads it again."
+msgstr ""
+
+#: includes/admin/class-site-check.php:347
+msgid "To switch now, open Nili, go to What it knows and press Read everything again. It takes a few minutes, and Nili keeps answering while it reads."
+msgstr ""
+
+#: includes/admin/class-site-check.php:375
 msgid "Site check"
 msgstr ""
 
-#: includes/admin/class-site-check.php:368
+#: includes/admin/class-site-check.php:391
 msgid "How to fix it"
 msgstr ""
 
-#: includes/admin/class-site-check.php:381
+#: includes/admin/class-site-check.php:404
 msgid "Read the full guide"
 msgstr ""
 
-#: includes/admin/class-site-check.php:390
+#: includes/admin/class-site-check.php:413
 msgid "Don't show again"
 msgstr ""
 
-#: includes/admin/class-site-check.php:394
+#: includes/admin/class-site-check.php:417
 msgid "Hide for now"
 msgstr ""
 
-#: includes/admin/class-site-check.php:412
+#: includes/admin/class-site-check.php:435
 msgid "Nili environment checks"
 msgstr ""
 
-#: includes/admin/class-site-check.php:429
+#: includes/admin/class-site-check.php:452
 msgid "Nili found no site problems"
 msgstr ""
 
-#: includes/admin/class-site-check.php:435
+#: includes/admin/class-site-check.php:458
 msgid "The site configuration and neighbouring plugins look fine for Nili."
 msgstr ""
 
-#: includes/admin/class-site-check.php:450
+#: includes/admin/class-site-check.php:473
 msgid "Nili found something to look at on your site"
 msgstr ""
 
-#: includes/admin/class-site-check.php:460
+#: includes/admin/class-site-check.php:483
 msgid "How to fix these"
 msgstr ""
 
@@ -1659,59 +1675,59 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: includes/class-settings.php:366 includes/frontend/class-consent.php:212
+#: includes/class-settings.php:368 includes/frontend/class-consent.php:212
 msgid "Glass"
 msgstr ""
 
-#: includes/class-settings.php:367
+#: includes/class-settings.php:369
 msgid "Frosted and translucent. Modern and light-touch."
 msgstr ""
 
-#: includes/class-settings.php:370
+#: includes/class-settings.php:372
 msgid "Soft"
 msgstr ""
 
-#: includes/class-settings.php:371
+#: includes/class-settings.php:373
 msgid "Rounded, warm and friendly, with a coloured header."
 msgstr ""
 
-#: includes/class-settings.php:374
+#: includes/class-settings.php:376
 msgid "Quiet"
 msgstr ""
 
-#: includes/class-settings.php:375
+#: includes/class-settings.php:377
 msgid "No panel at all. The conversation floats over your page above a slim typing bar, and a click anywhere closes it."
 msgstr ""
 
-#: includes/class-settings.php:386
+#: includes/class-settings.php:388
 msgid "Halo"
 msgstr ""
 
-#: includes/class-settings.php:387
+#: includes/class-settings.php:389
 msgid "A slim bar across the foot of the page. Still being worked on."
 msgstr ""
 
-#: includes/class-settings.php:402
+#: includes/class-settings.php:404
 msgid "Chat bubble"
 msgstr ""
 
-#: includes/class-settings.php:403
+#: includes/class-settings.php:405
 msgid "Nili orb"
 msgstr ""
 
-#: includes/class-settings.php:404
+#: includes/class-settings.php:406
 msgid "Liquid"
 msgstr ""
 
-#: includes/class-settings.php:405
+#: includes/class-settings.php:407
 msgid "Talk to Nili"
 msgstr ""
 
-#: includes/class-settings.php:406
+#: includes/class-settings.php:408
 msgid "Search bar"
 msgstr ""
 
-#: includes/class-settings.php:423
+#: includes/class-settings.php:425
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr ""
 
@@ -2625,47 +2641,47 @@ msgstr ""
 msgid "How to contact you"
 msgstr ""
 
-#: includes/knowledge/class-indexer.php:500
+#: includes/knowledge/class-indexer.php:512
 msgid "Nili could not save what it read. This usually means the database rejected the write, check the diagnostics panel."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:125
+#: includes/providers/abstract-provider.php:128
 msgid "Could not reach the AI service. Check the site can make outbound requests."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:147
+#: includes/providers/abstract-provider.php:150
 msgid "The AI service returned a response Nili could not read."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:170
+#: includes/providers/abstract-provider.php:173
 msgid "Streaming is unavailable on this server."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:264
+#: includes/providers/abstract-provider.php:267
 msgid "The connection to the AI service dropped."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:320
+#: includes/providers/abstract-provider.php:323
 msgid "The AI service rejected the key. Check it was pasted in full and is still active."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:330
+#: includes/providers/abstract-provider.php:333
 msgid "The AI service is rate limiting this key. Wait a moment and try again."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:340
+#: includes/providers/abstract-provider.php:343
 msgid "The AI account has run out of credit. Top it up to keep the assistant running."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:350
+#: includes/providers/abstract-provider.php:353
 msgid "That model was not found on this account. Pick a different one in settings."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:360
+#: includes/providers/abstract-provider.php:363
 msgid "The AI service returned an error."
 msgstr ""
 
-#: includes/providers/abstract-provider.php:92 includes/providers/abstract-provider.php:174
+#: includes/providers/abstract-provider.php:95 includes/providers/abstract-provider.php:177
 msgid "No AI key has been saved yet."
 msgstr ""
 
@@ -2697,7 +2713,7 @@ msgstr ""
 msgid "The Nili service refused this site."
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:208 includes/providers/class-nilicloud-provider.php:277
+#: includes/providers/class-nilicloud-provider.php:208 includes/providers/class-nilicloud-provider.php:278
 msgid "Could not reach the Nili service: %s"
 msgstr ""
 
@@ -2709,7 +2725,7 @@ msgstr ""
 msgid "The Nili service returned an error."
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:291
+#: includes/providers/class-nilicloud-provider.php:292
 msgid "That licence could not be applied."
 msgstr ""
 
@@ -2717,7 +2733,7 @@ msgstr ""
 msgid "Nili (included)"
 msgstr ""
 
-#: includes/providers/class-nilicloud-provider.php:522
+#: includes/providers/class-nilicloud-provider.php:549
 msgid "Nili is matching by keyword for this store."
 msgstr ""
 

@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,11 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.1.5 =
+* Nili now finds the right product more often, especially when shoppers write in another language. Your store switches over by itself at its next scheduled refresh, and a notice on the Nili screen lets you switch straight away with Read everything again.
+* The daily refresh now re-reads only what changed. Before, it could read every product again each night.
+* Messages that try to trick the assistant now get a polite reply about what it can help with, instead of an error.
 
 = 1.1.4 =
 * Products the assistant mentions are now always linked and shown as picture cards under the answer. Pages it refers to, such as a shipping or returns policy, are linked too.

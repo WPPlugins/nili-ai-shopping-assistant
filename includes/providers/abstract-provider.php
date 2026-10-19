@@ -77,6 +77,9 @@ abstract class Abstract_Provider implements Provider_Interface {
 		return 0;
 	}
 
+	public function index_finished() {
+	}
+
 	/**
 	 * POST JSON and decode the response.
 	 *

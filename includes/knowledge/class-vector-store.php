@@ -222,6 +222,16 @@ class Vector_Store {
 		);
 	}
 
+	public static function count_dimensions( $dimensions ) {
+		global $wpdb;
+
+		$table = self::table();
+
+		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE embedding IS NOT NULL AND dimensions = %d", (int) $dimensions ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		);
+	}
+
 	/**
 	 * Count records belonging to one source item.
 	 *

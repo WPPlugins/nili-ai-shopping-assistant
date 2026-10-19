@@ -62,6 +62,8 @@ class Settings {
 			'cloud_allowance'        => 0,
 			'cloud_used'             => 0,
 			'cloud_embeddings'       => false,
+			'cloud_search'           => '',
+			'cloud_search_latest'    => '',
 			/*
 			 * Stored rather than fetched on demand, so an outage cannot take a paying
 			 * customer's features away. Empty is the free set.
