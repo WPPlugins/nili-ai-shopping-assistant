@@ -47,13 +47,18 @@ class Cart_Actions {
 		Action_Registry::register(
 			'add_to_cart',
 			array(
-				'description'    => 'Add a product to the shopper\'s basket. Use only when they clearly ask to add, buy or order a specific product you can see in STORE KNOWLEDGE. Pass the numeric product id shown there.',
+				'description'    => 'Add a product to the shopper\'s basket. Use only when they clearly ask to add, buy or order a specific product you can see in STORE KNOWLEDGE whose AVAILABILITY says it can be bought. Pass that product\'s LINK exactly as shown, as product.',
 				'requires_login' => false,
 				'mutates'        => true,
+				'when'           => array( __CLASS__, 'sells_online' ),
 				'args'           => array(
+					'product'    => array(
+						'type'     => 'string',
+						'required' => false,
+					),
 					'product_id' => array(
 						'type'     => 'int',
-						'required' => true,
+						'required' => false,
 					),
 					'quantity'   => array(
 						'type'     => 'int',
@@ -71,8 +76,73 @@ class Cart_Actions {
 	 * @param array $args Validated arguments.
 	 * @return array
 	 */
+	public static function id_from_link( $link ) {
+		$link = esc_url_raw( trim( $link ) );
+
+		if ( '' === $link ) {
+			return 0;
+		}
+
+		$host = wp_parse_url( home_url(), PHP_URL_HOST );
+
+		if ( strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) ) !== strtolower( (string) $host ) ) {
+			return 0;
+		}
+
+		$id = (int) url_to_postid( $link );
+
+		return $id && 'product' === get_post_type( $id ) ? $id : 0;
+	}
+
+	public static function prepare_session() {
+		if ( ! function_exists( 'WC' ) || ! function_exists( 'wc_load_cart' ) || ! self::sells_online() ) {
+			return;
+		}
+
+		if ( is_null( WC()->cart ) ) {
+			wc_load_cart();
+		}
+
+		if ( WC()->session && method_exists( WC()->session, 'set_customer_session_cookie' ) && ! headers_sent() ) {
+			WC()->session->set_customer_session_cookie( true );
+		}
+	}
+
+	public static function sells_online() {
+		$cached = get_transient( 'nili_sells_online' );
+
+		if ( false !== $cached ) {
+			return 'yes' === $cached;
+		}
+
+		$found = get_posts(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					array(
+						'key'     => '_price',
+						'value'   => '',
+						'compare' => '!=',
+					),
+				),
+			)
+		);
+
+		set_transient( 'nili_sells_online', $found ? 'yes' : 'no', 12 * HOUR_IN_SECONDS );
+
+		return (bool) $found;
+	}
+
 	public static function add( array $args ) {
 		$product_id = (int) ( $args['product_id'] ?? 0 );
+
+		if ( ! $product_id && ! empty( $args['product'] ) ) {
+			$product_id = self::id_from_link( (string) $args['product'] );
+		}
 		$quantity   = max( 1, min( self::MAX_QUANTITY, (int) ( $args['quantity'] ?? 1 ) ) );
 
 		$product = $product_id ? wc_get_product( $product_id ) : null;

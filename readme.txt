@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,17 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.1.6 =
+* Shoppers now see Nili in their own language. Everything a shopper reads, from the chat button and messages to the cookie notice, now comes in Arabic, Chinese, Dutch, French, German, Italian, Japanese, Polish, Portuguese (Brazil), Russian, Spanish and Turkish, following your site language.
+* When the assistant is busy or has used its answers for the month, shoppers get a clear message in their language instead of a technical one.
+* Adding to the basket from the chat now reliably finds the right product, and is no longer offered on shops that do not sell online. Internal action text can no longer appear in an answer.
+* When the right product depends on something the shopper has not said, such as how many people it is for, Nili now recommends the likely options and asks one short question.
+* Messages that try to trick the assistant no longer fill your list of questions it could not answer.
+* Adding to the basket from the chat now works on every shop that sells online. Before, it could fail without saying why.
+* A smaller chat window: more compact on computers, and on phones a floating card that leaves your page visible around it instead of covering most of the screen.
+* Easier to read in every style. The shopper's own messages always have readable text whatever your accent colour, Glass stays light over dark pages, Quiet's text no longer mixes with the page behind it, and placeholder text is darker.
+* Everyday words in an answer are no longer linked to a page of the same name, such as About.
 
 = 1.1.5 =
 * Nili now finds the right product more often, especially when shoppers write in another language. Your store switches over by itself at its next scheduled refresh, and a notice on the Nili screen lets you switch straight away with Read everything again.

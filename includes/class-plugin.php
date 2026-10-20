@@ -58,6 +58,7 @@ class Plugin {
 	 * @return void
 	 */
 	private function boot() {
+		add_action( 'init', array( __CLASS__, 'load_translations' ), 1 );
 		add_action( 'init', array( Activator::class, 'maybe_upgrade' ) );
 
 		/*
@@ -93,6 +94,10 @@ class Plugin {
 			new Consent();
 			new Consent_Blocker();
 		}
+	}
+
+	public static function load_translations() {
+		load_plugin_textdomain( 'nili-ai-shopping-assistant', false, dirname( NILI_BASENAME ) . '/languages' );
 	}
 
 	public function run_retention() {

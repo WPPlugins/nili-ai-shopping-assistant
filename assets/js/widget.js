@@ -635,6 +635,49 @@
 			+ '<path d="M9.8 14.6c1.5 1.2 3.4 1.2 4.9 0" stroke-linecap="round"/>'
 	};
 
+	function rgbOf( hex ) {
+		var h = String( hex || '' ).replace( '#', '' );
+		if ( 3 === h.length ) {
+			h = h.charAt( 0 ) + h.charAt( 0 ) + h.charAt( 1 ) + h.charAt( 1 ) + h.charAt( 2 ) + h.charAt( 2 );
+		}
+		if ( ! /^[0-9a-f]{6}$/i.test( h ) ) {
+			return null;
+		}
+		return [ parseInt( h.substr( 0, 2 ), 16 ), parseInt( h.substr( 2, 2 ), 16 ), parseInt( h.substr( 4, 2 ), 16 ) ];
+	}
+
+	function luminance( rgb ) {
+		var c = rgb.map( function ( v ) {
+			v /= 255;
+			return v <= 0.03928 ? v / 12.92 : Math.pow( ( v + 0.055 ) / 1.055, 2.4 );
+		} );
+		return 0.2126 * c[ 0 ] + 0.7152 * c[ 1 ] + 0.0722 * c[ 2 ];
+	}
+
+	function ratio( a, b ) {
+		var x = luminance( a ), y = luminance( b );
+		return ( Math.max( x, y ) + 0.05 ) / ( Math.min( x, y ) + 0.05 );
+	}
+
+	function onAccent( hex ) {
+		var rgb = rgbOf( hex );
+		var white = [ 255, 255, 255 ], dark = [ 20, 22, 28 ];
+		if ( ! rgb ) {
+			return { surface: hex, text: '#ffffff' };
+		}
+		if ( ratio( rgb, white ) >= 5.5 ) {
+			return { surface: hex, text: '#ffffff' };
+		}
+		if ( ratio( rgb, dark ) >= 6 ) {
+			return { surface: hex, text: '#14161c' };
+		}
+		var shade = rgb.slice();
+		for ( var i = 0; i < 20 && ratio( shade, white ) < 5.5; i++ ) {
+			shade = shade.map( function ( v ) { return Math.round( v * 0.9 ); } );
+		}
+		return { surface: 'rgb(' + shade.join( ',' ) + ')', text: '#ffffff' };
+	}
+
 	function glyphButton( style, accent ) {
 		var wrap = el( 'span', 'np-glyph np-glyph--' + style );
 		wrap.style.background = accent;
@@ -682,6 +725,10 @@
 		wrap.setAttribute( 'data-scheme', cfg.scheme || 'auto' );
 		wrap.setAttribute( 'data-skin', cfg.skin || 'glass' );
 		wrap.style.setProperty( '--np-accent', cfg.accent || '#6366f1' );
+
+		var ink = onAccent( cfg.accent || '#6366f1' );
+		wrap.style.setProperty( '--np-accent-strong', ink.surface );
+		wrap.style.setProperty( '--np-on-accent', ink.text );
 
 		this.hue = this.hueFrom( cfg.accent || '#6366f1' );
 
@@ -1260,14 +1307,15 @@
 		}
 
 		var kbOpen = overlap > 90;
-		var topGap = kbOpen ? 6 : Math.max( 72, Math.round( vv.height * 0.14 ) );
-		var h      = Math.max( 240, Math.round( vv.height - topGap ) );
+		var h      = kbOpen
+			? Math.max( 220, Math.round( vv.height - 12 ) )
+			: Math.min( Math.round( vv.height - 20 ), Math.max( 360, Math.round( vv.height * 0.64 ) ) );
 
 		s.position = 'fixed';
-		s.left = '0';
-		s.right = '0';
+		s.left = '10px';
+		s.right = '10px';
 		s.top = 'auto';
-		s.bottom = overlap + 'px';
+		s.bottom = kbOpen ? ( overlap + 6 ) + 'px' : 'calc(' + ( overlap + 10 ) + 'px + env(safe-area-inset-bottom, 0px))';
 		s.height = h + 'px';
 		s.maxHeight = 'none';
 	};

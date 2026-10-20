@@ -65,6 +65,63 @@ class Action_Directive {
 	 * @param string $text Model output.
 	 * @return array|null name, args and the remaining text, or null.
 	 */
+	public static function strip( $text ) {
+		$text = preg_replace( '/\[\[nili:[^\]]*\]\]/u', '', (string) $text );
+		$text = preg_replace( '/\[\[nili:[^\]]*$/u', '', (string) $text );
+
+		return trim( preg_replace( '/[ \t]{2,}/', ' ', (string) $text ) );
+	}
+
+	public static function filter_stream( &$hold, $chunk ) {
+		$s   = $hold . $chunk;
+		$out = '';
+
+		for ( ;; ) {
+			$at = strpos( $s, '[[' );
+
+			if ( false === $at ) {
+				if ( '[' === substr( $s, -1 ) ) {
+					$out .= substr( $s, 0, -1 );
+					$hold = '[';
+				} else {
+					$out .= $s;
+					$hold = '';
+				}
+
+				return $out;
+			}
+
+			$out .= substr( $s, 0, $at );
+			$rest = substr( $s, $at );
+
+			if ( strlen( $rest ) < strlen( self::OPEN ) && 0 === strpos( self::OPEN, $rest ) ) {
+				$hold = $rest;
+
+				return $out;
+			}
+
+			if ( 0 !== strpos( $rest, self::OPEN ) ) {
+				$out .= '[[';
+				$s    = substr( $rest, 2 );
+				continue;
+			}
+
+			$close = strpos( $rest, ']]' );
+
+			if ( false === $close ) {
+				$hold = strlen( $rest ) > 600 ? '' : $rest;
+
+				return $out;
+			}
+
+			$s = substr( $rest, $close + 2 );
+		}
+	}
+
+	public static function flush_stream( $hold ) {
+		return 0 === strpos( (string) $hold, self::OPEN ) ? '' : (string) $hold;
+	}
+
 	public static function parse( $text ) {
 		$text = ltrim( (string) $text );
 

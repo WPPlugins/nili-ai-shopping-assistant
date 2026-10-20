@@ -11,6 +11,7 @@ use Nili\Chat\Answer_Formatter;
 use Nili\Chat\Conversation;
 use Nili\Chat\Coupon_Guard;
 use Nili\Chat\Product_Links;
+use Nili\Chat\Attack_Filter;
 use Nili\Chat\Prompt_Builder;
 use Nili\Actions\Action_Directive;
 use Nili\Actions\Action_Registry;
@@ -192,6 +193,10 @@ class Chat_Endpoint {
 
 		$wants_stream = (bool) $request->get_param( 'stream' );
 
+		if ( isset( Action_Registry::available()['add_to_cart'] ) ) {
+			\Nili\Actions\Cart_Actions::prepare_session();
+		}
+
 		if ( $wants_stream && Abstract_Provider::can_stream() ) {
 			$this->stream( $provider, $system, $messages, $options, $conversation, $message, $records, $grounded, $request, $measured );
 			// stream() never returns; it writes SSE and exits.
@@ -223,7 +228,11 @@ class Chat_Endpoint {
 			}
 		}
 
-		$result['text'] = Coupon_Guard::scrub( $result['text'] );
+		$result['text'] = Action_Directive::strip( Coupon_Guard::scrub( $result['text'] ) );
+
+		if ( '' === $result['text'] ) {
+			$result['text'] = __( 'Sorry, something went wrong while looking that up. Please try asking again.', 'nili-ai-shopping-assistant' );
+		}
 
 		$conversation->add( 'user', $message );
 		$conversation->add( 'assistant', $result['text'] );
@@ -261,6 +270,10 @@ class Chat_Endpoint {
 	 * @return void
 	 */
 	private function log_turn( WP_REST_Request $request, $question, $answer, $grounded, $measured = true ) {
+		if ( Attack_Filter::looks_like_attack( $question ) ) {
+			$measured = false;
+		}
+
 		Good_Answers::record( $measured ? (bool) $grounded : null );
 
 		if ( ! Interactions::enabled() ) {
@@ -312,17 +325,9 @@ class Chat_Endpoint {
 		 * request never terminates.
 		 */
 		$builder = new Prompt_Builder();
-		$system  = $builder->system( $records, array( 'no_actions' => true ) );
-
-		$messages[] = array(
-			'role'    => 'assistant',
-			'content' => sprintf( 'I checked: %s', wp_json_encode( $outcome ) ),
-		);
-
-		$messages[] = array(
-			'role'    => 'user',
-			'content' => 'Tell me the outcome in one or two plain sentences. Do not mention that you looked anything up, and do not show any of that raw data.',
-		);
+		$system  = $builder->system( $records, array( 'no_actions' => true ) )
+			. "\n\nWHAT THE SHOP JUST DID FOR THIS CUSTOMER:\n" . wp_json_encode( $outcome )
+			. "\nThe shop has already carried out the customer's last request, with the result above. Tell the customer the outcome in one or two plain sentences, in their language. If added is true, confirm what was added and point them to the basket link. If it is false, say plainly that it could not be done and why, in everyday words. Do not show the raw data.";
 
 		$second = $provider->generate_answer( $system, $messages, $options );
 
@@ -341,15 +346,24 @@ class Chat_Endpoint {
 	}
 
 	private static function public_error( $error ) {
-		$data = $error->get_error_data();
+		$data   = $error->get_error_data();
+		$status = is_array( $data ) && isset( $data['status'] ) ? (int) $data['status'] : 502;
 
-		if ( ! is_array( $data ) || ! array_key_exists( 'detail', $data ) ) {
-			return $error;
+		return new WP_Error( $error->get_error_code(), self::shopper_message( $error->get_error_code() ), array( 'status' => $status ) );
+	}
+
+	public static function shopper_message( $code ) {
+		switch ( (string) $code ) {
+			case 'nili_rate_limited':
+				return __( 'Lots of questions right now. Please try again in a minute.', 'nili-ai-shopping-assistant' );
+
+			case 'nili_allowance':
+			case 'nili_quota':
+				return __( 'The assistant cannot answer more questions right now. Please contact the shop directly.', 'nili-ai-shopping-assistant' );
+
+			default:
+				return __( 'The assistant is unavailable right now. Please try again later.', 'nili-ai-shopping-assistant' );
 		}
-
-		unset( $data['detail'] );
-
-		return new WP_Error( $error->get_error_code(), $error->get_error_message(), $data );
 	}
 
 	/**
@@ -380,6 +394,7 @@ class Chat_Endpoint {
 		$deciding    = true;
 		$pending     = '';
 		$cleaned_any = false;
+		$marker      = '';
 
 		$emit = function ( $chunk ) use ( &$pending, &$cleaned_any ) {
 			$pending .= $chunk;
@@ -404,9 +419,9 @@ class Chat_Endpoint {
 			$system,
 			$messages,
 			$options,
-			function ( $fragment ) use ( &$held, &$deciding, $emit ) {
+			function ( $fragment ) use ( &$held, &$deciding, &$marker, $emit ) {
 				if ( ! $deciding ) {
-					$emit( $fragment );
+					$emit( Action_Directive::filter_stream( $marker, $fragment ) );
 
 					return;
 				}
@@ -423,10 +438,15 @@ class Chat_Endpoint {
 
 				// Not a directive after all: release through the sentence buffer.
 				$deciding = false;
-				$emit( $held );
+				$emit( Action_Directive::filter_stream( $marker, $held ) );
 				$held = '';
 			}
 		);
+
+		if ( ! $deciding ) {
+			$emit( Action_Directive::flush_stream( $marker ) );
+			$marker = '';
+		}
 
 		if ( ! $deciding && '' !== $pending ) {
 			$removed     = false;
@@ -450,7 +470,7 @@ class Chat_Endpoint {
 				'error',
 				array(
 					'code'    => $result->get_error_code(),
-					'message' => $result->get_error_message(),
+					'message' => self::shopper_message( $result->get_error_code() ),
 				)
 			);
 			$this->close_stream();
@@ -482,10 +502,15 @@ class Chat_Endpoint {
 			}
 		} elseif ( '' !== $held ) {
 			// Held characters that turned out to be an ordinary short answer.
-			$this->send( 'delta', array( 't' => Coupon_Guard::scrub( $held ) ) );
+			$this->send( 'delta', array( 't' => Action_Directive::strip( Coupon_Guard::scrub( $held ) ) ) );
 		}
 
-		$text = Coupon_Guard::scrub( $text );
+		$text = Action_Directive::strip( Coupon_Guard::scrub( $text ) );
+
+		if ( '' === $text ) {
+			$text = __( 'Sorry, something went wrong while looking that up. Please try asking again.', 'nili-ai-shopping-assistant' );
+			$this->send( 'delta', array( 't' => $text ) );
+		}
 
 		$conversation->add( 'user', $message );
 		$conversation->add( 'assistant', $text );

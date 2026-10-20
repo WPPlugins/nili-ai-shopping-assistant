@@ -1,0 +1,677 @@
+msgid ""
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
+
+msgid "That is not something I can do here."
+msgstr "这不是我在这里能做的事情。"
+
+msgid "You will need to sign in before I can look that up."
+msgstr "您需要先登录，我才能查询该信息。"
+
+msgid "I could not complete that just now."
+msgstr "我刚才没能完成操作。"
+
+msgid "I need a little more detail before I can do that."
+msgstr "我需要更多信息才能处理。"
+
+msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
+msgstr "我没有可提供的优惠码。当前优惠会显示在商店自己的页面上。"
+
+msgid "Friendly"
+msgstr "友好"
+
+msgid "Professional"
+msgstr "专业"
+
+msgid "Concise"
+msgstr "简洁"
+
+msgid "Enthusiastic"
+msgstr "热情"
+
+msgid "Someone asked your shop assistant a question it could not answer."
+msgstr "有人向您的商店助手提了一个它无法回答的问题。"
+
+msgid "They asked:"
+msgstr "对方提问："
+
+msgid "They added:"
+msgstr "对方补充："
+
+msgid "They were on:"
+msgstr "对方所在页面："
+
+msgid "Reply to them at: %s"
+msgstr "请通过以下地址回复对方：%s"
+
+msgid "They did not leave an address, so there is no way to reply, but the question is still worth knowing about."
+msgstr "对方没有留下地址，因此无法回复，但这个问题仍值得您了解。"
+
+msgid "A question your assistant could not answer, %s"
+msgstr "您的助手无法回答的问题，%s"
+
+msgid "That could not be sent just now. Please try again shortly."
+msgstr "刚才未能发送。请稍后再试。"
+
+msgid "This shop is not taking questions by email right now."
+msgstr "该商店目前不接受通过电子邮件提问。"
+
+msgid "There is no question to pass on."
+msgstr "没有可转发的问题。"
+
+msgid "Glass"
+msgstr "Glass"
+
+msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
+msgstr "你好，我是%s。欢迎向我咨询任何产品问题，我会帮你找到合适的商品。"
+
+msgid "Google Tag Manager"
+msgstr "Google Tag Manager"
+
+msgid "Loads other measurement and advertising tags on the site. It stores nothing itself, but decides what else runs."
+msgstr "在网站上加载其他分析和广告标签。它本身不存储任何内容，但会决定运行哪些其他标签。"
+
+msgid "Meta Pixel"
+msgstr "Meta Pixel"
+
+msgid "Measures the result of Facebook and Instagram adverts, and builds audiences for future ones."
+msgstr "衡量 Facebook 和 Instagram 广告带来的效果，并为未来广告建立受众。"
+
+msgid "Identifies your browser so adverts can be attributed and targeted."
+msgstr "识别您的浏览器，以便归因和定向广告。"
+
+msgid "3 months"
+msgstr "3个月"
+
+msgid "Google Ads"
+msgstr "Google Ads"
+
+msgid "Measures which adverts led to a sale, and builds audiences for future adverts."
+msgstr "衡量哪些广告带来了销售，并为未来广告建立受众。"
+
+msgid "Records which advert brought you to the site, so a sale can be credited to it."
+msgstr "记录将您带到网站的广告，以便将销售归因于该广告。"
+
+msgid "90 days"
+msgstr "90天"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising."
+msgstr "播放嵌入式视频。YouTube 会记录您观看的内容，并将其用于推荐和广告。"
+
+msgid "Estimates your bandwidth and remembers player preferences."
+msgstr "估算您的带宽，并记住播放器偏好设置。"
+
+msgid "6 months"
+msgstr "6个月"
+
+msgid "Counts video views for the current browsing session."
+msgstr "统计当前浏览会话中的视频观看次数。"
+
+msgid "Until the browser closes"
+msgstr "直到浏览器关闭"
+
+msgid "Microsoft Clarity"
+msgstr "Microsoft Clarity"
+
+msgid "Records how visitors move and click, so the shop can see where people get stuck."
+msgstr "记录访客的浏览和点击方式，帮助商店了解访客在哪些地方遇到了困难。"
+
+msgid "Keeps one identifier for your browser across visits."
+msgstr "在多次访问期间为您的浏览器保留一个标识符。"
+
+msgid "1 year"
+msgstr "1年"
+
+msgid "Joins several page views into one recorded session."
+msgstr "将多次页面浏览记录合并为一个会话。"
+
+msgid "1 day"
+msgstr "1天"
+
+msgid "Hotjar"
+msgstr "Hotjar"
+
+msgid "Records how visitors use pages, and shows surveys."
+msgstr "记录访客如何使用页面，并显示调查问卷。"
+
+msgid "Holds the current session so page views are joined together."
+msgstr "保存当前会话，将多次页面浏览记录合并在一起。"
+
+msgid "30 minutes"
+msgstr "30分钟"
+
+msgid "LinkedIn Insight"
+msgstr "LinkedIn Insight"
+
+msgid "Measures the result of LinkedIn adverts and builds audiences."
+msgstr "衡量 LinkedIn 广告的效果并建立受众。"
+
+msgid "Identifies your browser to LinkedIn."
+msgstr "识别您的浏览器，以便 LinkedIn 识别。"
+
+msgid "Routes your requests to the right LinkedIn data centre."
+msgstr "将您的请求路由到正确的 LinkedIn 数据中心。"
+
+msgid "TikTok Pixel"
+msgstr "TikTok Pixel"
+
+msgid "Measures the result of TikTok adverts and builds audiences."
+msgstr "衡量 TikTok 广告的效果并建立受众。"
+
+msgid "Identifies your browser so adverts can be attributed."
+msgstr "识别您的浏览器，以便归因广告效果。"
+
+msgid "13 months"
+msgstr "13个月"
+
+msgid "Google reCAPTCHA"
+msgstr "Google reCAPTCHA"
+
+msgid "Tells people from automated programs, so forms on the site are protected from spam and abuse."
+msgstr "区分真人和自动程序，保护网站表单免受垃圾信息和滥用。"
+
+msgid "Remembers the result of the spam check so you are not asked again."
+msgstr "记住垃圾信息检查结果，避免再次询问您。"
+
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+msgid "Checks that a form is being filled in by a person rather than an automated program."
+msgstr "检查表单是否由真人而非自动程序填写。"
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Processes card payments securely and helps prevent fraud at checkout."
+msgstr "安全处理银行卡付款，并帮助防止结账时的欺诈行为。"
+
+msgid "Helps detect fraud during payment."
+msgstr "帮助检测付款过程中的欺诈行为。"
+
+msgid "Helps detect fraud during a single visit."
+msgstr "帮助检测单次访问期间的欺诈行为。"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Shows PayPal payment buttons and processes payments made with PayPal."
+msgstr "显示 PayPal 付款按钮，并处理通过 PayPal 完成的付款。"
+
+msgid "Tawk.to live chat"
+msgstr "Tawk.to 在线聊天"
+
+msgid "The shop's live chat, so you can talk to a person."
+msgstr "商店的在线聊天，您可以与客服人员交流。"
+
+msgid "Keeps your chat going as you move between pages."
+msgstr "您在不同页面之间切换时，保持聊天继续进行。"
+
+msgid "Keeps the chat connection open during your visit."
+msgstr "您访问期间保持聊天连接。"
+
+msgid "Session"
+msgstr "会话"
+
+msgid "Tidio live chat"
+msgstr "Tidio 在线聊天"
+
+msgid "Crisp live chat"
+msgstr "Crisp 在线聊天"
+
+msgid "Intercom chat"
+msgstr "Intercom 聊天"
+
+msgid "The shop's chat and help messages."
+msgstr "商店的聊天和帮助消息。"
+
+msgid "Recognises your browser so earlier conversations are kept."
+msgstr "识别您的浏览器，以保留之前的对话。"
+
+msgid "9 months"
+msgstr "9个月"
+
+msgid "Keeps your chat going during your visit."
+msgstr "您访问期间保持聊天继续进行。"
+
+msgid "1 week"
+msgstr "1周"
+
+msgid "Zendesk chat"
+msgstr "Zendesk 聊天"
+
+msgid "The shop's live chat and help messages."
+msgstr "商店的在线聊天和帮助消息。"
+
+msgid "LiveChat"
+msgstr "在线聊天"
+
+msgid "Keeps your chat secure."
+msgstr "保障您的聊天安全。"
+
+msgid "HubSpot"
+msgstr "HubSpot"
+
+msgid "Tracks visits and form fills for the shop's marketing, and can show a chat window."
+msgstr "跟踪访问和表单提交，用于商店营销，也可以显示聊天窗口。"
+
+msgid "Tracks visits for marketing reports."
+msgstr "跟踪访问，用于营销报告。"
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "填写表单时识别您的浏览器。"
+
+msgid "Nili assistant"
+msgstr "Nili 助手"
+
+msgid "Pinterest Tag"
+msgstr "Pinterest 标签"
+
+msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
+msgstr "衡量来自 Pinterest 广告的访问量，并帮助在 Pinterest 上向您展示相关广告。"
+
+msgid "Recognises your browser for Pinterest ad measurement."
+msgstr "识别您的浏览器，用于衡量 Pinterest 广告效果。"
+
+msgid "Snap Pixel"
+msgstr "Snap Pixel"
+
+msgid "This site"
+msgstr "本网站"
+
+msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
+msgstr "衡量来自 Snapchat 广告的访问量，并帮助在 Snapchat 上向您展示相关广告。"
+
+msgid "Recognises your browser for Snapchat ad measurement."
+msgstr "识别您的浏览器，用于衡量 Snapchat 广告效果。"
+
+msgid "X (Twitter) Pixel"
+msgstr "X (Twitter) Pixel"
+
+msgid "Measures visits from X ads and helps show you relevant ads there."
+msgstr "衡量来自 X 广告的访问量，并帮助在 X 上向您展示相关广告。"
+
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "您在本网站期间，记住您与购物助手的对话，以及您对本提示的回答。"
+
+msgid "Recognises your browser for X ad measurement."
+msgstr "识别您的浏览器，用于衡量 X 广告效果。"
+
+msgid "Microsoft Advertising"
+msgstr "Microsoft Advertising"
+
+msgid "Measures visits from Microsoft and Bing ads."
+msgstr "衡量来自 Microsoft 和 Bing 广告的访问量。"
+
+msgid "Links your visit to an ad click."
+msgstr "将您的访问与广告点击关联起来。"
+
+msgid "Recognises your browser across visits for ad measurement."
+msgstr "在多次访问之间识别您的浏览器，用于衡量广告效果。"
+
+msgid "Klaviyo"
+msgstr "Klaviyo"
+
+msgid "Connects your visits to the shop's email and text marketing."
+msgstr "将您的访问与商店的电子邮件和短信营销关联起来。"
+
+msgid "Recognises your browser for email marketing."
+msgstr "识别您的浏览器，用于电子邮件营销。"
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Mailchimp"
+msgstr "Mailchimp"
+
+msgid "Signup forms and tracking for the shop's email marketing."
+msgstr "用于商店电子邮件营销的注册表单和跟踪。"
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "保存您对本 Cookie 提示的回答，这样您无需再次确认。"
+
+msgid "Vimeo"
+msgstr "Vimeo"
+
+msgid "Plays videos embedded on the site and counts views."
+msgstr "播放嵌入本网站的视频并统计播放次数。"
+
+msgid "180 days"
+msgstr "180 天"
+
+msgid "Counts video views."
+msgstr "统计视频播放次数。"
+
+msgid "Google Maps"
+msgstr "Google Maps"
+
+msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
+msgstr "显示嵌入本网站的地图。Google 可能会利用这些信息了解您的兴趣。"
+
+msgid "Jetpack Stats"
+msgstr "Jetpack Stats"
+
+msgid "Counts page views for the site's own statistics."
+msgstr "统计页面浏览量，用于本网站自身的统计。"
+
+msgid "Matomo Analytics"
+msgstr "Matomo Analytics"
+
+msgid "Measures how visitors use the site."
+msgstr "衡量访客如何使用本网站。"
+
+msgid "Tells one browser from another."
+msgstr "区分不同的浏览器。"
+
+msgid "Session storage"
+msgstr "会话存储"
+
+msgid "Keeps the state of your visit."
+msgstr "保存您本次访问的状态。"
+
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "用于识别您的对话，让助手能够接着上下文交流。关闭标签页后清除。"
+
+msgid "Until the tab closes"
+msgstr "直到关闭标签页"
+
+msgid "Local storage"
+msgstr "本地存储"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "记住您在首次发送消息前已同意，因此助手不会重复询问。"
+
+msgid "Until you clear your browser data"
+msgstr "直到您清除浏览器数据"
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "衡量访客如何使用网站，帮助商店了解哪些页面效果好，哪些需要改进。"
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "区分不同浏览器，避免重复计算回访次数。"
+
+msgid "2 years"
+msgstr "2 年"
+
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "为特定的 Analytics 媒体资源保存您本次访问的状态。"
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "在单日数据报告中区分不同浏览器。"
+
+msgid "24 hours"
+msgstr "24 小时"
+
+msgid "Marketing"
+msgstr "营销"
+
+msgid "Used for targeted advertising"
+msgstr "用于定向广告"
+
+msgid "Analytics"
+msgstr "分析"
+
+msgid "Measures usage and improves your experience"
+msgstr "衡量使用情况并改善您的体验"
+
+msgid "Slim bar"
+msgstr "窄条"
+
+msgid "A single line across the foot of the page. The least intrusive."
+msgstr "横跨页面底部的一行文字，打扰最少。"
+
+msgid "Corner card"
+msgstr "角落卡片"
+
+msgid "A small panel in the corner, out of the way of your content."
+msgstr "位于角落的小面板，不会遮挡您的内容。"
+
+msgid "Centred dialog"
+msgstr "居中对话框"
+
+msgid "Sits over the page and asks before anything else. The most explicit."
+msgstr "显示在页面上方，在其他内容之前征求您的同意，提示最明确。"
+
+msgid "Full-width banner"
+msgstr "全宽横幅"
+
+msgid "A solid band across the foot, with room for longer wording."
+msgstr "横跨页面底部的实色横幅，可容纳更长的文字。"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "A dark card that reads as chrome over any page. The default."
+msgstr "深色卡片，在任何页面上都像浏览器界面元素。默认样式。"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "A clean, bright card with a hairline border. Best on light shops."
+msgstr "简洁明亮的卡片，带有细边框。适合浅色商店。"
+
+msgid "Frosted and translucent, to match the glass widget."
+msgstr "磨砂半透明效果，与玻璃质感小组件相配。"
+
+msgid "cookie policy"
+msgstr "Cookie 政策"
+
+msgid "Accept"
+msgstr "接受"
+
+msgid "Reject"
+msgstr "拒绝"
+
+msgid "Manage preferences"
+msgstr "管理偏好设置"
+
+msgid "Manage Consent Preferences"
+msgstr "管理同意偏好设置"
+
+msgid "Essentials"
+msgstr "必要功能"
+
+msgid "Always active"
+msgstr "始终启用"
+
+msgid "Necessary for the site to function. Always on."
+msgstr "网站正常运行所必需，始终启用。"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Accept all"
+msgstr "全部接受"
+
+msgid "Provider"
+msgstr "提供商"
+
+msgid "What it stores"
+msgstr "存储内容"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Purpose"
+msgstr "用途"
+
+msgid "Kept for"
+msgstr "保存期限"
+
+msgid "Stores nothing itself."
+msgstr "自身不存储任何内容。"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "By using %s, you accept our"
+msgstr "使用 %s 即表示您接受我们的"
+
+msgid "Talk to %s"
+msgstr "联系 %s"
+
+msgid "Open the assistant"
+msgstr "打开助手"
+
+msgid "Ask about our products…"
+msgstr "询问我们的产品…"
+
+msgid "Ask me anything…"
+msgstr "有什么都可以问我…"
+
+msgid "Ask me anything"
+msgstr "有什么都可以问我"
+
+msgid "Send"
+msgstr "发送"
+
+msgid "Search with a photo"
+msgstr "拍照搜索"
+
+msgid "Remove photo"
+msgstr "移除照片"
+
+msgid "Thinking…"
+msgstr "思考中…"
+
+msgid "AI can make mistakes."
+msgstr "AI 可能会出错。"
+
+msgid "Before we start"
+msgstr "开始前须知"
+
+msgid "Your messages are sent to an AI service to generate answers. Do not share payment details or passwords."
+msgstr "您的消息会发送至 AI 服务以生成回答。请勿分享付款信息或密码。"
+
+msgid "Start chatting"
+msgstr "开始聊天"
+
+msgid "Privacy policy"
+msgstr "隐私政策"
+
+msgid "This was helpful"
+msgstr "这很有帮助"
+
+msgid "This was not helpful"
+msgstr "这没有帮助"
+
+msgid "Thanks for the feedback."
+msgstr "感谢您的反馈。"
+
+msgid "Something went wrong. Please try again."
+msgstr "出了点问题，请重试。"
+
+msgid "You appear to be offline."
+msgstr "您似乎处于离线状态。"
+
+msgid "That image is too large."
+msgstr "图片太大。"
+
+msgid "Please choose a JPEG, PNG, WebP or GIF image."
+msgstr "请选择 JPEG、PNG、WebP 或 GIF 图片。"
+
+msgid "Powered by Nili"
+msgstr "由 Nili 提供支持"
+
+msgid "Powered by"
+msgstr "由以下提供支持"
+
+msgid "Start over"
+msgstr "重新开始"
+
+msgid "Questions? I can help."
+msgstr "有问题吗？我可以帮忙。"
+
+msgid "I could not find that in the shop. Would you like me to pass your question to the team?"
+msgstr "我在店铺中找不到相关内容。要我把您的问题转给团队吗？"
+
+msgid "Yes, pass it on"
+msgstr "是，转给他们"
+
+msgid "Your email, if you would like a reply"
+msgstr "您的电子邮箱，如需回复"
+
+msgid "Anything else they should know? (optional)"
+msgstr "还有其他需要他们了解的吗？（可选）"
+
+msgid "Send to the shop"
+msgstr "发送给店铺"
+
+msgid "Sent. Someone will take a look."
+msgstr "已发送。我们会尽快查看。"
+
+msgid "That could not be sent. Please try again shortly."
+msgstr "发送失败，请稍后重试。"
+
+msgid "This assistant cannot read photos."
+msgstr "此助手无法读取照片。"
+
+msgid "What is this? Do you have anything like it?"
+msgstr "这是什么？有类似的商品吗？"
+
+msgid "Sorry, something went wrong while looking that up. Please try asking again."
+msgstr "抱歉，查询时出了点问题。请换个问题再试试。"
+
+msgid "Lots of questions right now. Please try again in a minute."
+msgstr "目前咨询人数较多，请一分钟后再试。"
+
+msgid "The assistant cannot answer more questions right now. Please contact the shop directly."
+msgstr "此助手暂时无法回答更多问题，请直接联系商店。"
+
+msgid "The assistant is unavailable right now. Please try again later."
+msgstr "此助手暂时不可用，请稍后再试。"
+
+msgid "That image could not be read."
+msgstr "无法读取该图片。"
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "请上传 JPEG、PNG、WebP 或 GIF 图片。"
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "图片太大，请使用小于 4 MB 的图片。"
+
+msgid "The assistant has not been set up yet."
+msgstr "此助手尚未完成设置。"
+
+msgid "That file does not look like an image."
+msgstr "该文件似乎不是图片。"
+
+msgid "Please type a question."
+msgstr "请输入问题。"
+
+msgid "Photo search is switched off for this store."
+msgstr "此商店已关闭图片搜索功能。"
+
+msgid "Your session expired. Refreshing…"
+msgstr "您的会话已过期。正在刷新…"
+
+msgid "The assistant is not available."
+msgstr "此助手不可用。"
+
+msgid "That request did not come from this site."
+msgstr "该请求并非来自此网站。"
+
+msgid "Unrecognised rating."
+msgstr "无法识别的评分。"
+
+msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
+msgstr "您刚刚发送了太多消息，请稍等片刻后再提问。"
+
+msgid "Too many requests. Please wait a moment."
+msgstr "请求过多，请稍等片刻。"
+
+msgid "The assistant has reached its limit for today and will be back tomorrow."
+msgstr "此助手今天已达到使用上限，明天将恢复。"
+
+msgid "The assistant is currently switched off."
+msgstr "此助手目前已关闭。"
+
+msgid "You have reached today's limit for the assistant. Please try again tomorrow."
+msgstr "您已达到此助手今天的使用上限，请明天再试。"

@@ -1,0 +1,677 @@
+msgid ""
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: ru_RU\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>=20) ? 1 : 2);\nX-Domain: nili-ai-shopping-assistant\n"
+
+msgid "That is not something I can do here."
+msgstr "Я не могу сделать это здесь."
+
+msgid "You will need to sign in before I can look that up."
+msgstr "Вам нужно войти в аккаунт, прежде чем я смогу это найти."
+
+msgid "I could not complete that just now."
+msgstr "Сейчас не удалось это выполнить."
+
+msgid "I need a little more detail before I can do that."
+msgstr "Мне нужно немного больше информации, чтобы это сделать."
+
+msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
+msgstr "У меня нет промокода, которым я мог бы поделиться. Все актуальные предложения указаны на страницах магазина."
+
+msgid "Friendly"
+msgstr "Дружелюбный"
+
+msgid "Professional"
+msgstr "Профессиональный"
+
+msgid "Concise"
+msgstr "Краткий"
+
+msgid "Enthusiastic"
+msgstr "Энергичный"
+
+msgid "Someone asked your shop assistant a question it could not answer."
+msgstr "Кто-то задал помощнику вашего магазина вопрос, на который он не смог ответить."
+
+msgid "They asked:"
+msgstr "Вопрос:"
+
+msgid "They added:"
+msgstr "Дополнение:"
+
+msgid "They were on:"
+msgstr "Страница:"
+
+msgid "Reply to them at: %s"
+msgstr "Ответьте им по адресу: %s"
+
+msgid "They did not leave an address, so there is no way to reply, but the question is still worth knowing about."
+msgstr "Они не оставили адрес, поэтому ответить невозможно, но сам вопрос всё равно важно знать."
+
+msgid "A question your assistant could not answer, %s"
+msgstr "Вопрос, на который ваш помощник не смог ответить, %s"
+
+msgid "That could not be sent just now. Please try again shortly."
+msgstr "Сейчас не удалось это отправить. Повторите попытку немного позже."
+
+msgid "This shop is not taking questions by email right now."
+msgstr "Этот магазин сейчас не принимает вопросы по электронной почте."
+
+msgid "There is no question to pass on."
+msgstr "Нет вопроса для отправки."
+
+msgid "Glass"
+msgstr "Glass"
+
+msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
+msgstr "Здравствуйте! Я %s. Задайте вопрос о наших товарах, и я помогу выбрать подходящий."
+
+msgid "Google Tag Manager"
+msgstr "Google Tag Manager"
+
+msgid "Loads other measurement and advertising tags on the site. It stores nothing itself, but decides what else runs."
+msgstr "Загружает на сайт другие теги измерения и рекламы. Сам ничего не сохраняет, но определяет, что ещё будет запущено."
+
+msgid "Meta Pixel"
+msgstr "Meta Pixel"
+
+msgid "Measures the result of Facebook and Instagram adverts, and builds audiences for future ones."
+msgstr "Измеряет результаты рекламы в Facebook и Instagram и создаёт аудитории для будущих рекламных кампаний."
+
+msgid "Identifies your browser so adverts can be attributed and targeted."
+msgstr "Идентифицирует ваш браузер, чтобы связывать рекламу с результатами и показывать целевые объявления."
+
+msgid "3 months"
+msgstr "3 месяца"
+
+msgid "Google Ads"
+msgstr "Google Ads"
+
+msgid "Measures which adverts led to a sale, and builds audiences for future adverts."
+msgstr "Измеряет, какие объявления привели к покупке, и создаёт аудитории для будущих рекламных кампаний."
+
+msgid "Records which advert brought you to the site, so a sale can be credited to it."
+msgstr "Записывает, по какому объявлению вы перешли на сайт, чтобы покупку можно было связать с ним."
+
+msgid "90 days"
+msgstr "90 дней"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising."
+msgstr "Воспроизводит встроенные видео. YouTube записывает, что вы смотрите, и использует эти данные для рекомендаций и рекламы."
+
+msgid "Estimates your bandwidth and remembers player preferences."
+msgstr "Оценивает скорость вашего соединения и запоминает настройки проигрывателя."
+
+msgid "6 months"
+msgstr "6 месяцев"
+
+msgid "Counts video views for the current browsing session."
+msgstr "Подсчитывает просмотры видео в текущем сеансе просмотра."
+
+msgid "Until the browser closes"
+msgstr "До закрытия браузера"
+
+msgid "Microsoft Clarity"
+msgstr "Microsoft Clarity"
+
+msgid "Records how visitors move and click, so the shop can see where people get stuck."
+msgstr "Записывает, как посетители перемещаются по сайту и нажимают на элементы, чтобы магазин видел, где возникают затруднения."
+
+msgid "Keeps one identifier for your browser across visits."
+msgstr "Сохраняет один идентификатор вашего браузера между посещениями."
+
+msgid "1 year"
+msgstr "1 год"
+
+msgid "Joins several page views into one recorded session."
+msgstr "Объединяет несколько просмотров страниц в один сеанс."
+
+msgid "1 day"
+msgstr "1 день"
+
+msgid "Hotjar"
+msgstr "Hotjar"
+
+msgid "Records how visitors use pages, and shows surveys."
+msgstr "Записывает, как посетители используют страницы, и показывает опросы."
+
+msgid "Holds the current session so page views are joined together."
+msgstr "Хранит текущий сеанс, чтобы объединять просмотры страниц."
+
+msgid "30 minutes"
+msgstr "30 минут"
+
+msgid "LinkedIn Insight"
+msgstr "LinkedIn Insight"
+
+msgid "Measures the result of LinkedIn adverts and builds audiences."
+msgstr "Измеряет результаты рекламы LinkedIn и формирует аудитории."
+
+msgid "Identifies your browser to LinkedIn."
+msgstr "Идентифицирует ваш браузер для LinkedIn."
+
+msgid "Routes your requests to the right LinkedIn data centre."
+msgstr "Направляет ваши запросы в нужный дата-центр LinkedIn."
+
+msgid "TikTok Pixel"
+msgstr "TikTok Pixel"
+
+msgid "Measures the result of TikTok adverts and builds audiences."
+msgstr "Измеряет результаты рекламы TikTok и формирует аудитории."
+
+msgid "Identifies your browser so adverts can be attributed."
+msgstr "Идентифицирует ваш браузер, чтобы связать с ним показы рекламы."
+
+msgid "13 months"
+msgstr "13 месяцев"
+
+msgid "Google reCAPTCHA"
+msgstr "Google reCAPTCHA"
+
+msgid "Tells people from automated programs, so forms on the site are protected from spam and abuse."
+msgstr "Отличает людей от автоматизированных программ, чтобы защитить формы на сайте от спама и злоупотреблений."
+
+msgid "Remembers the result of the spam check so you are not asked again."
+msgstr "Запоминает результат проверки на спам, чтобы не спрашивать вас снова."
+
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+msgid "Checks that a form is being filled in by a person rather than an automated program."
+msgstr "Проверяет, что форму заполняет человек, а не автоматизированная программа."
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Processes card payments securely and helps prevent fraud at checkout."
+msgstr "Безопасно обрабатывает платежи картой и помогает предотвращать мошенничество при оформлении заказа."
+
+msgid "Helps detect fraud during payment."
+msgstr "Помогает выявлять мошенничество во время оплаты."
+
+msgid "Helps detect fraud during a single visit."
+msgstr "Помогает выявлять мошенничество в течение одного посещения."
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Shows PayPal payment buttons and processes payments made with PayPal."
+msgstr "Показывает кнопки оплаты PayPal и обрабатывает платежи через PayPal."
+
+msgid "Tawk.to live chat"
+msgstr "Онлайн-чат Tawk.to"
+
+msgid "The shop's live chat, so you can talk to a person."
+msgstr "Онлайн-чат магазина, чтобы вы могли поговорить с сотрудником."
+
+msgid "Keeps your chat going as you move between pages."
+msgstr "Сохраняет чат при переходе между страницами."
+
+msgid "Keeps the chat connection open during your visit."
+msgstr "Поддерживает подключение к чату во время вашего посещения."
+
+msgid "Session"
+msgstr "Сеанс"
+
+msgid "Tidio live chat"
+msgstr "Онлайн-чат Tidio"
+
+msgid "Crisp live chat"
+msgstr "Онлайн-чат Crisp"
+
+msgid "Intercom chat"
+msgstr "Чат Intercom"
+
+msgid "The shop's chat and help messages."
+msgstr "Чат магазина и сообщения поддержки."
+
+msgid "Recognises your browser so earlier conversations are kept."
+msgstr "Распознаёт ваш браузер, чтобы сохранять предыдущие разговоры."
+
+msgid "9 months"
+msgstr "9 месяцев"
+
+msgid "Keeps your chat going during your visit."
+msgstr "Сохраняет чат во время вашего посещения."
+
+msgid "1 week"
+msgstr "1 неделя"
+
+msgid "Zendesk chat"
+msgstr "Чат Zendesk"
+
+msgid "The shop's live chat and help messages."
+msgstr "Онлайн-чат магазина и сообщения поддержки."
+
+msgid "LiveChat"
+msgstr "LiveChat"
+
+msgid "Keeps your chat secure."
+msgstr "Защищает ваш чат."
+
+msgid "HubSpot"
+msgstr "HubSpot"
+
+msgid "Tracks visits and form fills for the shop's marketing, and can show a chat window."
+msgstr "Отслеживает посещения и заполнение форм для маркетинга магазина, а также может показывать окно чата."
+
+msgid "Tracks visits for marketing reports."
+msgstr "Отслеживает посещения для маркетинговых отчётов."
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "Распознаёт ваш браузер при заполнении формы."
+
+msgid "Nili assistant"
+msgstr "Ассистент Nili"
+
+msgid "Pinterest Tag"
+msgstr "Pinterest Tag"
+
+msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
+msgstr "Измеряет посещения по рекламе Pinterest и помогает показывать вам там релевантную рекламу."
+
+msgid "Recognises your browser for Pinterest ad measurement."
+msgstr "Распознаёт ваш браузер для измерения эффективности рекламы Pinterest."
+
+msgid "Snap Pixel"
+msgstr "Snap Pixel"
+
+msgid "This site"
+msgstr "Этот сайт"
+
+msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
+msgstr "Измеряет посещения по рекламе Snapchat и помогает показывать вам там релевантную рекламу."
+
+msgid "Recognises your browser for Snapchat ad measurement."
+msgstr "Распознаёт ваш браузер для измерения эффективности рекламы Snapchat."
+
+msgid "X (Twitter) Pixel"
+msgstr "X (Twitter) Pixel"
+
+msgid "Measures visits from X ads and helps show you relevant ads there."
+msgstr "Измеряет посещения по рекламе X и помогает показывать вам там релевантную рекламу."
+
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "Запоминает ваш разговор с ассистентом по покупкам, пока вы находитесь на сайте, а также ваш ответ на это уведомление."
+
+msgid "Recognises your browser for X ad measurement."
+msgstr "Распознаёт ваш браузер для измерения эффективности рекламы X."
+
+msgid "Microsoft Advertising"
+msgstr "Microsoft Advertising"
+
+msgid "Measures visits from Microsoft and Bing ads."
+msgstr "Измеряет посещения по рекламе Microsoft и Bing."
+
+msgid "Links your visit to an ad click."
+msgstr "Связывает ваш визит с нажатием на рекламу."
+
+msgid "Recognises your browser across visits for ad measurement."
+msgstr "Распознаёт ваш браузер при разных посещениях для измерения эффективности рекламы."
+
+msgid "Klaviyo"
+msgstr "Klaviyo"
+
+msgid "Connects your visits to the shop's email and text marketing."
+msgstr "Связывает ваши посещения с маркетинговыми рассылками магазина по электронной почте и SMS."
+
+msgid "Recognises your browser for email marketing."
+msgstr "Распознаёт ваш браузер для маркетинга по электронной почте."
+
+msgid "Cookie"
+msgstr "Файл cookie"
+
+msgid "Mailchimp"
+msgstr "Mailchimp"
+
+msgid "Signup forms and tracking for the shop's email marketing."
+msgstr "Формы подписки и отслеживание для маркетинговых рассылок магазина."
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "Сохраняет ваш ответ на это уведомление о файлах cookie, чтобы больше не спрашивать вас."
+
+msgid "Vimeo"
+msgstr "Vimeo"
+
+msgid "Plays videos embedded on the site and counts views."
+msgstr "Воспроизводит видео, встроенные на сайте, и считает просмотры."
+
+msgid "180 days"
+msgstr "180 дней"
+
+msgid "Counts video views."
+msgstr "Считает просмотры видео."
+
+msgid "Google Maps"
+msgstr "Google Maps"
+
+msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
+msgstr "Показывает карты, встроенные на сайте. Google может использовать их, чтобы узнать о ваших интересах."
+
+msgid "Jetpack Stats"
+msgstr "Jetpack Stats"
+
+msgid "Counts page views for the site's own statistics."
+msgstr "Считает просмотры страниц для внутренней статистики сайта."
+
+msgid "Matomo Analytics"
+msgstr "Matomo Analytics"
+
+msgid "Measures how visitors use the site."
+msgstr "Измеряет, как посетители используют сайт."
+
+msgid "Tells one browser from another."
+msgstr "Отличает один браузер от другого."
+
+msgid "Session storage"
+msgstr "Хранилище сеанса"
+
+msgid "Keeps the state of your visit."
+msgstr "Сохраняет состояние вашего визита."
+
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "Определяет вашу беседу, чтобы ассистент мог продолжать разговор. Очищается при закрытии вкладки."
+
+msgid "Until the tab closes"
+msgstr "До закрытия вкладки"
+
+msgid "Local storage"
+msgstr "Локальное хранилище"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "Запоминает, что вы согласились, до отправки первого сообщения, чтобы ассистент не спрашивал повторно."
+
+msgid "Until you clear your browser data"
+msgstr "Пока вы не очистите данные браузера"
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "Показывает, как посетители используют сайт, чтобы магазин видел, какие страницы работают хорошо, а какие нет."
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "Отличает один браузер от другого, чтобы повторные визиты не засчитывались дважды."
+
+msgid "2 years"
+msgstr "2 года"
+
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "Сохраняет состояние вашего визита для определённого ресурса Analytics."
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "Отличает один браузер от другого в рамках одного дня отчётности."
+
+msgid "24 hours"
+msgstr "24 часа"
+
+msgid "Marketing"
+msgstr "Маркетинг"
+
+msgid "Used for targeted advertising"
+msgstr "Используется для таргетированной рекламы"
+
+msgid "Analytics"
+msgstr "Аналитика"
+
+msgid "Measures usage and improves your experience"
+msgstr "Измеряет использование сайта и улучшает ваш опыт"
+
+msgid "Slim bar"
+msgstr "Узкая панель"
+
+msgid "A single line across the foot of the page. The least intrusive."
+msgstr "Одна строка внизу страницы. Минимально мешает просмотру."
+
+msgid "Corner card"
+msgstr "Карточка в углу"
+
+msgid "A small panel in the corner, out of the way of your content."
+msgstr "Небольшая панель в углу, не мешающая просмотру содержимого."
+
+msgid "Centred dialog"
+msgstr "Диалог по центру"
+
+msgid "Sits over the page and asks before anything else. The most explicit."
+msgstr "Отображается поверх страницы и запрашивает согласие до продолжения. Самый заметный вариант."
+
+msgid "Full-width banner"
+msgstr "Полноширинный баннер"
+
+msgid "A solid band across the foot, with room for longer wording."
+msgstr "Сплошная панель внизу страницы, подходящая для более длинного текста."
+
+msgid "Dark"
+msgstr "Тёмный"
+
+msgid "A dark card that reads as chrome over any page. The default."
+msgstr "Тёмная карточка, похожая на элемент интерфейса на любой странице. Вариант по умолчанию."
+
+msgid "Light"
+msgstr "Светлый"
+
+msgid "A clean, bright card with a hairline border. Best on light shops."
+msgstr "Чистая светлая карточка с тонкой рамкой. Лучше всего подходит для светлых магазинов."
+
+msgid "Frosted and translucent, to match the glass widget."
+msgstr "Матовый и полупрозрачный, чтобы сочетаться со стеклянным виджетом."
+
+msgid "cookie policy"
+msgstr "политика использования cookie"
+
+msgid "Accept"
+msgstr "Принять"
+
+msgid "Reject"
+msgstr "Отклонить"
+
+msgid "Manage preferences"
+msgstr "Настроить параметры"
+
+msgid "Manage Consent Preferences"
+msgstr "Настроить параметры согласия"
+
+msgid "Essentials"
+msgstr "Необходимые"
+
+msgid "Always active"
+msgstr "Всегда активны"
+
+msgid "Necessary for the site to function. Always on."
+msgstr "Необходимы для работы сайта. Всегда включены."
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Accept all"
+msgstr "Принять все"
+
+msgid "Provider"
+msgstr "Поставщик"
+
+msgid "What it stores"
+msgstr "Что сохраняется"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Purpose"
+msgstr "Назначение"
+
+msgid "Kept for"
+msgstr "Срок хранения"
+
+msgid "Stores nothing itself."
+msgstr "Сам по себе ничего не сохраняет."
+
+msgid "Details"
+msgstr "Подробнее"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "By using %s, you accept our"
+msgstr "Используя %s, вы принимаете наши"
+
+msgid "Talk to %s"
+msgstr "Поговорить с %s"
+
+msgid "Open the assistant"
+msgstr "Открыть помощника"
+
+msgid "Ask about our products…"
+msgstr "Спросите о наших товарах…"
+
+msgid "Ask me anything…"
+msgstr "Спросите о чём угодно…"
+
+msgid "Ask me anything"
+msgstr "Спросите о чём угодно"
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Search with a photo"
+msgstr "Поиск по фото"
+
+msgid "Remove photo"
+msgstr "Удалить фото"
+
+msgid "Thinking…"
+msgstr "Думаю…"
+
+msgid "AI can make mistakes."
+msgstr "ИИ может ошибаться."
+
+msgid "Before we start"
+msgstr "Перед началом"
+
+msgid "Your messages are sent to an AI service to generate answers. Do not share payment details or passwords."
+msgstr "Ваши сообщения отправляются в сервис ИИ для создания ответов. Не сообщайте платёжные данные или пароли."
+
+msgid "Start chatting"
+msgstr "Начать чат"
+
+msgid "Privacy policy"
+msgstr "Политика конфиденциальности"
+
+msgid "This was helpful"
+msgstr "Это было полезно"
+
+msgid "This was not helpful"
+msgstr "Это было бесполезно"
+
+msgid "Thanks for the feedback."
+msgstr "Спасибо за отзыв."
+
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Попробуйте ещё раз."
+
+msgid "You appear to be offline."
+msgstr "Похоже, вы не подключены к интернету."
+
+msgid "That image is too large."
+msgstr "Это изображение слишком большое."
+
+msgid "Please choose a JPEG, PNG, WebP or GIF image."
+msgstr "Выберите изображение в формате JPEG, PNG, WebP или GIF."
+
+msgid "Powered by Nili"
+msgstr "Работает на Nili"
+
+msgid "Powered by"
+msgstr "Работает на"
+
+msgid "Start over"
+msgstr "Начать заново"
+
+msgid "Questions? I can help."
+msgstr "Есть вопросы? Я помогу."
+
+msgid "I could not find that in the shop. Would you like me to pass your question to the team?"
+msgstr "Не удалось найти это в магазине. Передать ваш вопрос команде?"
+
+msgid "Yes, pass it on"
+msgstr "Да, передать"
+
+msgid "Your email, if you would like a reply"
+msgstr "Ваш email, если хотите получить ответ"
+
+msgid "Anything else they should know? (optional)"
+msgstr "Что ещё им следует знать? (необязательно)"
+
+msgid "Send to the shop"
+msgstr "Отправить в магазин"
+
+msgid "Sent. Someone will take a look."
+msgstr "Отправлено. Мы скоро рассмотрим сообщение."
+
+msgid "That could not be sent. Please try again shortly."
+msgstr "Не удалось отправить. Попробуйте ещё раз через некоторое время."
+
+msgid "This assistant cannot read photos."
+msgstr "Этот помощник не умеет читать фотографии."
+
+msgid "What is this? Do you have anything like it?"
+msgstr "Что это? Есть ли у вас что-нибудь похожее?"
+
+msgid "Sorry, something went wrong while looking that up. Please try asking again."
+msgstr "Извините, при поиске произошла ошибка. Попробуйте задать вопрос ещё раз."
+
+msgid "Lots of questions right now. Please try again in a minute."
+msgstr "Сейчас поступает много вопросов. Попробуйте ещё раз через минуту."
+
+msgid "The assistant cannot answer more questions right now. Please contact the shop directly."
+msgstr "Помощник пока не может отвечать на новые вопросы. Свяжитесь с магазином напрямую."
+
+msgid "The assistant is unavailable right now. Please try again later."
+msgstr "Помощник сейчас недоступен. Попробуйте позже."
+
+msgid "That image could not be read."
+msgstr "Не удалось прочитать это изображение."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Загрузите изображение в формате JPEG, PNG, WebP или GIF."
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "Это изображение слишком большое. Используйте файл размером менее 4 МБ."
+
+msgid "The assistant has not been set up yet."
+msgstr "Помощник ещё не настроен."
+
+msgid "That file does not look like an image."
+msgstr "Этот файл не похож на изображение."
+
+msgid "Please type a question."
+msgstr "Введите вопрос."
+
+msgid "Photo search is switched off for this store."
+msgstr "Поиск по фото отключён для этого магазина."
+
+msgid "Your session expired. Refreshing…"
+msgstr "Срок действия сеанса истёк. Обновляем…"
+
+msgid "The assistant is not available."
+msgstr "Помощник недоступен."
+
+msgid "That request did not come from this site."
+msgstr "Этот запрос отправлен не с этого сайта."
+
+msgid "Unrecognised rating."
+msgstr "Неизвестная оценка."
+
+msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
+msgstr "Вы только что отправили много сообщений. Подождите немного и задайте вопрос снова."
+
+msgid "Too many requests. Please wait a moment."
+msgstr "Слишком много запросов. Подождите немного."
+
+msgid "The assistant has reached its limit for today and will be back tomorrow."
+msgstr "Помощник достиг дневного лимита и вернётся завтра."
+
+msgid "The assistant is currently switched off."
+msgstr "Помощник сейчас отключён."
+
+msgid "You have reached today's limit for the assistant. Please try again tomorrow."
+msgstr "Вы достигли дневного лимита для помощника. Попробуйте завтра."

@@ -1,0 +1,677 @@
+msgid ""
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
+
+msgid "That is not something I can do here."
+msgstr "こちらでは対応できません。"
+
+msgid "You will need to sign in before I can look that up."
+msgstr "確認するには、先にログインしてください。"
+
+msgid "I could not complete that just now."
+msgstr "ただいま処理を完了できませんでした。"
+
+msgid "I need a little more detail before I can do that."
+msgstr "対応するには、もう少し詳しい情報が必要です。"
+
+msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
+msgstr "ご案内できる割引コードはありません。現在のキャンペーンは、ショップの各ページに掲載されています。"
+
+msgid "Friendly"
+msgstr "親しみやすい"
+
+msgid "Professional"
+msgstr "プロフェッショナル"
+
+msgid "Concise"
+msgstr "簡潔"
+
+msgid "Enthusiastic"
+msgstr "熱意のある"
+
+msgid "Someone asked your shop assistant a question it could not answer."
+msgstr "ショップのアシスタントが回答できない質問を受けました。"
+
+msgid "They asked:"
+msgstr "質問内容："
+
+msgid "They added:"
+msgstr "追加情報："
+
+msgid "They were on:"
+msgstr "閲覧ページ："
+
+msgid "Reply to them at: %s"
+msgstr "次のアドレスに返信してください: %s"
+
+msgid "They did not leave an address, so there is no way to reply, but the question is still worth knowing about."
+msgstr "アドレスが残されていないため返信できませんが、この質問は共有する価値があります。"
+
+msgid "A question your assistant could not answer, %s"
+msgstr "アシスタントが回答できなかった質問、%s"
+
+msgid "That could not be sent just now. Please try again shortly."
+msgstr "ただいま送信できませんでした。しばらくしてからもう一度お試しください。"
+
+msgid "This shop is not taking questions by email right now."
+msgstr "このショップでは現在、メールでの質問を受け付けていません。"
+
+msgid "There is no question to pass on."
+msgstr "引き継ぐ質問がありません。"
+
+msgid "Glass"
+msgstr "Glass"
+
+msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
+msgstr "こんにちは、%sです。商品のことなら何でもお尋ねください。ぴったりの商品をお探しします。"
+
+msgid "Google Tag Manager"
+msgstr "Google Tag Manager"
+
+msgid "Loads other measurement and advertising tags on the site. It stores nothing itself, but decides what else runs."
+msgstr "サイト上で他の計測タグや広告タグを読み込みます。自身では何も保存せず、他に何を実行するかを決定します。"
+
+msgid "Meta Pixel"
+msgstr "Meta Pixel"
+
+msgid "Measures the result of Facebook and Instagram adverts, and builds audiences for future ones."
+msgstr "FacebookとInstagramの広告の成果を測定し、今後の広告用のオーディエンスを作成します。"
+
+msgid "Identifies your browser so adverts can be attributed and targeted."
+msgstr "広告の成果の測定とターゲティングのために、ブラウザを識別します。"
+
+msgid "3 months"
+msgstr "3か月"
+
+msgid "Google Ads"
+msgstr "Google Ads"
+
+msgid "Measures which adverts led to a sale, and builds audiences for future adverts."
+msgstr "どの広告が購入につながったかを測定し、今後の広告用のオーディエンスを作成します。"
+
+msgid "Records which advert brought you to the site, so a sale can be credited to it."
+msgstr "どの広告からサイトを訪れたかを記録し、購入の成果をその広告に割り当てられるようにします。"
+
+msgid "90 days"
+msgstr "90日間"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising."
+msgstr "埋め込み動画を再生します。YouTubeは視聴内容を記録し、レコメンドや広告に利用します。"
+
+msgid "Estimates your bandwidth and remembers player preferences."
+msgstr "通信速度を推定し、プレーヤーの設定を記憶します。"
+
+msgid "6 months"
+msgstr "6か月"
+
+msgid "Counts video views for the current browsing session."
+msgstr "現在の閲覧セッションでの動画視聴回数を数えます。"
+
+msgid "Until the browser closes"
+msgstr "ブラウザを閉じるまで"
+
+msgid "Microsoft Clarity"
+msgstr "Microsoft Clarity"
+
+msgid "Records how visitors move and click, so the shop can see where people get stuck."
+msgstr "訪問者の移動やクリックを記録し、ショップ側が訪問者が困っている場所を確認できるようにします。"
+
+msgid "Keeps one identifier for your browser across visits."
+msgstr "訪問時にブラウザを同じ識別子で認識します。"
+
+msgid "1 year"
+msgstr "1年間"
+
+msgid "Joins several page views into one recorded session."
+msgstr "複数のページ閲覧を1つの記録されたセッションにまとめます。"
+
+msgid "1 day"
+msgstr "1日"
+
+msgid "Hotjar"
+msgstr "Hotjar"
+
+msgid "Records how visitors use pages, and shows surveys."
+msgstr "訪問者のページ利用状況を記録し、アンケートを表示します。"
+
+msgid "Holds the current session so page views are joined together."
+msgstr "現在のセッションを保持し、ページ閲覧をまとめます。"
+
+msgid "30 minutes"
+msgstr "30分"
+
+msgid "LinkedIn Insight"
+msgstr "LinkedIn Insight"
+
+msgid "Measures the result of LinkedIn adverts and builds audiences."
+msgstr "LinkedIn広告の成果を測定し、オーディエンスを作成します。"
+
+msgid "Identifies your browser to LinkedIn."
+msgstr "LinkedInがお客様のブラウザを識別できるようにします。"
+
+msgid "Routes your requests to the right LinkedIn data centre."
+msgstr "リクエストを適切なLinkedInデータセンターに振り分けます。"
+
+msgid "TikTok Pixel"
+msgstr "TikTok Pixel"
+
+msgid "Measures the result of TikTok adverts and builds audiences."
+msgstr "TikTok広告の成果を測定し、オーディエンスを作成します。"
+
+msgid "Identifies your browser so adverts can be attributed."
+msgstr "広告の成果を識別できるように、お客様のブラウザを識別します。"
+
+msgid "13 months"
+msgstr "13か月"
+
+msgid "Google reCAPTCHA"
+msgstr "Google reCAPTCHA"
+
+msgid "Tells people from automated programs, so forms on the site are protected from spam and abuse."
+msgstr "訪問者と自動プログラムを判別し、サイトのフォームをスパムや不正利用から保護します。"
+
+msgid "Remembers the result of the spam check so you are not asked again."
+msgstr "スパムチェックの結果を記憶し、再度確認を求めないようにします。"
+
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+msgid "Checks that a form is being filled in by a person rather than an automated program."
+msgstr "フォームに入力しているのが自動プログラムではなく人であることを確認します。"
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Processes card payments securely and helps prevent fraud at checkout."
+msgstr "カード決済を安全に処理し、購入手続き時の不正利用を防止します。"
+
+msgid "Helps detect fraud during payment."
+msgstr "決済中の不正利用の検出に役立ちます。"
+
+msgid "Helps detect fraud during a single visit."
+msgstr "1回の訪問中に不正利用の検出に役立ちます。"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Shows PayPal payment buttons and processes payments made with PayPal."
+msgstr "PayPalの決済ボタンを表示し、PayPalでの決済を処理します。"
+
+msgid "Tawk.to live chat"
+msgstr "Tawk.toライブチャット"
+
+msgid "The shop's live chat, so you can talk to a person."
+msgstr "ショップのライブチャットで、担当者と会話できます。"
+
+msgid "Keeps your chat going as you move between pages."
+msgstr "ページ間を移動してもチャットを続けられるようにします。"
+
+msgid "Keeps the chat connection open during your visit."
+msgstr "訪問中、チャット接続を維持します。"
+
+msgid "Session"
+msgstr "セッション"
+
+msgid "Tidio live chat"
+msgstr "Tidioライブチャット"
+
+msgid "Crisp live chat"
+msgstr "Crispライブチャット"
+
+msgid "Intercom chat"
+msgstr "Intercomチャット"
+
+msgid "The shop's chat and help messages."
+msgstr "ショップのチャットとヘルプメッセージです。"
+
+msgid "Recognises your browser so earlier conversations are kept."
+msgstr "以前の会話を保持できるように、お客様のブラウザを識別します。"
+
+msgid "9 months"
+msgstr "9か月"
+
+msgid "Keeps your chat going during your visit."
+msgstr "訪問中、チャットを続けられるようにします。"
+
+msgid "1 week"
+msgstr "1週間"
+
+msgid "Zendesk chat"
+msgstr "Zendeskチャット"
+
+msgid "The shop's live chat and help messages."
+msgstr "ショップのライブチャットとヘルプメッセージです。"
+
+msgid "LiveChat"
+msgstr "LiveChat"
+
+msgid "Keeps your chat secure."
+msgstr "チャットを安全に保ちます。"
+
+msgid "HubSpot"
+msgstr "HubSpot"
+
+msgid "Tracks visits and form fills for the shop's marketing, and can show a chat window."
+msgstr "ショップのマーケティング用に訪問やフォーム入力を追跡し、チャットウィンドウを表示することがあります。"
+
+msgid "Tracks visits for marketing reports."
+msgstr "マーケティングレポート用に訪問を追跡します。"
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "フォーム入力時にブラウザを識別します。"
+
+msgid "Nili assistant"
+msgstr "Niliアシスタント"
+
+msgid "Pinterest Tag"
+msgstr "Pinterest Tag"
+
+msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
+msgstr "Pinterest広告からの訪問を測定し、Pinterestで関連性の高い広告を表示するのに役立ちます。"
+
+msgid "Recognises your browser for Pinterest ad measurement."
+msgstr "Pinterest広告の測定用にブラウザを識別します。"
+
+msgid "Snap Pixel"
+msgstr "Snap Pixel"
+
+msgid "This site"
+msgstr "このサイト"
+
+msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
+msgstr "Snapchat広告からの訪問を測定し、Snapchatで関連性の高い広告を表示するのに役立ちます。"
+
+msgid "Recognises your browser for Snapchat ad measurement."
+msgstr "Snapchat広告の測定用にブラウザを識別します。"
+
+msgid "X (Twitter) Pixel"
+msgstr "X (Twitter) Pixel"
+
+msgid "Measures visits from X ads and helps show you relevant ads there."
+msgstr "X広告からの訪問を測定し、Xで関連性の高い広告を表示するのに役立ちます。"
+
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "サイト閲覧中のショッピングアシスタントとの会話と、この通知への回答を記憶します。"
+
+msgid "Recognises your browser for X ad measurement."
+msgstr "X広告の測定用にブラウザを識別します。"
+
+msgid "Microsoft Advertising"
+msgstr "Microsoft Advertising"
+
+msgid "Measures visits from Microsoft and Bing ads."
+msgstr "MicrosoftおよびBing広告からの訪問を測定します。"
+
+msgid "Links your visit to an ad click."
+msgstr "広告のクリックと訪問を関連付けます。"
+
+msgid "Recognises your browser across visits for ad measurement."
+msgstr "広告測定のため、訪問間でブラウザを識別します。"
+
+msgid "Klaviyo"
+msgstr "Klaviyo"
+
+msgid "Connects your visits to the shop's email and text marketing."
+msgstr "訪問をショップのメールおよびテキストマーケティングと関連付けます。"
+
+msgid "Recognises your browser for email marketing."
+msgstr "メールマーケティング用にブラウザを識別します。"
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Mailchimp"
+msgstr "Mailchimp"
+
+msgid "Signup forms and tracking for the shop's email marketing."
+msgstr "ショップのメールマーケティング用の登録フォームと追跡機能です。"
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "このCookie通知への回答を保存し、再度確認されないようにします。"
+
+msgid "Vimeo"
+msgstr "Vimeo"
+
+msgid "Plays videos embedded on the site and counts views."
+msgstr "サイトに埋め込まれた動画を再生し、視聴回数を数えます。"
+
+msgid "180 days"
+msgstr "180日間"
+
+msgid "Counts video views."
+msgstr "動画の視聴回数を数えます。"
+
+msgid "Google Maps"
+msgstr "Google Maps"
+
+msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
+msgstr "サイトに埋め込まれた地図を表示します。Googleは地図を使用してお客様の興味や関心を把握することがあります。"
+
+msgid "Jetpack Stats"
+msgstr "Jetpack Stats"
+
+msgid "Counts page views for the site's own statistics."
+msgstr "サイト独自の統計情報用にページビューを数えます。"
+
+msgid "Matomo Analytics"
+msgstr "Matomo Analytics"
+
+msgid "Measures how visitors use the site."
+msgstr "訪問者によるサイトの利用状況を測定します。"
+
+msgid "Tells one browser from another."
+msgstr "ブラウザを識別します。"
+
+msgid "Session storage"
+msgstr "セッションストレージ"
+
+msgid "Keeps the state of your visit."
+msgstr "訪問の状態を保持します。"
+
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "アシスタントが会話の流れを追えるよう、会話を識別します。タブを閉じると消去されます。"
+
+msgid "Until the tab closes"
+msgstr "タブを閉じるまで"
+
+msgid "Local storage"
+msgstr "ローカルストレージ"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "最初のメッセージを送る前に同意したことを記憶し、アシスタントが同じことを2回尋ねないようにします。"
+
+msgid "Until you clear your browser data"
+msgstr "ブラウザデータを消去するまで"
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "訪問者のサイト利用状況を測定し、ショップでどのページが役立っているか、どのページが役立っていないかを確認できるようにします。"
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "ブラウザを識別し、再訪問を2回カウントしないようにします。"
+
+msgid "2 years"
+msgstr "2年間"
+
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "特定のAnalyticsプロパティで、訪問の状態を保持します。"
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "レポート上、1日単位でブラウザを識別します。"
+
+msgid "24 hours"
+msgstr "24時間"
+
+msgid "Marketing"
+msgstr "マーケティング"
+
+msgid "Used for targeted advertising"
+msgstr "ターゲット広告に使用します"
+
+msgid "Analytics"
+msgstr "アナリティクス"
+
+msgid "Measures usage and improves your experience"
+msgstr "利用状況を測定し、利用体験を改善します"
+
+msgid "Slim bar"
+msgstr "スリムバー"
+
+msgid "A single line across the foot of the page. The least intrusive."
+msgstr "ページ下部に表示する1行のバーです。最も目立ちにくい形式です。"
+
+msgid "Corner card"
+msgstr "コーナーカード"
+
+msgid "A small panel in the corner, out of the way of your content."
+msgstr "コンテンツの邪魔にならないよう、隅に表示する小さなパネルです。"
+
+msgid "Centred dialog"
+msgstr "中央ダイアログ"
+
+msgid "Sits over the page and asks before anything else. The most explicit."
+msgstr "ページの上に表示され、他の操作より先に確認を求めます。最も明確な形式です。"
+
+msgid "Full-width banner"
+msgstr "全幅バナー"
+
+msgid "A solid band across the foot, with room for longer wording."
+msgstr "ページ下部に表示する幅いっぱいの帯で、長めの文言にも対応できます。"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "A dark card that reads as chrome over any page. The default."
+msgstr "どのページでもブラウザの外観のように見える、暗いカードです。デフォルトです。"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "A clean, bright card with a hairline border. Best on light shops."
+msgstr "細い境界線のある、明るくすっきりしたカードです。明るいショップに最適です。"
+
+msgid "Frosted and translucent, to match the glass widget."
+msgstr "ガラスウィジェットに合う、すりガラスのような半透明デザインです。"
+
+msgid "cookie policy"
+msgstr "Cookieポリシー"
+
+msgid "Accept"
+msgstr "同意する"
+
+msgid "Reject"
+msgstr "拒否する"
+
+msgid "Manage preferences"
+msgstr "設定を管理"
+
+msgid "Manage Consent Preferences"
+msgstr "同意設定を管理"
+
+msgid "Essentials"
+msgstr "必須"
+
+msgid "Always active"
+msgstr "常に有効"
+
+msgid "Necessary for the site to function. Always on."
+msgstr "サイトの機能に必要です。常に有効です。"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Accept all"
+msgstr "すべて許可"
+
+msgid "Provider"
+msgstr "提供元"
+
+msgid "What it stores"
+msgstr "保存する内容"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Purpose"
+msgstr "目的"
+
+msgid "Kept for"
+msgstr "保存期間"
+
+msgid "Stores nothing itself."
+msgstr "このサービス自体は何も保存しません。"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "By using %s, you accept our"
+msgstr "%sを利用すると、以下に同意したものとみなされます:"
+
+msgid "Talk to %s"
+msgstr "%sに相談する"
+
+msgid "Open the assistant"
+msgstr "アシスタントを開く"
+
+msgid "Ask about our products…"
+msgstr "商品のことを質問する…"
+
+msgid "Ask me anything…"
+msgstr "何でも質問してください…"
+
+msgid "Ask me anything"
+msgstr "何でも質問してください"
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Search with a photo"
+msgstr "写真で検索"
+
+msgid "Remove photo"
+msgstr "写真を削除"
+
+msgid "Thinking…"
+msgstr "考え中…"
+
+msgid "AI can make mistakes."
+msgstr "AIは誤ることがあります。"
+
+msgid "Before we start"
+msgstr "始める前に"
+
+msgid "Your messages are sent to an AI service to generate answers. Do not share payment details or passwords."
+msgstr "回答を生成するため、メッセージはAIサービスに送信されます。支払い情報やパスワードは共有しないでください。"
+
+msgid "Start chatting"
+msgstr "チャットを始める"
+
+msgid "Privacy policy"
+msgstr "プライバシーポリシー"
+
+msgid "This was helpful"
+msgstr "役に立った"
+
+msgid "This was not helpful"
+msgstr "役に立たなかった"
+
+msgid "Thanks for the feedback."
+msgstr "フィードバックありがとうございます。"
+
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+msgid "You appear to be offline."
+msgstr "オフラインのようです。"
+
+msgid "That image is too large."
+msgstr "画像が大きすぎます。"
+
+msgid "Please choose a JPEG, PNG, WebP or GIF image."
+msgstr "JPEG、PNG、WebP、またはGIF画像を選択してください。"
+
+msgid "Powered by Nili"
+msgstr "Niliが提供しています"
+
+msgid "Powered by"
+msgstr "提供元:"
+
+msgid "Start over"
+msgstr "最初からやり直す"
+
+msgid "Questions? I can help."
+msgstr "ご質問があれば、お手伝いします。"
+
+msgid "I could not find that in the shop. Would you like me to pass your question to the team?"
+msgstr "ショップで見つけられませんでした。ご質問を担当チームに送りますか？"
+
+msgid "Yes, pass it on"
+msgstr "はい、送る"
+
+msgid "Your email, if you would like a reply"
+msgstr "返信をご希望の場合はメールアドレスを入力してください"
+
+msgid "Anything else they should know? (optional)"
+msgstr "ほかに伝えておきたいことはありますか？（任意）"
+
+msgid "Send to the shop"
+msgstr "ショップに送信"
+
+msgid "Sent. Someone will take a look."
+msgstr "送信しました。担当者が確認します。"
+
+msgid "That could not be sent. Please try again shortly."
+msgstr "送信できませんでした。しばらくしてからもう一度お試しください。"
+
+msgid "This assistant cannot read photos."
+msgstr "このアシスタントは写真を読み取れません。"
+
+msgid "What is this? Do you have anything like it?"
+msgstr "これは何ですか？似た商品はありますか？"
+
+msgid "Sorry, something went wrong while looking that up. Please try asking again."
+msgstr "申し訳ありません。検索中に問題が発生しました。もう一度お試しください。"
+
+msgid "Lots of questions right now. Please try again in a minute."
+msgstr "現在、多くのお問い合わせが寄せられています。1分ほどしてからもう一度お試しください。"
+
+msgid "The assistant cannot answer more questions right now. Please contact the shop directly."
+msgstr "現在、アシスタントはこれ以上質問に回答できません。ショップに直接お問い合わせください。"
+
+msgid "The assistant is unavailable right now. Please try again later."
+msgstr "現在、アシスタントを利用できません。後でもう一度お試しください。"
+
+msgid "That image could not be read."
+msgstr "画像を読み取れませんでした。"
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "JPEG、PNG、WebP、またはGIF形式の画像をアップロードしてください。"
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "画像のサイズが大きすぎます。4 MB未満の画像をご使用ください。"
+
+msgid "The assistant has not been set up yet."
+msgstr "アシスタントの設定がまだ完了していません。"
+
+msgid "That file does not look like an image."
+msgstr "このファイルは画像ではないようです。"
+
+msgid "Please type a question."
+msgstr "質問を入力してください。"
+
+msgid "Photo search is switched off for this store."
+msgstr "このショップでは写真検索が無効になっています。"
+
+msgid "Your session expired. Refreshing…"
+msgstr "セッションの有効期限が切れました。更新しています…"
+
+msgid "The assistant is not available."
+msgstr "アシスタントを利用できません。"
+
+msgid "That request did not come from this site."
+msgstr "このリクエストはこのサイトから送信されたものではありません。"
+
+msgid "Unrecognised rating."
+msgstr "認識できない評価です。"
+
+msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
+msgstr "短時間にたくさんのメッセージを送信しました。もう一度質問する前に、しばらくお待ちください。"
+
+msgid "Too many requests. Please wait a moment."
+msgstr "リクエストが多すぎます。しばらくお待ちください。"
+
+msgid "The assistant has reached its limit for today and will be back tomorrow."
+msgstr "アシスタントは本日の上限に達しました。明日再びご利用いただけます。"
+
+msgid "The assistant is currently switched off."
+msgstr "現在、アシスタントはオフになっています。"
+
+msgid "You have reached today's limit for the assistant. Please try again tomorrow."
+msgstr "本日のアシスタント利用上限に達しました。明日もう一度お試しください。"

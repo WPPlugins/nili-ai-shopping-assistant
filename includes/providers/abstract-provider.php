@@ -300,8 +300,9 @@ abstract class Abstract_Provider implements Provider_Interface {
 	 * @return WP_Error
 	 */
 	protected function normalise_error( $code, $raw ) {
-		$decoded = json_decode( (string) $raw, true );
-		$detail  = '';
+		$decoded  = json_decode( (string) $raw, true );
+		$detail   = '';
+		$upstream = is_array( $decoded ) && isset( $decoded['code'] ) && is_string( $decoded['code'] ) ? $decoded['code'] : '';
 
 		if ( is_array( $decoded ) ) {
 			if ( isset( $decoded['error']['message'] ) ) {
@@ -323,6 +324,16 @@ abstract class Abstract_Provider implements Provider_Interface {
 					__( 'The AI service rejected the key. Check it was pasted in full and is still active.', 'nili-ai-shopping-assistant' ),
 					array(
 						'status' => 401,
+						'detail' => $detail,
+					)
+				);
+
+			case ( 429 === $code || 503 === $code ) && in_array( $upstream, array( 'quota_reached', 'frozen', 'free_tier_paused', 'service_paused' ), true ):
+				return new WP_Error(
+					'nili_allowance',
+					__( 'This shop has used the answers its plan allows for now. They start again with the next period.', 'nili-ai-shopping-assistant' ),
+					array(
+						'status' => 429,
 						'detail' => $detail,
 					)
 				);

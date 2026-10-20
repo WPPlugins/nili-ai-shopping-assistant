@@ -1,0 +1,677 @@
+msgid ""
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: fr_FR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: nili-ai-shopping-assistant\n"
+
+msgid "That is not something I can do here."
+msgstr "Ce n’est pas quelque chose que je peux faire ici."
+
+msgid "You will need to sign in before I can look that up."
+msgstr "Vous devez vous connecter avant que je puisse rechercher cela."
+
+msgid "I could not complete that just now."
+msgstr "Je n’ai pas pu terminer cette action pour le moment."
+
+msgid "I need a little more detail before I can do that."
+msgstr "J’ai besoin d’un peu plus de détails avant de pouvoir faire cela."
+
+msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
+msgstr "Je n’ai pas de code promo à partager. Les offres actuelles sont affichées sur les pages de la boutique."
+
+msgid "Friendly"
+msgstr "Amical"
+
+msgid "Professional"
+msgstr "Professionnel"
+
+msgid "Concise"
+msgstr "Concis"
+
+msgid "Enthusiastic"
+msgstr "Enthousiaste"
+
+msgid "Someone asked your shop assistant a question it could not answer."
+msgstr "Quelqu’un a posé une question à l’assistant de votre boutique, mais il n’a pas pu y répondre."
+
+msgid "They asked:"
+msgstr "La question était :"
+
+msgid "They added:"
+msgstr "La personne a ajouté :"
+
+msgid "They were on:"
+msgstr "La personne se trouvait sur :"
+
+msgid "Reply to them at: %s"
+msgstr "Répondez-lui à l’adresse : %s"
+
+msgid "They did not leave an address, so there is no way to reply, but the question is still worth knowing about."
+msgstr "La personne n’a pas laissé d’adresse. Il est donc impossible de lui répondre, mais sa question mérite tout de même d’être connue."
+
+msgid "A question your assistant could not answer, %s"
+msgstr "Une question à laquelle votre assistant n’a pas pu répondre, %s"
+
+msgid "That could not be sent just now. Please try again shortly."
+msgstr "L’envoi a échoué pour le moment. Veuillez réessayer dans quelques instants."
+
+msgid "This shop is not taking questions by email right now."
+msgstr "Cette boutique n’accepte pas les questions par e-mail pour le moment."
+
+msgid "There is no question to pass on."
+msgstr "Aucune question à transmettre."
+
+msgid "Glass"
+msgstr "Glass"
+
+msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
+msgstr "Bonjour, je suis %s. Posez-moi toutes vos questions sur nos produits et je trouverai celui qui vous convient."
+
+msgid "Google Tag Manager"
+msgstr "Google Tag Manager"
+
+msgid "Loads other measurement and advertising tags on the site. It stores nothing itself, but decides what else runs."
+msgstr "Charge d’autres balises de mesure et de publicité sur le site. Il ne stocke rien lui-même, mais détermine ce qui s’exécute."
+
+msgid "Meta Pixel"
+msgstr "Meta Pixel"
+
+msgid "Measures the result of Facebook and Instagram adverts, and builds audiences for future ones."
+msgstr "Mesure les résultats des publicités Facebook et Instagram et crée des audiences pour les prochaines campagnes."
+
+msgid "Identifies your browser so adverts can be attributed and targeted."
+msgstr "Identifie votre navigateur afin d’attribuer les publicités et de les cibler."
+
+msgid "3 months"
+msgstr "3 mois"
+
+msgid "Google Ads"
+msgstr "Google Ads"
+
+msgid "Measures which adverts led to a sale, and builds audiences for future adverts."
+msgstr "Mesure les publicités qui ont généré une vente et crée des audiences pour les prochaines campagnes."
+
+msgid "Records which advert brought you to the site, so a sale can be credited to it."
+msgstr "Enregistre la publicité qui vous a amené sur le site afin de pouvoir lui attribuer une vente."
+
+msgid "90 days"
+msgstr "90 jours"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising."
+msgstr "Lit les vidéos intégrées. YouTube enregistre ce que vous regardez et l’utilise pour les recommandations et la publicité."
+
+msgid "Estimates your bandwidth and remembers player preferences."
+msgstr "Estime votre débit et mémorise vos préférences de lecture."
+
+msgid "6 months"
+msgstr "6 mois"
+
+msgid "Counts video views for the current browsing session."
+msgstr "Compte les vues de vidéos pendant la session de navigation en cours."
+
+msgid "Until the browser closes"
+msgstr "Jusqu’à la fermeture du navigateur"
+
+msgid "Microsoft Clarity"
+msgstr "Microsoft Clarity"
+
+msgid "Records how visitors move and click, so the shop can see where people get stuck."
+msgstr "Enregistre les déplacements et les clics des visiteurs afin que la boutique puisse voir où ils rencontrent des difficultés."
+
+msgid "Keeps one identifier for your browser across visits."
+msgstr "Conserve un identifiant pour votre navigateur d’une visite à l’autre."
+
+msgid "1 year"
+msgstr "1 an"
+
+msgid "Joins several page views into one recorded session."
+msgstr "Regroupe plusieurs pages consultées dans une seule session enregistrée."
+
+msgid "1 day"
+msgstr "1 jour"
+
+msgid "Hotjar"
+msgstr "Hotjar"
+
+msgid "Records how visitors use pages, and shows surveys."
+msgstr "Enregistre la façon dont les visiteurs utilisent les pages et affiche des sondages."
+
+msgid "Holds the current session so page views are joined together."
+msgstr "Conserve la session en cours afin de regrouper les pages consultées."
+
+msgid "30 minutes"
+msgstr "30 minutes"
+
+msgid "LinkedIn Insight"
+msgstr "LinkedIn Insight"
+
+msgid "Measures the result of LinkedIn adverts and builds audiences."
+msgstr "Mesure les résultats des publicités LinkedIn et crée des audiences."
+
+msgid "Identifies your browser to LinkedIn."
+msgstr "Identifie votre navigateur auprès de LinkedIn."
+
+msgid "Routes your requests to the right LinkedIn data centre."
+msgstr "Achemine vos demandes vers le centre de données LinkedIn approprié."
+
+msgid "TikTok Pixel"
+msgstr "TikTok Pixel"
+
+msgid "Measures the result of TikTok adverts and builds audiences."
+msgstr "Mesure les résultats des publicités TikTok et crée des audiences."
+
+msgid "Identifies your browser so adverts can be attributed."
+msgstr "Identifie votre navigateur afin d'attribuer les publicités."
+
+msgid "13 months"
+msgstr "13 mois"
+
+msgid "Google reCAPTCHA"
+msgstr "Google reCAPTCHA"
+
+msgid "Tells people from automated programs, so forms on the site are protected from spam and abuse."
+msgstr "Distingue les personnes des programmes automatisés afin de protéger les formulaires du site contre le spam et les abus."
+
+msgid "Remembers the result of the spam check so you are not asked again."
+msgstr "Mémorise le résultat de la vérification anti-spam pour ne pas vous la demander à nouveau."
+
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+msgid "Checks that a form is being filled in by a person rather than an automated program."
+msgstr "Vérifie qu'un formulaire est rempli par une personne et non par un programme automatisé."
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Processes card payments securely and helps prevent fraud at checkout."
+msgstr "Traite les paiements par carte en toute sécurité et contribue à prévenir la fraude lors du paiement."
+
+msgid "Helps detect fraud during payment."
+msgstr "Contribue à détecter la fraude lors du paiement."
+
+msgid "Helps detect fraud during a single visit."
+msgstr "Contribue à détecter la fraude pendant une même visite."
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Shows PayPal payment buttons and processes payments made with PayPal."
+msgstr "Affiche les boutons de paiement PayPal et traite les paiements effectués avec PayPal."
+
+msgid "Tawk.to live chat"
+msgstr "Chat en direct Tawk.to"
+
+msgid "The shop's live chat, so you can talk to a person."
+msgstr "Le chat en direct de la boutique, pour parler à une personne."
+
+msgid "Keeps your chat going as you move between pages."
+msgstr "Maintient votre conversation lorsque vous passez d'une page à l'autre."
+
+msgid "Keeps the chat connection open during your visit."
+msgstr "Maintient la connexion au chat ouverte pendant votre visite."
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Tidio live chat"
+msgstr "Chat en direct Tidio"
+
+msgid "Crisp live chat"
+msgstr "Chat en direct Crisp"
+
+msgid "Intercom chat"
+msgstr "Chat Intercom"
+
+msgid "The shop's chat and help messages."
+msgstr "Le chat de la boutique et les messages d'aide."
+
+msgid "Recognises your browser so earlier conversations are kept."
+msgstr "Reconnaît votre navigateur afin de conserver vos conversations précédentes."
+
+msgid "9 months"
+msgstr "9 mois"
+
+msgid "Keeps your chat going during your visit."
+msgstr "Maintient votre conversation pendant votre visite."
+
+msgid "1 week"
+msgstr "1 semaine"
+
+msgid "Zendesk chat"
+msgstr "Chat Zendesk"
+
+msgid "The shop's live chat and help messages."
+msgstr "Le chat en direct et les messages d'aide de la boutique."
+
+msgid "LiveChat"
+msgstr "LiveChat"
+
+msgid "Keeps your chat secure."
+msgstr "Sécurise votre conversation."
+
+msgid "HubSpot"
+msgstr "HubSpot"
+
+msgid "Tracks visits and form fills for the shop's marketing, and can show a chat window."
+msgstr "Suit les visites et les formulaires remplis pour le marketing de la boutique, et peut afficher une fenêtre de chat."
+
+msgid "Tracks visits for marketing reports."
+msgstr "Suit les visites pour les rapports marketing."
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "Reconnaît votre navigateur lorsque vous remplissez un formulaire."
+
+msgid "Nili assistant"
+msgstr "Assistant Nili"
+
+msgid "Pinterest Tag"
+msgstr "Pinterest Tag"
+
+msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
+msgstr "Mesure les visites provenant des publicités Pinterest et aide à vous présenter des publicités pertinentes sur cette plateforme."
+
+msgid "Recognises your browser for Pinterest ad measurement."
+msgstr "Reconnaît votre navigateur pour mesurer les publicités Pinterest."
+
+msgid "Snap Pixel"
+msgstr "Snap Pixel"
+
+msgid "This site"
+msgstr "Ce site"
+
+msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
+msgstr "Mesure les visites provenant des publicités Snapchat et aide à vous présenter des publicités pertinentes sur cette plateforme."
+
+msgid "Recognises your browser for Snapchat ad measurement."
+msgstr "Reconnaît votre navigateur pour mesurer les publicités Snapchat."
+
+msgid "X (Twitter) Pixel"
+msgstr "X (Twitter) Pixel"
+
+msgid "Measures visits from X ads and helps show you relevant ads there."
+msgstr "Mesure les visites provenant des publicités X et aide à vous présenter des publicités pertinentes sur cette plateforme."
+
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "Mémorise votre conversation avec l’assistant shopping pendant votre visite du site, ainsi que votre réponse à cet avis."
+
+msgid "Recognises your browser for X ad measurement."
+msgstr "Reconnaît votre navigateur pour mesurer les publicités X."
+
+msgid "Microsoft Advertising"
+msgstr "Microsoft Advertising"
+
+msgid "Measures visits from Microsoft and Bing ads."
+msgstr "Mesure les visites provenant des publicités Microsoft et Bing."
+
+msgid "Links your visit to an ad click."
+msgstr "Associe votre visite à un clic sur une publicité."
+
+msgid "Recognises your browser across visits for ad measurement."
+msgstr "Reconnaît votre navigateur entre les visites pour mesurer les publicités."
+
+msgid "Klaviyo"
+msgstr "Klaviyo"
+
+msgid "Connects your visits to the shop's email and text marketing."
+msgstr "Associe vos visites au marketing de la boutique par e-mail et SMS."
+
+msgid "Recognises your browser for email marketing."
+msgstr "Reconnaît votre navigateur pour le marketing par e-mail."
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Mailchimp"
+msgstr "Mailchimp"
+
+msgid "Signup forms and tracking for the shop's email marketing."
+msgstr "Formulaires d’inscription et suivi pour le marketing de la boutique par e-mail."
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "Enregistre votre réponse à cet avis sur les cookies afin de ne pas vous le demander à nouveau."
+
+msgid "Vimeo"
+msgstr "Vimeo"
+
+msgid "Plays videos embedded on the site and counts views."
+msgstr "Lit les vidéos intégrées au site et comptabilise les vues."
+
+msgid "180 days"
+msgstr "180 jours"
+
+msgid "Counts video views."
+msgstr "Comptabilise les vues des vidéos."
+
+msgid "Google Maps"
+msgstr "Google Maps"
+
+msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
+msgstr "Affiche les cartes intégrées au site. Google peut les utiliser pour mieux connaître vos centres d’intérêt."
+
+msgid "Jetpack Stats"
+msgstr "Jetpack Stats"
+
+msgid "Counts page views for the site's own statistics."
+msgstr "Comptabilise les pages vues pour les statistiques propres au site."
+
+msgid "Matomo Analytics"
+msgstr "Matomo Analytics"
+
+msgid "Measures how visitors use the site."
+msgstr "Mesure la manière dont les visiteurs utilisent le site."
+
+msgid "Tells one browser from another."
+msgstr "Distingue les navigateurs les uns des autres."
+
+msgid "Session storage"
+msgstr "Stockage de session"
+
+msgid "Keeps the state of your visit."
+msgstr "Conserve l’état de votre visite."
+
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "Identifie votre conversation pour que l’assistant puisse suivre le fil. Effacé lorsque vous fermez l’onglet."
+
+msgid "Until the tab closes"
+msgstr "Jusqu’à la fermeture de l’onglet"
+
+msgid "Local storage"
+msgstr "Stockage local"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "Mémorise votre accord avant votre premier message afin que l’assistant ne vous le demande pas deux fois."
+
+msgid "Until you clear your browser data"
+msgstr "Jusqu’à l’effacement de vos données de navigation"
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "Mesure la façon dont les visiteurs utilisent le site afin que la boutique puisse voir quelles pages fonctionnent ou non."
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "Distingue un navigateur d’un autre afin que les visites récurrentes ne soient pas comptées deux fois."
+
+msgid "2 years"
+msgstr "2 ans"
+
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "Conserve l’état de votre visite pour une propriété Analytics spécifique."
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "Distingue un navigateur d’un autre pour une journée de rapports."
+
+msgid "24 hours"
+msgstr "24 heures"
+
+msgid "Marketing"
+msgstr "Marketing"
+
+msgid "Used for targeted advertising"
+msgstr "Utilisé pour la publicité ciblée"
+
+msgid "Analytics"
+msgstr "Analytics"
+
+msgid "Measures usage and improves your experience"
+msgstr "Mesure l’utilisation et améliore votre expérience"
+
+msgid "Slim bar"
+msgstr "Barre fine"
+
+msgid "A single line across the foot of the page. The least intrusive."
+msgstr "Une seule ligne en bas de la page. La moins intrusive."
+
+msgid "Corner card"
+msgstr "Carte dans un coin"
+
+msgid "A small panel in the corner, out of the way of your content."
+msgstr "Un petit panneau dans un coin, sans gêner votre contenu."
+
+msgid "Centred dialog"
+msgstr "Boîte de dialogue centrée"
+
+msgid "Sits over the page and asks before anything else. The most explicit."
+msgstr "S’affiche par-dessus la page et demande votre accord avant toute autre chose. La plus explicite."
+
+msgid "Full-width banner"
+msgstr "Bannière pleine largeur"
+
+msgid "A solid band across the foot, with room for longer wording."
+msgstr "Une bande pleine largeur en bas, avec assez de place pour un texte plus long."
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "A dark card that reads as chrome over any page. The default."
+msgstr "Une carte sombre qui s’apparente à une interface par-dessus la page. L’option par défaut."
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "A clean, bright card with a hairline border. Best on light shops."
+msgstr "Une carte claire et épurée avec une bordure fine. Idéale pour les boutiques claires."
+
+msgid "Frosted and translucent, to match the glass widget."
+msgstr "Dépoli et translucide, pour s’accorder au widget en verre."
+
+msgid "cookie policy"
+msgstr "politique relative aux cookies"
+
+msgid "Accept"
+msgstr "Accepter"
+
+msgid "Reject"
+msgstr "Refuser"
+
+msgid "Manage preferences"
+msgstr "Gérer les préférences"
+
+msgid "Manage Consent Preferences"
+msgstr "Gérer les préférences de consentement"
+
+msgid "Essentials"
+msgstr "Essentiels"
+
+msgid "Always active"
+msgstr "Toujours actif"
+
+msgid "Necessary for the site to function. Always on."
+msgstr "Nécessaire au fonctionnement du site. Toujours activé."
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Accept all"
+msgstr "Tout accepter"
+
+msgid "Provider"
+msgstr "Fournisseur"
+
+msgid "What it stores"
+msgstr "Ce qui est enregistré"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Purpose"
+msgstr "Finalité"
+
+msgid "Kept for"
+msgstr "Conservation"
+
+msgid "Stores nothing itself."
+msgstr "N’enregistre rien directement."
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "By using %s, you accept our"
+msgstr "En utilisant %s, vous acceptez notre"
+
+msgid "Talk to %s"
+msgstr "Parler à %s"
+
+msgid "Open the assistant"
+msgstr "Ouvrir l’assistant"
+
+msgid "Ask about our products…"
+msgstr "Posez vos questions sur nos produits…"
+
+msgid "Ask me anything…"
+msgstr "Posez-moi toutes vos questions…"
+
+msgid "Ask me anything"
+msgstr "Posez-moi toutes vos questions"
+
+msgid "Send"
+msgstr "Envoyer"
+
+msgid "Search with a photo"
+msgstr "Rechercher avec une photo"
+
+msgid "Remove photo"
+msgstr "Supprimer la photo"
+
+msgid "Thinking…"
+msgstr "Réflexion…"
+
+msgid "AI can make mistakes."
+msgstr "L’IA peut faire des erreurs."
+
+msgid "Before we start"
+msgstr "Avant de commencer"
+
+msgid "Your messages are sent to an AI service to generate answers. Do not share payment details or passwords."
+msgstr "Vos messages sont envoyés à un service d’IA pour générer des réponses. Ne partagez pas vos informations de paiement ni vos mots de passe."
+
+msgid "Start chatting"
+msgstr "Commencer la conversation"
+
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
+
+msgid "This was helpful"
+msgstr "Cette réponse vous a-t-elle été utile ?"
+
+msgid "This was not helpful"
+msgstr "Cette réponse ne vous a pas été utile"
+
+msgid "Thanks for the feedback."
+msgstr "Merci pour votre avis."
+
+msgid "Something went wrong. Please try again."
+msgstr "Un problème est survenu. Veuillez réessayer."
+
+msgid "You appear to be offline."
+msgstr "Vous semblez être hors ligne."
+
+msgid "That image is too large."
+msgstr "Cette image est trop volumineuse."
+
+msgid "Please choose a JPEG, PNG, WebP or GIF image."
+msgstr "Veuillez choisir une image JPEG, PNG, WebP ou GIF."
+
+msgid "Powered by Nili"
+msgstr "Propulsé par Nili"
+
+msgid "Powered by"
+msgstr "Propulsé par"
+
+msgid "Start over"
+msgstr "Recommencer"
+
+msgid "Questions? I can help."
+msgstr "Une question ? Je peux vous aider."
+
+msgid "I could not find that in the shop. Would you like me to pass your question to the team?"
+msgstr "Je n’ai pas trouvé cela dans la boutique. Voulez-vous que je transmette votre question à l’équipe ?"
+
+msgid "Yes, pass it on"
+msgstr "Oui, transmettre la question"
+
+msgid "Your email, if you would like a reply"
+msgstr "Votre e-mail, si vous souhaitez recevoir une réponse"
+
+msgid "Anything else they should know? (optional)"
+msgstr "Autre chose à leur préciser ? (facultatif)"
+
+msgid "Send to the shop"
+msgstr "Envoyer à la boutique"
+
+msgid "Sent. Someone will take a look."
+msgstr "Envoyé. Quelqu’un va examiner votre message."
+
+msgid "That could not be sent. Please try again shortly."
+msgstr "Impossible d’envoyer votre message. Veuillez réessayer dans un instant."
+
+msgid "This assistant cannot read photos."
+msgstr "Cet assistant ne peut pas lire les photos."
+
+msgid "What is this? Do you have anything like it?"
+msgstr "Qu’est-ce que c’est ? Avez-vous quelque chose de similaire ?"
+
+msgid "Sorry, something went wrong while looking that up. Please try asking again."
+msgstr "Désolé, un problème est survenu lors de la recherche. Veuillez réessayer."
+
+msgid "Lots of questions right now. Please try again in a minute."
+msgstr "Beaucoup de personnes posent des questions en ce moment. Veuillez réessayer dans une minute."
+
+msgid "The assistant cannot answer more questions right now. Please contact the shop directly."
+msgstr "L’assistant ne peut plus répondre aux questions pour le moment. Veuillez contacter directement la boutique."
+
+msgid "The assistant is unavailable right now. Please try again later."
+msgstr "L’assistant est momentanément indisponible. Veuillez réessayer plus tard."
+
+msgid "That image could not be read."
+msgstr "Impossible de lire cette image."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Veuillez importer une image JPEG, PNG, WebP ou GIF."
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "Cette image est trop volumineuse. Veuillez en utiliser une de moins de 4 Mo."
+
+msgid "The assistant has not been set up yet."
+msgstr "L’assistant n’a pas encore été configuré."
+
+msgid "That file does not look like an image."
+msgstr "Ce fichier ne semble pas être une image."
+
+msgid "Please type a question."
+msgstr "Veuillez saisir une question."
+
+msgid "Photo search is switched off for this store."
+msgstr "La recherche par photo est désactivée pour cette boutique."
+
+msgid "Your session expired. Refreshing…"
+msgstr "Votre session a expiré. Actualisation…"
+
+msgid "The assistant is not available."
+msgstr "L’assistant n’est pas disponible."
+
+msgid "That request did not come from this site."
+msgstr "Cette requête ne provient pas de ce site."
+
+msgid "Unrecognised rating."
+msgstr "Évaluation non reconnue."
+
+msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
+msgstr "Vous avez envoyé beaucoup de messages à l’instant. Veuillez patienter un moment avant de réessayer."
+
+msgid "Too many requests. Please wait a moment."
+msgstr "Trop de requêtes. Veuillez patienter un moment."
+
+msgid "The assistant has reached its limit for today and will be back tomorrow."
+msgstr "L’assistant a atteint sa limite pour aujourd’hui et sera de nouveau disponible demain."
+
+msgid "The assistant is currently switched off."
+msgstr "L’assistant est actuellement désactivé."
+
+msgid "You have reached today's limit for the assistant. Please try again tomorrow."
+msgstr "Vous avez atteint la limite quotidienne de l’assistant. Veuillez réessayer demain."

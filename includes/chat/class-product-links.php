@@ -11,6 +11,8 @@ class Product_Links {
 
 	const MAX_CARDS = 4;
 
+	const PLAIN_PAGES = array( 'about', 'home', 'blog', 'shop', 'store', 'cart', 'checkout', 'account', 'my account', 'news', 'search', 'sample page' );
+
 	const GENERIC = array( 'custom', 'customized', 'customised', 'personalized', 'personalised', 'printed', 'box', 'boxes', 'packaging', 'package', 'packages', 'the', 'a', 'an', 'and', 'for', 'with', 'of', 'in', 'on', 'by', 'our', 'your', 'new', 'best' );
 
 	public static function enrich( $text, array $records ) {
@@ -120,7 +122,7 @@ class Product_Links {
 			$phrases[] = $core;
 		}
 
-		if ( ! $product && mb_strlen( $title ) < 5 ) {
+		if ( ! $product && ( mb_strlen( $title ) < 5 || in_array( mb_strtolower( $title ), self::PLAIN_PAGES, true ) ) ) {
 			return array();
 		}
 

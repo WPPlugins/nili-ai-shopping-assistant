@@ -1,0 +1,677 @@
+msgid ""
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: tr_TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: nili-ai-shopping-assistant\n"
+
+msgid "That is not something I can do here."
+msgstr "Bunu burada yapamam."
+
+msgid "You will need to sign in before I can look that up."
+msgstr "Bunu kontrol edebilmem için önce giriş yapmanız gerekiyor."
+
+msgid "I could not complete that just now."
+msgstr "Bunu şu anda tamamlayamadım."
+
+msgid "I need a little more detail before I can do that."
+msgstr "Bunu yapabilmem için biraz daha ayrıntıya ihtiyacım var."
+
+msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
+msgstr "Paylaşabileceğim bir indirim kodu yok. Güncel teklifler mağazanın kendi sayfalarında gösterilir."
+
+msgid "Friendly"
+msgstr "Samimi"
+
+msgid "Professional"
+msgstr "Profesyonel"
+
+msgid "Concise"
+msgstr "Kısa ve öz"
+
+msgid "Enthusiastic"
+msgstr "Coşkulu"
+
+msgid "Someone asked your shop assistant a question it could not answer."
+msgstr "Bir müşteri, mağaza asistanınıza yanıtlayamadığı bir soru sordu."
+
+msgid "They asked:"
+msgstr "Şunu sordular:"
+
+msgid "They added:"
+msgstr "Şunu eklediler:"
+
+msgid "They were on:"
+msgstr "Şu sayfadaydılar:"
+
+msgid "Reply to them at: %s"
+msgstr "Şu adresten yanıt verin: %s"
+
+msgid "They did not leave an address, so there is no way to reply, but the question is still worth knowing about."
+msgstr "Bir adres bırakmadılar, bu nedenle yanıt vermenin bir yolu yok. Yine de bu sorudan haberdar olmak faydalı."
+
+msgid "A question your assistant could not answer, %s"
+msgstr "Asistanınızın yanıtlayamadığı bir soru, %s"
+
+msgid "That could not be sent just now. Please try again shortly."
+msgstr "Bu şu anda gönderilemedi. Lütfen kısa süre sonra tekrar deneyin."
+
+msgid "This shop is not taking questions by email right now."
+msgstr "Bu mağaza şu anda e-postayla soru kabul etmiyor."
+
+msgid "There is no question to pass on."
+msgstr "İletilecek bir soru yok."
+
+msgid "Glass"
+msgstr "Glass"
+
+msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
+msgstr "Merhaba, ben %s. Ürünlerimiz hakkında bana istediğini sor, sana en uygun ürünü bulayım."
+
+msgid "Google Tag Manager"
+msgstr "Google Tag Manager"
+
+msgid "Loads other measurement and advertising tags on the site. It stores nothing itself, but decides what else runs."
+msgstr "Sitede diğer ölçüm ve reklam etiketlerini yükler. Kendisi veri saklamaz, ancak başka nelerin çalışacağını belirler."
+
+msgid "Meta Pixel"
+msgstr "Meta Pixel"
+
+msgid "Measures the result of Facebook and Instagram adverts, and builds audiences for future ones."
+msgstr "Facebook ve Instagram reklamlarının sonuçlarını ölçer ve gelecekteki reklamlar için kitleler oluşturur."
+
+msgid "Identifies your browser so adverts can be attributed and targeted."
+msgstr "Reklamların ilişkilendirilip hedeflenebilmesi için tarayıcınızı tanımlar."
+
+msgid "3 months"
+msgstr "3 ay"
+
+msgid "Google Ads"
+msgstr "Google Ads"
+
+msgid "Measures which adverts led to a sale, and builds audiences for future adverts."
+msgstr "Hangi reklamların satışa yol açtığını ölçer ve gelecekteki reklamlar için kitleler oluşturur."
+
+msgid "Records which advert brought you to the site, so a sale can be credited to it."
+msgstr "Satışın hangi reklamdan geldiğini belirlemek için sizi siteye getiren reklamı kaydeder."
+
+msgid "90 days"
+msgstr "90 gün"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising."
+msgstr "Gömülü videoları oynatır. YouTube, izlediklerinizi kaydeder ve bunları öneriler ile reklamlar için kullanır."
+
+msgid "Estimates your bandwidth and remembers player preferences."
+msgstr "Bant genişliğinizi tahmin eder ve oynatıcı tercihlerinizi hatırlar."
+
+msgid "6 months"
+msgstr "6 ay"
+
+msgid "Counts video views for the current browsing session."
+msgstr "Mevcut gezinme oturumu için video görüntülemelerini sayar."
+
+msgid "Until the browser closes"
+msgstr "Tarayıcı kapanana kadar"
+
+msgid "Microsoft Clarity"
+msgstr "Microsoft Clarity"
+
+msgid "Records how visitors move and click, so the shop can see where people get stuck."
+msgstr "Mağazanın ziyaretçilerin nerede takıldığını görebilmesi için nasıl hareket edip tıkladıklarını kaydeder."
+
+msgid "Keeps one identifier for your browser across visits."
+msgstr "Ziyaretler arasında tarayıcınız için tek bir tanımlayıcıyı korur."
+
+msgid "1 year"
+msgstr "1 yıl"
+
+msgid "Joins several page views into one recorded session."
+msgstr "Birden fazla sayfa görüntülemesini tek bir kaydedilmiş oturumda birleştirir."
+
+msgid "1 day"
+msgstr "1 gün"
+
+msgid "Hotjar"
+msgstr "Hotjar"
+
+msgid "Records how visitors use pages, and shows surveys."
+msgstr "Ziyaretçilerin sayfaları nasıl kullandığını kaydeder ve anketler gösterir."
+
+msgid "Holds the current session so page views are joined together."
+msgstr "Sayfa görüntülemelerinin birleştirilmesi için mevcut oturumu tutar."
+
+msgid "30 minutes"
+msgstr "30 dakika"
+
+msgid "LinkedIn Insight"
+msgstr "LinkedIn Insight"
+
+msgid "Measures the result of LinkedIn adverts and builds audiences."
+msgstr "LinkedIn reklamlarının sonuçlarını ölçer ve hedef kitleler oluşturur."
+
+msgid "Identifies your browser to LinkedIn."
+msgstr "Tarayıcınızı LinkedIn'e tanıtır."
+
+msgid "Routes your requests to the right LinkedIn data centre."
+msgstr "İsteklerinizi doğru LinkedIn veri merkezine yönlendirir."
+
+msgid "TikTok Pixel"
+msgstr "TikTok Pixel"
+
+msgid "Measures the result of TikTok adverts and builds audiences."
+msgstr "TikTok reklamlarının sonuçlarını ölçer ve hedef kitleler oluşturur."
+
+msgid "Identifies your browser so adverts can be attributed."
+msgstr "Reklamların ilişkilendirilebilmesi için tarayıcınızı tanımlar."
+
+msgid "13 months"
+msgstr "13 ay"
+
+msgid "Google reCAPTCHA"
+msgstr "Google reCAPTCHA"
+
+msgid "Tells people from automated programs, so forms on the site are protected from spam and abuse."
+msgstr "İnsanları otomatik programlardan ayırt eder; böylece sitedeki formlar spam ve kötüye kullanıma karşı korunur."
+
+msgid "Remembers the result of the spam check so you are not asked again."
+msgstr "Spam kontrolünün sonucunu hatırlar, böylece tekrar kontrol edilmeniz gerekmez."
+
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+msgid "Checks that a form is being filled in by a person rather than an automated program."
+msgstr "Bir formun otomatik program yerine bir kişi tarafından doldurulduğunu kontrol eder."
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Processes card payments securely and helps prevent fraud at checkout."
+msgstr "Kart ödemelerini güvenli şekilde işler ve ödeme sırasında dolandırıcılığı önlemeye yardımcı olur."
+
+msgid "Helps detect fraud during payment."
+msgstr "Ödeme sırasında dolandırıcılığı tespit etmeye yardımcı olur."
+
+msgid "Helps detect fraud during a single visit."
+msgstr "Tek bir ziyaret sırasında dolandırıcılığı tespit etmeye yardımcı olur."
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Shows PayPal payment buttons and processes payments made with PayPal."
+msgstr "PayPal ödeme düğmelerini gösterir ve PayPal ile yapılan ödemeleri işler."
+
+msgid "Tawk.to live chat"
+msgstr "Tawk.to canlı sohbet"
+
+msgid "The shop's live chat, so you can talk to a person."
+msgstr "Mağazanın canlı sohbetidir, böylece bir kişiyle konuşabilirsiniz."
+
+msgid "Keeps your chat going as you move between pages."
+msgstr "Sayfalar arasında geçiş yaparken sohbetinizi sürdürür."
+
+msgid "Keeps the chat connection open during your visit."
+msgstr "Ziyaretiniz sırasında sohbet bağlantısını açık tutar."
+
+msgid "Session"
+msgstr "Oturum"
+
+msgid "Tidio live chat"
+msgstr "Tidio canlı sohbet"
+
+msgid "Crisp live chat"
+msgstr "Crisp canlı sohbet"
+
+msgid "Intercom chat"
+msgstr "Intercom sohbeti"
+
+msgid "The shop's chat and help messages."
+msgstr "Mağazanın sohbeti ve yardım mesajlarıdır."
+
+msgid "Recognises your browser so earlier conversations are kept."
+msgstr "Önceki konuşmaların korunması için tarayıcınızı tanır."
+
+msgid "9 months"
+msgstr "9 ay"
+
+msgid "Keeps your chat going during your visit."
+msgstr "Ziyaretiniz sırasında sohbetinizi sürdürür."
+
+msgid "1 week"
+msgstr "1 hafta"
+
+msgid "Zendesk chat"
+msgstr "Zendesk sohbeti"
+
+msgid "The shop's live chat and help messages."
+msgstr "Mağazanın canlı sohbeti ve yardım mesajlarıdır."
+
+msgid "LiveChat"
+msgstr "LiveChat"
+
+msgid "Keeps your chat secure."
+msgstr "Sohbetinizi güvende tutar."
+
+msgid "HubSpot"
+msgstr "HubSpot"
+
+msgid "Tracks visits and form fills for the shop's marketing, and can show a chat window."
+msgstr "Mağazanın pazarlama çalışmaları için ziyaretleri ve form doldurmalarını izler, ayrıca sohbet penceresi gösterebilir."
+
+msgid "Tracks visits for marketing reports."
+msgstr "Pazarlama raporları için ziyaretleri izler."
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "Form doldurduğunuzda tarayıcınızı tanır."
+
+msgid "Nili assistant"
+msgstr "Nili asistanı"
+
+msgid "Pinterest Tag"
+msgstr "Pinterest Tag"
+
+msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
+msgstr "Pinterest reklamlarından gelen ziyaretleri ölçer ve orada size ilgi alanlarınıza uygun reklamlar göstermeye yardımcı olur."
+
+msgid "Recognises your browser for Pinterest ad measurement."
+msgstr "Pinterest reklam ölçümü için tarayıcınızı tanır."
+
+msgid "Snap Pixel"
+msgstr "Snap Pixel"
+
+msgid "This site"
+msgstr "Bu site"
+
+msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
+msgstr "Snapchat reklamlarından gelen ziyaretleri ölçer ve orada size ilgi alanlarınıza uygun reklamlar göstermeye yardımcı olur."
+
+msgid "Recognises your browser for Snapchat ad measurement."
+msgstr "Snapchat reklam ölçümü için tarayıcınızı tanır."
+
+msgid "X (Twitter) Pixel"
+msgstr "X (Twitter) Pixel"
+
+msgid "Measures visits from X ads and helps show you relevant ads there."
+msgstr "X reklamlarından gelen ziyaretleri ölçer ve orada size ilgi alanlarınıza uygun reklamlar göstermeye yardımcı olur."
+
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "Sitedeyken alışveriş asistanıyla yaptığınız konuşmayı ve bu bildirime verdiğiniz yanıtı hatırlar."
+
+msgid "Recognises your browser for X ad measurement."
+msgstr "X reklam ölçümü için tarayıcınızı tanır."
+
+msgid "Microsoft Advertising"
+msgstr "Microsoft Advertising"
+
+msgid "Measures visits from Microsoft and Bing ads."
+msgstr "Microsoft ve Bing reklamlarından gelen ziyaretleri ölçer."
+
+msgid "Links your visit to an ad click."
+msgstr "Ziyaretinizi bir reklam tıklamasıyla ilişkilendirir."
+
+msgid "Recognises your browser across visits for ad measurement."
+msgstr "Reklam ölçümü için ziyaretler arasında tarayıcınızı tanır."
+
+msgid "Klaviyo"
+msgstr "Klaviyo"
+
+msgid "Connects your visits to the shop's email and text marketing."
+msgstr "Ziyaretlerinizi mağazanın e-posta ve SMS pazarlamasıyla ilişkilendirir."
+
+msgid "Recognises your browser for email marketing."
+msgstr "E-posta pazarlaması için tarayıcınızı tanır."
+
+msgid "Cookie"
+msgstr "Çerez"
+
+msgid "Mailchimp"
+msgstr "Mailchimp"
+
+msgid "Signup forms and tracking for the shop's email marketing."
+msgstr "Mağazanın e-posta pazarlaması için kayıt formları ve izleme sağlar."
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "Bu çerez bildirimine verdiğiniz yanıtı kaydeder, böylece tekrar sorulmaz."
+
+msgid "Vimeo"
+msgstr "Vimeo"
+
+msgid "Plays videos embedded on the site and counts views."
+msgstr "Siteye yerleştirilmiş videoları oynatır ve görüntülenme sayılarını takip eder."
+
+msgid "180 days"
+msgstr "180 gün"
+
+msgid "Counts video views."
+msgstr "Video görüntülenmelerini sayar."
+
+msgid "Google Maps"
+msgstr "Google Maps"
+
+msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
+msgstr "Siteye yerleştirilmiş haritaları gösterir. Google, ilgi alanlarınızı öğrenmek için bunları kullanabilir."
+
+msgid "Jetpack Stats"
+msgstr "Jetpack Stats"
+
+msgid "Counts page views for the site's own statistics."
+msgstr "Sitenin kendi istatistikleri için sayfa görüntülenmelerini sayar."
+
+msgid "Matomo Analytics"
+msgstr "Matomo Analytics"
+
+msgid "Measures how visitors use the site."
+msgstr "Ziyaretçilerin siteyi nasıl kullandığını ölçer."
+
+msgid "Tells one browser from another."
+msgstr "Bir tarayıcıyı diğerinden ayırt eder."
+
+msgid "Session storage"
+msgstr "Oturum depolaması"
+
+msgid "Keeps the state of your visit."
+msgstr "Ziyaretinizin durumunu korur."
+
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "Asistanın konuşmayı takip edebilmesi için konuşmanızı tanımlar. Sekmeyi kapattığınızda silinir."
+
+msgid "Until the tab closes"
+msgstr "Sekme kapanana kadar"
+
+msgid "Local storage"
+msgstr "Yerel depolama"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "İlk mesajınızdan önce onay verdiğinizi hatırlar, böylece asistan aynı şeyi iki kez sormaz."
+
+msgid "Until you clear your browser data"
+msgstr "Tarayıcı verilerinizi temizleyene kadar"
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "Ziyaretçilerin siteyi nasıl kullandığını ölçer. Böylece mağaza hangi sayfaların işe yaradığını, hangilerinin yaramadığını görebilir."
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "Geri dönen ziyaretlerin iki kez sayılmaması için tarayıcıları birbirinden ayırt eder."
+
+msgid "2 years"
+msgstr "2 yıl"
+
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "Ziyaretinizin durumunu belirli bir Analytics mülkü için korur."
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "Tek bir raporlama günü için tarayıcıları birbirinden ayırt eder."
+
+msgid "24 hours"
+msgstr "24 saat"
+
+msgid "Marketing"
+msgstr "Pazarlama"
+
+msgid "Used for targeted advertising"
+msgstr "Hedefli reklamlar için kullanılır"
+
+msgid "Analytics"
+msgstr "Analiz"
+
+msgid "Measures usage and improves your experience"
+msgstr "Kullanımı ölçer ve deneyiminizi iyileştirir"
+
+msgid "Slim bar"
+msgstr "İnce çubuk"
+
+msgid "A single line across the foot of the page. The least intrusive."
+msgstr "Sayfanın alt kısmı boyunca uzanan tek bir satır. En az rahatsız edici seçenek."
+
+msgid "Corner card"
+msgstr "Köşe kartı"
+
+msgid "A small panel in the corner, out of the way of your content."
+msgstr "İçeriğinizin önünde durmayan, köşede yer alan küçük bir panel."
+
+msgid "Centred dialog"
+msgstr "Ortalanmış iletişim kutusu"
+
+msgid "Sits over the page and asks before anything else. The most explicit."
+msgstr "Sayfanın üzerinde görünür ve diğer her şeyden önce onay ister. En belirgin seçenek."
+
+msgid "Full-width banner"
+msgstr "Tam genişlikte banner"
+
+msgid "A solid band across the foot, with room for longer wording."
+msgstr "Alt kısım boyunca uzanan, daha uzun metinlere yer sağlayan dolu bir bant."
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "A dark card that reads as chrome over any page. The default."
+msgstr "Her sayfada arayüz görünümü veren koyu bir kart. Varsayılan seçenek."
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "A clean, bright card with a hairline border. Best on light shops."
+msgstr "İnce kenarlıklı, temiz ve aydınlık bir kart. Açık renkli mağazalar için ideal."
+
+msgid "Frosted and translucent, to match the glass widget."
+msgstr "Cam widget'ıyla uyumlu, buzlu ve yarı saydam."
+
+msgid "cookie policy"
+msgstr "çerez politikası"
+
+msgid "Accept"
+msgstr "Kabul et"
+
+msgid "Reject"
+msgstr "Reddet"
+
+msgid "Manage preferences"
+msgstr "Tercihleri yönet"
+
+msgid "Manage Consent Preferences"
+msgstr "Onay tercihlerini yönet"
+
+msgid "Essentials"
+msgstr "Temel"
+
+msgid "Always active"
+msgstr "Her zaman etkin"
+
+msgid "Necessary for the site to function. Always on."
+msgstr "Sitenin çalışması için gereklidir. Her zaman açıktır."
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Accept all"
+msgstr "Tümünü kabul et"
+
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+msgid "What it stores"
+msgstr "Sakladığı bilgiler"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Purpose"
+msgstr "Amaç"
+
+msgid "Kept for"
+msgstr "Saklama süresi"
+
+msgid "Stores nothing itself."
+msgstr "Kendi başına hiçbir şey saklamaz."
+
+msgid "Details"
+msgstr "Ayrıntılar"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "By using %s, you accept our"
+msgstr "%s kullanarak şunları kabul etmiş olursunuz:"
+
+msgid "Talk to %s"
+msgstr "%s ile konuşun"
+
+msgid "Open the assistant"
+msgstr "Asistanı aç"
+
+msgid "Ask about our products…"
+msgstr "Ürünlerimiz hakkında soru sorun…"
+
+msgid "Ask me anything…"
+msgstr "Bana her şeyi sorabilirsiniz…"
+
+msgid "Ask me anything"
+msgstr "Bana her şeyi sor"
+
+msgid "Send"
+msgstr "Gönder"
+
+msgid "Search with a photo"
+msgstr "Fotoğrafla ara"
+
+msgid "Remove photo"
+msgstr "Fotoğrafı kaldır"
+
+msgid "Thinking…"
+msgstr "Düşünüyor…"
+
+msgid "AI can make mistakes."
+msgstr "Yapay zekâ hata yapabilir."
+
+msgid "Before we start"
+msgstr "Başlamadan önce"
+
+msgid "Your messages are sent to an AI service to generate answers. Do not share payment details or passwords."
+msgstr "Yanıt oluşturmak için mesajlarınız bir yapay zekâ hizmetine gönderilir. Ödeme bilgilerinizi veya şifrelerinizi paylaşmayın."
+
+msgid "Start chatting"
+msgstr "Sohbeti başlat"
+
+msgid "Privacy policy"
+msgstr "Gizlilik politikası"
+
+msgid "This was helpful"
+msgstr "Bu yardımcı oldu"
+
+msgid "This was not helpful"
+msgstr "Bu yardımcı olmadı"
+
+msgid "Thanks for the feedback."
+msgstr "Geri bildiriminiz için teşekkürler."
+
+msgid "Something went wrong. Please try again."
+msgstr "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+
+msgid "You appear to be offline."
+msgstr "Çevrimdışı görünüyorsunuz."
+
+msgid "That image is too large."
+msgstr "Bu görsel çok büyük."
+
+msgid "Please choose a JPEG, PNG, WebP or GIF image."
+msgstr "Lütfen JPEG, PNG, WebP veya GIF formatında bir görsel seçin."
+
+msgid "Powered by Nili"
+msgstr "Nili tarafından desteklenmektedir"
+
+msgid "Powered by"
+msgstr "Şunun tarafından desteklenmektedir:"
+
+msgid "Start over"
+msgstr "Baştan başla"
+
+msgid "Questions? I can help."
+msgstr "Sorularınız mı var? Yardımcı olabilirim."
+
+msgid "I could not find that in the shop. Would you like me to pass your question to the team?"
+msgstr "Bunu mağazada bulamadım. Sorunuzu ekibe iletmemi ister misiniz?"
+
+msgid "Yes, pass it on"
+msgstr "Evet, ilet"
+
+msgid "Your email, if you would like a reply"
+msgstr "Yanıt almak isterseniz e-posta adresiniz"
+
+msgid "Anything else they should know? (optional)"
+msgstr "Ekibin bilmesi gereken başka bir şey var mı? (isteğe bağlı)"
+
+msgid "Send to the shop"
+msgstr "Mağazaya gönder"
+
+msgid "Sent. Someone will take a look."
+msgstr "Gönderildi. Birisi inceleyecek."
+
+msgid "That could not be sent. Please try again shortly."
+msgstr "Gönderilemedi. Lütfen kısa süre sonra tekrar deneyin."
+
+msgid "This assistant cannot read photos."
+msgstr "Bu asistan fotoğrafları okuyamaz."
+
+msgid "What is this? Do you have anything like it?"
+msgstr "Bu nedir? Buna benzer bir ürününüz var mı?"
+
+msgid "Sorry, something went wrong while looking that up. Please try asking again."
+msgstr "Üzgünüz, arama sırasında bir sorun oluştu. Lütfen tekrar sormayı deneyin."
+
+msgid "Lots of questions right now. Please try again in a minute."
+msgstr "Şu anda çok fazla soru var. Lütfen bir dakika sonra tekrar deneyin."
+
+msgid "The assistant cannot answer more questions right now. Please contact the shop directly."
+msgstr "Asistan şu anda daha fazla soruyu yanıtlayamıyor. Lütfen doğrudan mağazayla iletişime geçin."
+
+msgid "The assistant is unavailable right now. Please try again later."
+msgstr "Asistan şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+
+msgid "That image could not be read."
+msgstr "Bu görsel okunamadı."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Lütfen JPEG, PNG, WebP veya GIF görseli yükleyin."
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "Bu görsel çok büyük. Lütfen 4 MB'tan küçük bir görsel kullanın."
+
+msgid "The assistant has not been set up yet."
+msgstr "Asistan henüz kurulmadı."
+
+msgid "That file does not look like an image."
+msgstr "Bu dosya bir görsele benzemiyor."
+
+msgid "Please type a question."
+msgstr "Lütfen bir soru yazın."
+
+msgid "Photo search is switched off for this store."
+msgstr "Bu mağazada fotoğrafla arama kapalı."
+
+msgid "Your session expired. Refreshing…"
+msgstr "Oturumunuzun süresi doldu. Yenileniyor…"
+
+msgid "The assistant is not available."
+msgstr "Asistan kullanılamıyor."
+
+msgid "That request did not come from this site."
+msgstr "Bu istek bu siteden gönderilmedi."
+
+msgid "Unrecognised rating."
+msgstr "Tanınmayan puan."
+
+msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
+msgstr "Az önce çok fazla mesaj gönderdiniz. Lütfen tekrar sormadan önce biraz bekleyin."
+
+msgid "Too many requests. Please wait a moment."
+msgstr "Çok fazla istek gönderildi. Lütfen biraz bekleyin."
+
+msgid "The assistant has reached its limit for today and will be back tomorrow."
+msgstr "Asistan bugün için sınırına ulaştı ve yarın tekrar kullanılabilecek."
+
+msgid "The assistant is currently switched off."
+msgstr "Asistan şu anda kapalı."
+
+msgid "You have reached today's limit for the assistant. Please try again tomorrow."
+msgstr "Asistan için bugünlük sınırınıza ulaştınız. Lütfen yarın tekrar deneyin."

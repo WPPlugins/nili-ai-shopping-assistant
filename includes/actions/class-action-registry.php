@@ -53,6 +53,7 @@ class Action_Registry {
 				'requires_login' => true,
 				'mutates'        => false,
 				'handler'        => null,
+				'when'           => null,
 			)
 		);
 	}
@@ -71,6 +72,10 @@ class Action_Registry {
 
 		foreach ( self::$actions as $name => $spec ) {
 			if ( $spec['requires_login'] && ! is_user_logged_in() ) {
+				continue;
+			}
+
+			if ( is_callable( $spec['when'] ) && ! call_user_func( $spec['when'] ) ) {
 				continue;
 			}
 
