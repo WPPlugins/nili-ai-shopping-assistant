@@ -64,6 +64,15 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "Hola, soy %s. Pregúntame lo que quieras sobre nuestros productos y encontraré el más adecuado para ti."
 
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "Conserva el estado de tu visita para una propiedad específica de Analytics."
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "Distingue un navegador de otro durante un solo día de informes."
+
+msgid "24 hours"
+msgstr "24 horas"
+
 msgid "Google Tag Manager"
 msgstr "Google Tag Manager"
 
@@ -259,11 +268,11 @@ msgstr "Registra las visitas y los envíos de formularios para el marketing de l
 msgid "Tracks visits for marketing reports."
 msgstr "Registra las visitas para los informes de marketing."
 
-msgid "Recognises your browser when you fill in a form."
-msgstr "Reconoce tu navegador cuando rellenas un formulario."
-
 msgid "Nili assistant"
 msgstr "Asistente de Nili"
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "Reconoce tu navegador cuando rellenas un formulario."
 
 msgid "Pinterest Tag"
 msgstr "Etiqueta de Pinterest"
@@ -271,14 +280,14 @@ msgstr "Etiqueta de Pinterest"
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "Mide las visitas procedentes de anuncios de Pinterest y ayuda a mostrarte anuncios relevantes allí."
 
+msgid "This site"
+msgstr "Este sitio"
+
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "Reconoce tu navegador para medir los anuncios de Pinterest."
 
 msgid "Snap Pixel"
 msgstr "Píxel de Snap"
-
-msgid "This site"
-msgstr "Este sitio"
 
 msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
 msgstr "Mide las visitas procedentes de anuncios de Snapchat y ayuda a mostrarte anuncios relevantes allí."
@@ -286,14 +295,14 @@ msgstr "Mide las visitas procedentes de anuncios de Snapchat y ayuda a mostrarte
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "Reconoce tu navegador para medir los anuncios de Snapchat."
 
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "Recuerda tu conversación con el asistente de compras mientras estás en el sitio, y tu respuesta a este aviso."
+
 msgid "X (Twitter) Pixel"
 msgstr "Píxel de X (Twitter)"
 
 msgid "Measures visits from X ads and helps show you relevant ads there."
 msgstr "Mide las visitas procedentes de anuncios de X y ayuda a mostrarte anuncios relevantes allí."
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "Recuerda tu conversación con el asistente de compras mientras estás en el sitio, y tu respuesta a este aviso."
 
 msgid "Recognises your browser for X ad measurement."
 msgstr "Reconoce tu navegador para medir los anuncios de X."
@@ -313,14 +322,17 @@ msgstr "Reconoce tu navegador en distintas visitas para medir los anuncios."
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
+msgid "Cookie"
+msgstr "Cookie"
+
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "Vincula tus visitas con el marketing por correo electrónico y mensajes de texto de la tienda."
 
 msgid "Recognises your browser for email marketing."
 msgstr "Reconoce tu navegador para el marketing por correo electrónico."
 
-msgid "Cookie"
-msgstr "Cookie"
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "Guarda tu respuesta a este aviso de cookies para no volver a preguntarte."
 
 msgid "Mailchimp"
 msgstr "Mailchimp"
@@ -328,17 +340,14 @@ msgstr "Mailchimp"
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "Formularios de registro y seguimiento para el marketing por correo electrónico de la tienda."
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "Guarda tu respuesta a este aviso de cookies para no volver a preguntarte."
+msgid "180 days"
+msgstr "180 días"
 
 msgid "Vimeo"
 msgstr "Vimeo"
 
 msgid "Plays videos embedded on the site and counts views."
 msgstr "Reproduce vídeos insertados en el sitio y cuenta las reproducciones."
-
-msgid "180 days"
-msgstr "180 días"
 
 msgid "Counts video views."
 msgstr "Cuenta las reproducciones de vídeos."
@@ -355,26 +364,32 @@ msgstr "Jetpack Stats"
 msgid "Counts page views for the site's own statistics."
 msgstr "Cuenta las páginas vistas para las estadísticas del propio sitio."
 
+msgid "Session storage"
+msgstr "Almacenamiento de sesión"
+
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
 
 msgid "Measures how visitors use the site."
 msgstr "Mide cómo utilizan los visitantes el sitio."
 
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "Identifica tu conversación para que el asistente pueda seguir el hilo. Se elimina al cerrar la pestaña."
+
 msgid "Tells one browser from another."
 msgstr "Distingue un navegador de otro."
-
-msgid "Session storage"
-msgstr "Almacenamiento de sesión"
 
 msgid "Keeps the state of your visit."
 msgstr "Conserva el estado de tu visita."
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "Identifica tu conversación para que el asistente pueda seguir el hilo. Se elimina al cerrar la pestaña."
-
 msgid "Until the tab closes"
 msgstr "Hasta cerrar la pestaña"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "Mantiene la conversación en pantalla si actualizas o cambias de página. Se borra al cerrar la pestaña, pulsar «Empezar de nuevo» o cerrar sesión."
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "Recuerda que el asistente ya te ha saludado para no repetirlo."
 
 msgid "Local storage"
 msgstr "Almacenamiento local"
@@ -396,15 +411,6 @@ msgstr "Distingue un navegador de otro para que las visitas recurrentes no se cu
 
 msgid "2 years"
 msgstr "2 años"
-
-msgid "Keeps the state of your visit for a specific Analytics property."
-msgstr "Conserva el estado de tu visita para una propiedad específica de Analytics."
-
-msgid "Tells one browser from another for a single day of reporting."
-msgstr "Distingue un navegador de otro durante un solo día de informes."
-
-msgid "24 hours"
-msgstr "24 horas"
 
 msgid "Marketing"
 msgstr "Marketing"
@@ -634,11 +640,11 @@ msgstr "No se pudo leer esa imagen."
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr "Sube una imagen JPEG, PNG, WebP o GIF."
 
-msgid "That image is too large. Please use one under 4 MB."
-msgstr "La imagen es demasiado grande. Usa una de menos de 4 MB."
-
 msgid "The assistant has not been set up yet."
 msgstr "El asistente todavía no está configurado."
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "La imagen es demasiado grande. Usa una de menos de 4 MB."
 
 msgid "That file does not look like an image."
 msgstr "Ese archivo no parece una imagen."

@@ -267,6 +267,7 @@ class Widget_Loader {
 			 */
 			'badgeUrl'    => 'https://nili.chat/',
 			'pageUrl'     => esc_url_raw( $this->current_url() ),
+			'viewer'      => is_user_logged_in() ? substr( wp_hash( 'nili-viewer|' . get_current_user_id() ), 0, 16 ) : '',
 			'strings'     => $this->strings(),
 		);
 	}

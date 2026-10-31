@@ -51,32 +51,32 @@ class Health_Check {
 		return array(
 			'shipping'      => array(
 				'label' => __( 'Delivery and shipping', 'nili-ai-shopping-assistant' ),
-				'words' => array( 'shipping', 'delivery', 'dispatch', 'postage', 'courier' ),
+				'words' => array( 'shipping', 'delivery', 'dispatch', 'postage', 'courier', 'envío', 'envio', 'entrega', 'livraison', 'expédition', 'versand', 'lieferung', 'spedizione', 'consegna', 'verzending', 'levering', 'frete', 'شحن', 'توصيل', 'ارسال', 'حمل و نقل', '配送', '运输', '送货', '发货', '送料', '発送', 'доставка', 'kargo', 'teslimat', 'wysyłka', 'dostawa' ),
 				'shop'  => true,
 			),
 			'returns'       => array(
 				'label' => __( 'Returns and refunds', 'nili-ai-shopping-assistant' ),
-				'words' => array( 'return', 'refund', 'exchange', 'money back' ),
+				'words' => array( 'return', 'refund', 'exchange', 'money back', 'devolución', 'devoluciones', 'reembolso', 'retour', 'rembours', 'rückgabe', 'rücksendung', 'erstattung', 'widerruf', 'reso', 'resi', 'rimborso', 'terugbetaling', 'ruilen', 'devolução', 'troca', 'إرجاع', 'استرجاع', 'استرداد', 'مرجوعی', 'بازگشت وجه', '退货', '退款', '退换', '返品', '返金', 'возврат', 'iade', 'zwrot' ),
 				'shop'  => true,
 			),
 			'sizing'        => array(
 				'label' => __( 'Sizes and dimensions', 'nili-ai-shopping-assistant' ),
-				'words' => array( 'size guide', 'size chart', 'sizing', 'measurement', 'dimension', 'width', 'height', 'fit guide', 'chest', 'waist' ),
+				'words' => array( 'size guide', 'size chart', 'sizing', 'measurement', 'dimension', 'width', 'height', 'fit guide', 'chest', 'waist', 'talla', 'medidas', 'taille', 'dimensions', 'größe', 'größen', 'maße', 'taglia', 'taglie', 'misure', 'maten', 'afmetingen', 'tamanho', 'مقاس', 'أبعاد', 'سایز', 'ابعاد', '尺码', '尺寸', 'サイズ', '寸法', 'размер', 'beden', 'ölçü', 'rozmiar', 'wymiary' ),
 				'shop'  => true,
 			),
 			'warranty'      => array(
 				'label' => __( 'Warranty and repairs', 'nili-ai-shopping-assistant' ),
-				'words' => array( 'warranty', 'guarantee', 'repair', 'faulty' ),
+				'words' => array( 'warranty', 'guarantee', 'repair', 'faulty', 'garantía', 'garantie', 'réparation', 'gewährleistung', 'reparatur', 'garanzia', 'riparazione', 'reparatie', 'garantia', 'reparo', 'ضمان', 'صيانة', 'گارانتی', 'ضمانت', '保修', '质保', '维修', '保証', '修理', 'гарантия', 'ремонт', 'garanti', 'gwarancja', 'naprawa' ),
 				'shop'  => true,
 			),
 			'international' => array(
 				'label' => __( 'International orders', 'nili-ai-shopping-assistant' ),
-				'words' => array( 'international', 'worldwide', 'overseas', 'customs', 'duties', 'outside the' ),
+				'words' => array( 'international', 'worldwide', 'overseas', 'customs', 'duties', 'outside the', 'internacional', 'extranjero', 'aduana', 'étranger', 'douane', 'ausland', 'zoll', 'internazional', 'estero', 'dogana', 'internationaal', 'buitenland', 'exterior', 'alfândega', 'دولي', 'جمارك', 'بین‌المللی', 'گمرک', '国际', '海外', '关税', '国際', '関税', 'международн', 'таможн', 'uluslararası', 'yurt dışı', 'gümrük', 'międzynarodow', 'zagranic' ),
 				'shop'  => true,
 			),
 			'contact'       => array(
 				'label' => __( 'How to contact you', 'nili-ai-shopping-assistant' ),
-				'words' => array( 'contact', 'email us', 'phone', 'opening hours', 'get in touch' ),
+				'words' => array( 'contact', 'email us', 'phone', 'opening hours', 'get in touch', 'contacto', 'teléfono', 'téléphone', 'kontakt', 'telefon', 'öffnungszeiten', 'contatt', 'telefono', 'telefoon', 'openingstijden', 'contato', 'telefone', 'اتصل', 'تواصل', 'هاتف', 'تماس', 'تلفن', '联系', '电话', 'お問い合わせ', '連絡', '電話', 'контакт', 'телефон', 'iletişim' ),
 			),
 		);
 	}
@@ -481,7 +481,7 @@ class Health_Check {
 	 * @return array|null
 	 */
 	private static function check_missing_topics( array $pages, $has_shop = true ) {
-		$haystack = strtolower( implode( ' ', $pages ) );
+		$haystack = mb_strtolower( implode( ' ', $pages ) );
 		$missing  = array();
 
 		foreach ( self::expected_topics() as $topic ) {
@@ -497,7 +497,7 @@ class Health_Check {
 			$found = false;
 
 			foreach ( $topic['words'] as $word ) {
-				if ( false !== strpos( $haystack, strtolower( $word ) ) ) {
+				if ( false !== strpos( $haystack, mb_strtolower( $word ) ) ) {
 					$found = true;
 					break;
 				}

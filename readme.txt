@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,18 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.1.7 =
+* The conversation now stays on screen when a shopper refreshes or changes page. It is kept in that browser tab only, and cleared when the tab closes, when they press Start over, or when they log out.
+* When you publish, edit or delete a page or product, Nili now re-reads it about a minute later, so answers stay current without waiting for the daily refresh.
+* Correct answers are no longer counted as questions Nili could not answer, in any language. Your report shows real gaps, and the offer to pass a question to you appears only when it is needed.
+* Follow-up questions such as "What sizes?" now keep the product being discussed, and a new question in the same chat finds its own products.
+* Fixed: correct answers could lose a line when a product link held an accented or non-Latin letter, such as Chinese or Arabic.
+* Fixed: product details such as "100% merino wool, 190gsm" could be removed by mistake.
+* Shop Health now recognises shipping, returns and other policy pages written in other languages.
+* Text from page builders such as Elementor no longer runs together, which helps Nili find it.
+* The plan shown in your Nili screen now updates by itself after you upgrade.
+* The list of what Nili stores in the browser, shown to shoppers in the cookie notice, is now complete.
 
 = 1.1.6 =
 * Shoppers now see Nili in their own language. Everything a shopper reads, from the chat button and messages to the cookie notice, now comes in Arabic, Chinese, Dutch, French, German, Italian, Japanese, Polish, Portuguese (Brazil), Russian, Spanish and Turkish, following your site language.

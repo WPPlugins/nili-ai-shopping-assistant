@@ -64,6 +64,15 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "こんにちは、%sです。商品のことなら何でもお尋ねください。ぴったりの商品をお探しします。"
 
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "特定のAnalyticsプロパティで、訪問の状態を保持します。"
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "レポート上、1日単位でブラウザを識別します。"
+
+msgid "24 hours"
+msgstr "24時間"
+
 msgid "Google Tag Manager"
 msgstr "Google Tag Manager"
 
@@ -259,11 +268,11 @@ msgstr "ショップのマーケティング用に訪問やフォーム入力を
 msgid "Tracks visits for marketing reports."
 msgstr "マーケティングレポート用に訪問を追跡します。"
 
-msgid "Recognises your browser when you fill in a form."
-msgstr "フォーム入力時にブラウザを識別します。"
-
 msgid "Nili assistant"
 msgstr "Niliアシスタント"
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "フォーム入力時にブラウザを識別します。"
 
 msgid "Pinterest Tag"
 msgstr "Pinterest Tag"
@@ -271,14 +280,14 @@ msgstr "Pinterest Tag"
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "Pinterest広告からの訪問を測定し、Pinterestで関連性の高い広告を表示するのに役立ちます。"
 
+msgid "This site"
+msgstr "このサイト"
+
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "Pinterest広告の測定用にブラウザを識別します。"
 
 msgid "Snap Pixel"
 msgstr "Snap Pixel"
-
-msgid "This site"
-msgstr "このサイト"
 
 msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
 msgstr "Snapchat広告からの訪問を測定し、Snapchatで関連性の高い広告を表示するのに役立ちます。"
@@ -286,14 +295,14 @@ msgstr "Snapchat広告からの訪問を測定し、Snapchatで関連性の高�
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "Snapchat広告の測定用にブラウザを識別します。"
 
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "サイト閲覧中のショッピングアシスタントとの会話と、この通知への回答を記憶します。"
+
 msgid "X (Twitter) Pixel"
 msgstr "X (Twitter) Pixel"
 
 msgid "Measures visits from X ads and helps show you relevant ads there."
 msgstr "X広告からの訪問を測定し、Xで関連性の高い広告を表示するのに役立ちます。"
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "サイト閲覧中のショッピングアシスタントとの会話と、この通知への回答を記憶します。"
 
 msgid "Recognises your browser for X ad measurement."
 msgstr "X広告の測定用にブラウザを識別します。"
@@ -313,14 +322,17 @@ msgstr "広告測定のため、訪問間でブラウザを識別します。"
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
+msgid "Cookie"
+msgstr "Cookie"
+
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "訪問をショップのメールおよびテキストマーケティングと関連付けます。"
 
 msgid "Recognises your browser for email marketing."
 msgstr "メールマーケティング用にブラウザを識別します。"
 
-msgid "Cookie"
-msgstr "Cookie"
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "このCookie通知への回答を保存し、再度確認されないようにします。"
 
 msgid "Mailchimp"
 msgstr "Mailchimp"
@@ -328,17 +340,14 @@ msgstr "Mailchimp"
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "ショップのメールマーケティング用の登録フォームと追跡機能です。"
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "このCookie通知への回答を保存し、再度確認されないようにします。"
+msgid "180 days"
+msgstr "180日間"
 
 msgid "Vimeo"
 msgstr "Vimeo"
 
 msgid "Plays videos embedded on the site and counts views."
 msgstr "サイトに埋め込まれた動画を再生し、視聴回数を数えます。"
-
-msgid "180 days"
-msgstr "180日間"
 
 msgid "Counts video views."
 msgstr "動画の視聴回数を数えます。"
@@ -355,26 +364,32 @@ msgstr "Jetpack Stats"
 msgid "Counts page views for the site's own statistics."
 msgstr "サイト独自の統計情報用にページビューを数えます。"
 
+msgid "Session storage"
+msgstr "セッションストレージ"
+
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
 
 msgid "Measures how visitors use the site."
 msgstr "訪問者によるサイトの利用状況を測定します。"
 
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "アシスタントが会話の流れを追えるよう、会話を識別します。タブを閉じると消去されます。"
+
 msgid "Tells one browser from another."
 msgstr "ブラウザを識別します。"
-
-msgid "Session storage"
-msgstr "セッションストレージ"
 
 msgid "Keeps the state of your visit."
 msgstr "訪問の状態を保持します。"
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "アシスタントが会話の流れを追えるよう、会話を識別します。タブを閉じると消去されます。"
-
 msgid "Until the tab closes"
 msgstr "タブを閉じるまで"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "更新したりページを移動したりしても、会話を画面に表示したままにします。タブを閉じる、「最初からやり直す」を押す、またはログアウトすると消去されます。"
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "アシスタントがすでに挨拶したことを記憶し、同じ挨拶を繰り返さないようにします。"
 
 msgid "Local storage"
 msgstr "ローカルストレージ"
@@ -396,15 +411,6 @@ msgstr "ブラウザを識別し、再訪問を2回カウントしないよう�
 
 msgid "2 years"
 msgstr "2年間"
-
-msgid "Keeps the state of your visit for a specific Analytics property."
-msgstr "特定のAnalyticsプロパティで、訪問の状態を保持します。"
-
-msgid "Tells one browser from another for a single day of reporting."
-msgstr "レポート上、1日単位でブラウザを識別します。"
-
-msgid "24 hours"
-msgstr "24時間"
 
 msgid "Marketing"
 msgstr "マーケティング"
@@ -634,11 +640,11 @@ msgstr "画像を読み取れませんでした。"
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr "JPEG、PNG、WebP、またはGIF形式の画像をアップロードしてください。"
 
-msgid "That image is too large. Please use one under 4 MB."
-msgstr "画像のサイズが大きすぎます。4 MB未満の画像をご使用ください。"
-
 msgid "The assistant has not been set up yet."
 msgstr "アシスタントの設定がまだ完了していません。"
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "画像のサイズが大きすぎます。4 MB未満の画像をご使用ください。"
 
 msgid "That file does not look like an image."
 msgstr "このファイルは画像ではないようです。"

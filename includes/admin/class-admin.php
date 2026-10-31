@@ -294,6 +294,22 @@ class Admin {
 		return $settings;
 	}
 
+	public static function refresh_plan() {
+		$returning = isset( $_GET['nili_licensed'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( ! $returning && get_transient( 'nili_plan_checked' ) ) {
+			return;
+		}
+
+		set_transient( 'nili_plan_checked', 1, 10 * MINUTE_IN_SECONDS );
+
+		$provider = \Nili\Providers\Provider_Factory::current();
+
+		if ( method_exists( $provider, 'refresh_status' ) ) {
+			$provider->refresh_status();
+		}
+	}
+
 	/**
 	 * Render the plugin screen.
 	 *
@@ -323,6 +339,7 @@ class Admin {
 		if ( ! Settings::is_ready() || $forced_setup ) {
 			( new Wizard() )->render();
 		} else {
+			self::refresh_plan();
 			( new Settings_Page() )->render();
 		}
 

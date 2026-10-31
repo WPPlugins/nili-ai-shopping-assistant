@@ -62,6 +62,8 @@ class Activator {
 	 * @return void
 	 */
 	public static function deactivate() {
+		wp_clear_scheduled_hook( \Nili\Knowledge\Change_Watcher::HOOK );
+
 		foreach ( array( self::CRON_REFRESH, self::CRON_RETENTION ) as $hook ) {
 			$timestamp = wp_next_scheduled( $hook );
 			if ( $timestamp ) {

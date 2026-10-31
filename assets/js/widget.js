@@ -24,6 +24,8 @@
 	var PRIMES = cfg.skin === 'quiet' && cfg.launcherStyle === 'bar';
 
 	var STORAGE_SESSION = 'niliSession';
+	var STORAGE_LOG = 'niliTranscript';
+	var SAVED_TURNS = 30;
 	var STORAGE_CONSENT = 'niliConsent';
 
 	/* ---------------------------------------------------------------------
@@ -273,6 +275,41 @@
 		} );
 
 		return 0.2126 * c[ 0 ] + 0.7152 * c[ 1 ] + 0.0722 * c[ 2 ];
+	}
+
+	function savedLog() {
+		try {
+			var list = JSON.parse( window.sessionStorage.getItem( STORAGE_LOG ) || '[]' );
+			return Array.isArray( list ) ? list : [];
+		} catch ( e ) {
+			return [];
+		}
+	}
+
+	function remember( entry ) {
+		try {
+			var list = savedLog();
+			entry.o = cfg.viewer || '';
+			list.push( entry );
+			window.sessionStorage.setItem( STORAGE_LOG, JSON.stringify( list.slice( -SAVED_TURNS ) ) );
+		} catch ( e ) {}
+	}
+
+	function forget() {
+		try {
+			window.sessionStorage.removeItem( STORAGE_LOG );
+		} catch ( e ) {}
+	}
+
+	function dropForeignLog() {
+		var viewer = cfg.viewer || '';
+		var foreign = savedLog().some( function ( item ) {
+			return item && item.o && item.o !== viewer;
+		} );
+
+		if ( foreign ) {
+			forget();
+		}
 	}
 
 	function sessionId() {
@@ -1434,6 +1471,10 @@
 	Widget.prototype.greet = function () {
 		this.composer.classList.remove( 'np-composer--locked' );
 
+		if ( this.restore() ) {
+			return;
+		}
+
 		/*
 		 * Held back rather than written into a hidden log: a log with something in it
 		 * is how this decides the conversation has started.
@@ -1443,6 +1484,35 @@
 		}
 
 		this.renderChips();
+	};
+
+	Widget.prototype.restore = function () {
+		var self = this;
+		var list = savedLog().filter( function ( item ) {
+			return item && ( item.r === 'u' || item.r === 'a' ) && typeof item.t === 'string';
+		} );
+
+		if ( ! list.length ) {
+			return false;
+		}
+
+		this.wrap.classList.remove( 'np--primed' );
+		this.chips.innerHTML = '';
+
+		if ( cfg.welcome ) {
+			this.addMessage( 'assistant', renderMarkdown( cfg.welcome, false ) );
+		}
+
+		list.forEach( function ( item ) {
+			if ( item.r === 'u' ) {
+				self.addMessage( 'user', escapeHtml( item.t || ( item.p ? S.attach || '' : '' ) ) );
+				self.lastQuestion = item.t;
+			} else {
+				self.addMessage( 'assistant', renderMarkdown( item.t, false ) );
+			}
+		} );
+
+		return true;
 	};
 
 	/**
@@ -1485,6 +1555,7 @@
 			window.sessionStorage.removeItem( STORAGE_SESSION );
 		} catch ( e ) {}
 
+		forget();
 		this.session = sessionId();
 		this.log.innerHTML = '';
 		this.clearImage();
@@ -1959,6 +2030,7 @@
 		}
 
 		this.addMessage( 'user', userHtml );
+		remember( { r: 'u', t: text, p: !! this.image } );
 
 		this.input.value = '';
 		this.input.style.height = 'auto';
@@ -2175,6 +2247,7 @@
 		}
 
 		if ( ! bubble.querySelector( '.np-error' ) ) {
+			remember( { r: 'a', t: String( text || '' ) } );
 			this.addFeedback( bubble, text );
 
 			/*
@@ -2338,6 +2411,7 @@
 			return;
 		}
 
+		dropForeignLog();
 		new Widget();
 	}
 

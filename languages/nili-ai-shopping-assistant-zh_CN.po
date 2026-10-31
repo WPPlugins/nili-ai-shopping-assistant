@@ -64,6 +64,15 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "你好，我是%s。欢迎向我咨询任何产品问题，我会帮你找到合适的商品。"
 
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "为特定的 Analytics 媒体资源保存您本次访问的状态。"
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "在单日数据报告中区分不同浏览器。"
+
+msgid "24 hours"
+msgstr "24 小时"
+
 msgid "Google Tag Manager"
 msgstr "Google Tag Manager"
 
@@ -259,11 +268,11 @@ msgstr "跟踪访问和表单提交，用于商店营销，也可以显示聊天
 msgid "Tracks visits for marketing reports."
 msgstr "跟踪访问，用于营销报告。"
 
-msgid "Recognises your browser when you fill in a form."
-msgstr "填写表单时识别您的浏览器。"
-
 msgid "Nili assistant"
 msgstr "Nili 助手"
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "填写表单时识别您的浏览器。"
 
 msgid "Pinterest Tag"
 msgstr "Pinterest 标签"
@@ -271,14 +280,14 @@ msgstr "Pinterest 标签"
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "衡量来自 Pinterest 广告的访问量，并帮助在 Pinterest 上向您展示相关广告。"
 
+msgid "This site"
+msgstr "本网站"
+
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "识别您的浏览器，用于衡量 Pinterest 广告效果。"
 
 msgid "Snap Pixel"
 msgstr "Snap Pixel"
-
-msgid "This site"
-msgstr "本网站"
 
 msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
 msgstr "衡量来自 Snapchat 广告的访问量，并帮助在 Snapchat 上向您展示相关广告。"
@@ -286,14 +295,14 @@ msgstr "衡量来自 Snapchat 广告的访问量，并帮助在 Snapchat 上向�
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "识别您的浏览器，用于衡量 Snapchat 广告效果。"
 
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "您在本网站期间，记住您与购物助手的对话，以及您对本提示的回答。"
+
 msgid "X (Twitter) Pixel"
 msgstr "X (Twitter) Pixel"
 
 msgid "Measures visits from X ads and helps show you relevant ads there."
 msgstr "衡量来自 X 广告的访问量，并帮助在 X 上向您展示相关广告。"
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "您在本网站期间，记住您与购物助手的对话，以及您对本提示的回答。"
 
 msgid "Recognises your browser for X ad measurement."
 msgstr "识别您的浏览器，用于衡量 X 广告效果。"
@@ -313,14 +322,17 @@ msgstr "在多次访问之间识别您的浏览器，用于衡量广告效果。
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
+msgid "Cookie"
+msgstr "Cookie"
+
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "将您的访问与商店的电子邮件和短信营销关联起来。"
 
 msgid "Recognises your browser for email marketing."
 msgstr "识别您的浏览器，用于电子邮件营销。"
 
-msgid "Cookie"
-msgstr "Cookie"
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "保存您对本 Cookie 提示的回答，这样您无需再次确认。"
 
 msgid "Mailchimp"
 msgstr "Mailchimp"
@@ -328,17 +340,14 @@ msgstr "Mailchimp"
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "用于商店电子邮件营销的注册表单和跟踪。"
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "保存您对本 Cookie 提示的回答，这样您无需再次确认。"
+msgid "180 days"
+msgstr "180 天"
 
 msgid "Vimeo"
 msgstr "Vimeo"
 
 msgid "Plays videos embedded on the site and counts views."
 msgstr "播放嵌入本网站的视频并统计播放次数。"
-
-msgid "180 days"
-msgstr "180 天"
 
 msgid "Counts video views."
 msgstr "统计视频播放次数。"
@@ -355,26 +364,32 @@ msgstr "Jetpack Stats"
 msgid "Counts page views for the site's own statistics."
 msgstr "统计页面浏览量，用于本网站自身的统计。"
 
+msgid "Session storage"
+msgstr "会话存储"
+
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
 
 msgid "Measures how visitors use the site."
 msgstr "衡量访客如何使用本网站。"
 
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "用于识别您的对话，让助手能够接着上下文交流。关闭标签页后清除。"
+
 msgid "Tells one browser from another."
 msgstr "区分不同的浏览器。"
-
-msgid "Session storage"
-msgstr "会话存储"
 
 msgid "Keeps the state of your visit."
 msgstr "保存您本次访问的状态。"
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "用于识别您的对话，让助手能够接着上下文交流。关闭标签页后清除。"
-
 msgid "Until the tab closes"
 msgstr "直到关闭标签页"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "刷新页面或切换页面后，仍会在屏幕上保留您的对话。关闭标签页、点击“重新开始”或退出登录后，对话会被清除。"
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "记住助手已经向您问候过，因此不会重复问候。"
 
 msgid "Local storage"
 msgstr "本地存储"
@@ -396,15 +411,6 @@ msgstr "区分不同浏览器，避免重复计算回访次数。"
 
 msgid "2 years"
 msgstr "2 年"
-
-msgid "Keeps the state of your visit for a specific Analytics property."
-msgstr "为特定的 Analytics 媒体资源保存您本次访问的状态。"
-
-msgid "Tells one browser from another for a single day of reporting."
-msgstr "在单日数据报告中区分不同浏览器。"
-
-msgid "24 hours"
-msgstr "24 小时"
 
 msgid "Marketing"
 msgstr "营销"
@@ -634,11 +640,11 @@ msgstr "无法读取该图片。"
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr "请上传 JPEG、PNG、WebP 或 GIF 图片。"
 
-msgid "That image is too large. Please use one under 4 MB."
-msgstr "图片太大，请使用小于 4 MB 的图片。"
-
 msgid "The assistant has not been set up yet."
 msgstr "此助手尚未完成设置。"
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "图片太大，请使用小于 4 MB 的图片。"
 
 msgid "That file does not look like an image."
 msgstr "该文件似乎不是图片。"

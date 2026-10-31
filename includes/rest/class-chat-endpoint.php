@@ -56,6 +56,8 @@ class Chat_Endpoint {
 	 */
 	const CONTEXT_CHARS = 400;
 
+	const SHORT_FOLLOW_UP = 6;
+
 	/**
 	 * Handle a chat turn.
 	 *
@@ -144,14 +146,15 @@ class Chat_Endpoint {
 		 * languages nobody here can write a stopword list for, and because a
 		 * search that already succeeded must not be widened.
 		 */
-		if ( ! $grounded && ! $image ) {
+		if ( ! $image ) {
 			$widened = trim( $this->recent_questions( $conversation ) . ' ' . $search_query );
+			$short   = count( preg_split( '/\s+/u', $search_query ) ) <= self::SHORT_FOLLOW_UP;
 
-			if ( $widened !== $search_query ) {
+			if ( $widened !== $search_query && ( ! $grounded || $short ) ) {
 				$retry = $retriever->search( $widened );
 
 				if ( $retriever->grounded() ) {
-					$records  = $retry;
+					$records  = self::blend( $retry, $records );
 					$grounded = true;
 				}
 			}
@@ -228,6 +231,8 @@ class Chat_Endpoint {
 			}
 		}
 
+		$grounded       = self::answered( $grounded, $result['text'] ?? '', $records );
+		$measured       = $measured || ! empty( $records );
 		$result['text'] = Action_Directive::strip( Coupon_Guard::scrub( $result['text'] ) );
 
 		if ( '' === $result['text'] ) {
@@ -269,6 +274,18 @@ class Chat_Endpoint {
 	 * @param bool            $grounded Whether retrieval actually matched.
 	 * @return void
 	 */
+	public static function answered( $grounded, $raw, array $records ) {
+		if ( Action_Directive::says_unknown( $raw ) ) {
+			return false;
+		}
+
+		if ( Action_Directive::says_answered( $raw ) ) {
+			return true;
+		}
+
+		return (bool) $grounded;
+	}
+
 	private function log_turn( WP_REST_Request $request, $question, $answer, $grounded, $measured = true ) {
 		if ( Attack_Filter::looks_like_attack( $question ) ) {
 			$measured = false;
@@ -505,7 +522,9 @@ class Chat_Endpoint {
 			$this->send( 'delta', array( 't' => Action_Directive::strip( Coupon_Guard::scrub( $held ) ) ) );
 		}
 
-		$text = Action_Directive::strip( Coupon_Guard::scrub( $text ) );
+		$grounded = self::answered( $grounded, $text, $records );
+		$measured = $measured || ! empty( $records );
+		$text     = Action_Directive::strip( Coupon_Guard::scrub( $text ) );
 
 		if ( '' === $text ) {
 			$text = __( 'Sorry, something went wrong while looking that up. Please try asking again.', 'nili-ai-shopping-assistant' );
@@ -609,6 +628,32 @@ class Chat_Endpoint {
 	 * @param Conversation $conversation Current session.
 	 * @return string
 	 */
+	public static function blend( array $first, array $second, $limit = null ) {
+		$limit = null === $limit ? max( 1, (int) Settings::get( 'max_context_chunks' ) ) : (int) $limit;
+		$out   = array();
+		$seen  = array();
+		$count = max( count( $first ), count( $second ) );
+
+		for ( $i = 0; $i < $count && count( $out ) < $limit; $i++ ) {
+			foreach ( array( $first, $second ) as $list ) {
+				if ( ! isset( $list[ $i ] ) || count( $out ) >= $limit ) {
+					continue;
+				}
+
+				$key = isset( $list[ $i ]['id'] ) ? 'id:' . $list[ $i ]['id'] : md5( wp_json_encode( $list[ $i ] ) );
+
+				if ( isset( $seen[ $key ] ) ) {
+					continue;
+				}
+
+				$seen[ $key ] = true;
+				$out[]        = $list[ $i ];
+			}
+		}
+
+		return $out;
+	}
+
 	private function recent_questions( Conversation $conversation ) {
 		$questions = array();
 

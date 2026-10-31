@@ -9,11 +9,15 @@ defined( 'ABSPATH' ) || exit;
 
 class Coupon_Guard {
 
-	const KEYWORDS = '/\b(?:codes?|coupons?|promo|promotions?|vouchers?|discounts?|rabatt(?:code)?|gutschein(?:code)?|c[oó]digo|cup[oó]n|sconto|r[eé]duction|remise|korting|kod)\b|%|\boff\b/iu';
+	const KEYWORDS = '/\b(?:codes?|coupons?|promo|promotions?|vouchers?|discounts?|rabatt(?:code)?|gutschein(?:code)?|c[oó]digo|cup[oó]n|sconto|r[eé]duction|remise|korting|kod)\b|\d\s*[%％]|\boff\b/iu';
 
 	const TOKEN = '/(?<![A-Za-z0-9_-])([A-Za-z0-9][A-Za-z0-9_-]{2,31})(?![A-Za-z0-9_-])/u';
 
 	const AFTER_KEYWORD = '/\b(?:codes?|coupons?|promo|vouchers?|rabattcode|gutscheincode|c[oó]digo|cup[oó]n|kod)\b[^A-Za-z0-9\n]{0,12}([A-Za-z0-9][A-Za-z0-9_-]{2,31})(?![A-Za-z0-9_-])/iu';
+
+	const MEASURE = '/^\d+(?:[.,]\d+)?(?:(?:mm|cm|km|m|in|ft|yd|mg|g|kg|gsm|oz|lbs?|ml|cl|l|w|kw|v|mah|wh|mb|gb|tb|hz|khz|ghz|mp|p|k|d|h|x{0,3}l|pcs?|pack)|-(?!(?:off|save|free|sale|deal|promo|code|discount)\b)[a-z]{2,})$/i';
+
+	const AFTER_VERB = '/\b(?:use|enter|apply|redeem|type|paste)\b[^A-Za-z0-9\n]{0,6}([A-Za-z0-9][A-Za-z0-9_-]{2,31})(?![A-Za-z0-9_-])/iu';
 
 	const STOPWORDS = array( 'the', 'and', 'for', 'you', 'your', 'that', 'this', 'with', 'from', 'here', 'below', 'above', 'which', 'use', 'apply', 'enter', 'valid', 'available', 'not', 'any', 'our', 'can', 'will', 'was', 'were', 'are', 'has', 'have', 'may', 'also', 'but', 'into', 'then', 'when', 'where', 'field', 'box', 'checkout', 'cart', 'basket', 'order', 'store', 'shop', 'page', 'today', 'now', 'get', 'take', 'give', 'need', 'please', 'simply', 'just', 'only', 'one', 'two', 'per', 'off', 'all' );
 
@@ -36,11 +40,11 @@ class Coupon_Guard {
 		$text    = (string) $text;
 		$removed = false;
 
-		if ( '' === $text || ! preg_match( self::KEYWORDS, $text ) ) {
+		if ( '' === $text || ! preg_match( self::KEYWORDS, self::without_links( $text ) ) ) {
 			return $text;
 		}
 
-		$pieces = preg_split( '/((?<=[.!?])\s+|\n+)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+		$pieces = preg_split( '/((?<=[.!?])\s+|(?<=[。！？])\s*|\n+)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
 		if ( ! is_array( $pieces ) ) {
 			return $text;
 		}
@@ -65,7 +69,7 @@ class Coupon_Guard {
 	public static function split_complete( $text ) {
 		$text = (string) $text;
 
-		if ( ! preg_match_all( '/(?<=[.!?])\s|\n/u', $text, $m, PREG_OFFSET_CAPTURE ) ) {
+		if ( ! preg_match_all( '/(?<=[.!?])\s|(?<=[。！？])|\n/u', $text, $m, PREG_OFFSET_CAPTURE ) ) {
 			return array( '', $text );
 		}
 
@@ -75,7 +79,22 @@ class Coupon_Guard {
 		return array( substr( $text, 0, $cut ), substr( $text, $cut ) );
 	}
 
+	private static function without_links( $text ) {
+		return (string) preg_replace_callback(
+			'~\]\(\s*([^)\s]+)[^)]*\)|\bhttps?://[^\s)\]>"\']+~iu',
+			static function ( $m ) {
+				$url   = isset( $m[1] ) && '' !== $m[1] ? $m[1] : $m[0];
+				$query = (string) wp_parse_url( $url, PHP_URL_QUERY );
+
+				return ( 0 === strpos( $m[0], ']' ) ? ']' : '' ) . ( '' === $query ? ' ' : ' ' . rawurldecode( $query ) . ' ' );
+			},
+			(string) $text
+		);
+	}
+
 	private static function mentions_fake_code( $sentence ) {
+		$sentence = self::without_links( $sentence );
+
 		if ( ! preg_match( self::KEYWORDS, $sentence ) ) {
 			return false;
 		}
@@ -114,6 +133,14 @@ class Coupon_Guard {
 			}
 		}
 
+		if ( preg_match_all( self::AFTER_VERB, $plain, $m ) ) {
+			foreach ( $m[1] as $token ) {
+				if ( preg_match( '/\d/', $token ) && ! ctype_digit( $token ) && false === strpos( $token, '-' ) ) {
+					$found[] = $token;
+				}
+			}
+		}
+
 		if ( preg_match_all( self::TOKEN, $plain, $m ) ) {
 			foreach ( $m[1] as $token ) {
 				if ( self::looks_like_code( $token ) ) {
@@ -130,7 +157,7 @@ class Coupon_Guard {
 	}
 
 	private static function looks_like_code( $token ) {
-		if ( ctype_digit( $token ) ) {
+		if ( ctype_digit( $token ) || preg_match( self::MEASURE, $token ) ) {
 			return false;
 		}
 

@@ -342,6 +342,7 @@ class Record_Formatter {
 	 * @return string
 	 */
 	public static function clean( $value ) {
+		$value = preg_replace( '~<(?:br\b[^>]*|/(?:p|div|h[1-6]|li|dt|dd|tr|td|th|caption|blockquote|pre|section|article|header|footer|aside|figure|figcaption|address|table|ul|ol|dl)\s*)>~i', '$0 ', (string) $value );
 		$value = wp_strip_all_tags( (string) $value, true );
 		$value = html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		$value = preg_replace( '/[ \t]+/', ' ', $value );

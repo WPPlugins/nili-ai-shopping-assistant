@@ -64,6 +64,15 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "Merhaba, ben %s. Ürünlerimiz hakkında bana istediğini sor, sana en uygun ürünü bulayım."
 
+msgid "Keeps the state of your visit for a specific Analytics property."
+msgstr "Ziyaretinizin durumunu belirli bir Analytics mülkü için korur."
+
+msgid "Tells one browser from another for a single day of reporting."
+msgstr "Tek bir raporlama günü için tarayıcıları birbirinden ayırt eder."
+
+msgid "24 hours"
+msgstr "24 saat"
+
 msgid "Google Tag Manager"
 msgstr "Google Tag Manager"
 
@@ -259,11 +268,11 @@ msgstr "Mağazanın pazarlama çalışmaları için ziyaretleri ve form doldurma
 msgid "Tracks visits for marketing reports."
 msgstr "Pazarlama raporları için ziyaretleri izler."
 
-msgid "Recognises your browser when you fill in a form."
-msgstr "Form doldurduğunuzda tarayıcınızı tanır."
-
 msgid "Nili assistant"
 msgstr "Nili asistanı"
+
+msgid "Recognises your browser when you fill in a form."
+msgstr "Form doldurduğunuzda tarayıcınızı tanır."
 
 msgid "Pinterest Tag"
 msgstr "Pinterest Tag"
@@ -271,14 +280,14 @@ msgstr "Pinterest Tag"
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "Pinterest reklamlarından gelen ziyaretleri ölçer ve orada size ilgi alanlarınıza uygun reklamlar göstermeye yardımcı olur."
 
+msgid "This site"
+msgstr "Bu site"
+
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "Pinterest reklam ölçümü için tarayıcınızı tanır."
 
 msgid "Snap Pixel"
 msgstr "Snap Pixel"
-
-msgid "This site"
-msgstr "Bu site"
 
 msgid "Measures visits from Snapchat ads and helps show you relevant ads there."
 msgstr "Snapchat reklamlarından gelen ziyaretleri ölçer ve orada size ilgi alanlarınıza uygun reklamlar göstermeye yardımcı olur."
@@ -286,14 +295,14 @@ msgstr "Snapchat reklamlarından gelen ziyaretleri ölçer ve orada size ilgi al
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "Snapchat reklam ölçümü için tarayıcınızı tanır."
 
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "Sitedeyken alışveriş asistanıyla yaptığınız konuşmayı ve bu bildirime verdiğiniz yanıtı hatırlar."
+
 msgid "X (Twitter) Pixel"
 msgstr "X (Twitter) Pixel"
 
 msgid "Measures visits from X ads and helps show you relevant ads there."
 msgstr "X reklamlarından gelen ziyaretleri ölçer ve orada size ilgi alanlarınıza uygun reklamlar göstermeye yardımcı olur."
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "Sitedeyken alışveriş asistanıyla yaptığınız konuşmayı ve bu bildirime verdiğiniz yanıtı hatırlar."
 
 msgid "Recognises your browser for X ad measurement."
 msgstr "X reklam ölçümü için tarayıcınızı tanır."
@@ -313,14 +322,17 @@ msgstr "Reklam ölçümü için ziyaretler arasında tarayıcınızı tanır."
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
+msgid "Cookie"
+msgstr "Çerez"
+
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "Ziyaretlerinizi mağazanın e-posta ve SMS pazarlamasıyla ilişkilendirir."
 
 msgid "Recognises your browser for email marketing."
 msgstr "E-posta pazarlaması için tarayıcınızı tanır."
 
-msgid "Cookie"
-msgstr "Çerez"
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "Bu çerez bildirimine verdiğiniz yanıtı kaydeder, böylece tekrar sorulmaz."
 
 msgid "Mailchimp"
 msgstr "Mailchimp"
@@ -328,17 +340,14 @@ msgstr "Mailchimp"
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "Mağazanın e-posta pazarlaması için kayıt formları ve izleme sağlar."
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "Bu çerez bildirimine verdiğiniz yanıtı kaydeder, böylece tekrar sorulmaz."
+msgid "180 days"
+msgstr "180 gün"
 
 msgid "Vimeo"
 msgstr "Vimeo"
 
 msgid "Plays videos embedded on the site and counts views."
 msgstr "Siteye yerleştirilmiş videoları oynatır ve görüntülenme sayılarını takip eder."
-
-msgid "180 days"
-msgstr "180 gün"
 
 msgid "Counts video views."
 msgstr "Video görüntülenmelerini sayar."
@@ -355,26 +364,32 @@ msgstr "Jetpack Stats"
 msgid "Counts page views for the site's own statistics."
 msgstr "Sitenin kendi istatistikleri için sayfa görüntülenmelerini sayar."
 
+msgid "Session storage"
+msgstr "Oturum depolaması"
+
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
 
 msgid "Measures how visitors use the site."
 msgstr "Ziyaretçilerin siteyi nasıl kullandığını ölçer."
 
+msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
+msgstr "Asistanın konuşmayı takip edebilmesi için konuşmanızı tanımlar. Sekmeyi kapattığınızda silinir."
+
 msgid "Tells one browser from another."
 msgstr "Bir tarayıcıyı diğerinden ayırt eder."
-
-msgid "Session storage"
-msgstr "Oturum depolaması"
 
 msgid "Keeps the state of your visit."
 msgstr "Ziyaretinizin durumunu korur."
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "Asistanın konuşmayı takip edebilmesi için konuşmanızı tanımlar. Sekmeyi kapattığınızda silinir."
-
 msgid "Until the tab closes"
 msgstr "Sekme kapanana kadar"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "Sayfayı yenilediğinizde veya değiştirdiğinizde konuşmanızı ekranda tutar. Sekmeyi kapattığınızda, Baştan başla'ya bastığınızda veya oturumu kapattığınızda silinir."
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "Asistanın daha önce merhaba dediğini hatırlar, böylece kendini tekrarlamaz."
 
 msgid "Local storage"
 msgstr "Yerel depolama"
@@ -396,15 +411,6 @@ msgstr "Geri dönen ziyaretlerin iki kez sayılmaması için tarayıcıları bir
 
 msgid "2 years"
 msgstr "2 yıl"
-
-msgid "Keeps the state of your visit for a specific Analytics property."
-msgstr "Ziyaretinizin durumunu belirli bir Analytics mülkü için korur."
-
-msgid "Tells one browser from another for a single day of reporting."
-msgstr "Tek bir raporlama günü için tarayıcıları birbirinden ayırt eder."
-
-msgid "24 hours"
-msgstr "24 saat"
 
 msgid "Marketing"
 msgstr "Pazarlama"
@@ -634,11 +640,11 @@ msgstr "Bu görsel okunamadı."
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr "Lütfen JPEG, PNG, WebP veya GIF görseli yükleyin."
 
-msgid "That image is too large. Please use one under 4 MB."
-msgstr "Bu görsel çok büyük. Lütfen 4 MB'tan küçük bir görsel kullanın."
-
 msgid "The assistant has not been set up yet."
 msgstr "Asistan henüz kurulmadı."
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "Bu görsel çok büyük. Lütfen 4 MB'tan küçük bir görsel kullanın."
 
 msgid "That file does not look like an image."
 msgstr "Bu dosya bir görsele benzemiyor."

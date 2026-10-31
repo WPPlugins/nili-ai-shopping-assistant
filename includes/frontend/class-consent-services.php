@@ -64,6 +64,18 @@ class Consent_Services {
 						'duration' => __( 'Until the tab closes', 'nili-ai-shopping-assistant' ),
 					),
 					array(
+						'name'     => 'niliTranscript',
+						'kind'     => __( 'Session storage', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Until the tab closes', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'niliNudge',
+						'kind'     => __( 'Session storage', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Remembers that the assistant has already said hello, so it does not repeat itself.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Until the tab closes', 'nili-ai-shopping-assistant' ),
+					),
+					array(
 						'name'     => 'niliConsent',
 						'kind'     => __( 'Local storage', 'nili-ai-shopping-assistant' ),
 						'purpose'  => __( 'Remembers that you agreed before your first message, so the assistant does not ask twice.', 'nili-ai-shopping-assistant' ),

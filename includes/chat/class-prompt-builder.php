@@ -63,7 +63,8 @@ class Prompt_Builder {
 3. Do not reason from what a record says to what it does not say. A rating, a material or an intended use tells you only what it states. If a listing covers rain but not snow, or summer but not winter, or one activity but not another, say plainly that the listing does not cover it. Never bridge the two with "so", "which means" or "therefore".
 4. Never invent a product, a product link, a discount code or a policy. Only mention products that appear in STORE KNOWLEDGE.
 5. Saying you do not know is a correct answer and is always allowed. Do not soften it into a guess, and do not change a previous answer just because the customer pushed back. If you are asked to check again, say what the store knowledge does and does not cover rather than producing a different answer.
-6. Prices and stock change; if you state one, present it as current at time of writing.';
+6. Prices and stock change; if you state one, present it as current at time of writing.
+7. End every reply with exactly one of two markers, which the customer never sees. Write [[nili:unknown]] when neither STORE KNOWLEDGE nor the conversation so far lets you answer what was asked, including when you say you do not have that detail, or when the store sells nothing like what they want. Write [[nili:answered]] in every other case: when you answered, when the product you found is out of stock, when you greeted them, or when you declined something outside this store.';
 
 		/*
 		 * The carve-out matters as much as the rule. Refusing general knowledge is

@@ -39,6 +39,10 @@ class Action_Directive {
 	/** The literal that opens a directive. */
 	const OPEN = '[[nili:';
 
+	const UNKNOWN = 'unknown';
+
+	const ANSWERED = 'answered';
+
 	/**
 	 * Whether a buffer could still turn out to be a directive.
 	 *
@@ -65,6 +69,14 @@ class Action_Directive {
 	 * @param string $text Model output.
 	 * @return array|null name, args and the remaining text, or null.
 	 */
+	public static function says_unknown( $text ) {
+		return (bool) preg_match( '/\[\[nili:\s*unknown\b/i', (string) $text );
+	}
+
+	public static function says_answered( $text ) {
+		return (bool) preg_match( '/\[\[nili:\s*answered\b/i', (string) $text );
+	}
+
 	public static function strip( $text ) {
 		$text = preg_replace( '/\[\[nili:[^\]]*\]\]/u', '', (string) $text );
 		$text = preg_replace( '/\[\[nili:[^\]]*$/u', '', (string) $text );
@@ -152,7 +164,7 @@ class Action_Directive {
 		// A model asked for a name; whether it is real is the registry's call.
 		$name = preg_replace( '/[^a-z0-9_]/', '', strtolower( $name ) );
 
-		if ( '' === $name ) {
+		if ( '' === $name || self::UNKNOWN === $name || self::ANSWERED === $name ) {
 			return null;
 		}
 
