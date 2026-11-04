@@ -135,6 +135,13 @@ class Settings {
 			'cookie_consent_mode'    => true,
 			'cookie_log_consent'     => true,
 			'cookie_eu_only'         => false,
+			'cookie_us_optout'       => false,
+			'cookie_gpc'             => true,
+			'cookie_reopen'          => true,
+			'cookie_reload'          => false,
+			'cookie_days'            => 180,
+			'cookie_reject_days'     => 180,
+			'cookie_revision'        => 0,
 
 			// Cost control.
 			'rate_limit_messages'    => 15,

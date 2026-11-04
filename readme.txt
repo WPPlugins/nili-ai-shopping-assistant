@@ -4,7 +4,7 @@ Tags: woocommerce, ai, chatbot, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.7
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,22 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.2.0 =
+* New SEO improvements tab. Nili scores every page and product on your own server, with no keyword to type, and gives you a short list of what to do first.
+* See which questions your shop cannot answer yet, grouped together and matched to the page that should answer them.
+* New reports on what shoppers ask: topics, languages, and the products they ask about, with an optional Monday email.
+* Sales after a chat now work: paid orders placed after a conversation are counted once, and removed if the order is cancelled or refunded. Shoppers who refuse analytics are left out.
+* The cookie notice is rebuilt. Shoppers can change their choice at any time, turn services on and off, and use it fully by keyboard.
+* Trackers can wait for consent without breaking videos: held videos and maps show a load button, and Google still sees your video details. New installs hold trackers by default.
+* Added support for browser privacy signals, a Do Not Sell or Share link for US visitors, and a cookie table for your policy page.
+* Cookie records now include a consent ID, keep no order keys in page addresses, and export in full.
+* Nili now works with WordPress's Export and Erase Personal Data tools, and offers suggested text for your privacy policy.
+* A clear agreement to the Terms and Privacy Policy is now part of setup.
+* Customers who cancel a paid plan keep it until the period they paid for ends.
+* The discount filter now covers more languages.
+* A calmer, simpler look across the Nili screens.
+* Fixed: a question could not be unticked in the Questions tab.
 
 = 1.1.7 =
 * The conversation now stays on screen when a shopper refreshes or changes page. It is kept in that browser tab only, and cleared when the tab closes, when they press Start over, or when they log out.

@@ -24,6 +24,12 @@ class Nilicloud_Provider extends Abstract_Provider {
 
 	const CHALLENGE_KEY = 'nili_site_challenge';
 
+	const TERMS_VERSION = '2026-08-25';
+
+	const TERMS_URL = 'https://nili.chat/terms/';
+
+	const PRIVACY_URL = 'https://nili.chat/privacy/';
+
 	/**
 	 * {@inheritDoc}
 	 *
@@ -76,9 +82,10 @@ class Nilicloud_Provider extends Abstract_Provider {
 	public function activate_site() {
 		$body = wp_json_encode(
 			array(
-				'site_url'  => home_url(),
-				'site_name' => get_bloginfo( 'name' ),
-				'verify'    => true,
+				'site_url'      => home_url(),
+				'site_name'     => get_bloginfo( 'name' ),
+				'verify'        => true,
+				'terms_version' => self::TERMS_VERSION,
 			)
 		);
 

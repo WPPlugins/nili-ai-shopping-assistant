@@ -8,11 +8,6 @@
  * the feature rather than an extra.
  *
  * It is deliberately thin. This is a privacy tool, and over-collecting here
- * would be its own kind of failure, so there is no name, no address, no user
- * agent, and the IP is salted and hashed exactly as the rate limiter does it.
- * That is enough to show two answers came from the same visitor and useless for
- * identifying who they are, which is the correct trade for a proof-of-consent
- * record.
  *
  * @package Nili
  */
@@ -38,6 +33,15 @@ class Consent_Log {
 	 */
 	const DEFAULT_MONTHS = 24;
 
+	const DROPPED_OPTION = 'nili_consent_dropped';
+
+	const EXPORT_BATCH = 2000;
+
+	/**
+	 * @var array<string>
+	 */
+	const METHODS = array( 'accept', 'reject', 'custom', 'opt_out' );
+
 	/**
 	 * The table.
 	 *
@@ -61,11 +65,13 @@ class Consent_Log {
 	/**
 	 * Record one answer.
 	 *
-	 * @param array  $answer   Category name => bool.
-	 * @param string $page_url Where the visitor answered.
+	 * @param array  $answer     Category name => bool.
+	 * @param string $page_url   Where the visitor answered.
+	 * @param string $consent_id The id kept in the visitor's cookie.
+	 * @param string $method     How the answer was given.
 	 * @return bool
 	 */
-	public static function record( array $answer, $page_url = '' ) {
+	public static function record( array $answer, $page_url = '', $consent_id = '', $method = '' ) {
 		global $wpdb;
 
 		if ( ! self::is_enabled() ) {
@@ -80,19 +86,75 @@ class Consent_Log {
 			$clean[ $name ] = ! empty( $answer[ $name ] );
 		}
 
+		$refused = array_values( array_intersect( (array) ( $answer['s'] ?? array() ), array_keys( Consent_Services::all() ) ) );
+
+		if ( $refused ) {
+			$clean['s'] = $refused;
+		}
+
 		$written = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			self::table(),
 			array(
 				'created_at'     => current_time( 'mysql', true ),
 				'visitor_hash'   => Rate_Limiter::client_hash(),
 				'answer'         => wp_json_encode( $clean ),
-				'policy_version' => Consent::VERSION,
-				'page_url'       => esc_url_raw( $page_url ),
+				'policy_version' => Consent::VERSION + Consent::revision(),
+				'page_url'       => self::path_only( $page_url ),
+				'consent_id'     => self::clean_id( $consent_id ),
+				'method'         => in_array( $method, self::METHODS, true ) ? $method : '',
 			),
-			array( '%s', '%s', '%s', '%d', '%s' )
+			array( '%s', '%s', '%s', '%d', '%s', '%s', '%s' )
 		);
 
 		return (bool) $written;
+	}
+
+	/**
+	 * @param string $url Page address.
+	 * @return string
+	 */
+	public static function path_only( $url ) {
+		$path = mb_substr( sanitize_text_field( (string) strtok( (string) $url, '?#' ) ), 0, 255 );
+
+		return 1 === preg_match( '#^/(?!/)#', $path ) ? $path : '';
+	}
+
+	/**
+	 * @param string $value Stored text.
+	 * @return string One quoted spreadsheet cell.
+	 */
+	public static function csv_cell( $value ) {
+		$value = (string) $value;
+
+		if ( 1 === preg_match( '/^[\x00-\x20]*[=+\-@\x{FF1D}\x{FF0B}\x{FF0D}\x{FF20}]|^[\t\r\n]/u', $value ) ) {
+			$value = "'" . $value;
+		}
+
+		return '"' . str_replace( '"', '""', $value ) . '"';
+	}
+
+	/**
+	 * @param string $id Consent id.
+	 * @return string
+	 */
+	public static function clean_id( $id ) {
+		$id = (string) $id;
+
+		return 1 === preg_match( '/^[a-f0-9]{32}$/', $id ) ? $id : '';
+	}
+
+	/**
+	 * @return void
+	 */
+	public static function note_dropped() {
+		update_option( self::DROPPED_OPTION, self::dropped() + 1, false );
+	}
+
+	/**
+	 * @return int
+	 */
+	public static function dropped() {
+		return (int) get_option( self::DROPPED_OPTION, 0 );
 	}
 
 	/**
@@ -124,33 +186,78 @@ class Consent_Log {
 	 * when they have been asked for it, and what they need is a file to hand
 	 * over, not a screen to scroll.
 	 *
-	 * @param int $limit Most recent first.
+	 * @param string        $from First day to include, Y-m-d, or empty.
+	 * @param string        $to   Last day to include, Y-m-d, or empty.
+	 * @param callable|null $sink Receives each piece of the file; without one the file is returned.
 	 * @return string
 	 */
-	public static function export_csv( $limit = 10000 ) {
+	public static function export_csv( $from = '', $to = '', $sink = null ) {
 		global $wpdb;
 
 		$table = self::table();
+		$where = array( 'id < %d' );
+		$args  = array();
 
-		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
-			$wpdb->prepare( "SELECT created_at, visitor_hash, answer, policy_version, page_url FROM {$table} ORDER BY id DESC LIMIT %d", max( 1, (int) $limit ) ),
-			ARRAY_A
-		);
-
-		$out = "date_utc,visitor_hash,answer,policy_version,page_url\n";
-
-		foreach ( (array) $rows as $row ) {
-			$out .= sprintf(
-				"%s,%s,\"%s\",%d,\"%s\"\n",
-				$row['created_at'],
-				$row['visitor_hash'],
-				str_replace( '"', '""', (string) $row['answer'] ),
-				(int) $row['policy_version'],
-				str_replace( '"', '""', (string) $row['page_url'] )
-			);
+		if ( self::is_day( $from ) ) {
+			$where[] = 'created_at >= %s';
+			$args[]  = $from . ' 00:00:00';
 		}
 
+		if ( self::is_day( $to ) ) {
+			$where[] = 'created_at <= %s';
+			$args[]  = $to . ' 23:59:59';
+		}
+
+		$out   = '';
+		$after = PHP_INT_MAX;
+		$emit  = static function ( $piece ) use ( &$out, $sink ) {
+			if ( $sink ) {
+				call_user_func( $sink, $piece );
+			} else {
+				$out .= $piece;
+			}
+		};
+
+		$emit( "date_utc,visitor_hash,answer,policy_version,page_url,consent_id,method\n" );
+
+		$sql = "SELECT id, created_at, visitor_hash, answer, policy_version, page_url, consent_id, method FROM {$table} WHERE " . implode( ' AND ', $where ) . ' ORDER BY id DESC LIMIT %d';
+
+		do {
+			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+				$wpdb->prepare( $sql, array_merge( array( $after ), $args, array( self::EXPORT_BATCH ) ) ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				ARRAY_A
+			);
+
+			$piece = '';
+
+			foreach ( (array) $rows as $row ) {
+				$after  = (int) $row['id'];
+				$piece .= sprintf(
+					"%s,%s,%s,%d,%s,%s,%s\n",
+					self::csv_cell( $row['created_at'] ),
+					self::csv_cell( $row['visitor_hash'] ),
+					self::csv_cell( $row['answer'] ),
+					(int) $row['policy_version'],
+					self::csv_cell( $row['page_url'] ),
+					self::csv_cell( $row['consent_id'] ),
+					self::csv_cell( $row['method'] )
+				);
+			}
+
+			if ( '' !== $piece ) {
+				$emit( $piece );
+			}
+		} while ( is_array( $rows ) && count( $rows ) === self::EXPORT_BATCH );
+
 		return $out;
+	}
+
+	/**
+	 * @param string $day Value to check.
+	 * @return bool
+	 */
+	public static function is_day( $day ) {
+		return 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $day );
 	}
 
 	/**

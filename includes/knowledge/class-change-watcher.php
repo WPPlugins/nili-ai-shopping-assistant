@@ -34,6 +34,8 @@ class Change_Watcher {
 			return;
 		}
 
+		\Nili\Seo\Scanner::post_changed( $post_id, $post, $before );
+
 		if ( ! self::watched( $post->post_type ) ) {
 			return;
 		}
@@ -49,6 +51,8 @@ class Change_Watcher {
 
 	public static function removed( $post_id ) {
 		$type = get_post_type( $post_id );
+
+		\Nili\Seo\Scanner::post_removed( $post_id );
 
 		if ( $type && self::watched( $type ) && 'publish' === get_post_status( $post_id ) ) {
 			self::soon();

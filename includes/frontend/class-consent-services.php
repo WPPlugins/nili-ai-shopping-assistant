@@ -25,6 +25,13 @@ defined( 'ABSPATH' ) || exit;
  */
 class Consent_Services {
 
+	const LOADER = '#createElement\s*\(|insertBefore\s*\(|appendChild\s*\(|\.src\s*=|document\.write|getScript\s*\(|importScripts|\bimport\s*\(|["\']script["\']\s*[,)]#i';
+
+	/**
+	 * @var array<string,array>
+	 */
+	private static $cache = array();
+
 	/**
 	 * Every service Nili can describe.
 	 *
@@ -36,7 +43,45 @@ class Consent_Services {
 	 * @return array<string,array>
 	 */
 	public static function all() {
-		$services = array(
+		$cacheable = function_exists( 'did_action' ) && did_action( 'init' );
+		$locale    = function_exists( 'determine_locale' ) ? determine_locale() : '';
+
+		if ( $cacheable && isset( self::$cache[ $locale ] ) ) {
+			return self::$cache[ $locale ];
+		}
+
+		$services = self::registry();
+
+		/**
+		 * Filter the services Nili knows how to describe and block.
+		 *
+		 * The registry will always be behind reality. A shop running something
+		 * unusual, or a third party that has changed its cookies, is handled
+		 * here rather than by waiting for a plugin update.
+		 *
+		 * @param array $services Service definitions keyed by id.
+		 */
+		$services = (array) apply_filters( 'nili_consent_services', $services );
+
+		if ( $cacheable ) {
+			self::$cache[ $locale ] = $services;
+		}
+
+		return $services;
+	}
+
+	/**
+	 * @return void
+	 */
+	public static function flush() {
+		self::$cache = array();
+	}
+
+	/**
+	 * @return array<string,array>
+	 */
+	private static function registry() {
+		return array(
 
 			/*
 			 * Nili's own storage, declared like anything else. None of it is optional:
@@ -55,12 +100,13 @@ class Consent_Services {
 						'name'     => 'nili_consent',
 						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
 						'purpose'  => __( 'Stores your answer to this cookie notice so you are not asked again.', 'nili-ai-shopping-assistant' ),
-						'duration' => __( '180 days', 'nili-ai-shopping-assistant' ),
+						/* translators: %d: number of days the answer is remembered. */
+						'duration' => sprintf( __( '%d days', 'nili-ai-shopping-assistant' ), Consent::lifetime_days() ),
 					),
 					array(
 						'name'     => 'niliSession',
 						'kind'     => __( 'Session storage', 'nili-ai-shopping-assistant' ),
-						'purpose'  => __( 'Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab.', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Identifies your conversation so the assistant can follow the thread, and links it to your order if you buy, unless you refused analytics. Replaced when you log in or out, and cleared when you close the tab.', 'nili-ai-shopping-assistant' ),
 						'duration' => __( 'Until the tab closes', 'nili-ai-shopping-assistant' ),
 					),
 					array(
@@ -81,6 +127,76 @@ class Consent_Services {
 						'purpose'  => __( 'Remembers that you agreed before your first message, so the assistant does not ask twice.', 'nili-ai-shopping-assistant' ),
 						'duration' => __( 'Until you clear your browser data', 'nili-ai-shopping-assistant' ),
 					),
+					array(
+						'name'     => 'niliRegion',
+						'kind'     => __( 'Session storage', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Remembers which country\'s privacy rules apply to your visit, so the shop does not have to check on every page.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Until the tab closes', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'woocommerce' => array(
+				'name'     => __( 'Shop and account', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => __( 'This site', 'nili-ai-shopping-assistant' ),
+				'url'      => '',
+				'about'    => __( 'Keeps your basket, your checkout and your login working.', 'nili-ai-shopping-assistant' ),
+				'match'    => array(),
+				'cookies'  => array(
+					array(
+						'name'     => 'woocommerce_cart_hash',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Tells the shop when your basket has changed.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Session', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'woocommerce_items_in_cart',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Tells the shop that your basket has something in it.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Session', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'wp_woocommerce_session_*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Links you to your basket while you shop.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( '2 days', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'wc_fragments_*',
+						'kind'     => __( 'Session storage', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps the basket summary up to date without reloading the page.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Until the tab closes', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'wordpress_logged_in_*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Keeps you logged in to your account.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Session', 'nili-ai-shopping-assistant' ),
+					),
+					array(
+						'name'     => 'wordpress_sec_*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Protects your account while you are logged in.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Session', 'nili-ai-shopping-assistant' ),
+					),
+				),
+			),
+
+			'wc_order_attribution' => array(
+				'name'     => __( 'Order source tracking', 'nili-ai-shopping-assistant' ),
+				'category' => 'marketing',
+				'provider' => __( 'This site', 'nili-ai-shopping-assistant' ),
+				'url'      => '',
+				'about'    => __( 'Tells the shop which advert or website led to an order.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'assets/js/sourcebuster/sourcebuster', 'assets/js/frontend/order-attribution' ),
+				'cookies'  => array(
+					array(
+						'name'     => 'sbjs_*',
+						'kind'     => __( 'Cookie', 'nili-ai-shopping-assistant' ),
+						'purpose'  => __( 'Records where your visit came from, so an order can be credited to it.', 'nili-ai-shopping-assistant' ),
+						'duration' => __( 'Session', 'nili-ai-shopping-assistant' ),
+					),
 				),
 			),
 
@@ -91,6 +207,7 @@ class Consent_Services {
 				'url'      => 'https://policies.google.com/privacy',
 				'about'    => __( 'Measures how visitors use the site, so the shop can see which pages work and which do not.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'googletagmanager.com/gtag/js', 'google-analytics.com/analytics.js', 'google-analytics.com/ga.js' ),
+				'beacon'   => array( 'google-analytics.com/collect', 'google-analytics.com/g/collect' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_ga',
@@ -131,7 +248,8 @@ class Consent_Services {
 				'provider' => 'Meta (Facebook)',
 				'url'      => 'https://www.facebook.com/privacy/policy',
 				'about'    => __( 'Measures the result of Facebook and Instagram adverts, and builds audiences for future ones.', 'nili-ai-shopping-assistant' ),
-				'match'    => array( 'connect.facebook.net' ),
+				'match'    => array( '/fbevents.js', 'connect.facebook.net/signals' ),
+				'beacon'   => array( 'facebook.com/tr' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_fbp',
@@ -142,6 +260,16 @@ class Consent_Services {
 				),
 			),
 
+			'facebook_login' => array(
+				'name'     => __( 'Facebook Login', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Meta (Facebook)',
+				'url'      => 'https://www.facebook.com/privacy/policy',
+				'about'    => __( 'Lets you log in with your Facebook account. Never held back, because holding it would break the login button.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'connect.facebook.net' ),
+				'cookies'  => array(),
+			),
+
 			'google_ads' => array(
 				'name'     => __( 'Google Ads', 'nili-ai-shopping-assistant' ),
 				'category' => 'marketing',
@@ -149,6 +277,7 @@ class Consent_Services {
 				'url'      => 'https://policies.google.com/privacy',
 				'about'    => __( 'Measures which adverts led to a sale, and builds audiences for future adverts.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'googleadservices.com', 'doubleclick.net' ),
+				'beacon'   => array( 'googleadservices.com/pagead/conversion', 'doubleclick.net/pagead', 'google.com/pagead/' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_gcl_au',
@@ -166,6 +295,7 @@ class Consent_Services {
 				'url'      => 'https://policies.google.com/privacy',
 				'about'    => __( 'Plays embedded videos. YouTube records what you watch and uses it for recommendations and advertising.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'youtube.com/embed', 'youtube-nocookie.com/embed', 'youtube.com/iframe_api' ),
+				'embed'    => 'video',
 				'cookies'  => array(
 					array(
 						'name'     => 'VISITOR_INFO1_LIVE',
@@ -189,6 +319,7 @@ class Consent_Services {
 				'url'      => 'https://privacy.microsoft.com/privacystatement',
 				'about'    => __( 'Records how visitors move and click, so the shop can see where people get stuck.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'clarity.ms' ),
+				'beacon'   => array( 'c.clarity.ms/c.gif' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_clck',
@@ -235,6 +366,7 @@ class Consent_Services {
 				'url'      => 'https://www.linkedin.com/legal/privacy-policy',
 				'about'    => __( 'Measures the result of LinkedIn adverts and builds audiences.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'snap.licdn.com' ),
+				'beacon'   => array( 'px.ads.linkedin.com/collect' ),
 				'cookies'  => array(
 					array(
 						'name'     => 'bcookie',
@@ -258,6 +390,7 @@ class Consent_Services {
 				'url'      => 'https://www.tiktok.com/legal/privacy-policy',
 				'about'    => __( 'Measures the result of TikTok adverts and builds audiences.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'analytics.tiktok.com' ),
+				'beacon'   => array( 'analytics.tiktok.com/i18n/pixel' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_ttp',
@@ -485,6 +618,7 @@ class Consent_Services {
 				'url'      => 'https://policy.pinterest.com/privacy-policy',
 				'about'    => __( 'Measures visits from Pinterest ads and helps show you relevant ads there.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 's.pinimg.com/ct/core.js' ),
+				'beacon'   => array( 'ct.pinterest.com/v3' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_pin_unauth',
@@ -502,6 +636,7 @@ class Consent_Services {
 				'url'      => 'https://values.snap.com/privacy/privacy-policy',
 				'about'    => __( 'Measures visits from Snapchat ads and helps show you relevant ads there.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'sc-static.net/scevent.min.js' ),
+				'beacon'   => array( 'tr.snapchat.com/p' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_scid',
@@ -519,6 +654,7 @@ class Consent_Services {
 				'url'      => 'https://x.com/en/privacy',
 				'about'    => __( 'Measures visits from X ads and helps show you relevant ads there.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'static.ads-twitter.com' ),
+				'beacon'   => array( 't.co/i/adsct', 'analytics.twitter.com/i/adsct' ),
 				'cookies'  => array(
 					array(
 						'name'     => 'muc_ads',
@@ -536,6 +672,7 @@ class Consent_Services {
 				'url'      => 'https://privacy.microsoft.com/privacystatement',
 				'about'    => __( 'Measures visits from Microsoft and Bing ads.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'bat.bing.com' ),
+				'beacon'   => array( 'bat.bing.com/action' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_uetsid',
@@ -586,6 +723,7 @@ class Consent_Services {
 				'url'      => 'https://vimeo.com/privacy',
 				'about'    => __( 'Plays videos embedded on the site and counts views.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'player.vimeo.com' ),
+				'embed'    => 'video',
 				'cookies'  => array(
 					array(
 						'name'     => 'vuid',
@@ -602,7 +740,19 @@ class Consent_Services {
 				'provider' => 'Google',
 				'url'      => 'https://policies.google.com/privacy',
 				'about'    => __( 'Shows maps embedded on the site. Google may use them to learn about your interests.', 'nili-ai-shopping-assistant' ),
-				'match'    => array( 'maps.googleapis.com/maps/api/js', 'google.com/maps/embed' ),
+				'match'    => array( 'google.com/maps/embed' ),
+				'frames'   => array( 'maps.google.com/maps', 'google.com/maps?' ),
+				'embed'    => 'map',
+				'cookies'  => array(),
+			),
+
+			'google_maps_tools' => array(
+				'name'     => __( 'Google address and map tools', 'nili-ai-shopping-assistant' ),
+				'category' => 'essential',
+				'provider' => 'Google',
+				'url'      => 'https://policies.google.com/privacy',
+				'about'    => __( 'Suggests addresses as you type and powers store finders. Never held back, because holding it would break those forms.', 'nili-ai-shopping-assistant' ),
+				'match'    => array( 'maps.googleapis.com/maps/api/js' ),
 				'cookies'  => array(),
 			),
 
@@ -613,6 +763,7 @@ class Consent_Services {
 				'url'      => 'https://automattic.com/privacy/',
 				'about'    => __( 'Counts page views for the site\'s own statistics.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'stats.wp.com' ),
+				'beacon'   => array( 'pixel.wp.com/g.gif' ),
 				'cookies'  => array(),
 			),
 
@@ -623,6 +774,7 @@ class Consent_Services {
 				'url'      => 'https://matomo.org/privacy-policy/',
 				'about'    => __( 'Measures how visitors use the site.', 'nili-ai-shopping-assistant' ),
 				'match'    => array( 'matomo.js', 'piwik.js' ),
+				'beacon'   => array( 'matomo.php', 'piwik.php' ),
 				'cookies'  => array(
 					array(
 						'name'     => '_pk_id.*',
@@ -639,17 +791,6 @@ class Consent_Services {
 				),
 			),
 		);
-
-		/**
-		 * Filter the services Nili knows how to describe and block.
-		 *
-		 * The registry will always be behind reality. A shop running something
-		 * unusual, or a third party that has changed its cookies, is handled
-		 * here rather than by waiting for a plugin update.
-		 *
-		 * @param array $services Service definitions keyed by id.
-		 */
-		return (array) apply_filters( 'nili_consent_services', $services );
 	}
 
 	/**
@@ -686,14 +827,70 @@ class Consent_Services {
 	 * @return string|null Service id.
 	 */
 	public static function identify( $src ) {
-		if ( '' === $src ) {
+		return self::find( $src, array( 'match' ) );
+	}
+
+	/**
+	 * @param string $src Iframe src.
+	 * @return string|null Service id.
+	 */
+	public static function identify_frame( $src ) {
+		return self::find( $src, array( 'match', 'frames' ) );
+	}
+
+	/**
+	 * @param string $src Image src.
+	 * @return string|null Service id.
+	 */
+	public static function identify_beacon( $src ) {
+		return self::find( $src, array( 'beacon' ) );
+	}
+
+	/**
+	 * @param string $body Script body.
+	 * @return string|null Service id.
+	 */
+	public static function identify_inline( $body ) {
+		return self::loads_something( $body ) ? self::identify( $body ) : null;
+	}
+
+	/**
+	 * @param string $body Script body.
+	 * @return bool
+	 */
+	public static function loads_something( $body ) {
+		return 1 === preg_match( self::LOADER, (string) $body );
+	}
+
+	/**
+	 * @param array         $service Definition.
+	 * @param array<string> $keys    Pattern kinds.
+	 * @return array<string>
+	 */
+	public static function patterns( array $service, array $keys ) {
+		$patterns = array();
+
+		foreach ( $keys as $key ) {
+			$patterns = array_merge( $patterns, (array) ( $service[ $key ] ?? array() ) );
+		}
+
+		return $patterns;
+	}
+
+	/**
+	 * @param string        $source Text to search.
+	 * @param array<string> $keys   Pattern kinds.
+	 * @return string|null Service id.
+	 */
+	private static function find( $source, array $keys ) {
+		if ( '' === $source ) {
 			return null;
 		}
 
-		$haystack = strtolower( $src );
+		$haystack = strtolower( $source );
 
 		foreach ( self::all() as $id => $service ) {
-			foreach ( (array) $service['match'] as $needle ) {
+			foreach ( self::patterns( $service, $keys ) as $needle ) {
 				if ( false !== strpos( $haystack, strtolower( $needle ) ) ) {
 					return $id;
 				}

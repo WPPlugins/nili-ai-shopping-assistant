@@ -8,6 +8,7 @@
 namespace Nili\Frontend;
 
 use Nili\Chat\Answer_Formatter;
+use Nili\Interactions;
 use Nili\Providers\Provider_Factory;
 use Nili\Rest\Rest_Router;
 use Nili\Settings;
@@ -29,6 +30,38 @@ class Widget_Loader {
 	 */
 	public function __construct() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_action( 'wp_footer', array( $this, 'link_order' ) );
+	}
+
+	/**
+	 * @return void
+	 */
+	public function link_order() {
+		if ( ! function_exists( 'is_order_received_page' ) || ! is_order_received_page() || ! Interactions::enabled() || Consent::refused( 'analytics' ) ) {
+			return;
+		}
+
+		$order_id = absint( get_query_var( 'order-received' ) );
+
+		if ( ! $order_id ) {
+			return;
+		}
+
+		wp_print_inline_script_tag(
+			sprintf(
+				'(function(u,o,v){try{var p=(sessionStorage.getItem("niliSession")||"").split("."),k=new URLSearchParams(location.search).get("key");if(p[0]&&k&&(!p[1]||p[1]===v)){fetch(u,{method:"POST",credentials:"omit",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:p[0],order_id:o,key:k})}).catch(function(){})}}catch(e){}})(%s,%d,%s);',
+				wp_json_encode( esc_url_raw( rest_url( Rest_Router::NAMESPACE_V1 . '/attribute' ) ) ),
+				$order_id,
+				wp_json_encode( self::viewer() )
+			)
+		);
+	}
+
+	/**
+	 * @return string Stands for the logged-in user, or empty for a guest.
+	 */
+	private static function viewer() {
+		return is_user_logged_in() ? substr( wp_hash( 'nili-viewer|' . get_current_user_id() ), 0, 16 ) : '';
 	}
 
 	/**
@@ -267,7 +300,7 @@ class Widget_Loader {
 			 */
 			'badgeUrl'    => 'https://nili.chat/',
 			'pageUrl'     => esc_url_raw( $this->current_url() ),
-			'viewer'      => is_user_logged_in() ? substr( wp_hash( 'nili-viewer|' . get_current_user_id() ), 0, 16 ) : '',
+			'viewer'      => self::viewer(),
 			'strings'     => $this->strings(),
 		);
 	}

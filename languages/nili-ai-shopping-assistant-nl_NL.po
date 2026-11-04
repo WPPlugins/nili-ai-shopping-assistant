@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.7\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Dat kan ik hier niet doen."
@@ -64,6 +64,114 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "Hoi, ik ben %s. Stel me alles over onze producten en ik vind het juiste product voor je."
 
+msgid "This video is hosted by %s, which may store cookies on your device."
+msgstr "Deze video wordt gehost door %s en kan cookies op je apparaat opslaan."
+
+msgid "Load video"
+msgstr "Video laden"
+
+msgid "This map is hosted by %s, which may store cookies on your device."
+msgstr "Deze kaart wordt gehost door %s en kan cookies op je apparaat opslaan."
+
+msgid "Load map"
+msgstr "Kaart laden"
+
+msgid "This content is hosted by %s, which may store cookies on your device."
+msgstr "Deze content wordt gehost door %s en kan cookies op je apparaat opslaan."
+
+msgid "Load content"
+msgstr "Content laden"
+
+msgid "Manage preferences"
+msgstr "Voorkeuren beheren"
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "Slaat je antwoord op deze cookiemelding op, zodat je het niet opnieuw wordt gevraagd."
+
+msgid "%d days"
+msgstr "%d dagen"
+
+msgid "Session storage"
+msgstr "Sessieopslag"
+
+msgid "Identifies your conversation so the assistant can follow the thread, and links it to your order if you buy, unless you refused analytics. Replaced when you log in or out, and cleared when you close the tab."
+msgstr "Identificeert je gesprek, zodat de assistent de draad kan volgen, en koppelt het aan je bestelling als je iets koopt, tenzij je analytische cookies hebt geweigerd. Wordt vervangen wanneer je in- of uitlogt en verwijderd wanneer je het tabblad sluit."
+
+msgid "Until the tab closes"
+msgstr "Tot het tabblad wordt gesloten"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "Houdt je gesprek op het scherm als je de pagina vernieuwt of naar een andere pagina gaat. Wordt gewist als je het tabblad sluit, op Opnieuw beginnen klikt of uitlogt."
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "Onthoudt dat de assistent al hallo heeft gezegd, zodat hij zichzelf niet herhaalt."
+
+msgid "Local storage"
+msgstr "Lokale opslag"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "Onthoudt dat je vóór je eerste bericht akkoord bent gegaan, zodat de assistent het niet nogmaals vraagt."
+
+msgid "Until you clear your browser data"
+msgstr "Tot je je browsergegevens wist"
+
+msgid "Remembers which country's privacy rules apply to your visit, so the shop does not have to check on every page."
+msgstr "Onthoudt welke privacyregels van welk land op je bezoek van toepassing zijn, zodat de shop dit niet op elke pagina hoeft te controleren."
+
+msgid "Shop and account"
+msgstr "Shop en account"
+
+msgid "Keeps your basket, your checkout and your login working."
+msgstr "Zorgt dat je winkelmandje, afrekenen en login werken."
+
+msgid "Tells the shop when your basket has changed."
+msgstr "Laat de shop weten wanneer je winkelmandje is gewijzigd."
+
+msgid "Session"
+msgstr "Sessie"
+
+msgid "Tells the shop that your basket has something in it."
+msgstr "Laat de shop weten dat er iets in je winkelmandje zit."
+
+msgid "Links you to your basket while you shop."
+msgstr "Koppelt je tijdens het winkelen aan je winkelmandje."
+
+msgid "2 days"
+msgstr "2 dagen"
+
+msgid "Keeps the basket summary up to date without reloading the page."
+msgstr "Houdt het overzicht van je winkelmandje actueel zonder de pagina opnieuw te laden."
+
+msgid "Keeps you logged in to your account."
+msgstr "Houdt je ingelogd op je account."
+
+msgid "Protects your account while you are logged in."
+msgstr "Beschermt je account terwijl je bent ingelogd."
+
+msgid "Order source tracking"
+msgstr "Tracking van bestelbron"
+
+msgid "Tells the shop which advert or website led to an order."
+msgstr "Laat de shop weten welke advertentie of website tot een bestelling heeft geleid."
+
+msgid "Records where your visit came from, so an order can be credited to it."
+msgstr "Legt vast waar je bezoek vandaan kwam, zodat een bestelling daaraan kan worden toegeschreven."
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "Meet hoe bezoekers de site gebruiken, zodat de winkel kan zien welke pagina's goed werken en welke niet."
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "Onderscheidt de ene browser van de andere, zodat terugkerende bezoeken niet dubbel worden geteld."
+
+msgid "2 years"
+msgstr "2 jaar"
+
 msgid "Keeps the state of your visit for a specific Analytics property."
 msgstr "Houdt de status van je bezoek bij voor een specifieke Analytics-property."
 
@@ -90,6 +198,12 @@ msgstr "Identificeert je browser, zodat advertenties kunnen worden toegeschreven
 
 msgid "3 months"
 msgstr "3 maanden"
+
+msgid "Facebook Login"
+msgstr "Facebook Login"
+
+msgid "Lets you log in with your Facebook account. Never held back, because holding it would break the login button."
+msgstr "Hiermee kun je inloggen met je Facebook-account. Wordt nooit geblokkeerd, omdat de login-knop anders niet werkt."
 
 msgid "Google Ads"
 msgstr "Google Ads"
@@ -220,9 +334,6 @@ msgstr "Houdt je chat gaande wanneer je tussen pagina's navigeert."
 msgid "Keeps the chat connection open during your visit."
 msgstr "Houdt de chatverbinding open tijdens je bezoek."
 
-msgid "Session"
-msgstr "Sessie"
-
 msgid "Tidio live chat"
 msgstr "Livechat van Tidio"
 
@@ -268,9 +379,6 @@ msgstr "Houdt bezoeken en ingevulde formulieren bij voor de marketing van de sho
 msgid "Tracks visits for marketing reports."
 msgstr "Houdt bezoeken bij voor marketingrapporten."
 
-msgid "Nili assistant"
-msgstr "Nili-assistent"
-
 msgid "Recognises your browser when you fill in a form."
 msgstr "Herkent je browser wanneer je een formulier invult."
 
@@ -279,9 +387,6 @@ msgstr "Pinterest Tag"
 
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "Meet bezoeken via Pinterest-advertenties en helpt je daar relevante advertenties te tonen."
-
-msgid "This site"
-msgstr "Deze site"
 
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "Herkent je browser voor het meten van Pinterest-advertenties."
@@ -294,9 +399,6 @@ msgstr "Meet bezoeken via Snapchat-advertenties en helpt je daar relevante adver
 
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "Herkent je browser voor het meten van Snapchat-advertenties."
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "Onthoudt je gesprek met de shoppingassistent zolang je op de site bent en onthoudt je antwoord op deze melding."
 
 msgid "X (Twitter) Pixel"
 msgstr "X (Twitter) Pixel"
@@ -322,26 +424,17 @@ msgstr "Herkent je browser bij verschillende bezoeken voor het meten van adverte
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
-msgid "Cookie"
-msgstr "Cookie"
-
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "Koppelt je bezoeken aan de e-mail- en sms-marketing van de shop."
 
 msgid "Recognises your browser for email marketing."
 msgstr "Herkent je browser voor e-mailmarketing."
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "Slaat je antwoord op deze cookiemelding op, zodat je het niet opnieuw wordt gevraagd."
-
 msgid "Mailchimp"
 msgstr "Mailchimp"
 
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "Aanmeldformulieren en tracking voor de e-mailmarketing van de shop."
-
-msgid "180 days"
-msgstr "180 dagen"
 
 msgid "Vimeo"
 msgstr "Vimeo"
@@ -358,14 +451,17 @@ msgstr "Google Maps"
 msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
 msgstr "Toont kaarten die op de site zijn ingesloten. Google kan deze gebruiken om meer te weten te komen over je interesses."
 
+msgid "Google address and map tools"
+msgstr "Google-adres- en kaarttools"
+
+msgid "Suggests addresses as you type and powers store finders. Never held back, because holding it would break those forms."
+msgstr "Stelt adressen voor terwijl je typt en ondersteunt winkelzoekers. Wordt nooit geblokkeerd, omdat die formulieren anders niet werken."
+
 msgid "Jetpack Stats"
 msgstr "Jetpack Stats"
 
 msgid "Counts page views for the site's own statistics."
 msgstr "Telt paginaweergaven voor de eigen statistieken van de site."
-
-msgid "Session storage"
-msgstr "Sessieopslag"
 
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
@@ -373,44 +469,41 @@ msgstr "Matomo Analytics"
 msgid "Measures how visitors use the site."
 msgstr "Meet hoe bezoekers de site gebruiken."
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "Identificeert je gesprek, zodat de assistent de draad kan volgen. Wordt gewist wanneer je het tabblad sluit."
-
 msgid "Tells one browser from another."
 msgstr "Herkent de ene browser van de andere."
 
 msgid "Keeps the state of your visit."
 msgstr "Houdt de status van je bezoek bij."
 
-msgid "Until the tab closes"
-msgstr "Tot het tabblad wordt gesloten"
+msgid "Nili assistant"
+msgstr "Nili-assistent"
 
-msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
-msgstr "Houdt je gesprek op het scherm als je de pagina vernieuwt of naar een andere pagina gaat. Wordt gewist als je het tabblad sluit, op Opnieuw beginnen klikt of uitlogt."
+msgid "This site"
+msgstr "Deze site"
 
-msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
-msgstr "Onthoudt dat de assistent al hallo heeft gezegd, zodat hij zichzelf niet herhaalt."
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "Onthoudt je gesprek met de shoppingassistent zolang je op de site bent en onthoudt je antwoord op deze melding."
 
-msgid "Local storage"
-msgstr "Lokale opslag"
+msgid "Cookie settings"
+msgstr "Cookie-instellingen"
 
-msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
-msgstr "Onthoudt dat je vóór je eerste bericht akkoord bent gegaan, zodat de assistent het niet nogmaals vraagt."
+msgid "Essentials"
+msgstr "Essentieel"
 
-msgid "Until you clear your browser data"
-msgstr "Tot je je browsergegevens wist"
+msgid "Stores nothing itself."
+msgstr "Slaat zelf niets op."
 
-msgid "Google Analytics"
-msgstr "Google Analytics"
+msgid "Provider"
+msgstr "Aanbieder"
 
-msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
-msgstr "Meet hoe bezoekers de site gebruiken, zodat de winkel kan zien welke pagina's goed werken en welke niet."
+msgid "Name"
+msgstr "Naam"
 
-msgid "Tells one browser from another so returning visits are not counted twice."
-msgstr "Onderscheidt de ene browser van de andere, zodat terugkerende bezoeken niet dubbel worden geteld."
+msgid "Purpose"
+msgstr "Doel"
 
-msgid "2 years"
-msgstr "2 jaar"
+msgid "Kept for"
+msgstr "Bewaard gedurende"
 
 msgid "Marketing"
 msgstr "Marketing"
@@ -466,20 +559,35 @@ msgstr "Mat en doorschijnend, passend bij de glazen widget."
 msgid "cookie policy"
 msgstr "cookiebeleid"
 
+msgid "Cookie policy"
+msgstr "Cookiebeleid"
+
+msgid "Cookie notice"
+msgstr "Cookiemelding"
+
+msgid "Do Not Sell or Share My Personal Information"
+msgstr "Mijn persoonlijke gegevens niet verkopen of delen"
+
+msgid "Untick Marketing and press Save to stop the sale or sharing of your personal information."
+msgstr "Haal het vinkje bij Marketing weg en klik op Opslaan om te stoppen met de verkoop of het delen van je persoonlijke gegevens."
+
+msgid "Your browser asked this shop not to sell or share your data, so optional cookies are off."
+msgstr "Je browser heeft deze shop gevraagd je gegevens niet te verkopen of te delen. Daarom zijn optionele cookies uitgeschakeld."
+
+msgid "Allow %s"
+msgstr "%s toestaan"
+
+msgid "Reject all"
+msgstr "Alles weigeren"
+
 msgid "Accept"
 msgstr "Accepteren"
 
 msgid "Reject"
 msgstr "Weigeren"
 
-msgid "Manage preferences"
-msgstr "Voorkeuren beheren"
-
 msgid "Manage Consent Preferences"
 msgstr "Toestemmingsvoorkeuren beheren"
-
-msgid "Essentials"
-msgstr "Essentieel"
 
 msgid "Always active"
 msgstr "Altijd actief"
@@ -493,23 +601,8 @@ msgstr "Opslaan"
 msgid "Accept all"
 msgstr "Alles accepteren"
 
-msgid "Provider"
-msgstr "Aanbieder"
-
 msgid "What it stores"
 msgstr "Wat het opslaat"
-
-msgid "Name"
-msgstr "Naam"
-
-msgid "Purpose"
-msgstr "Doel"
-
-msgid "Kept for"
-msgstr "Bewaard gedurende"
-
-msgid "Stores nothing itself."
-msgstr "Slaat zelf niets op."
 
 msgid "Details"
 msgstr "Details"
@@ -517,8 +610,17 @@ msgstr "Details"
 msgid "Close"
 msgstr "Sluiten"
 
-msgid "By using %s, you accept our"
-msgstr "Door %s te gebruiken, ga je akkoord met ons"
+msgid "%s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time."
+msgstr "%s gebruikt cookies om de shop te laten werken. Met jouw toestemming gebruikt de shop ze ook voor analyses en marketing. Je kunt dit op elk moment wijzigen."
+
+msgid "%s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time."
+msgstr "%s gebruikt cookies om de shop te laten werken. Met jouw toestemming gebruikt de shop ook optionele cookies. Je kunt dit op elk moment wijzigen."
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time. See our %2$s."
+msgstr "%1$s gebruikt cookies om de shop te laten werken. Met jouw toestemming gebruikt de shop ze ook voor analyses en marketing. Je kunt dit op elk moment wijzigen. Bekijk ons %2$s."
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
+msgstr "%1$s gebruikt cookies om de shop te laten werken. Met jouw toestemming gebruikt de shop ook optionele cookies. Je kunt dit op elk moment wijzigen. Bekijk ons %2$s."
 
 msgid "Talk to %s"
 msgstr "Praat met %s"

@@ -82,6 +82,13 @@ class Health_Check {
 	}
 
 	/**
+	 * @return array<string,array>
+	 */
+	public static function topics() {
+		return self::expected_topics();
+	}
+
+	/**
 	 * Run every check and store the report.
 	 *
 	 * @return array
@@ -224,7 +231,7 @@ class Health_Check {
 	 * @param int $score Score out of 100.
 	 * @return string
 	 */
-	private static function grade( $score ) {
+	public static function grade( $score ) {
 		if ( $score >= 85 ) {
 			return __( 'Ready to sell', 'nili-ai-shopping-assistant' );
 		}

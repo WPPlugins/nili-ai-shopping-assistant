@@ -99,6 +99,35 @@ class Content_Extractor {
 	}
 
 	/**
+	 * @param \WP_Post $post Post.
+	 * @return string
+	 */
+	public static function builder_of( $post ) {
+		foreach ( array_keys( self::$builders ) as $key ) {
+			if ( ! empty( get_post_meta( $post->ID, $key, true ) ) ) {
+				return $key;
+			}
+		}
+
+		if ( preg_match( '/\[(?:et_pb_|vc_|fusion_|cs_|av_|mk_|tb_)/', (string) $post->post_content ) ) {
+			return 'shortcodes';
+		}
+
+		return '';
+	}
+
+	/**
+	 * @param string $content Raw content.
+	 * @return bool
+	 */
+	public static function has_dynamic_parts( $content ) {
+		$content = (string) $content;
+
+		return (bool) preg_match( '/\[[a-zA-Z][a-zA-Z0-9_\-]*[\s\]\/]/', $content )
+			|| (bool) preg_match( '/<!--\s*wp:(?!paragraph|heading|image|list|quote|table|separator|spacer|group|columns|column|buttons|button|gallery|html|freeform|media-text|cover|pullquote|verse|preformatted|code|details|embed|video|audio|file)[a-z0-9\-\/]+/', $content );
+	}
+
+	/**
 	 * Remove shortcode tags while keeping what they wrap.
 	 *
 	 * The distinction is the whole point. strip_shortcodes() deletes the

@@ -288,6 +288,13 @@
 						return;
 					}
 
+					var unoffered = $( '[data-np-consent-unoffered]', root );
+
+					if ( unoffered ) {
+						$( '[data-np-consent-unoffered-list]', root ).textContent = ( result.unoffered || [] ).join( ', ' );
+						unoffered.hidden = ! ( result.unoffered || [] ).length;
+					}
+
 					result.found.forEach( function ( service ) {
 						var li = document.createElement( 'li' );
 						li.appendChild( document.createTextNode( service.name ) );
@@ -308,6 +315,28 @@
 			} );
 		}
 
+		var reask = $( '[data-np-consent-reask]', root );
+
+		if ( reask ) {
+			var reaskOut = $( '[data-np-consent-reask-status]', root );
+
+			reask.addEventListener( 'click', function () {
+				if ( ! window.confirm( S.consentReask || 'Continue?' ) ) {
+					return;
+				}
+
+				reask.disabled = true;
+
+				api( '/admin/consent-reask', { method: 'POST' } ).then( function () {
+					status( reaskOut, S.consentReasked || 'Done.', 'ok' );
+				} ).catch( function ( error ) {
+					status( reaskOut, error.message, 'error' );
+				} ).then( function () {
+					reask.disabled = false;
+				} );
+			} );
+		}
+
 		var save = $( '[data-np-consent-export]', root );
 
 		if ( ! save ) {
@@ -323,10 +352,24 @@
 			 * Fetched rather than linked, because the route needs the admin nonce and a
 			 * plain link cannot carry a header. The file is built in the browser.
 			 */
-			fetch( cfg.restUrl + '/admin/consent-log?format=csv', {
+			var range = '';
+
+			[ 'from', 'to' ].forEach( function ( side ) {
+				var field = $( '[data-np-consent-' + side + ']', root );
+
+				if ( field && field.value ) {
+					range += '&' + side + '=' + encodeURIComponent( field.value );
+				}
+			} );
+
+			fetch( cfg.restUrl + '/admin/consent-log?format=csv' + range, {
 				credentials: 'same-origin',
 				headers: { 'X-WP-Nonce': cfg.nonce }
 			} ).then( function ( response ) {
+				if ( ! response.ok ) {
+					throw new Error( response.statusText );
+				}
+
 				return response.text();
 			} ).then( function ( csv ) {
 				var blob = new Blob( [ csv ], { type: 'text/csv;charset=utf-8' } );
@@ -1344,7 +1387,9 @@
 
 			api( '/admin/questions/' + box.getAttribute( 'data-np-handled' ), {
 				method: 'POST',
-				body: JSON.stringify( { handled: done } )
+				body: { handled: done }
+			} ).then( function () {
+				root.dispatchEvent( new CustomEvent( 'nili:questions-changed' ) );
 			} ).catch( function () {
 				// Put it back the way it was; nothing was saved.
 				box.checked = ! done;
@@ -1353,6 +1398,261 @@
 				}
 			} );
 		} );
+	}
+
+	function bindSeo( root ) {
+		var panel = $( '[data-np-seo]', root );
+		var tab = $( '[data-tab="health"]', root );
+		var health = $( '[data-np-seo-health]', root );
+
+		if ( ! panel || ! tab ) {
+			return;
+		}
+
+		var loaded = false;
+		var notice = document.createElement( 'div' );
+
+		notice.className = 'np-seo-undo';
+		notice.setAttribute( 'role', 'status' );
+		panel.parentNode.insertBefore( notice, panel );
+
+		function viewPath( query ) {
+			var joiner = cfg.restUrl.indexOf( '?' ) === -1 ? '?' : '&';
+			var params = new URLSearchParams( query );
+
+			params.delete( 'page' );
+
+			return '/admin/seo/view' + joiner + params.toString();
+		}
+
+		function showHealth() {
+			if ( health ) {
+				health.hidden = ! $( '[data-np-seo-shows-health]', panel );
+			}
+		}
+
+		function load( query, moveFocus ) {
+			panel.setAttribute( 'aria-busy', 'true' );
+
+			return api( viewPath( query ) ).then( function ( data ) {
+				panel.innerHTML = data.html || '';
+				loaded = true;
+				showHealth();
+
+				if ( moveFocus ) {
+					var heading = $( '[data-np-seo-focus]', panel );
+
+					if ( heading ) {
+						heading.focus( { preventScroll: true } );
+						heading.scrollIntoView( { block: 'nearest' } );
+					}
+				}
+			} ).catch( function ( error ) {
+				panel.textContent = error.message;
+			} ).then( function () {
+				panel.removeAttribute( 'aria-busy' );
+			} );
+		}
+
+		function runScan( button ) {
+			var line = $( '[data-np-seo-scan-status]', panel );
+			var progress = button.getAttribute( 'data-np-seo-progress' ) || '';
+
+			button.disabled = true;
+			status( line, button.getAttribute( 'data-np-seo-working' ) );
+
+			function step( first ) {
+				return api( '/admin/seo/scan', { method: 'POST', body: { start: first } } ).then( function ( state ) {
+					if ( state.status !== 'running' ) {
+						return load( window.location.search, true );
+					}
+
+					status( line, progress.replace( '%1$s', state.done ).replace( '%2$s', state.total ) );
+
+					if ( state.busy ) {
+						return new Promise( function ( resolve ) {
+							window.setTimeout( resolve, 2000 );
+						} ).then( function () {
+							return step( false );
+						} );
+					}
+
+					return step( false );
+				} );
+			}
+
+			step( true ).catch( function ( error ) {
+				status( line, error.message, 'error' );
+				button.disabled = false;
+			} );
+		}
+
+		function tickQuestions( ids, done ) {
+			ids.forEach( function ( id ) {
+				var box = $( '[data-np-handled="' + id + '"]', root );
+
+				if ( ! box ) {
+					return;
+				}
+
+				box.checked = done;
+
+				if ( box.closest( '.np-worklist__item' ) ) {
+					box.closest( '.np-worklist__item' ).classList.toggle( 'is-done', done );
+				}
+			} );
+		}
+
+		function markQuestions( ids, done ) {
+			return api( '/admin/seo/questions', { method: 'POST', body: { ids: ids, done: done } } ).then( function ( data ) {
+				tickQuestions( data.ids || [], done );
+
+				return data.ids || [];
+			} );
+		}
+
+		function showNotice( text, ids ) {
+			var line = document.createElement( 'span' );
+
+			line.textContent = text;
+			notice.textContent = '';
+			notice.appendChild( line );
+
+			if ( ! ids ) {
+				return;
+			}
+
+			var undo = document.createElement( 'button' );
+
+			undo.type = 'button';
+			undo.className = 'np-seo-btn np-seo-btn--plain';
+			undo.textContent = S.seoUndo;
+			notice.appendChild( undo );
+
+			undo.addEventListener( 'click', function () {
+				undo.disabled = true;
+
+				markQuestions( ids, false ).then( function () {
+					showNotice( S.seoPutBack );
+
+					return load( window.location.search, true );
+				} ).catch( function ( error ) {
+					undo.disabled = false;
+					line.textContent = error.message;
+				} );
+			} );
+		}
+
+		function markDone( button ) {
+			var ids = button.getAttribute( 'data-np-seo-done' ).split( ',' ).map( Number );
+			var question = button.getAttribute( 'data-np-seo-question' ) || '';
+
+			button.disabled = true;
+
+			markQuestions( ids, true ).then( function ( changed ) {
+				showNotice( S.seoMarkedDone.replace( '%s', function () { return question; } ), changed );
+
+				return load( window.location.search, false );
+			} ).then( function () {
+				var undo = $( 'button', notice );
+
+				if ( undo ) {
+					undo.focus();
+				}
+			} ).catch( function ( error ) {
+				button.disabled = false;
+				showNotice( error.message );
+			} );
+		}
+
+		root.addEventListener( 'nili:questions-changed', function () {
+			loaded = false;
+		} );
+
+		tab.addEventListener( 'click', function () {
+			if ( ! loaded ) {
+				load( window.location.search, false );
+			}
+		} );
+
+		panel.addEventListener( 'click', function ( event ) {
+			var scan = event.target.closest( '[data-np-seo-scan]' );
+
+			if ( scan ) {
+				runScan( scan );
+				return;
+			}
+
+			var done = event.target.closest( '[data-np-seo-done]' );
+
+			if ( done ) {
+				markDone( done );
+				return;
+			}
+
+			var link = event.target.closest( 'a[data-np-seo-link]' );
+
+			if ( ! link || event.metaKey || event.ctrlKey || event.shiftKey ) {
+				return;
+			}
+
+			event.preventDefault();
+			window.history.pushState( {}, '', link.href );
+			load( new URL( link.href ).search, true );
+		} );
+
+		panel.addEventListener( 'submit', function ( event ) {
+			var form = event.target.closest( '[data-np-seo-search]' );
+
+			if ( ! form ) {
+				return;
+			}
+
+			event.preventDefault();
+
+			var query = new URLSearchParams( new FormData( form ) );
+
+			Array.from( query.keys() ).forEach( function ( key ) {
+				if ( query.get( key ) === '' ) {
+					query.delete( key );
+				}
+			} );
+
+			window.history.pushState( {}, '', window.location.pathname + '?' + query.toString() + '#health' );
+			load( query.toString(), false );
+		} );
+
+		panel.addEventListener( 'change', function ( event ) {
+			var box = event.target.closest( '[data-np-seo-email]' );
+
+			if ( ! box ) {
+				return;
+			}
+
+			var line = $( '[data-np-seo-email-status]', panel );
+
+			box.disabled = true;
+
+			api( '/admin/seo/email', { method: 'POST', body: { enabled: box.checked } } ).then( function ( data ) {
+				box.checked = !! data.enabled;
+				status( line, S.saved, 'ok' );
+			} ).catch( function ( error ) {
+				box.checked = ! box.checked;
+				status( line, error.message, 'error' );
+			} ).then( function () {
+				box.disabled = false;
+			} );
+		} );
+
+		window.addEventListener( 'popstate', function () {
+			if ( tab.classList.contains( 'is-active' ) ) {
+				load( window.location.search, true );
+			}
+		} );
+
+		if ( window.location.hash === '#health' || new URLSearchParams( window.location.search ).get( 'seo' ) ) {
+			tab.click();
+		}
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -1368,6 +1668,7 @@
 		if ( admin ) {
 			initAdmin( admin );
 			bindQuestions( admin );
+			bindSeo( admin );
 		}
 	} );
 } )();

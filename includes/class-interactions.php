@@ -38,6 +38,23 @@ class Interactions {
 	 */
 	const UNMEASURED = 2;
 
+	const ORDER_META = '_nili_chat_sale';
+
+	const ORDER_MAX_AGE = 7200;
+
+	const UNSOLD = array( 'failed', 'cancelled', 'refunded', 'trash', 'checkout-draft' );
+
+	/**
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'sync_order' ), 10, 1 );
+		add_action( 'woocommerce_order_partially_refunded', array( __CLASS__, 'sync_order' ), 10, 1 );
+		add_action( 'woocommerce_trash_order', array( __CLASS__, 'sync_order' ), 10, 1 );
+		add_action( 'woocommerce_untrash_order', array( __CLASS__, 'sync_order' ), 10, 1 );
+		add_action( 'woocommerce_delete_order', array( __CLASS__, 'sync_order' ), 10, 1 );
+	}
+
 	/**
 	 * Record one turn.
 	 *
@@ -77,15 +94,16 @@ class Interactions {
 		$ok = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			Activator::table( 'interactions' ),
 			array(
-				'created_at' => current_time( 'mysql', true ),
-				'session_id' => substr( preg_replace( '/[^a-zA-Z0-9]/', '', (string) ( $turn['session_id'] ?? '' ) ), 0, 32 ),
-				'question'   => mb_substr( wp_strip_all_tags( (string) ( $turn['question'] ?? '' ) ), 0, 2000 ),
-				'answer'     => mb_substr( wp_strip_all_tags( (string) ( $turn['answer'] ?? '' ) ), 0, 8000 ),
-				'grounded'   => self::grounding_value( $turn['grounded'] ?? null ),
-				'page_url'   => esc_url_raw( (string) ( $turn['page_url'] ?? '' ) ),
-				'user_id'    => get_current_user_id(),
+				'created_at'   => current_time( 'mysql', true ),
+				'session_id'   => substr( preg_replace( '/[^a-zA-Z0-9]/', '', (string) ( $turn['session_id'] ?? '' ) ), 0, 32 ),
+				'question'     => mb_substr( wp_strip_all_tags( (string) ( $turn['question'] ?? '' ) ), 0, 2000 ),
+				'answer'       => mb_substr( wp_strip_all_tags( (string) ( $turn['answer'] ?? '' ) ), 0, 8000 ),
+				'grounded'     => self::grounding_value( $turn['grounded'] ?? null ),
+				'page_url'     => esc_url_raw( self::own_url( (string) ( $turn['page_url'] ?? '' ) ) ),
+				'user_id'      => get_current_user_id(),
+				'visitor_hash' => Security\Rate_Limiter::client_hash(),
 			),
-			array( '%s', '%s', '%s', '%s', '%d', '%s', '%d' )
+			array( '%s', '%s', '%s', '%s', '%d', '%s', '%d', '%s' )
 		);
 
 		return $ok ? (int) $wpdb->insert_id : 0;
@@ -115,9 +133,11 @@ class Interactions {
 	 * @param string $session   Chat session id carried by the browser.
 	 * @param float  $revenue   Order total.
 	 * @param int    $window    Seconds to look back.
+	 * @param int    $until     Latest turn to count, as a timestamp.
+	 * @param bool   $paid      Whether the order has been paid.
 	 * @return int Rows attributed.
 	 */
-	public static function attribute( $order_id, $session, $revenue, $window = DAY_IN_SECONDS ) {
+	public static function attribute( $order_id, $session, $revenue, $window = DAY_IN_SECONDS, $until = 0, $paid = true ) {
 		global $wpdb;
 
 		$session = substr( preg_replace( '/[^a-zA-Z0-9]/', '', (string) $session ), 0, 32 );
@@ -127,17 +147,156 @@ class Interactions {
 		}
 
 		$since = gmdate( 'Y-m-d H:i:s', time() - (int) $window );
+		$end   = gmdate( 'Y-m-d H:i:s', $until ? (int) $until : time() );
 		$table = Activator::table( 'interactions' );
 
 		return (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
 			$wpdb->prepare(
-				"UPDATE {$table} SET order_id = %d, revenue = %f WHERE session_id = %s AND created_at >= %s AND order_id = 0", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"UPDATE {$table} SET order_id = %d, revenue = %f, paid = %d WHERE session_id = %s AND created_at >= %s AND created_at <= %s AND order_id = 0", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				(int) $order_id,
 				(float) $revenue,
+				$paid ? 1 : 0,
 				$session,
-				$since
+				$since,
+				$end
 			)
 		);
+	}
+
+	/**
+	 * @param int    $order_id Order number from the browser.
+	 * @param string $key      Order key from the browser.
+	 * @param string $session  Chat session id from the browser.
+	 * @return int Rows attributed.
+	 */
+	public static function attribute_order( $order_id, $key, $session ) {
+		if ( ! self::enabled() || ! function_exists( 'wc_get_order' ) || '' === (string) $key ) {
+			return 0;
+		}
+
+		$order = wc_get_order( (int) $order_id );
+
+		if ( ! $order instanceof \WC_Order || ! hash_equals( (string) $order->get_order_key(), (string) $key ) ) {
+			return 0;
+		}
+
+		$placed = $order->get_date_created();
+
+		if ( ! $placed || time() - $placed->getTimestamp() > self::ORDER_MAX_AGE ) {
+			return 0;
+		}
+
+		if ( $order->get_meta( self::ORDER_META ) || $order->has_status( self::UNSOLD ) ) {
+			return 0;
+		}
+
+		$saved = $order->get_date_modified();
+		$rows  = self::attribute( $order->get_id(), $session, self::amount( $order ), DAY_IN_SECONDS, $saved ? $saved->getTimestamp() : 0, self::is_paid( $order ) );
+
+		if ( $rows ) {
+			$order->update_meta_data( self::ORDER_META, time() );
+			$order->save_meta_data();
+			Seo\Questions::forget();
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * @param int $order_id Order.
+	 * @return int Rows changed.
+	 */
+	public static function sync_order( $order_id ) {
+		global $wpdb;
+
+		if ( ! function_exists( 'wc_get_order' ) ) {
+			return 0;
+		}
+
+		$order = wc_get_order( (int) $order_id );
+		$table = Activator::table( 'interactions' );
+
+		if ( $order instanceof \WC_Order ) {
+			if ( ! $order->get_meta( self::ORDER_META ) ) {
+				return 0;
+			}
+
+			$rows = (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+				$wpdb->prepare(
+					"UPDATE {$table} SET paid = %d, revenue = %f WHERE order_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					self::is_paid( $order ) ? 1 : 0,
+					self::amount( $order ),
+					(int) $order_id
+				)
+			);
+		} else {
+			$rows = (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+				$wpdb->prepare( "UPDATE {$table} SET paid = 0 WHERE order_id = %d", (int) $order_id ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			);
+		}
+
+		if ( $rows ) {
+			Seo\Questions::forget();
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * @param \WC_Order $order Order.
+	 * @return bool
+	 */
+	private static function is_paid( $order ) {
+		return function_exists( 'wc_get_is_paid_statuses' ) && $order->has_status( wc_get_is_paid_statuses() );
+	}
+
+	/**
+	 * @param \WC_Order $order Order.
+	 * @return float
+	 */
+	private static function amount( $order ) {
+		return max( 0, (float) $order->get_total() - (float) $order->get_total_refunded() );
+	}
+
+	/**
+	 * @param int $from Timestamp.
+	 * @param int $to   Timestamp.
+	 * @return array Orders and their total.
+	 */
+	public static function sales( $from, $to ) {
+		global $wpdb;
+
+		$table = Activator::table( 'interactions' );
+
+		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				"SELECT COUNT(*) AS orders, COALESCE(SUM(amount), 0) AS revenue FROM (
+					SELECT order_id, MAX(revenue) AS amount, MAX(created_at) AS last_turn FROM {$table}
+					WHERE order_id > 0 AND paid = 1 GROUP BY order_id
+				) AS per_order WHERE last_turn >= %s AND last_turn < %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				gmdate( 'Y-m-d H:i:s', (int) $from ),
+				gmdate( 'Y-m-d H:i:s', (int) $to )
+			),
+			ARRAY_A
+		);
+
+		return array(
+			'orders'  => (int) ( $row['orders'] ?? 0 ),
+			'revenue' => (float) ( $row['revenue'] ?? 0 ),
+		);
+	}
+
+	/**
+	 * Keep an address only when it belongs to this site.
+	 *
+	 * @param string $url Address reported by the browser.
+	 * @return string The address, or an empty string.
+	 */
+	public static function own_url( $url ) {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		$home = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+
+		return is_string( $host ) && is_string( $home ) && 0 === strcasecmp( $host, $home ) ? $url : '';
 	}
 
 	/**
@@ -150,47 +309,27 @@ class Interactions {
 		global $wpdb;
 
 		$table = Activator::table( 'interactions' );
-		$since = gmdate( 'Y-m-d H:i:s', time() - ( (int) $days * DAY_IN_SECONDS ) );
+		$from  = time() - ( (int) $days * DAY_IN_SECONDS );
 
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
 			$wpdb->prepare(
 				"SELECT COUNT(*) AS turns,
 				        SUM(CASE WHEN grounded = 0 THEN 1 ELSE 0 END) AS unanswered,
-				        COUNT(DISTINCT session_id) AS conversations,
-				        COUNT(DISTINCT CASE WHEN order_id > 0 THEN order_id END) AS orders,
-				        COALESCE(SUM(CASE WHEN order_id > 0 THEN revenue ELSE 0 END), 0) AS revenue
+				        COUNT(DISTINCT session_id) AS conversations
 				 FROM {$table} WHERE created_at >= %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				$since
+				gmdate( 'Y-m-d H:i:s', $from )
 			),
 			ARRAY_A
 		);
 
-		/*
-		 * Revenue is summed per attributed row, so a conversation of six turns
-		 * before one order would count that order six times. Divide it back out
-		 * by counting each order once.
-		 */
-		$orders  = (int) ( $row['orders'] ?? 0 );
-		$revenue = 0.0;
-
-		if ( $orders ) {
-			$revenue = (float) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
-				$wpdb->prepare(
-					"SELECT COALESCE(SUM(r), 0) FROM (
-						SELECT MAX(revenue) AS r FROM {$table}
-						WHERE created_at >= %s AND order_id > 0 GROUP BY order_id
-					) AS per_order", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-					$since
-				)
-			);
-		}
+		$sales = self::sales( $from, time() + 1 );
 
 		return array(
 			'turns'         => (int) ( $row['turns'] ?? 0 ),
 			'unanswered'    => (int) ( $row['unanswered'] ?? 0 ),
 			'conversations' => (int) ( $row['conversations'] ?? 0 ),
-			'orders'        => $orders,
-			'revenue'       => $revenue,
+			'orders'        => $sales['orders'],
+			'revenue'       => $sales['revenue'],
 		);
 	}
 
@@ -311,6 +450,48 @@ class Interactions {
 			array( '%d' ),
 			array( '%d' )
 		);
+	}
+
+	/**
+	 * @param array $ids  Row ids.
+	 * @param bool  $done Whether they are handled.
+	 * @return array Ids that changed.
+	 */
+	public static function mark_many( array $ids, $done = true ) {
+		global $wpdb;
+
+		$table   = Activator::table( 'interactions' );
+		$ids     = array_values( array_filter( array_unique( array_map( 'absint', $ids ) ) ) );
+		$changed = array();
+
+		foreach ( array_chunk( $ids, 500 ) as $chunk ) {
+			$marks = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
+			$found = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+				$wpdb->prepare(
+					"SELECT id FROM {$table} WHERE grounded = 0 AND handled = %d AND id IN ({$marks})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					array_merge( array( $done ? 0 : 1 ), $chunk )
+				)
+			);
+
+			$found = array_map( 'intval', (array) $found );
+
+			if ( ! $found ) {
+				continue;
+			}
+
+			$marks = implode( ',', array_fill( 0, count( $found ), '%d' ) );
+
+			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+				$wpdb->prepare(
+					"UPDATE {$table} SET handled = %d WHERE id IN ({$marks})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					array_merge( array( $done ? 1 : 0 ), $found )
+				)
+			);
+
+			$changed = array_merge( $changed, $found );
+		}
+
+		return $changed;
 	}
 
 	/**

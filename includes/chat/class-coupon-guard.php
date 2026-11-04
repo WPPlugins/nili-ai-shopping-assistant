@@ -9,7 +9,9 @@ defined( 'ABSPATH' ) || exit;
 
 class Coupon_Guard {
 
-	const KEYWORDS = '/\b(?:codes?|coupons?|promo|promotions?|vouchers?|discounts?|rabatt(?:code)?|gutschein(?:code)?|c[oó]digo|cup[oó]n|sconto|r[eé]duction|remise|korting|kod)\b|\d\s*[%％]|\boff\b/iu';
+	const KEYWORDS = '/\b(?:c[o0]des?|coupons?|promo|promotions?|vouchers?|discounts?|rabatt(?:code)?|gutschein(?:code)?|c[oó]digo(?!\s+(?:d[eo]\s+)?(?:postal|barras|produto|producto|rastreamento|seguimiento)\b)|cup[oó]n|cupons?|cupom|cup[aã]o|cup[oõ]es|descontos?|sconto|r[eé]duction|remise|korting(?:en|s?code|sbon)?|kuponcode|actiecode|waardebon|[iİ]ndirim\w*|kupon\w*|promosyon\w*|promocyjn\w*|rabat\w*|zni[zż]k\w*|(?<!ürün )(?<!urun )(?<!posta )(?<!renk )(?<!stok )(?<!model )(?<!barkod )kod(?:u|em|la|le|unu|una|uyla|uyle|unuz)?(?!\s+(?:pocztow\w*|produktu|towaru|kreskow\w*)\b)|alennus\w*|alekoodi\w*|kuponki\w*|промокод\w*|промо-код\w*|купон\w*|скидк\w*|скидочн\w*|ваучер\w*)\b|(?<!\p{Arabic})[وبلف]?(?:ال)?(?:كود(?!\s+(?:ال)?(?:منتج|بريد))|كوبون|قسيمة|خصم|تخفيض)|تخف[یي]ف|[کك]وپن|优惠|優惠|折扣|打折|促[销銷][码碼]|[兑兌][换換][码碼]|代金券|クーポン|割引|値引|プロモコード|プロモーションコード|ส่วนลด|คูปอง|קופון|הנחה|쿠폰|할인|\d\s*[%％٪]|\boff\b/iu';
+
+	const PROMO_TOKEN = '/(?<![A-Za-z0-9_-])(?:SAVE|DEAL|WELCOME|FREE|PROMO|SALE|EXTRA|BONUS|GIFT|VIP)-?\d{1,3}(?![A-Za-z0-9_-])/';
 
 	const TOKEN = '/(?<![A-Za-z0-9_-])([A-Za-z0-9][A-Za-z0-9_-]{2,31})(?![A-Za-z0-9_-])/u';
 
@@ -19,7 +21,7 @@ class Coupon_Guard {
 
 	const AFTER_VERB = '/\b(?:use|enter|apply|redeem|type|paste)\b[^A-Za-z0-9\n]{0,6}([A-Za-z0-9][A-Za-z0-9_-]{2,31})(?![A-Za-z0-9_-])/iu';
 
-	const STOPWORDS = array( 'the', 'and', 'for', 'you', 'your', 'that', 'this', 'with', 'from', 'here', 'below', 'above', 'which', 'use', 'apply', 'enter', 'valid', 'available', 'not', 'any', 'our', 'can', 'will', 'was', 'were', 'are', 'has', 'have', 'may', 'also', 'but', 'into', 'then', 'when', 'where', 'field', 'box', 'checkout', 'cart', 'basket', 'order', 'store', 'shop', 'page', 'today', 'now', 'get', 'take', 'give', 'need', 'please', 'simply', 'just', 'only', 'one', 'two', 'per', 'off', 'all' );
+	const STOPWORDS = array( 'the', 'and', 'for', 'you', 'your', 'that', 'this', 'with', 'from', 'here', 'below', 'above', 'which', 'use', 'apply', 'enter', 'valid', 'available', 'not', 'any', 'our', 'can', 'will', 'was', 'were', 'are', 'has', 'have', 'may', 'also', 'but', 'into', 'then', 'when', 'where', 'field', 'box', 'checkout', 'cart', 'basket', 'order', 'store', 'shop', 'page', 'today', 'now', 'get', 'take', 'give', 'need', 'please', 'simply', 'just', 'only', 'one', 'two', 'per', 'off', 'all', 'postal', 'promocional', 'descuento', 'desconto', 'rabatowy', 'rabatowego', 'rabatowym', 'promocyjny', 'promocyjnego', 'promocyjnym', 'zni', 'pocztowy', 'pocztowego', 'produktu', 'kreskowy', 'towaru' );
 
 	public static function note() {
 		return __( 'I do not have a discount code to share. Any current offers are shown on the store\'s own pages.', 'nili-ai-shopping-assistant' );
@@ -40,7 +42,7 @@ class Coupon_Guard {
 		$text    = (string) $text;
 		$removed = false;
 
-		if ( '' === $text || ! preg_match( self::KEYWORDS, self::without_links( $text ) ) ) {
+		if ( '' === $text || ! self::has_signal( self::comparable( $text ) ) ) {
 			return $text;
 		}
 
@@ -93,13 +95,11 @@ class Coupon_Guard {
 	}
 
 	private static function mentions_fake_code( $sentence ) {
-		$sentence = self::without_links( $sentence );
+		$plain = self::comparable( $sentence );
 
-		if ( ! preg_match( self::KEYWORDS, $sentence ) ) {
+		if ( ! self::has_signal( $plain ) ) {
 			return false;
 		}
-
-		$plain = self::normalise( $sentence );
 
 		foreach ( self::candidates( $plain ) as $candidate ) {
 			if ( ! self::is_real( $candidate ) ) {
@@ -108,6 +108,24 @@ class Coupon_Guard {
 		}
 
 		return false;
+	}
+
+	private static function has_signal( $text ) {
+		return preg_match( self::KEYWORDS, $text ) || preg_match( self::PROMO_TOKEN, $text );
+	}
+
+	private static function comparable( $text ) {
+		return self::normalise( self::without_links( self::fold_wide( (string) $text ) ) );
+	}
+
+	private static function fold_wide( $text ) {
+		return (string) preg_replace_callback(
+			'/[\x{FF01}-\x{FF5E}]/u',
+			static function ( $m ) {
+				return chr( mb_ord( $m[0], 'UTF-8' ) - 0xFEE0 );
+			},
+			$text
+		);
 	}
 
 	private static function normalise( $sentence ) {

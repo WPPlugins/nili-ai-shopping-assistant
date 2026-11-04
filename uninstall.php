@@ -41,7 +41,14 @@ function nili_uninstall_site() {
 	delete_option( 'nili_recent_errors' );
 	delete_option( 'nili_health_report' );
 	delete_option( 'nili_consent_found' );
+	delete_option( 'nili_consent_dropped' );
 	delete_option( 'nili_good_answers' );
+	delete_option( 'nili_seo_scan' );
+	delete_option( 'nili_seo_lock' );
+	delete_option( 'nili_seo_queue' );
+	delete_option( 'nili_seo_gapmap' );
+	delete_option( 'nili_seo_history' );
+	delete_option( 'nili_seo_weekly_email' );
 	$nili_test_page = (int) get_option( 'nili_test_page', 0 );
 	if ( $nili_test_page && 'page' === get_post_type( $nili_test_page ) ) {
 		wp_delete_post( $nili_test_page, true );
@@ -50,8 +57,20 @@ function nili_uninstall_site() {
 	delete_transient( 'nili_activation_redirect' );
 	delete_metadata( 'user', 0, 'nili_review_dismissed', '', true );
 	delete_metadata( 'user', 0, 'nili_site_check_dismissed', '', true );
+	delete_metadata( 'post', 0, '_nili_chat_sale', '', true );
+
+	$nili_order_meta = $wpdb->prefix . 'wc_orders_meta';
+
+	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $nili_order_meta ) ) ) === $nili_order_meta ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( $nili_order_meta, array( 'meta_key' => '_nili_chat_sale' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+	}
+
 	wp_clear_scheduled_hook( 'nili_refresh_knowledge' );
 	wp_clear_scheduled_hook( 'nili_retention' );
+	wp_clear_scheduled_hook( 'nili_seo_daily' );
+	wp_clear_scheduled_hook( 'nili_seo_tick' );
+	wp_clear_scheduled_hook( 'nili_seo_rescan' );
+	wp_clear_scheduled_hook( 'nili_seo_weekly' );
 
 	// Conversation and rate-limit transients are named per session, so they
 	// have to be matched rather than listed.
@@ -73,7 +92,7 @@ function nili_uninstall_site() {
 	 * file promises to remove every trace at the top, so this list must be
 	 * checked against class-activator.php whenever a table is added.
 	 */
-	$tables = array( 'knowledge', 'feedback', 'usage', 'interactions', 'consent_log' );
+	$tables = array( 'knowledge', 'feedback', 'usage', 'interactions', 'consent_log', 'seo_pages', 'seo_links' );
 
 	foreach ( $tables as $suffix ) {
 		$table = $wpdb->prefix . 'nili_' . $suffix;

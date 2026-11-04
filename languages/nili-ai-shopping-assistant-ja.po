@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.7\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "こちらでは対応できません。"
@@ -64,6 +64,114 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "こんにちは、%sです。商品のことなら何でもお尋ねください。ぴったりの商品をお探しします。"
 
+msgid "This video is hosted by %s, which may store cookies on your device."
+msgstr "この動画は%sがホストしており、お使いのデバイスにCookieを保存する場合があります。"
+
+msgid "Load video"
+msgstr "動画を読み込む"
+
+msgid "This map is hosted by %s, which may store cookies on your device."
+msgstr "この地図は%sがホストしており、お使いのデバイスにCookieを保存する場合があります。"
+
+msgid "Load map"
+msgstr "地図を読み込む"
+
+msgid "This content is hosted by %s, which may store cookies on your device."
+msgstr "このコンテンツは%sがホストしており、お使いのデバイスにCookieを保存する場合があります。"
+
+msgid "Load content"
+msgstr "コンテンツを読み込む"
+
+msgid "Manage preferences"
+msgstr "設定を管理"
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "このCookie通知への回答を保存し、再度確認されないようにします。"
+
+msgid "%d days"
+msgstr "%d日間"
+
+msgid "Session storage"
+msgstr "セッションストレージ"
+
+msgid "Identifies your conversation so the assistant can follow the thread, and links it to your order if you buy, unless you refused analytics. Replaced when you log in or out, and cleared when you close the tab."
+msgstr "アシスタントが会話の流れを把握し、購入された場合は注文と紐づけるために会話を識別します。ただし、アナリティクスを拒否した場合を除きます。ログインまたはログアウトすると置き換えられ、タブを閉じると削除されます。"
+
+msgid "Until the tab closes"
+msgstr "タブを閉じるまで"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "更新したりページを移動したりしても、会話を画面に表示したままにします。タブを閉じる、「最初からやり直す」を押す、またはログアウトすると消去されます。"
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "アシスタントがすでに挨拶したことを記憶し、同じ挨拶を繰り返さないようにします。"
+
+msgid "Local storage"
+msgstr "ローカルストレージ"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "最初のメッセージを送る前に同意したことを記憶し、アシスタントが同じことを2回尋ねないようにします。"
+
+msgid "Until you clear your browser data"
+msgstr "ブラウザデータを消去するまで"
+
+msgid "Remembers which country's privacy rules apply to your visit, so the shop does not have to check on every page."
+msgstr "訪問に適用される国のプライバシー規則を記憶するため、ショップがページごとに確認する必要がなくなります。"
+
+msgid "Shop and account"
+msgstr "ショップとアカウント"
+
+msgid "Keeps your basket, your checkout and your login working."
+msgstr "カート、チェックアウト、ログインを機能させます。"
+
+msgid "Tells the shop when your basket has changed."
+msgstr "カートが変更されたことをショップに知らせます。"
+
+msgid "Session"
+msgstr "セッション"
+
+msgid "Tells the shop that your basket has something in it."
+msgstr "カートに商品が入っていることをショップに知らせます。"
+
+msgid "Links you to your basket while you shop."
+msgstr "ショッピング中にカートへ移動できるようにします。"
+
+msgid "2 days"
+msgstr "2日間"
+
+msgid "Keeps the basket summary up to date without reloading the page."
+msgstr "ページを再読み込みせずにカートの概要を最新の状態に保ちます。"
+
+msgid "Keeps you logged in to your account."
+msgstr "アカウントへのログイン状態を維持します。"
+
+msgid "Protects your account while you are logged in."
+msgstr "ログイン中のアカウントを保護します。"
+
+msgid "Order source tracking"
+msgstr "注文元の追跡"
+
+msgid "Tells the shop which advert or website led to an order."
+msgstr "注文につながった広告やウェブサイトをショップに知らせます。"
+
+msgid "Records where your visit came from, so an order can be credited to it."
+msgstr "訪問元を記録し、注文をその訪問元の成果として計上できるようにします。"
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "訪問者のサイト利用状況を測定し、ショップでどのページが役立っているか、どのページが役立っていないかを確認できるようにします。"
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "ブラウザを識別し、再訪問を2回カウントしないようにします。"
+
+msgid "2 years"
+msgstr "2年間"
+
 msgid "Keeps the state of your visit for a specific Analytics property."
 msgstr "特定のAnalyticsプロパティで、訪問の状態を保持します。"
 
@@ -90,6 +198,12 @@ msgstr "広告の成果の測定とターゲティングのために、ブラウ
 
 msgid "3 months"
 msgstr "3か月"
+
+msgid "Facebook Login"
+msgstr "Facebook Login"
+
+msgid "Lets you log in with your Facebook account. Never held back, because holding it would break the login button."
+msgstr "Facebookアカウントでログインできるようにします。無効にするとログインボタンが機能しなくなるため、常に有効です。"
 
 msgid "Google Ads"
 msgstr "Google Ads"
@@ -220,9 +334,6 @@ msgstr "ページ間を移動してもチャットを続けられるようにし
 msgid "Keeps the chat connection open during your visit."
 msgstr "訪問中、チャット接続を維持します。"
 
-msgid "Session"
-msgstr "セッション"
-
 msgid "Tidio live chat"
 msgstr "Tidioライブチャット"
 
@@ -268,9 +379,6 @@ msgstr "ショップのマーケティング用に訪問やフォーム入力を
 msgid "Tracks visits for marketing reports."
 msgstr "マーケティングレポート用に訪問を追跡します。"
 
-msgid "Nili assistant"
-msgstr "Niliアシスタント"
-
 msgid "Recognises your browser when you fill in a form."
 msgstr "フォーム入力時にブラウザを識別します。"
 
@@ -279,9 +387,6 @@ msgstr "Pinterest Tag"
 
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "Pinterest広告からの訪問を測定し、Pinterestで関連性の高い広告を表示するのに役立ちます。"
-
-msgid "This site"
-msgstr "このサイト"
 
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "Pinterest広告の測定用にブラウザを識別します。"
@@ -294,9 +399,6 @@ msgstr "Snapchat広告からの訪問を測定し、Snapchatで関連性の高�
 
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "Snapchat広告の測定用にブラウザを識別します。"
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "サイト閲覧中のショッピングアシスタントとの会話と、この通知への回答を記憶します。"
 
 msgid "X (Twitter) Pixel"
 msgstr "X (Twitter) Pixel"
@@ -322,26 +424,17 @@ msgstr "広告測定のため、訪問間でブラウザを識別します。"
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
-msgid "Cookie"
-msgstr "Cookie"
-
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "訪問をショップのメールおよびテキストマーケティングと関連付けます。"
 
 msgid "Recognises your browser for email marketing."
 msgstr "メールマーケティング用にブラウザを識別します。"
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "このCookie通知への回答を保存し、再度確認されないようにします。"
-
 msgid "Mailchimp"
 msgstr "Mailchimp"
 
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "ショップのメールマーケティング用の登録フォームと追跡機能です。"
-
-msgid "180 days"
-msgstr "180日間"
 
 msgid "Vimeo"
 msgstr "Vimeo"
@@ -358,14 +451,17 @@ msgstr "Google Maps"
 msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
 msgstr "サイトに埋め込まれた地図を表示します。Googleは地図を使用してお客様の興味や関心を把握することがあります。"
 
+msgid "Google address and map tools"
+msgstr "Googleの住所検索と地図ツール"
+
+msgid "Suggests addresses as you type and powers store finders. Never held back, because holding it would break those forms."
+msgstr "入力中に住所を候補表示し、店舗検索機能を提供します。無効にするとこれらのフォームが機能しなくなるため、常に有効です。"
+
 msgid "Jetpack Stats"
 msgstr "Jetpack Stats"
 
 msgid "Counts page views for the site's own statistics."
 msgstr "サイト独自の統計情報用にページビューを数えます。"
-
-msgid "Session storage"
-msgstr "セッションストレージ"
 
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
@@ -373,44 +469,41 @@ msgstr "Matomo Analytics"
 msgid "Measures how visitors use the site."
 msgstr "訪問者によるサイトの利用状況を測定します。"
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "アシスタントが会話の流れを追えるよう、会話を識別します。タブを閉じると消去されます。"
-
 msgid "Tells one browser from another."
 msgstr "ブラウザを識別します。"
 
 msgid "Keeps the state of your visit."
 msgstr "訪問の状態を保持します。"
 
-msgid "Until the tab closes"
-msgstr "タブを閉じるまで"
+msgid "Nili assistant"
+msgstr "Niliアシスタント"
 
-msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
-msgstr "更新したりページを移動したりしても、会話を画面に表示したままにします。タブを閉じる、「最初からやり直す」を押す、またはログアウトすると消去されます。"
+msgid "This site"
+msgstr "このサイト"
 
-msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
-msgstr "アシスタントがすでに挨拶したことを記憶し、同じ挨拶を繰り返さないようにします。"
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "サイト閲覧中のショッピングアシスタントとの会話と、この通知への回答を記憶します。"
 
-msgid "Local storage"
-msgstr "ローカルストレージ"
+msgid "Cookie settings"
+msgstr "Cookie設定"
 
-msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
-msgstr "最初のメッセージを送る前に同意したことを記憶し、アシスタントが同じことを2回尋ねないようにします。"
+msgid "Essentials"
+msgstr "必須"
 
-msgid "Until you clear your browser data"
-msgstr "ブラウザデータを消去するまで"
+msgid "Stores nothing itself."
+msgstr "このサービス自体は何も保存しません。"
 
-msgid "Google Analytics"
-msgstr "Google Analytics"
+msgid "Provider"
+msgstr "提供元"
 
-msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
-msgstr "訪問者のサイト利用状況を測定し、ショップでどのページが役立っているか、どのページが役立っていないかを確認できるようにします。"
+msgid "Name"
+msgstr "名前"
 
-msgid "Tells one browser from another so returning visits are not counted twice."
-msgstr "ブラウザを識別し、再訪問を2回カウントしないようにします。"
+msgid "Purpose"
+msgstr "目的"
 
-msgid "2 years"
-msgstr "2年間"
+msgid "Kept for"
+msgstr "保存期間"
 
 msgid "Marketing"
 msgstr "マーケティング"
@@ -466,20 +559,35 @@ msgstr "ガラスウィジェットに合う、すりガラスのような半透
 msgid "cookie policy"
 msgstr "Cookieポリシー"
 
+msgid "Cookie policy"
+msgstr "Cookieポリシー"
+
+msgid "Cookie notice"
+msgstr "Cookieに関するお知らせ"
+
+msgid "Do Not Sell or Share My Personal Information"
+msgstr "個人情報を販売または共有しない"
+
+msgid "Untick Marketing and press Save to stop the sale or sharing of your personal information."
+msgstr "個人情報の販売または共有を停止するには、「マーケティング」のチェックを外して「保存」を押してください。"
+
+msgid "Your browser asked this shop not to sell or share your data, so optional cookies are off."
+msgstr "お使いのブラウザーから、このショップにデータを販売または共有しないよう求められているため、任意のCookieは無効になっています。"
+
+msgid "Allow %s"
+msgstr "%sを許可"
+
+msgid "Reject all"
+msgstr "すべて拒否"
+
 msgid "Accept"
 msgstr "同意する"
 
 msgid "Reject"
 msgstr "拒否する"
 
-msgid "Manage preferences"
-msgstr "設定を管理"
-
 msgid "Manage Consent Preferences"
 msgstr "同意設定を管理"
-
-msgid "Essentials"
-msgstr "必須"
 
 msgid "Always active"
 msgstr "常に有効"
@@ -493,23 +601,8 @@ msgstr "保存"
 msgid "Accept all"
 msgstr "すべて許可"
 
-msgid "Provider"
-msgstr "提供元"
-
 msgid "What it stores"
 msgstr "保存する内容"
-
-msgid "Name"
-msgstr "名前"
-
-msgid "Purpose"
-msgstr "目的"
-
-msgid "Kept for"
-msgstr "保存期間"
-
-msgid "Stores nothing itself."
-msgstr "このサービス自体は何も保存しません。"
 
 msgid "Details"
 msgstr "詳細"
@@ -517,8 +610,17 @@ msgstr "詳細"
 msgid "Close"
 msgstr "閉じる"
 
-msgid "By using %s, you accept our"
-msgstr "%sを利用すると、以下に同意したものとみなされます:"
+msgid "%s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time."
+msgstr "%sはショップの運営にCookieを使用します。許可いただいた場合は、分析とマーケティングにもCookieを使用します。設定はいつでも変更できます。"
+
+msgid "%s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time."
+msgstr "%sはショップの運営にCookieを使用します。許可いただいた場合は、任意のCookieも使用します。設定はいつでも変更できます。"
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time. See our %2$s."
+msgstr "%1$sはショップの運営にCookieを使用します。許可いただいた場合は、分析とマーケティングにもCookieを使用します。設定はいつでも変更できます。%2$sをご覧ください。"
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
+msgstr "%1$sはショップの運営にCookieを使用します。許可いただいた場合は、任意のCookieも使用します。設定はいつでも変更できます。%2$sをご覧ください。"
 
 msgid "Talk to %s"
 msgstr "%sに相談する"

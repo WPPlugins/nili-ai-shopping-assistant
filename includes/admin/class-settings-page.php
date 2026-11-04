@@ -38,7 +38,7 @@ class Settings_Page {
 			<header class="np-admin__head">
 				<div class="np-admin__brand">
 					<?php // The mark, not a decoration: it is how the screen is recognised at a glance among a dozen plugin pages. ?>
-					<img class="np-admin__mark" src="<?php echo esc_url( NILI_URL . 'assets/img/nili-mark.svg' ); ?>" width="42" height="42" alt="" />
+					<img class="np-admin__mark" src="<?php echo esc_url( NILI_URL . 'assets/img/nili-mark.svg' ); ?>" width="36" height="36" alt="" />
 					<div>
 						<?php
 						/*
@@ -47,7 +47,7 @@ class Settings_Page {
 						 */
 						?>
 						<h1>
-							<img class="np-admin__wordmark" src="<?php echo esc_url( NILI_URL . 'assets/img/nili-wordmark.svg' ); ?>" width="45" height="28" alt="<?php esc_attr_e( 'Nili Assistant', 'nili-ai-shopping-assistant' ); ?>" />
+							<img class="np-admin__wordmark" src="<?php echo esc_url( NILI_URL . 'assets/img/nili-wordmark.svg' ); ?>" width="39" height="24" alt="<?php esc_attr_e( 'Nili Assistant', 'nili-ai-shopping-assistant' ); ?>" />
 						</h1>
 						<p><?php echo esc_html( $this->status_line() ); ?></p>
 					</div>
@@ -62,7 +62,7 @@ class Settings_Page {
 			<nav class="np-tabs" data-np-tabs>
 				<?php /* Overview leads: an owner opening this wants to know it is working before being told what to fix. */ ?>
 				<button type="button" class="is-active" data-tab="overview"><?php esc_html_e( 'Overview', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="health"><?php esc_html_e( 'Shop health', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="health"><?php esc_html_e( 'SEO improvements', 'nili-ai-shopping-assistant' ); ?></button>
 				<button type="button" data-tab="questions"><?php esc_html_e( 'Questions', 'nili-ai-shopping-assistant' ); ?></button>
 				<button type="button" data-tab="appearance"><?php esc_html_e( 'Appearance', 'nili-ai-shopping-assistant' ); ?></button>
 				<button type="button" data-tab="knowledge"><?php esc_html_e( 'What it knows', 'nili-ai-shopping-assistant' ); ?></button>
@@ -85,7 +85,7 @@ class Settings_Page {
 			?>
 
 			<div class="np-savebar" data-np-savebar hidden>
-				<span><?php esc_html_e( 'You have unsaved changes.', 'nili-ai-shopping-assistant' ); ?></span>
+				<span><?php esc_html_e( 'You have unsaved changes', 'nili-ai-shopping-assistant' ); ?></span>
 				<button type="button" class="np-button np-button--primary" data-np-save><?php esc_html_e( 'Save changes', 'nili-ai-shopping-assistant' ); ?></button>
 				<span class="np-status" data-np-save-status></span>
 			</div>
@@ -108,7 +108,7 @@ class Settings_Page {
 
 		return sprintf(
 			/* translators: 1: number of things known, 2: AI service name. */
-			__( 'Answering from %1$s things it learned about your store, using %2$s.', 'nili-ai-shopping-assistant' ),
+			__( 'Answering from %1$s things it learned about your store, using %2$s', 'nili-ai-shopping-assistant' ),
 			number_format_i18n( $records ),
 			$provider->label()
 		);
@@ -127,14 +127,16 @@ class Settings_Page {
 		$report = Health_Check::latest();
 		?>
 		<section class="np-tab" data-panel="health">
+			<div class="np-seo" data-np-seo></div>
 
+			<div class="np-seo-health" data-np-seo-health hidden>
+			<h2 class="np-seo-health__title"><?php esc_html_e( 'Shop health', 'nili-ai-shopping-assistant' ); ?></h2>
 			<?php
 			if ( ! $report || null === $report['score'] ) : ?>
 				<div class="np-card">
-					<h2><?php esc_html_e( 'Shop health', 'nili-ai-shopping-assistant' ); ?></h2>
 					<p class="np-lead"><?php esc_html_e( 'Nili reads your catalogue and tells you what would stop a shopper finding what they want. Nothing here costs anything to run.', 'nili-ai-shopping-assistant' ); ?></p>
 					<div class="np-actions">
-						<button type="button" class="np-button np-button--primary" data-np-health-run><?php esc_html_e( 'Check my shop', 'nili-ai-shopping-assistant' ); ?></button>
+						<button type="button" class="np-button np-button--ghost" data-np-health-run><?php esc_html_e( 'Check my shop', 'nili-ai-shopping-assistant' ); ?></button>
 						<span class="np-status" data-np-health-status></span>
 					</div>
 				</div>
@@ -181,7 +183,7 @@ class Settings_Page {
 								<?php
 								printf(
 									/* translators: 1: product count, 2: page count. */
-									esc_html__( 'Read %1$s products and %2$s pages.', 'nili-ai-shopping-assistant' ),
+									esc_html__( 'Read %1$s products and %2$s pages', 'nili-ai-shopping-assistant' ),
 									esc_html( number_format_i18n( (int) $report['products'] ) ),
 									esc_html( number_format_i18n( (int) $report['pages'] ) )
 								);
@@ -194,7 +196,7 @@ class Settings_Page {
 								</p>
 							<?php endif; ?>
 
-							<button type="button" class="np-button np-button--ghost" data-np-health-run><?php esc_html_e( 'Check again', 'nili-ai-shopping-assistant' ); ?></button>
+							<button type="button" class="np-seo-btn np-seo-again" data-np-health-run><?php esc_html_e( 'Check again', 'nili-ai-shopping-assistant' ); ?></button>
 							<span class="np-status" data-np-health-status></span>
 						</div>
 					</div>
@@ -329,6 +331,7 @@ class Settings_Page {
 					</details>
 				<?php endforeach; ?>
 			<?php endif; ?>
+			</div>
 		</section>
 		<?php
 	}
@@ -739,7 +742,7 @@ class Settings_Page {
 							<?php
 							printf(
 								/* translators: %d: number of seconds. */
-								esc_html__( 'Within %d seconds.', 'nili-ai-shopping-assistant' ),
+								esc_html__( 'Within %d seconds', 'nili-ai-shopping-assistant' ),
 								(int) Settings::get( 'rate_limit_window' )
 							);
 							?>
@@ -806,7 +809,7 @@ class Settings_Page {
 				<label class="np-field">
 					<span class="np-field__label"><?php esc_html_e( 'Suggested questions', 'nili-ai-shopping-assistant' ); ?></span>
 					<textarea data-np="suggestions" rows="4"><?php echo esc_textarea( implode( "\n", (array) Settings::get( 'suggestions' ) ) ); ?></textarea>
-					<span class="np-field__hint"><?php esc_html_e( 'One per line, up to six.', 'nili-ai-shopping-assistant' ); ?></span>
+					<span class="np-field__hint"><?php esc_html_e( 'One per line, up to six', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
 
 				<label class="np-field">
@@ -1031,7 +1034,7 @@ class Settings_Page {
 					?>
 				</p>
 
-				<input type="file" id="np-file-input-2" data-np-file hidden />
+				<input type="file" id="np-file-input-2" class="np-file-input" data-np-file />
 				<label for="np-file-input-2" class="np-button np-button--ghost"><?php esc_html_e( 'Add a file', 'nili-ai-shopping-assistant' ); ?></label>
 
 				<ul class="np-filelist" data-np-filelist>
@@ -1154,7 +1157,7 @@ class Settings_Page {
 											)
 										);
 										?>
-										<?php if ( ! empty( $gap['page_url'] ) ) : ?>
+										<?php if ( Interactions::own_url( (string) $gap['page_url'] ) ) : ?>
 											&middot; <a href="<?php echo esc_url( $gap['page_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'the page they were on', 'nili-ai-shopping-assistant' ); ?></a>
 										<?php endif; ?>
 									</span>
@@ -1266,7 +1269,7 @@ class Settings_Page {
 							<?php foreach ( $rows as $row ) : ?>
 								<tr>
 									<td><?php echo esc_html( mysql2date( get_option( 'date_format' ) . ' H:i', $row['created_at'] ) ); ?></td>
-									<td><?php echo (int) $row['rating'] > 0 ? '👍' : '👎'; ?></td>
+									<td><span class="np-seo-state np-seo-state--<?php echo (int) $row['rating'] > 0 ? 'good' : 'fault'; ?>"><?php echo (int) $row['rating'] > 0 ? esc_html__( 'Helpful', 'nili-ai-shopping-assistant' ) : esc_html__( 'Not helpful', 'nili-ai-shopping-assistant' ); ?></span></td>
 									<td><?php echo esc_html( $row['question'] ); ?></td>
 									<td class="np-table__answer"><?php echo esc_html( wp_trim_words( $row['answer'], 40 ) ); ?></td>
 								</tr>
@@ -1359,7 +1362,7 @@ class Settings_Page {
 				<h2><?php esc_html_e( 'Diagnostics', 'nili-ai-shopping-assistant' ); ?></h2>
 
 				<?php if ( ! $errors ) : ?>
-					<p class="np-empty"><?php esc_html_e( 'No recent problems.', 'nili-ai-shopping-assistant' ); ?></p>
+					<p class="np-empty"><?php esc_html_e( 'No recent problems', 'nili-ai-shopping-assistant' ); ?></p>
 				<?php else : ?>
 					<ul class="np-errors">
 						<?php foreach ( $errors as $error ) : ?>
@@ -1505,29 +1508,19 @@ class Settings_Page {
 					<span><?php esc_html_e( 'Show a cookie notice on my shop', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
 
-				<?php
-				/*
-				 * Said plainly: an owner who believed this blocked their advertising pixels,
-				 * which it does not, would be worse off for having installed it.
-				 */
-				?>
 				<div class="np-note">
 					<p>
 						<strong><?php esc_html_e( 'What this does:', 'nili-ai-shopping-assistant' ); ?></strong>
-						<?php esc_html_e( 'it asks the question, records the answer, and remembers it for six months. Anything you or your developer want to hold back until a visitor agrees can check that answer.', 'nili-ai-shopping-assistant' ); ?>
-					</p>
-					<p>
-						<strong><?php esc_html_e( 'What it does not do:', 'nili-ai-shopping-assistant' ); ?></strong>
-						<?php esc_html_e( 'it does not go through your theme switching other companies\' scripts off by itself. A plugin that quietly disabled your analytics or your ad pixels would cause more harm than it prevents, so connecting those up is a deliberate step.', 'nili-ai-shopping-assistant' ); ?>
+						<?php esc_html_e( 'it asks the question, records the answer, and remembers it for as long as you choose below. To stop other companies\' trackers running until a visitor agrees, use "Hold trackers until people agree" further down this page.', 'nili-ai-shopping-assistant' ); ?>
 					</p>
 					<details>
-						<summary><?php esc_html_e( 'How to hold a script back until someone agrees', 'nili-ai-shopping-assistant' ); ?></summary>
-						<p><?php esc_html_e( 'In a template or a snippet:', 'nili-ai-shopping-assistant' ); ?></p>
-						<code>if ( Nili\Frontend\Consent::allows( 'analytics' ) ) { /* your tag */ }</code>
-						<p><?php esc_html_e( 'Or in JavaScript, which also fires the moment someone agrees:', 'nili-ai-shopping-assistant' ); ?></p>
+						<summary><?php esc_html_e( 'For your developer', 'nili-ai-shopping-assistant' ); ?></summary>
+						<p><?php esc_html_e( 'To make a script wait for an answer, listen for this event. It fires on every page, and again the moment someone changes their mind:', 'nili-ai-shopping-assistant' ); ?></p>
 						<code>window.addEventListener( 'nili_consent', function ( e ) { /* e.detail */ } );</code>
-						<p><?php esc_html_e( 'To let people change their mind later, point a link in your footer at:', 'nili-ai-shopping-assistant' ); ?></p>
-						<code>niliConsentApi.open()</code>
+						<p><?php esc_html_e( 'To check an answer in JavaScript:', 'nili-ai-shopping-assistant' ); ?></p>
+						<code>niliConsentApi.allows( 'analytics' )</code>
+						<p><?php esc_html_e( 'Only on pages that are never cached, a template can also check the answer. On a cached page the first visitor\'s answer would be served to everyone, and it cannot see who was placed outside Europe.', 'nili-ai-shopping-assistant' ); ?></p>
+						<code>Nili\Frontend\Consent::allows( 'analytics' )</code>
 					</details>
 				</div>
 			</div>
@@ -1601,7 +1594,8 @@ class Settings_Page {
 					<input type="checkbox" data-np="cookie_consent_mode" <?php checked( Settings::get( 'cookie_consent_mode' ) ); ?> />
 					<span><?php esc_html_e( 'Tell Google tags what each visitor chose (Google Consent Mode v2)', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
-				<span class="np-field__hint"><?php esc_html_e( 'Google Analytics and Google Ads then wait for consent before storing anything, even when they are not held back. If the WP Consent API plugin is installed, Nili also shares each answer with it, so other plugins that support it follow the same choice.', 'nili-ai-shopping-assistant' ); ?></span>
+				<span class="np-field__hint"><?php esc_html_e( 'Google Analytics and Google Ads then wait for consent before storing anything, even when they are not held back. Microsoft Advertising and Microsoft Clarity are told the same answer. If the WP Consent API plugin is installed, Nili also shares each answer with it, so other plugins that support it follow the same choice.', 'nili-ai-shopping-assistant' ); ?></span>
+				<span class="np-field__hint"><?php esc_html_e( 'When trackers are held, Google tags are held too until a visitor agrees, so Google receives nothing about people who have not said yes and its reports will not estimate those visits.', 'nili-ai-shopping-assistant' ); ?></span>
 
 				<?php
 				/*
@@ -1620,11 +1614,76 @@ class Settings_Page {
 					<ul class="np-changed" data-np-consent-found-list></ul>
 				</div>
 
+				<?php
+				$unoffered = \Nili\Frontend\Consent::unoffered_services();
+				?>
+				<div class="np-note" data-np-consent-unoffered <?php echo $unoffered ? '' : 'hidden'; ?>>
+					<p>
+						<strong><?php esc_html_e( 'Some services can never start:', 'nili-ai-shopping-assistant' ); ?></strong>
+						<span data-np-consent-unoffered-list><?php echo esc_html( implode( ', ', $unoffered ) ); ?></span>.
+						<?php esc_html_e( 'Your shop has these, but "What to ask about" below no longer asks about their kind, so nobody can agree to them. Tick that kind again if you want them to run.', 'nili-ai-shopping-assistant' ); ?>
+					</p>
+				</div>
+
+				<?php if ( ! \Nili\Frontend\Consent_Scanner::latest() ) : ?>
+					<div class="np-note">
+						<p><?php esc_html_e( 'Nili has not checked your site yet. The notice only names services a check has found, so press the button above once, and again whenever you add a tracker, a video or a map.', 'nili-ai-shopping-assistant' ); ?></p>
+					</div>
+				<?php endif; ?>
+
 				<div class="np-note">
 					<p>
 						<?php esc_html_e( 'Only services Nili recognises are held back, and anything it does not recognise is left completely alone. That is the safer way round: missing a tracker is a gap, but breaking a checkout costs you money.', 'nili-ai-shopping-assistant' ); ?>
 					</p>
+					<p>
+						<?php esc_html_e( 'Payment, spam protection, address suggestions, Facebook Login and live chat are never held, because holding them could stop a sale or a conversation. Live chat tools can store an identifier for up to two years before anyone starts a chat, so name yours in your cookie policy, and consider loading it only when someone asks for help.', 'nili-ai-shopping-assistant' ); ?>
+					</p>
 				</div>
+
+				<label class="np-check">
+					<input type="checkbox" data-np="cookie_reload" <?php checked( Settings::get( 'cookie_reload' ) ); ?> />
+					<span><?php esc_html_e( 'Reload the page after someone agrees', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
+				<span class="np-field__hint"><?php esc_html_e( 'Only needed if something on your shop works only when a page first opens. The basket and checkout pages never reload.', 'nili-ai-shopping-assistant' ); ?></span>
+			</div>
+
+			<div class="np-card">
+				<h2><?php esc_html_e( 'Letting people change their mind', 'nili-ai-shopping-assistant' ); ?></h2>
+				<p class="np-lead"><?php esc_html_e( 'Saying no later has to be about as easy as saying yes.', 'nili-ai-shopping-assistant' ); ?></p>
+
+				<label class="np-check">
+					<input type="checkbox" data-np="cookie_reopen" <?php checked( Settings::get( 'cookie_reopen' ) ); ?> />
+					<span><?php esc_html_e( 'Show a small round button in the corner that reopens the choices', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
+
+				<div class="np-note">
+					<p><?php esc_html_e( 'To put a link on a page or in a widget instead, paste this:', 'nili-ai-shopping-assistant' ); ?></p>
+					<code>[nili_cookie_settings]</code>
+					<p><?php esc_html_e( 'To add one to a menu, add a custom link with this address:', 'nili-ai-shopping-assistant' ); ?></p>
+					<code>#nili-cookie-settings</code>
+					<p><?php esc_html_e( 'To list what your shop stores on your cookie policy page, paste this on that page:', 'nili-ai-shopping-assistant' ); ?></p>
+					<code>[nili_cookie_table]</code>
+				</div>
+
+				<div class="np-grid-2">
+					<label class="np-field">
+						<span class="np-field__label"><?php esc_html_e( 'Remember a yes for this many days', 'nili-ai-shopping-assistant' ); ?></span>
+						<input type="number" min="1" max="395" data-np="cookie_days" value="<?php echo esc_attr( \Nili\Frontend\Consent::lifetime_days() ); ?>" />
+					</label>
+
+					<label class="np-field">
+						<span class="np-field__label"><?php esc_html_e( 'Remember a no for this many days', 'nili-ai-shopping-assistant' ); ?></span>
+						<input type="number" min="1" max="395" data-np="cookie_reject_days" value="<?php echo esc_attr( \Nili\Frontend\Consent::refusal_days() ); ?>" />
+					</label>
+				</div>
+
+				<div class="np-actions">
+					<button type="button" class="np-button np-button--ghost" data-np-consent-reask>
+						<?php esc_html_e( 'Ask everyone again', 'nili-ai-shopping-assistant' ); ?>
+					</button>
+					<span class="np-status" data-np-consent-reask-status></span>
+				</div>
+				<span class="np-field__hint"><?php esc_html_e( 'Use this after you add a new tracker or change what you do with visitors\' data. Everyone sees the notice again, and their earlier answer stops counting.', 'nili-ai-shopping-assistant' ); ?></span>
 			</div>
 
 			<div class="np-card">
@@ -1646,22 +1705,53 @@ class Settings_Page {
 					if ( $log['total'] ) {
 						printf(
 							/* translators: 1: number of records, 2: date of the oldest. */
-							esc_html__( '%1$s answers recorded, oldest %2$s. No names, no addresses, a one-way hash of the IP, the answer, and the date.', 'nili-ai-shopping-assistant' ),
+							esc_html__( '%1$s answers recorded, oldest %2$s. Each record keeps a scrambled form of the visitor\'s internet address, the answer, how it was given, the page and the date. No names. The scrambled address still counts as personal data.', 'nili-ai-shopping-assistant' ),
 							esc_html( number_format_i18n( $log['total'] ) ),
 							esc_html( $log['oldest'] )
 						);
 					} else {
-						esc_html_e( 'Nothing recorded yet. No names or addresses are kept, only a one-way hash of the IP, the answer, and the date.', 'nili-ai-shopping-assistant' );
+						esc_html_e( 'Nothing recorded yet. Each record will keep a scrambled form of the visitor\'s internet address, the answer, how it was given, the page and the date. No names. The scrambled address still counts as personal data.', 'nili-ai-shopping-assistant' );
 					}
 					?>
 				</p>
 
 				<?php if ( $log['total'] ) : ?>
+					<div class="np-grid-2">
+						<label class="np-field">
+							<span class="np-field__label"><?php esc_html_e( 'From', 'nili-ai-shopping-assistant' ); ?></span>
+							<input type="date" data-np-consent-from />
+						</label>
+
+						<label class="np-field">
+							<span class="np-field__label"><?php esc_html_e( 'To', 'nili-ai-shopping-assistant' ); ?></span>
+							<input type="date" data-np-consent-to />
+						</label>
+					</div>
+					<span class="np-field__hint"><?php esc_html_e( 'Leave both empty to download every record.', 'nili-ai-shopping-assistant' ); ?></span>
+
 					<div class="np-actions">
 						<button type="button" class="np-button np-button--ghost" data-np-consent-export>
 							<?php esc_html_e( 'Download the record', 'nili-ai-shopping-assistant' ); ?>
 						</button>
 						<span class="np-status" data-np-consent-export-status></span>
+					</div>
+				<?php endif; ?>
+
+				<?php
+				$dropped = \Nili\Frontend\Consent_Log::dropped();
+
+				if ( $dropped ) :
+					?>
+					<div class="np-note">
+						<p>
+							<?php
+							printf(
+								/* translators: %s: number of answers that were not saved. */
+								esc_html__( '%s answers were not saved, because too many arrived from one address at once. This usually means your site sits behind a service that makes all visitors look alike. Ask your host or developer to add define( \'NILI_TRUST_PROXY\', true ); to wp-config.php.', 'nili-ai-shopping-assistant' ),
+								esc_html( number_format_i18n( $dropped ) )
+							);
+							?>
+						</p>
 					</div>
 				<?php endif; ?>
 			</div>
@@ -1681,8 +1771,20 @@ class Settings_Page {
 				 */
 				?>
 				<span class="np-field__hint">
-					<?php esc_html_e( 'Worked out from the visitor\'s time zone, not their location, so it needs no lookup service and works on cached pages. It is not exact. Anyone Nili cannot place is shown the notice, which is the safe way to be wrong.', 'nili-ai-shopping-assistant' ); ?>
+					<?php esc_html_e( 'If your host or a service such as Cloudflare says which country a visitor is in, Nili uses that. Otherwise it works from the visitor\'s time zone, which needs no lookup service and works on cached pages but is not exact. Anyone Nili cannot place is shown the notice, which is the safe way to be wrong. Everyone else counts as having agreed, so your trackers still run for them.', 'nili-ai-shopping-assistant' ); ?>
 				</span>
+
+				<label class="np-check">
+					<input type="checkbox" data-np="cookie_us_optout" <?php checked( Settings::get( 'cookie_us_optout' ) ); ?> />
+					<span><?php esc_html_e( 'For visitors in the United States, run trackers until they say no, and show a "Do Not Sell or Share" link', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
+				<span class="np-field__hint"><?php esc_html_e( 'Several US states let shops track visitors until they opt out, instead of asking first. Those visitors see the link in place of the notice.', 'nili-ai-shopping-assistant' ); ?></span>
+
+				<label class="np-check">
+					<input type="checkbox" data-np="cookie_gpc" <?php checked( Settings::get( 'cookie_gpc' ) ); ?> />
+					<span><?php esc_html_e( 'Respect the "do not sell or share" setting in a visitor\'s browser (Global Privacy Control)', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
+				<span class="np-field__hint"><?php esc_html_e( 'Those visitors are treated as having said no, without being asked. Some US states require this.', 'nili-ai-shopping-assistant' ); ?></span>
 			</div>
 
 			<div class="np-card">
@@ -1691,12 +1793,13 @@ class Settings_Page {
 				<label class="np-field">
 					<span class="np-field__label"><?php esc_html_e( 'Wording', 'nili-ai-shopping-assistant' ); ?></span>
 					<input type="text" data-np="cookie_message" maxlength="200" value="<?php echo esc_attr( Settings::get( 'cookie_message' ) ); ?>" placeholder="<?php echo esc_attr( \Nili\Frontend\Consent::message() ); ?>" />
-					<span class="np-field__hint"><?php esc_html_e( 'Leave blank to use your shop name. The link to your policy is added after it.', 'nili-ai-shopping-assistant' ); ?></span>
+					<span class="np-field__hint"><?php esc_html_e( 'Leave blank for the standard wording. Write {policy} where the link to your policy should go, or the link is shown after your wording.', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
 
 				<label class="np-field">
 					<span class="np-field__label"><?php esc_html_e( 'Link to your cookie or privacy policy', 'nili-ai-shopping-assistant' ); ?></span>
 					<input type="url" data-np="cookie_policy_url" value="<?php echo esc_attr( Settings::get( 'cookie_policy_url' ) ); ?>" placeholder="https://" />
+					<span class="np-field__hint"><?php esc_html_e( 'Leave blank to use the privacy page set in WordPress.', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
 
 				<span class="np-field__label"><?php esc_html_e( 'What to ask about', 'nili-ai-shopping-assistant' ); ?></span>
@@ -1723,6 +1826,7 @@ class Settings_Page {
 					<input type="checkbox" data-np="cookie_show_reject" <?php checked( Settings::get( 'cookie_show_reject' ) ); ?> />
 					<span><?php esc_html_e( 'Show a "Reject" button beside "Accept" (required in the EU and the UK)', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
+				<span class="np-field__hint"><?php esc_html_e( 'Switching this off leaves visitors no one-click way to say no, which does not meet the rules in the EU and the UK.', 'nili-ai-shopping-assistant' ); ?></span>
 			</div>
 		</section>
 		<?php

@@ -17,7 +17,7 @@ class Activator {
 	/**
 	 * Bump whenever a CREATE TABLE below changes so upgrades re-run dbDelta.
 	 */
-	const DB_VERSION = 5;
+	const DB_VERSION = 8;
 
 	const CRON_REFRESH = 'nili_refresh_knowledge';
 
@@ -45,15 +45,26 @@ class Activator {
 			);
 		}
 
+		$new_install = ! get_option( Settings::OPTION );
+
 		self::install_tables();
 		self::schedule_refresh();
+		\Nili\Seo\Scanner::schedule();
+		\Nili\Seo\Weekly_Email::schedule();
 
-		if ( ! get_option( Settings::OPTION ) ) {
+		if ( $new_install ) {
 			add_option( Settings::OPTION, Settings::defaults(), '', true );
 		}
 
-		Settings::update( array( 'db_version' => self::DB_VERSION ) );
+		Settings::update( array_merge( array( 'db_version' => self::DB_VERSION ), $new_install ? self::new_install_settings() : array() ) );
 		set_transient( 'nili_activation_redirect', 1, 60 );
+	}
+
+	/**
+	 * @return array
+	 */
+	public static function new_install_settings() {
+		return array( 'cookie_blocking' => true );
 	}
 
 	/**
@@ -63,6 +74,8 @@ class Activator {
 	 */
 	public static function deactivate() {
 		wp_clear_scheduled_hook( \Nili\Knowledge\Change_Watcher::HOOK );
+		\Nili\Seo\Scanner::unschedule();
+		wp_clear_scheduled_hook( \Nili\Seo\Weekly_Email::HOOK );
 
 		foreach ( array( self::CRON_REFRESH, self::CRON_RETENTION ) as $hook ) {
 			$timestamp = wp_next_scheduled( $hook );
@@ -93,6 +106,7 @@ class Activator {
 		self::install_tables();
 		self::migrate_settings( $from );
 		self::schedule_retention();
+		\Nili\Seo\Scanner::schedule();
 
 		Settings::update( array( 'db_version' => self::DB_VERSION ) );
 	}
@@ -119,6 +133,34 @@ class Activator {
 				Settings::update( array( 'provider' => 'nilicloud' ) );
 			}
 		}
+
+		if ( $from < 6 ) {
+			self::shorten_logged_addresses();
+		}
+	}
+
+	/**
+	 * @return void
+	 */
+	private static function shorten_logged_addresses() {
+		global $wpdb;
+
+		$table = $wpdb->prefix . 'nili_consent_log';
+
+		do {
+			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare( "SELECT id, page_url FROM {$table} WHERE page_url LIKE %s LIMIT 500", '%' . $wpdb->esc_like( '?' ) . '%' ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				ARRAY_A
+			);
+
+			foreach ( (array) $rows as $row ) {
+				$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					$table,
+					array( 'page_url' => strtok( (string) $row['page_url'], '?#' ) ),
+					array( 'id' => (int) $row['id'] )
+				);
+			}
+		} while ( is_array( $rows ) && $rows );
 	}
 
 	/**
@@ -182,6 +224,7 @@ class Activator {
 			answer LONGTEXT NULL,
 			page_url TEXT NULL,
 			ip_hash CHAR(64) NOT NULL DEFAULT '',
+			user_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id),
 			KEY created (created_at),
 			KEY rating (rating)
@@ -214,6 +257,8 @@ class Activator {
 			user_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
 			order_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
 			revenue DECIMAL(18,4) NOT NULL DEFAULT 0,
+			paid TINYINT(1) NOT NULL DEFAULT 0,
+			visitor_hash CHAR(32) NOT NULL DEFAULT '',
 			PRIMARY KEY  (id),
 			KEY created (created_at),
 			KEY session (session_id),
@@ -227,9 +272,6 @@ class Activator {
 		 * the question a regulator asks, which is not "do you have a banner" but
 		 * "show me that this visitor agreed".
 		 * 
-		 * Deliberately thin: the IP is salted and hashed as the rate limiter does
-		 * it, enough to show two answers came from the same visitor and useless for
-		 * identifying anyone. No user agent, no name, no address.
 		 */
 		$c = $wpdb->prefix . 'nili_consent_log';
 
@@ -240,9 +282,58 @@ class Activator {
 			answer TEXT NULL,
 			policy_version INT UNSIGNED NOT NULL DEFAULT 0,
 			page_url TEXT NULL,
+			consent_id CHAR(32) NOT NULL DEFAULT '',
+			method VARCHAR(20) NOT NULL DEFAULT '',
 			PRIMARY KEY  (id),
 			KEY created (created_at),
-			KEY visitor (visitor_hash)
+			KEY visitor (visitor_hash),
+			KEY consent (consent_id)
+		) {$charset};";
+
+		$p = self::table( 'seo_pages' );
+		$l = self::table( 'seo_links' );
+
+		$sql[] = "CREATE TABLE {$p} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			post_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			page_type VARCHAR(20) NOT NULL DEFAULT 'page',
+			title VARCHAR(255) NOT NULL DEFAULT '',
+			score TINYINT UNSIGNED NOT NULL DEFAULT 0,
+			passed SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			total SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			unchecked SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			must SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			worth SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			fails VARCHAR(191) NOT NULL DEFAULT '',
+			asked INT UNSIGNED NOT NULL DEFAULT 0,
+			unanswered INT UNSIGNED NOT NULL DEFAULT 0,
+			hidden TINYINT(1) NOT NULL DEFAULT 0,
+			title_hash CHAR(32) NOT NULL DEFAULT '',
+			desc_hash CHAR(32) NOT NULL DEFAULT '',
+			text_hash CHAR(32) NOT NULL DEFAULT '',
+			path_hash CHAR(32) NOT NULL DEFAULT '',
+			content_hash CHAR(40) NOT NULL DEFAULT '',
+			scan_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			data LONGTEXT NULL,
+			checked_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			PRIMARY KEY  (id),
+			KEY page (post_id, page_type),
+			KEY listing (page_type, score),
+			KEY worst (score),
+			KEY title_hash (title_hash),
+			KEY desc_hash (desc_hash),
+			KEY text_hash (text_hash),
+			KEY path_hash (path_hash),
+			KEY scan (scan_id)
+		) {$charset};";
+
+		$sql[] = "CREATE TABLE {$l} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			from_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			to_hash CHAR(32) NOT NULL DEFAULT '',
+			PRIMARY KEY  (id),
+			KEY source (from_id),
+			KEY target (to_hash)
 		) {$charset};";
 
 		foreach ( $sql as $statement ) {
@@ -288,6 +379,8 @@ class Activator {
 		if ( 'off' === $schedule ) {
 			self::deactivate();
 			self::schedule_retention();
+			\Nili\Seo\Scanner::schedule();
+			\Nili\Seo\Weekly_Email::schedule();
 
 			return;
 		}

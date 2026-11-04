@@ -213,7 +213,7 @@ class Freshness {
 
 		return sprintf(
 			/* translators: %s: a list such as "5 products and 1 page". */
-			__( '%s have changed since the assistant last read your shop.', 'nili-ai-shopping-assistant' ),
+			__( '%s have changed since the assistant last read your shop', 'nili-ai-shopping-assistant' ),
 			$list
 		);
 	}

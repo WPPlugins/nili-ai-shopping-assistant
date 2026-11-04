@@ -116,13 +116,30 @@ class Conversation {
 	}
 
 	/**
+	 * @param string $session_id   Session.
+	 * @param int    $user_id      Account, or 0 for a guest.
+	 * @param string $visitor_hash Hashed address of a guest.
+	 * @return void
+	 */
+	public static function forget( $session_id, $user_id, $visitor_hash ) {
+		delete_transient( self::cache_key( self::sanitise_id( $session_id ), $user_id ? 'u' . (int) $user_id : 'c' . $visitor_hash ) );
+	}
+
+	/**
+	 * @param string $session_id Clean session id.
+	 * @param string $scope      Whose memory this is.
+	 * @return string
+	 */
+	private static function cache_key( $session_id, $scope ) {
+		return 'nili_chat_' . substr( hash( 'sha256', $session_id . '|' . $scope ), 0, 40 );
+	}
+
+	/**
 	 * Transient key.
 	 *
 	 * @return string
 	 */
 	private function key() {
-		$scope = is_user_logged_in() ? 'u' . get_current_user_id() : 'c' . \Nili\Security\Rate_Limiter::client_hash();
-
-		return 'nili_chat_' . substr( hash( 'sha256', $this->session_id . '|' . $scope ), 0, 40 );
+		return self::cache_key( $this->session_id, is_user_logged_in() ? 'u' . get_current_user_id() : 'c' . \Nili\Security\Rate_Limiter::client_hash() );
 	}
 }

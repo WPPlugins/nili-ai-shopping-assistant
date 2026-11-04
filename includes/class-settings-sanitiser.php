@@ -173,8 +173,17 @@ class Settings_Sanitiser {
 				case 'cookie_consent_mode':
 				case 'cookie_log_consent':
 				case 'cookie_eu_only':
+				case 'cookie_us_optout':
+				case 'cookie_gpc':
+				case 'cookie_reopen':
+				case 'cookie_reload':
 				case 'handoff_enabled':
 					$clean[ $key ] = (bool) rest_sanitize_boolean( $value );
+					break;
+
+				case 'cookie_days':
+				case 'cookie_reject_days':
+					$clean[ $key ] = max( 1, min( 395, (int) $value ) );
 					break;
 
 				case 'rate_limit_messages':

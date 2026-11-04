@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: tr_TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.7\nLanguage: tr_TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Bunu burada yapamam."
@@ -64,6 +64,114 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "Merhaba, ben %s. Ürünlerimiz hakkında bana istediğini sor, sana en uygun ürünü bulayım."
 
+msgid "This video is hosted by %s, which may store cookies on your device."
+msgstr "Bu video, cihazınızda çerez depolayabilen %s tarafından barındırılıyor."
+
+msgid "Load video"
+msgstr "Videoyu yükle"
+
+msgid "This map is hosted by %s, which may store cookies on your device."
+msgstr "Bu harita, cihazınızda çerez depolayabilen %s tarafından barındırılıyor."
+
+msgid "Load map"
+msgstr "Haritayı yükle"
+
+msgid "This content is hosted by %s, which may store cookies on your device."
+msgstr "Bu içerik, cihazınızda çerez depolayabilen %s tarafından barındırılıyor."
+
+msgid "Load content"
+msgstr "İçeriği yükle"
+
+msgid "Manage preferences"
+msgstr "Tercihleri yönet"
+
+msgid "Cookie"
+msgstr "Çerez"
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "Bu çerez bildirimine verdiğiniz yanıtı kaydeder, böylece tekrar sorulmaz."
+
+msgid "%d days"
+msgstr "%d gün"
+
+msgid "Session storage"
+msgstr "Oturum depolaması"
+
+msgid "Identifies your conversation so the assistant can follow the thread, and links it to your order if you buy, unless you refused analytics. Replaced when you log in or out, and cleared when you close the tab."
+msgstr "Analizin kullanılmasını reddetmediğiniz sürece, asistanın konuşmanın akışını takip edebilmesi ve satın almanız durumunda konuşmayı siparişinizle ilişkilendirebilmesi için konuşmanızı tanımlar. Giriş veya çıkış yaptığınızda yenilenir ve sekmeyi kapattığınızda silinir."
+
+msgid "Until the tab closes"
+msgstr "Sekme kapanana kadar"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "Sayfayı yenilediğinizde veya değiştirdiğinizde konuşmanızı ekranda tutar. Sekmeyi kapattığınızda, Baştan başla'ya bastığınızda veya oturumu kapattığınızda silinir."
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "Asistanın daha önce merhaba dediğini hatırlar, böylece kendini tekrarlamaz."
+
+msgid "Local storage"
+msgstr "Yerel depolama"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "İlk mesajınızdan önce onay verdiğinizi hatırlar, böylece asistan aynı şeyi iki kez sormaz."
+
+msgid "Until you clear your browser data"
+msgstr "Tarayıcı verilerinizi temizleyene kadar"
+
+msgid "Remembers which country's privacy rules apply to your visit, so the shop does not have to check on every page."
+msgstr "Mağazanın her sayfada kontrol etmesine gerek kalmaması için ziyaretinizde hangi ülkenin gizlilik kurallarının geçerli olduğunu hatırlar."
+
+msgid "Shop and account"
+msgstr "Mağaza ve hesap"
+
+msgid "Keeps your basket, your checkout and your login working."
+msgstr "Sepetinizin, ödeme işleminizin ve oturum açma işleminizin çalışmasını sağlar."
+
+msgid "Tells the shop when your basket has changed."
+msgstr "Sepetiniz değiştiğinde mağazaya bildirir."
+
+msgid "Session"
+msgstr "Oturum"
+
+msgid "Tells the shop that your basket has something in it."
+msgstr "Sepetinizde ürün bulunduğunu mağazaya bildirir."
+
+msgid "Links you to your basket while you shop."
+msgstr "Alışveriş yaparken sizi sepetinize bağlar."
+
+msgid "2 days"
+msgstr "2 gün"
+
+msgid "Keeps the basket summary up to date without reloading the page."
+msgstr "Sayfayı yeniden yüklemeden sepet özetini güncel tutar."
+
+msgid "Keeps you logged in to your account."
+msgstr "Hesabınızda oturumunuzun açık kalmasını sağlar."
+
+msgid "Protects your account while you are logged in."
+msgstr "Oturumunuz açıkken hesabınızı korur."
+
+msgid "Order source tracking"
+msgstr "Sipariş kaynağı takibi"
+
+msgid "Tells the shop which advert or website led to an order."
+msgstr "Hangi reklamın veya web sitesinin siparişe yönlendirdiğini mağazaya bildirir."
+
+msgid "Records where your visit came from, so an order can be credited to it."
+msgstr "Ziyaretinizin nereden geldiğini kaydeder, böylece sipariş bu kaynağa atfedilebilir."
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "Ziyaretçilerin siteyi nasıl kullandığını ölçer. Böylece mağaza hangi sayfaların işe yaradığını, hangilerinin yaramadığını görebilir."
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "Geri dönen ziyaretlerin iki kez sayılmaması için tarayıcıları birbirinden ayırt eder."
+
+msgid "2 years"
+msgstr "2 yıl"
+
 msgid "Keeps the state of your visit for a specific Analytics property."
 msgstr "Ziyaretinizin durumunu belirli bir Analytics mülkü için korur."
 
@@ -90,6 +198,12 @@ msgstr "Reklamların ilişkilendirilip hedeflenebilmesi için tarayıcınızı t
 
 msgid "3 months"
 msgstr "3 ay"
+
+msgid "Facebook Login"
+msgstr "Facebook ile giriş"
+
+msgid "Lets you log in with your Facebook account. Never held back, because holding it would break the login button."
+msgstr "Facebook hesabınızla giriş yapmanızı sağlar. Engellenemez, çünkü engellenmesi giriş düğmesini çalışmaz hâle getirir."
 
 msgid "Google Ads"
 msgstr "Google Ads"
@@ -220,9 +334,6 @@ msgstr "Sayfalar arasında geçiş yaparken sohbetinizi sürdürür."
 msgid "Keeps the chat connection open during your visit."
 msgstr "Ziyaretiniz sırasında sohbet bağlantısını açık tutar."
 
-msgid "Session"
-msgstr "Oturum"
-
 msgid "Tidio live chat"
 msgstr "Tidio canlı sohbet"
 
@@ -268,9 +379,6 @@ msgstr "Mağazanın pazarlama çalışmaları için ziyaretleri ve form doldurma
 msgid "Tracks visits for marketing reports."
 msgstr "Pazarlama raporları için ziyaretleri izler."
 
-msgid "Nili assistant"
-msgstr "Nili asistanı"
-
 msgid "Recognises your browser when you fill in a form."
 msgstr "Form doldurduğunuzda tarayıcınızı tanır."
 
@@ -279,9 +387,6 @@ msgstr "Pinterest Tag"
 
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "Pinterest reklamlarından gelen ziyaretleri ölçer ve orada size ilgi alanlarınıza uygun reklamlar göstermeye yardımcı olur."
-
-msgid "This site"
-msgstr "Bu site"
 
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "Pinterest reklam ölçümü için tarayıcınızı tanır."
@@ -294,9 +399,6 @@ msgstr "Snapchat reklamlarından gelen ziyaretleri ölçer ve orada size ilgi al
 
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "Snapchat reklam ölçümü için tarayıcınızı tanır."
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "Sitedeyken alışveriş asistanıyla yaptığınız konuşmayı ve bu bildirime verdiğiniz yanıtı hatırlar."
 
 msgid "X (Twitter) Pixel"
 msgstr "X (Twitter) Pixel"
@@ -322,26 +424,17 @@ msgstr "Reklam ölçümü için ziyaretler arasında tarayıcınızı tanır."
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
-msgid "Cookie"
-msgstr "Çerez"
-
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "Ziyaretlerinizi mağazanın e-posta ve SMS pazarlamasıyla ilişkilendirir."
 
 msgid "Recognises your browser for email marketing."
 msgstr "E-posta pazarlaması için tarayıcınızı tanır."
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "Bu çerez bildirimine verdiğiniz yanıtı kaydeder, böylece tekrar sorulmaz."
-
 msgid "Mailchimp"
 msgstr "Mailchimp"
 
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "Mağazanın e-posta pazarlaması için kayıt formları ve izleme sağlar."
-
-msgid "180 days"
-msgstr "180 gün"
 
 msgid "Vimeo"
 msgstr "Vimeo"
@@ -358,14 +451,17 @@ msgstr "Google Maps"
 msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
 msgstr "Siteye yerleştirilmiş haritaları gösterir. Google, ilgi alanlarınızı öğrenmek için bunları kullanabilir."
 
+msgid "Google address and map tools"
+msgstr "Google adres ve harita araçları"
+
+msgid "Suggests addresses as you type and powers store finders. Never held back, because holding it would break those forms."
+msgstr "Yazarken adres önerir ve mağaza bulucuları çalıştırır. Engellenemez, çünkü engellenmesi bu formları çalışmaz hâle getirir."
+
 msgid "Jetpack Stats"
 msgstr "Jetpack Stats"
 
 msgid "Counts page views for the site's own statistics."
 msgstr "Sitenin kendi istatistikleri için sayfa görüntülenmelerini sayar."
-
-msgid "Session storage"
-msgstr "Oturum depolaması"
 
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
@@ -373,44 +469,41 @@ msgstr "Matomo Analytics"
 msgid "Measures how visitors use the site."
 msgstr "Ziyaretçilerin siteyi nasıl kullandığını ölçer."
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "Asistanın konuşmayı takip edebilmesi için konuşmanızı tanımlar. Sekmeyi kapattığınızda silinir."
-
 msgid "Tells one browser from another."
 msgstr "Bir tarayıcıyı diğerinden ayırt eder."
 
 msgid "Keeps the state of your visit."
 msgstr "Ziyaretinizin durumunu korur."
 
-msgid "Until the tab closes"
-msgstr "Sekme kapanana kadar"
+msgid "Nili assistant"
+msgstr "Nili asistanı"
 
-msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
-msgstr "Sayfayı yenilediğinizde veya değiştirdiğinizde konuşmanızı ekranda tutar. Sekmeyi kapattığınızda, Baştan başla'ya bastığınızda veya oturumu kapattığınızda silinir."
+msgid "This site"
+msgstr "Bu site"
 
-msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
-msgstr "Asistanın daha önce merhaba dediğini hatırlar, böylece kendini tekrarlamaz."
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "Sitedeyken alışveriş asistanıyla yaptığınız konuşmayı ve bu bildirime verdiğiniz yanıtı hatırlar."
 
-msgid "Local storage"
-msgstr "Yerel depolama"
+msgid "Cookie settings"
+msgstr "Çerez ayarları"
 
-msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
-msgstr "İlk mesajınızdan önce onay verdiğinizi hatırlar, böylece asistan aynı şeyi iki kez sormaz."
+msgid "Essentials"
+msgstr "Temel"
 
-msgid "Until you clear your browser data"
-msgstr "Tarayıcı verilerinizi temizleyene kadar"
+msgid "Stores nothing itself."
+msgstr "Kendi başına hiçbir şey saklamaz."
 
-msgid "Google Analytics"
-msgstr "Google Analytics"
+msgid "Provider"
+msgstr "Sağlayıcı"
 
-msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
-msgstr "Ziyaretçilerin siteyi nasıl kullandığını ölçer. Böylece mağaza hangi sayfaların işe yaradığını, hangilerinin yaramadığını görebilir."
+msgid "Name"
+msgstr "Ad"
 
-msgid "Tells one browser from another so returning visits are not counted twice."
-msgstr "Geri dönen ziyaretlerin iki kez sayılmaması için tarayıcıları birbirinden ayırt eder."
+msgid "Purpose"
+msgstr "Amaç"
 
-msgid "2 years"
-msgstr "2 yıl"
+msgid "Kept for"
+msgstr "Saklama süresi"
 
 msgid "Marketing"
 msgstr "Pazarlama"
@@ -466,20 +559,35 @@ msgstr "Cam widget'ıyla uyumlu, buzlu ve yarı saydam."
 msgid "cookie policy"
 msgstr "çerez politikası"
 
+msgid "Cookie policy"
+msgstr "Çerez politikası"
+
+msgid "Cookie notice"
+msgstr "Çerez bildirimi"
+
+msgid "Do Not Sell or Share My Personal Information"
+msgstr "Kişisel Bilgilerimi Satmayın veya Paylaşmayın"
+
+msgid "Untick Marketing and press Save to stop the sale or sharing of your personal information."
+msgstr "Kişisel bilgilerinizin satılmasını veya paylaşılmasını durdurmak için Pazarlama seçeneğinin işaretini kaldırıp Kaydet'e basın."
+
+msgid "Your browser asked this shop not to sell or share your data, so optional cookies are off."
+msgstr "Tarayıcınız bu mağazadan verilerinizi satmamasını veya paylaşmamasını istedi, bu nedenle isteğe bağlı çerezler kapalı."
+
+msgid "Allow %s"
+msgstr "%s kullanımına izin ver"
+
+msgid "Reject all"
+msgstr "Tümünü reddet"
+
 msgid "Accept"
 msgstr "Kabul et"
 
 msgid "Reject"
 msgstr "Reddet"
 
-msgid "Manage preferences"
-msgstr "Tercihleri yönet"
-
 msgid "Manage Consent Preferences"
 msgstr "Onay tercihlerini yönet"
-
-msgid "Essentials"
-msgstr "Temel"
 
 msgid "Always active"
 msgstr "Her zaman etkin"
@@ -493,23 +601,8 @@ msgstr "Kaydet"
 msgid "Accept all"
 msgstr "Tümünü kabul et"
 
-msgid "Provider"
-msgstr "Sağlayıcı"
-
 msgid "What it stores"
 msgstr "Sakladığı bilgiler"
-
-msgid "Name"
-msgstr "Ad"
-
-msgid "Purpose"
-msgstr "Amaç"
-
-msgid "Kept for"
-msgstr "Saklama süresi"
-
-msgid "Stores nothing itself."
-msgstr "Kendi başına hiçbir şey saklamaz."
 
 msgid "Details"
 msgstr "Ayrıntılar"
@@ -517,8 +610,17 @@ msgstr "Ayrıntılar"
 msgid "Close"
 msgstr "Kapat"
 
-msgid "By using %s, you accept our"
-msgstr "%s kullanarak şunları kabul etmiş olursunuz:"
+msgid "%s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time."
+msgstr "%s mağazayı çalıştırmak için çerezleri kullanır. Onayınızla analiz ve pazarlama için de çerez kullanır. Fikrinizi istediğiniz zaman değiştirebilirsiniz."
+
+msgid "%s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time."
+msgstr "%s mağazayı çalıştırmak için çerezleri kullanır. Onayınızla isteğe bağlı çerezleri de kullanır. Fikrinizi istediğiniz zaman değiştirebilirsiniz."
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time. See our %2$s."
+msgstr "%1$s mağazayı çalıştırmak için çerezleri kullanır. Onayınızla analiz ve pazarlama için de çerez kullanır. Fikrinizi istediğiniz zaman değiştirebilirsiniz. %2$s sayfamıza göz atın."
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
+msgstr "%1$s mağazayı çalıştırmak için çerezleri kullanır. Onayınızla isteğe bağlı çerezleri de kullanır. Fikrinizi istediğiniz zaman değiştirebilirsiniz. %2$s sayfamıza göz atın."
 
 msgid "Talk to %s"
 msgstr "%s ile konuşun"

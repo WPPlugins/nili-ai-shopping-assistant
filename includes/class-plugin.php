@@ -75,6 +75,10 @@ class Plugin {
 		add_action( 'rest_api_init', array( new Rest_Router(), 'register_routes' ) );
 		add_action( Activator::CRON_REFRESH, array( $this, 'run_scheduled_refresh' ) );
 		\Nili\Knowledge\Change_Watcher::register();
+		\Nili\Seo\Scanner::register();
+		\Nili\Seo\Weekly_Email::register();
+		Privacy_Tools::register();
+		Interactions::register();
 
 		/*
 		 * Proof of consent is personal data too, and keeping it forever is its

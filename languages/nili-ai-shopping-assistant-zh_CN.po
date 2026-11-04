@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.7\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "这不是我在这里能做的事情。"
@@ -64,6 +64,114 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "你好，我是%s。欢迎向我咨询任何产品问题，我会帮你找到合适的商品。"
 
+msgid "This video is hosted by %s, which may store cookies on your device."
+msgstr "此视频由 %s 托管，可能会在您的设备上存储 Cookie。"
+
+msgid "Load video"
+msgstr "加载视频"
+
+msgid "This map is hosted by %s, which may store cookies on your device."
+msgstr "此地图由 %s 托管，可能会在您的设备上存储 Cookie。"
+
+msgid "Load map"
+msgstr "加载地图"
+
+msgid "This content is hosted by %s, which may store cookies on your device."
+msgstr "此内容由 %s 托管，可能会在您的设备上存储 Cookie。"
+
+msgid "Load content"
+msgstr "加载内容"
+
+msgid "Manage preferences"
+msgstr "管理偏好设置"
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "保存您对本 Cookie 提示的回答，这样您无需再次确认。"
+
+msgid "%d days"
+msgstr "%d 天"
+
+msgid "Session storage"
+msgstr "会话存储"
+
+msgid "Identifies your conversation so the assistant can follow the thread, and links it to your order if you buy, unless you refused analytics. Replaced when you log in or out, and cleared when you close the tab."
+msgstr "用于识别您的对话，让助手能够延续聊天内容；如果您购买商品，还会将对话与您的订单关联，除非您拒绝分析功能。登录或退出时会替换，关闭标签页时会清除。"
+
+msgid "Until the tab closes"
+msgstr "直到关闭标签页"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "刷新页面或切换页面后，仍会在屏幕上保留您的对话。关闭标签页、点击“重新开始”或退出登录后，对话会被清除。"
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "记住助手已经向您问候过，因此不会重复问候。"
+
+msgid "Local storage"
+msgstr "本地存储"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "记住您在首次发送消息前已同意，因此助手不会重复询问。"
+
+msgid "Until you clear your browser data"
+msgstr "直到您清除浏览器数据"
+
+msgid "Remembers which country's privacy rules apply to your visit, so the shop does not have to check on every page."
+msgstr "记住哪些国家或地区的隐私规则适用于您的访问，这样商店就不必在每个页面上重复检查。"
+
+msgid "Shop and account"
+msgstr "商店和账户"
+
+msgid "Keeps your basket, your checkout and your login working."
+msgstr "确保您的购物车、结账流程和登录功能正常运行。"
+
+msgid "Tells the shop when your basket has changed."
+msgstr "通知商店您的购物车已更改。"
+
+msgid "Session"
+msgstr "会话"
+
+msgid "Tells the shop that your basket has something in it."
+msgstr "通知商店您的购物车中有商品。"
+
+msgid "Links you to your basket while you shop."
+msgstr "您购物时将您与购物车关联起来。"
+
+msgid "2 days"
+msgstr "2 天"
+
+msgid "Keeps the basket summary up to date without reloading the page."
+msgstr "无需重新加载页面即可及时更新购物车摘要。"
+
+msgid "Keeps you logged in to your account."
+msgstr "让您保持登录账户。"
+
+msgid "Protects your account while you are logged in."
+msgstr "您登录期间保护您的账户。"
+
+msgid "Order source tracking"
+msgstr "订单来源跟踪"
+
+msgid "Tells the shop which advert or website led to an order."
+msgstr "告知商店哪个广告或网站带来了订单。"
+
+msgid "Records where your visit came from, so an order can be credited to it."
+msgstr "记录您的访问来源，以便将订单归功于该来源。"
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "衡量访客如何使用网站，帮助商店了解哪些页面效果好，哪些需要改进。"
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "区分不同浏览器，避免重复计算回访次数。"
+
+msgid "2 years"
+msgstr "2 年"
+
 msgid "Keeps the state of your visit for a specific Analytics property."
 msgstr "为特定的 Analytics 媒体资源保存您本次访问的状态。"
 
@@ -90,6 +198,12 @@ msgstr "识别您的浏览器，以便归因和定向广告。"
 
 msgid "3 months"
 msgstr "3个月"
+
+msgid "Facebook Login"
+msgstr "Facebook 登录"
+
+msgid "Lets you log in with your Facebook account. Never held back, because holding it would break the login button."
+msgstr "允许您使用 Facebook 账户登录。不会阻止其运行，因为阻止会导致登录按钮无法使用。"
 
 msgid "Google Ads"
 msgstr "Google Ads"
@@ -220,9 +334,6 @@ msgstr "您在不同页面之间切换时，保持聊天继续进行。"
 msgid "Keeps the chat connection open during your visit."
 msgstr "您访问期间保持聊天连接。"
 
-msgid "Session"
-msgstr "会话"
-
 msgid "Tidio live chat"
 msgstr "Tidio 在线聊天"
 
@@ -268,9 +379,6 @@ msgstr "跟踪访问和表单提交，用于商店营销，也可以显示聊天
 msgid "Tracks visits for marketing reports."
 msgstr "跟踪访问，用于营销报告。"
 
-msgid "Nili assistant"
-msgstr "Nili 助手"
-
 msgid "Recognises your browser when you fill in a form."
 msgstr "填写表单时识别您的浏览器。"
 
@@ -279,9 +387,6 @@ msgstr "Pinterest 标签"
 
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "衡量来自 Pinterest 广告的访问量，并帮助在 Pinterest 上向您展示相关广告。"
-
-msgid "This site"
-msgstr "本网站"
 
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "识别您的浏览器，用于衡量 Pinterest 广告效果。"
@@ -294,9 +399,6 @@ msgstr "衡量来自 Snapchat 广告的访问量，并帮助在 Snapchat 上向�
 
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "识别您的浏览器，用于衡量 Snapchat 广告效果。"
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "您在本网站期间，记住您与购物助手的对话，以及您对本提示的回答。"
 
 msgid "X (Twitter) Pixel"
 msgstr "X (Twitter) Pixel"
@@ -322,26 +424,17 @@ msgstr "在多次访问之间识别您的浏览器，用于衡量广告效果。
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
-msgid "Cookie"
-msgstr "Cookie"
-
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "将您的访问与商店的电子邮件和短信营销关联起来。"
 
 msgid "Recognises your browser for email marketing."
 msgstr "识别您的浏览器，用于电子邮件营销。"
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "保存您对本 Cookie 提示的回答，这样您无需再次确认。"
-
 msgid "Mailchimp"
 msgstr "Mailchimp"
 
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "用于商店电子邮件营销的注册表单和跟踪。"
-
-msgid "180 days"
-msgstr "180 天"
 
 msgid "Vimeo"
 msgstr "Vimeo"
@@ -358,14 +451,17 @@ msgstr "Google Maps"
 msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
 msgstr "显示嵌入本网站的地图。Google 可能会利用这些信息了解您的兴趣。"
 
+msgid "Google address and map tools"
+msgstr "Google 地址和地图工具"
+
+msgid "Suggests addresses as you type and powers store finders. Never held back, because holding it would break those forms."
+msgstr "您输入地址时提供建议，并为商店查找器提供支持。不会阻止其运行，因为阻止会导致这些表单无法使用。"
+
 msgid "Jetpack Stats"
 msgstr "Jetpack Stats"
 
 msgid "Counts page views for the site's own statistics."
 msgstr "统计页面浏览量，用于本网站自身的统计。"
-
-msgid "Session storage"
-msgstr "会话存储"
 
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
@@ -373,44 +469,41 @@ msgstr "Matomo Analytics"
 msgid "Measures how visitors use the site."
 msgstr "衡量访客如何使用本网站。"
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "用于识别您的对话，让助手能够接着上下文交流。关闭标签页后清除。"
-
 msgid "Tells one browser from another."
 msgstr "区分不同的浏览器。"
 
 msgid "Keeps the state of your visit."
 msgstr "保存您本次访问的状态。"
 
-msgid "Until the tab closes"
-msgstr "直到关闭标签页"
+msgid "Nili assistant"
+msgstr "Nili 助手"
 
-msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
-msgstr "刷新页面或切换页面后，仍会在屏幕上保留您的对话。关闭标签页、点击“重新开始”或退出登录后，对话会被清除。"
+msgid "This site"
+msgstr "本网站"
 
-msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
-msgstr "记住助手已经向您问候过，因此不会重复问候。"
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "您在本网站期间，记住您与购物助手的对话，以及您对本提示的回答。"
 
-msgid "Local storage"
-msgstr "本地存储"
+msgid "Cookie settings"
+msgstr "Cookie 设置"
 
-msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
-msgstr "记住您在首次发送消息前已同意，因此助手不会重复询问。"
+msgid "Essentials"
+msgstr "必要功能"
 
-msgid "Until you clear your browser data"
-msgstr "直到您清除浏览器数据"
+msgid "Stores nothing itself."
+msgstr "自身不存储任何内容。"
 
-msgid "Google Analytics"
-msgstr "Google Analytics"
+msgid "Provider"
+msgstr "提供商"
 
-msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
-msgstr "衡量访客如何使用网站，帮助商店了解哪些页面效果好，哪些需要改进。"
+msgid "Name"
+msgstr "名称"
 
-msgid "Tells one browser from another so returning visits are not counted twice."
-msgstr "区分不同浏览器，避免重复计算回访次数。"
+msgid "Purpose"
+msgstr "用途"
 
-msgid "2 years"
-msgstr "2 年"
+msgid "Kept for"
+msgstr "保存期限"
 
 msgid "Marketing"
 msgstr "营销"
@@ -466,20 +559,35 @@ msgstr "磨砂半透明效果，与玻璃质感小组件相配。"
 msgid "cookie policy"
 msgstr "Cookie 政策"
 
+msgid "Cookie policy"
+msgstr "Cookie 政策"
+
+msgid "Cookie notice"
+msgstr "Cookie 通知"
+
+msgid "Do Not Sell or Share My Personal Information"
+msgstr "不出售或共享我的个人信息"
+
+msgid "Untick Marketing and press Save to stop the sale or sharing of your personal information."
+msgstr "取消勾选“营销”并点击“保存”，即可停止出售或共享您的个人信息。"
+
+msgid "Your browser asked this shop not to sell or share your data, so optional cookies are off."
+msgstr "您的浏览器已要求此商店不要出售或共享您的数据，因此可选 Cookie 已关闭。"
+
+msgid "Allow %s"
+msgstr "允许 %s"
+
+msgid "Reject all"
+msgstr "全部拒绝"
+
 msgid "Accept"
 msgstr "接受"
 
 msgid "Reject"
 msgstr "拒绝"
 
-msgid "Manage preferences"
-msgstr "管理偏好设置"
-
 msgid "Manage Consent Preferences"
 msgstr "管理同意偏好设置"
-
-msgid "Essentials"
-msgstr "必要功能"
 
 msgid "Always active"
 msgstr "始终启用"
@@ -493,23 +601,8 @@ msgstr "保存"
 msgid "Accept all"
 msgstr "全部接受"
 
-msgid "Provider"
-msgstr "提供商"
-
 msgid "What it stores"
 msgstr "存储内容"
-
-msgid "Name"
-msgstr "名称"
-
-msgid "Purpose"
-msgstr "用途"
-
-msgid "Kept for"
-msgstr "保存期限"
-
-msgid "Stores nothing itself."
-msgstr "自身不存储任何内容。"
 
 msgid "Details"
 msgstr "详情"
@@ -517,8 +610,17 @@ msgstr "详情"
 msgid "Close"
 msgstr "关闭"
 
-msgid "By using %s, you accept our"
-msgstr "使用 %s 即表示您接受我们的"
+msgid "%s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time."
+msgstr "%s 使用 Cookie 来运行商店。经您同意后，还会将其用于分析和营销。您可以随时更改选择。"
+
+msgid "%s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time."
+msgstr "%s 使用 Cookie 来运行商店。经您同意后，还会使用可选 Cookie。您可以随时更改选择。"
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time. See our %2$s."
+msgstr "%1$s 使用 Cookie 来运行商店。经您同意后，还会将其用于分析和营销。您可以随时更改选择。请参阅我们的 %2$s。"
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
+msgstr "%1$s 使用 Cookie 来运行商店。经您同意后，还会使用可选 Cookie。您可以随时更改选择。请参阅我们的 %2$s。"
 
 msgid "Talk to %s"
 msgstr "联系 %s"

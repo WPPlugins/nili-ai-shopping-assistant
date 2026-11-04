@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.6\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.7\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "هذا ليس أمرًا يمكنني تنفيذه هنا."
@@ -64,6 +64,114 @@ msgstr "Glass"
 msgid "Hi, I am %s. Ask me anything about our products and I will find the right one for you."
 msgstr "مرحبًا، أنا %s. اسألني عن أي شيء يتعلق بمنتجاتنا وسأجد لك المنتج المناسب."
 
+msgid "This video is hosted by %s, which may store cookies on your device."
+msgstr "يتم استضافة هذا الفيديو بواسطة %s، وقد يخزّن ملفات تعريف ارتباط على جهازك."
+
+msgid "Load video"
+msgstr "تحميل الفيديو"
+
+msgid "This map is hosted by %s, which may store cookies on your device."
+msgstr "يتم استضافة هذه الخريطة بواسطة %s، وقد يخزّن ملفات تعريف ارتباط على جهازك."
+
+msgid "Load map"
+msgstr "تحميل الخريطة"
+
+msgid "This content is hosted by %s, which may store cookies on your device."
+msgstr "يتم استضافة هذا المحتوى بواسطة %s، وقد يخزّن ملفات تعريف ارتباط على جهازك."
+
+msgid "Load content"
+msgstr "تحميل المحتوى"
+
+msgid "Manage preferences"
+msgstr "إدارة التفضيلات"
+
+msgid "Cookie"
+msgstr "ملف تعريف ارتباط"
+
+msgid "Stores your answer to this cookie notice so you are not asked again."
+msgstr "يخزّن إجابتك على إشعار ملفات تعريف الارتباط هذا حتى لا يُطلب منك الرد مرة أخرى."
+
+msgid "%d days"
+msgstr "%d أيام"
+
+msgid "Session storage"
+msgstr "تخزين الجلسة"
+
+msgid "Identifies your conversation so the assistant can follow the thread, and links it to your order if you buy, unless you refused analytics. Replaced when you log in or out, and cleared when you close the tab."
+msgstr "يعرّف محادثتك حتى يتمكن المساعد من متابعة السياق، ويربطها بطلبك إذا أجريت عملية شراء، ما لم ترفض التحليلات. يُستبدل عند تسجيل الدخول أو الخروج، ويُحذف عند إغلاق علامة التبويب."
+
+msgid "Until the tab closes"
+msgstr "حتى إغلاق علامة التبويب"
+
+msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
+msgstr "يُبقي محادثتك ظاهرة على الشاشة عند تحديث الصفحة أو الانتقال إلى صفحة أخرى. تُمسح البيانات عند إغلاق علامة التبويب أو الضغط على «البدء من جديد» أو تسجيل الخروج."
+
+msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
+msgstr "يتذكّر أن المساعد ألقى التحية من قبل، لذلك لا يكررها."
+
+msgid "Local storage"
+msgstr "التخزين المحلي"
+
+msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
+msgstr "يتذكر أنك وافقت قبل رسالتك الأولى، حتى لا يطلب المساعد موافقتك مرتين."
+
+msgid "Until you clear your browser data"
+msgstr "حتى تمسح بيانات المتصفح"
+
+msgid "Remembers which country's privacy rules apply to your visit, so the shop does not have to check on every page."
+msgstr "يتذكّر قواعد الخصوصية في البلد التي تنطبق على زيارتك، حتى لا يضطر المتجر إلى التحقّق منها في كل صفحة."
+
+msgid "Shop and account"
+msgstr "المتجر والحساب"
+
+msgid "Keeps your basket, your checkout and your login working."
+msgstr "يحافظ على عمل سلة التسوق وإتمام الطلب وتسجيل الدخول."
+
+msgid "Tells the shop when your basket has changed."
+msgstr "يُخبر المتجر عند تغيير محتويات سلة التسوق."
+
+msgid "Session"
+msgstr "الجلسة"
+
+msgid "Tells the shop that your basket has something in it."
+msgstr "يُخبر المتجر بأن سلة التسوق تحتوي على منتجات."
+
+msgid "Links you to your basket while you shop."
+msgstr "يربطك بسلة التسوق أثناء التسوق."
+
+msgid "2 days"
+msgstr "يومان"
+
+msgid "Keeps the basket summary up to date without reloading the page."
+msgstr "يُبقي ملخص سلة التسوق محدّثًا من دون إعادة تحميل الصفحة."
+
+msgid "Keeps you logged in to your account."
+msgstr "يبقيك مسجّلًا الدخول إلى حسابك."
+
+msgid "Protects your account while you are logged in."
+msgstr "يحمي حسابك أثناء تسجيل الدخول."
+
+msgid "Order source tracking"
+msgstr "تتبّع مصدر الطلب"
+
+msgid "Tells the shop which advert or website led to an order."
+msgstr "يُخبر المتجر بالإعلان أو الموقع الإلكتروني الذي أدّى إلى الطلب."
+
+msgid "Records where your visit came from, so an order can be credited to it."
+msgstr "يسجّل مصدر زيارتك، حتى يُنسب الطلب إليه."
+
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
+msgstr "يقيس كيفية استخدام الزوار للموقع، حتى يتمكن المتجر من معرفة الصفحات التي تحقق أداءً جيدًا وتلك التي لا تحقق ذلك."
+
+msgid "Tells one browser from another so returning visits are not counted twice."
+msgstr "يميّز بين المتصفحات حتى لا تُحتسب الزيارات المتكررة مرتين."
+
+msgid "2 years"
+msgstr "سنتان"
+
 msgid "Keeps the state of your visit for a specific Analytics property."
 msgstr "يحافظ على حالة زيارتك لموقع Analytics محدد."
 
@@ -90,6 +198,12 @@ msgstr "يحدد متصفحك لربط الإعلانات بالنتائج وا�
 
 msgid "3 months"
 msgstr "3 أشهر"
+
+msgid "Facebook Login"
+msgstr "تسجيل الدخول باستخدام Facebook"
+
+msgid "Lets you log in with your Facebook account. Never held back, because holding it would break the login button."
+msgstr "يتيح لك تسجيل الدخول باستخدام حسابك على Facebook. لا يمكن حجبه، لأن حجبه سيؤدي إلى تعطّل زر تسجيل الدخول."
 
 msgid "Google Ads"
 msgstr "Google Ads"
@@ -220,9 +334,6 @@ msgstr "يبقي محادثتك مستمرة أثناء التنقل بين ال
 msgid "Keeps the chat connection open during your visit."
 msgstr "يبقي اتصال المحادثة مفتوحًا أثناء زيارتك."
 
-msgid "Session"
-msgstr "الجلسة"
-
 msgid "Tidio live chat"
 msgstr "المحادثة المباشرة عبر Tidio"
 
@@ -268,9 +379,6 @@ msgstr "يتتبع الزيارات وملء النماذج لأغراض تسو�
 msgid "Tracks visits for marketing reports."
 msgstr "يتتبع الزيارات لإعداد تقارير التسويق."
 
-msgid "Nili assistant"
-msgstr "مساعد Nili"
-
 msgid "Recognises your browser when you fill in a form."
 msgstr "يتعرّف على متصفحك عند ملء نموذج."
 
@@ -279,9 +387,6 @@ msgstr "Pinterest Tag"
 
 msgid "Measures visits from Pinterest ads and helps show you relevant ads there."
 msgstr "يقيس الزيارات القادمة من إعلانات Pinterest ويساعد على عرض إعلانات ذات صلة لك هناك."
-
-msgid "This site"
-msgstr "هذا الموقع"
 
 msgid "Recognises your browser for Pinterest ad measurement."
 msgstr "يتعرّف على متصفحك لقياس إعلانات Pinterest."
@@ -294,9 +399,6 @@ msgstr "يقيس الزيارات القادمة من إعلانات Snapchat و
 
 msgid "Recognises your browser for Snapchat ad measurement."
 msgstr "يتعرّف على متصفحك لقياس إعلانات Snapchat."
-
-msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
-msgstr "يتذكّر محادثتك مع مساعد التسوق أثناء وجودك على الموقع، ويتذكّر إجابتك على هذا الإشعار."
 
 msgid "X (Twitter) Pixel"
 msgstr "X (Twitter) Pixel"
@@ -322,26 +424,17 @@ msgstr "يتعرّف على متصفحك بين الزيارات لقياس ال
 msgid "Klaviyo"
 msgstr "Klaviyo"
 
-msgid "Cookie"
-msgstr "ملف تعريف ارتباط"
-
 msgid "Connects your visits to the shop's email and text marketing."
 msgstr "يربط زياراتك بالتسويق عبر البريد الإلكتروني والرسائل النصية للمتجر."
 
 msgid "Recognises your browser for email marketing."
 msgstr "يتعرّف على متصفحك لأغراض التسويق عبر البريد الإلكتروني."
 
-msgid "Stores your answer to this cookie notice so you are not asked again."
-msgstr "يخزّن إجابتك على إشعار ملفات تعريف الارتباط هذا حتى لا يُطلب منك الرد مرة أخرى."
-
 msgid "Mailchimp"
 msgstr "Mailchimp"
 
 msgid "Signup forms and tracking for the shop's email marketing."
 msgstr "نماذج التسجيل والتتبع للتسويق عبر البريد الإلكتروني للمتجر."
-
-msgid "180 days"
-msgstr "180 يومًا"
 
 msgid "Vimeo"
 msgstr "Vimeo"
@@ -358,14 +451,17 @@ msgstr "Google Maps"
 msgid "Shows maps embedded on the site. Google may use them to learn about your interests."
 msgstr "يعرض الخرائط المضمّنة في الموقع. قد تستخدمها Google لمعرفة اهتماماتك."
 
+msgid "Google address and map tools"
+msgstr "أدوات العناوين والخرائط من Google"
+
+msgid "Suggests addresses as you type and powers store finders. Never held back, because holding it would break those forms."
+msgstr "يقترح العناوين أثناء الكتابة ويشغّل أدوات البحث عن المتاجر. لا يمكن حجبها، لأن حجبها سيؤدي إلى تعطّل هذه النماذج."
+
 msgid "Jetpack Stats"
 msgstr "Jetpack Stats"
 
 msgid "Counts page views for the site's own statistics."
 msgstr "يحصي مشاهدات صفحات الموقع لإحصاءات الموقع الخاصة."
-
-msgid "Session storage"
-msgstr "تخزين الجلسة"
 
 msgid "Matomo Analytics"
 msgstr "Matomo Analytics"
@@ -373,44 +469,41 @@ msgstr "Matomo Analytics"
 msgid "Measures how visitors use the site."
 msgstr "يقيس كيفية استخدام الزوار للموقع."
 
-msgid "Identifies your conversation so the assistant can follow the thread. Cleared when you close the tab."
-msgstr "يعرّف محادثتك حتى يتمكن المساعد من متابعة السياق. يُمسح عند إغلاق علامة التبويب."
-
 msgid "Tells one browser from another."
 msgstr "يميّز بين المتصفحات المختلفة."
 
 msgid "Keeps the state of your visit."
 msgstr "يحافظ على حالة زيارتك."
 
-msgid "Until the tab closes"
-msgstr "حتى إغلاق علامة التبويب"
+msgid "Nili assistant"
+msgstr "مساعد Nili"
 
-msgid "Keeps your conversation on screen if you refresh or change page. Cleared when you close the tab, press Start over, or log out."
-msgstr "يُبقي محادثتك ظاهرة على الشاشة عند تحديث الصفحة أو الانتقال إلى صفحة أخرى. تُمسح البيانات عند إغلاق علامة التبويب أو الضغط على «البدء من جديد» أو تسجيل الخروج."
+msgid "This site"
+msgstr "هذا الموقع"
 
-msgid "Remembers that the assistant has already said hello, so it does not repeat itself."
-msgstr "يتذكّر أن المساعد ألقى التحية من قبل، لذلك لا يكررها."
+msgid "Remembers your conversation with the shopping assistant while you are on the site, and remembers your answer to this notice."
+msgstr "يتذكّر محادثتك مع مساعد التسوق أثناء وجودك على الموقع، ويتذكّر إجابتك على هذا الإشعار."
 
-msgid "Local storage"
-msgstr "التخزين المحلي"
+msgid "Cookie settings"
+msgstr "إعدادات ملفات تعريف الارتباط"
 
-msgid "Remembers that you agreed before your first message, so the assistant does not ask twice."
-msgstr "يتذكر أنك وافقت قبل رسالتك الأولى، حتى لا يطلب المساعد موافقتك مرتين."
+msgid "Essentials"
+msgstr "الأساسيات"
 
-msgid "Until you clear your browser data"
-msgstr "حتى تمسح بيانات المتصفح"
+msgid "Stores nothing itself."
+msgstr "لا يخزّن أي شيء بنفسه."
 
-msgid "Google Analytics"
-msgstr "Google Analytics"
+msgid "Provider"
+msgstr "المزوّد"
 
-msgid "Measures how visitors use the site, so the shop can see which pages work and which do not."
-msgstr "يقيس كيفية استخدام الزوار للموقع، حتى يتمكن المتجر من معرفة الصفحات التي تحقق أداءً جيدًا وتلك التي لا تحقق ذلك."
+msgid "Name"
+msgstr "الاسم"
 
-msgid "Tells one browser from another so returning visits are not counted twice."
-msgstr "يميّز بين المتصفحات حتى لا تُحتسب الزيارات المتكررة مرتين."
+msgid "Purpose"
+msgstr "الغرض"
 
-msgid "2 years"
-msgstr "سنتان"
+msgid "Kept for"
+msgstr "مدة الاحتفاظ"
 
 msgid "Marketing"
 msgstr "التسويق"
@@ -466,20 +559,35 @@ msgstr "شفاف ومعتّم بدرجة خفيفة، ليتناسق مع أدا
 msgid "cookie policy"
 msgstr "سياسة ملفات تعريف الارتباط"
 
+msgid "Cookie policy"
+msgstr "سياسة ملفات تعريف الارتباط"
+
+msgid "Cookie notice"
+msgstr "إشعار ملفات تعريف الارتباط"
+
+msgid "Do Not Sell or Share My Personal Information"
+msgstr "عدم بيع معلوماتي الشخصية أو مشاركتها"
+
+msgid "Untick Marketing and press Save to stop the sale or sharing of your personal information."
+msgstr "أزل تحديد التسويق واضغط على حفظ لإيقاف بيع معلوماتك الشخصية أو مشاركتها."
+
+msgid "Your browser asked this shop not to sell or share your data, so optional cookies are off."
+msgstr "طلب متصفحك من هذا المتجر عدم بيع بياناتك أو مشاركتها، لذلك تم إيقاف ملفات تعريف الارتباط الاختيارية."
+
+msgid "Allow %s"
+msgstr "السماح بـ %s"
+
+msgid "Reject all"
+msgstr "رفض الكل"
+
 msgid "Accept"
 msgstr "قبول"
 
 msgid "Reject"
 msgstr "رفض"
 
-msgid "Manage preferences"
-msgstr "إدارة التفضيلات"
-
 msgid "Manage Consent Preferences"
 msgstr "إدارة تفضيلات الموافقة"
-
-msgid "Essentials"
-msgstr "الأساسيات"
 
 msgid "Always active"
 msgstr "نشطة دائمًا"
@@ -493,23 +601,8 @@ msgstr "حفظ"
 msgid "Accept all"
 msgstr "السماح للجميع"
 
-msgid "Provider"
-msgstr "المزوّد"
-
 msgid "What it stores"
 msgstr "ما يتم تخزينه"
-
-msgid "Name"
-msgstr "الاسم"
-
-msgid "Purpose"
-msgstr "الغرض"
-
-msgid "Kept for"
-msgstr "مدة الاحتفاظ"
-
-msgid "Stores nothing itself."
-msgstr "لا يخزّن أي شيء بنفسه."
 
 msgid "Details"
 msgstr "التفاصيل"
@@ -517,8 +610,17 @@ msgstr "التفاصيل"
 msgid "Close"
 msgstr "إغلاق"
 
-msgid "By using %s, you accept our"
-msgstr "باستخدام %s، فإنك توافق على"
+msgid "%s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time."
+msgstr "يستخدم %s ملفات تعريف الارتباط لتشغيل المتجر. وبموافقتك، يستخدمها أيضًا للتحليلات والتسويق. يمكنك تغيير اختيارك في أي وقت."
+
+msgid "%s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time."
+msgstr "يستخدم %s ملفات تعريف الارتباط لتشغيل المتجر. وبموافقتك، يستخدم أيضًا ملفات تعريف الارتباط الاختيارية. يمكنك تغيير اختيارك في أي وقت."
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses them for analytics and marketing. You can change your mind at any time. See our %2$s."
+msgstr "يستخدم %1$s ملفات تعريف الارتباط لتشغيل المتجر. وبموافقتك، يستخدمها أيضًا للتحليلات والتسويق. يمكنك تغيير اختيارك في أي وقت. راجع %2$s."
+
+msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
+msgstr "يستخدم %1$s ملفات تعريف الارتباط لتشغيل المتجر. وبموافقتك، يستخدم أيضًا ملفات تعريف الارتباط الاختيارية. يمكنك تغيير اختيارك في أي وقت. راجع %2$s."
 
 msgid "Talk to %s"
 msgstr "تحدّث مع %s"

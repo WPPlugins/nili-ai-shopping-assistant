@@ -14,15 +14,19 @@
 	all: initial;
 }
 
-.nc {
+.nc,
+.nc-tab {
 	--nc-accent: #6366f1;
 	--nc-bg: #1c1c1e;
 	--nc-fg: #f2f2f4;
 	--nc-muted: #a5a5ad;
 	--nc-line: rgba(255, 255, 255, 0.12);
+	--nc-hover: rgba(255, 255, 255, 0.08);
 	--nc-btn: #ffffff;
 	--nc-btn-fg: #16161a;
+}
 
+.nc {
 	position: fixed;
 	z-index: 2147483500;
 	inset: auto 0 0 0;
@@ -54,7 +58,8 @@
 	gap: 14px;
 	margin: 0 auto;
 	max-width: 720px;
-	padding: 12px 12px 12px 20px;
+	padding-block: 12px;
+	padding-inline: 20px 12px;
 	border: 1px solid var(--nc-line);
 	border-radius: 14px;
 	background: var(--nc-bg);
@@ -85,7 +90,21 @@
 }
 
 .nc__link:hover {
-	color: #fff;
+	color: var(--nc-fg);
+	text-decoration-thickness: 2px;
+}
+
+.nc__box:focus,
+.nc__title:focus {
+	outline: none;
+}
+
+.nc__link:focus-visible,
+.nc__detail > summary:focus-visible,
+.nc__rowhead input:focus-visible,
+.nc__servicename input:focus-visible {
+	outline: 2px solid var(--nc-accent);
+	outline-offset: 2px;
 }
 
 .nc__actions {
@@ -110,15 +129,6 @@
 .nc__btn--primary {
 	background: var(--nc-btn);
 	color: var(--nc-btn-fg);
-}
-
-/* Reject carries the same size and hit area as Accept. Making the decline
-   smaller, greyer or harder to find is the exact pattern that gets a shop
-   fined, so it is not something a style option is allowed to do. */
-.nc__btn--quiet {
-	background: transparent;
-	color: var(--nc-fg);
-	border: 1px solid var(--nc-line);
 }
 
 .nc__btn:hover { opacity: 0.88; }
@@ -147,7 +157,57 @@
 
 .nc__icon:hover {
 	color: var(--nc-fg);
-	background: rgba(255, 255, 255, 0.08);
+	background: var(--nc-hover);
+}
+
+.nc-tab {
+	appearance: none;
+	position: fixed;
+	z-index: 2147483400;
+	inset-block-end: 16px;
+	inset-inline-start: 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid var(--nc-line);
+	border-radius: 999px;
+	background: var(--nc-bg);
+	color: var(--nc-fg);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-size: 12.5px;
+	line-height: 1.3;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+	cursor: pointer;
+}
+
+.nc-tab[hidden] {
+	display: none;
+}
+
+.nc-tab--end {
+	inset-inline-start: auto;
+	inset-inline-end: 16px;
+}
+
+.nc-tab--text {
+	width: auto;
+	height: auto;
+	max-width: min(320px, calc(100vw - 32px));
+	padding-block: 8px;
+	padding-inline: 14px;
+}
+
+.nc-tab:hover {
+	opacity: 0.9;
+}
+
+.nc-tab:focus-visible {
+	outline: 2px solid var(--nc-accent);
+	outline-offset: 2px;
 }
 
 /* ---------- Shapes ---------- */
@@ -157,7 +217,8 @@
 	flex-direction: column;
 	align-items: flex-start;
 	max-width: 360px;
-	margin: 0 0 0 auto;
+	margin-block: 0;
+	margin-inline: auto 0;
 	padding: 18px;
 }
 
@@ -174,10 +235,10 @@
 .nc--banner .nc__box {
 	max-width: none;
 	border-radius: 0;
-	border-left: 0;
-	border-right: 0;
-	border-bottom: 0;
-	padding: 16px clamp(16px, 5vw, 64px);
+	border-inline: 0;
+	border-block-end: 0;
+	padding-block: 16px;
+	padding-inline: clamp(16px, 5vw, 64px);
 }
 
 /* Centred dialog: asks before anything else, so it dims the page behind it. */
@@ -266,7 +327,7 @@
 
 .nc__close:hover {
 	color: var(--nc-fg);
-	background: rgba(255, 255, 255, 0.08);
+	background: var(--nc-hover);
 }
 
 .nc__row {
@@ -310,15 +371,26 @@
 	font-size: 13px;
 }
 
+.nc__note--lead {
+	margin: 0 0 14px;
+}
+
 .nc__actions--prefs {
+	flex-wrap: wrap;
 	margin-top: 20px;
 	justify-content: flex-start;
+}
+
+.nc__actions--prefs .nc__btn {
+	flex: 1 1 auto;
 }
 
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
 	.nc { padding: 10px; }
+
+	.nc-tab { inset-block-end: 76px; }
 
 	.nc__box {
 		flex-direction: column;
@@ -361,7 +433,12 @@
 	transition: transform 0.15s ease;
 }
 
-.nc__detail[open] > summary::before {
+.nc--rtl .nc__detail > summary::before {
+	content: '◂ ';
+}
+
+.nc__detail[open] > summary::before,
+.nc--rtl .nc__detail[open] > summary::before {
 	content: '▾ ';
 }
 
@@ -383,6 +460,19 @@
 	font-size: 13px;
 }
 
+.nc__servicename {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.nc__servicename input {
+	width: 15px;
+	height: 15px;
+	margin: 0;
+	accent-color: var(--nc-accent);
+}
+
 .nc__provider {
 	color: var(--nc-muted);
 	font-size: 12px;
@@ -400,7 +490,8 @@
 
 .nc__table th {
 	text-align: start;
-	padding: 5px 6px 5px 0;
+	padding-block: 5px;
+	padding-inline: 0 6px;
 	border-bottom: 1px solid var(--nc-line);
 	color: var(--nc-muted);
 	font-weight: 560;
@@ -410,7 +501,8 @@
 .nc__table th:nth-child(3) { width: 24%; }
 
 .nc__table td {
-	padding: 7px 6px 7px 0;
+	padding-block: 7px;
+	padding-inline: 0 6px;
 	border-bottom: 1px solid var(--nc-line);
 	vertical-align: top;
 	color: var(--nc-fg);
@@ -453,6 +545,7 @@
 	--nc-fg: #16161a;
 	--nc-muted: #5b616c;
 	--nc-line: rgba(20, 22, 28, 0.14);
+	--nc-hover: rgba(20, 22, 28, 0.06);
 	--nc-btn: #16161a;
 	--nc-btn-fg: #ffffff;
 }
@@ -468,6 +561,7 @@
 	--nc-fg: #16202e;
 	--nc-muted: #4c5563;
 	--nc-line: rgba(255, 255, 255, 0.7);
+	--nc-hover: rgba(20, 22, 28, 0.06);
 	--nc-btn: #1e4e8c;
 	--nc-btn-fg: #ffffff;
 }
@@ -486,9 +580,3 @@
 	.nc--glass { --nc-bg: #f4f6f9; }
 }
 
-/* The reject button keeps equal weight in every theme (see .nc__btn--quiet). */
-.nc--light .nc__btn--quiet,
-.nc--glass .nc__btn--quiet {
-	color: var(--nc-fg);
-	border-color: var(--nc-line);
-}

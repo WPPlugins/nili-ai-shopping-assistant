@@ -9,6 +9,7 @@ namespace Nili\Admin;
 
 use Nili\Knowledge\Source_Content;
 use Nili\Knowledge\Source_Products;
+use Nili\Providers\Nilicloud_Provider;
 use Nili\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -117,6 +118,28 @@ class Wizard {
 					</button>
 					<span class="np-status" data-np-connect-status></span>
 				</div>
+
+				<?php if ( 'nilicloud' === Settings::get( 'provider' ) ) : ?>
+					<p class="np-field__hint np-terms-line">
+						<?php
+						echo wp_kses(
+							sprintf(
+								/* translators: 1: address of the Terms, 2: address of the Privacy Policy. */
+								__( 'By switching on, you agree to the <a href="%1$s" target="_blank" rel="noopener">Terms</a> and <a href="%2$s" target="_blank" rel="noopener">Privacy Policy</a>.', 'nili-ai-shopping-assistant' ),
+								esc_url( Nilicloud_Provider::TERMS_URL ),
+								esc_url( Nilicloud_Provider::PRIVACY_URL )
+							),
+							array(
+								'a' => array(
+									'href'   => array(),
+									'target' => array(),
+									'rel'    => array(),
+								),
+							)
+						);
+						?>
+					</p>
+				<?php endif; ?>
 			</section>
 
 			<?php // Step 2, learn the store. ?>
@@ -183,7 +206,7 @@ class Wizard {
 						);
 						?>
 					</p>
-					<input type="file" id="np-file-input" data-np-file hidden />
+					<input type="file" id="np-file-input" class="np-file-input" data-np-file />
 					<label for="np-file-input" class="np-button np-button--ghost"><?php esc_html_e( 'Choose a file', 'nili-ai-shopping-assistant' ); ?></label>
 					<ul class="np-filelist" data-np-filelist></ul>
 				</div>

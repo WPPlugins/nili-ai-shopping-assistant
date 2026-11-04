@@ -313,13 +313,16 @@
 	}
 
 	function sessionId() {
-		var stored;
+		var viewer = cfg.viewer || '';
+		var stored = '';
 		try {
-			stored = window.sessionStorage.getItem( STORAGE_SESSION );
+			stored = window.sessionStorage.getItem( STORAGE_SESSION ) || '';
 		} catch ( e ) {}
 
-		if ( stored ) {
-			return stored;
+		var parts = stored.split( '.' );
+
+		if ( parts[ 0 ] && ( parts[ 1 ] || '' ) === viewer ) {
+			return parts[ 0 ];
 		}
 
 		var bytes = new Uint8Array( 16 );
@@ -330,7 +333,7 @@
 		} ).join( '' );
 
 		try {
-			window.sessionStorage.setItem( STORAGE_SESSION, id );
+			window.sessionStorage.setItem( STORAGE_SESSION, viewer ? id + '.' + viewer : id );
 		} catch ( e ) {}
 
 		return id;

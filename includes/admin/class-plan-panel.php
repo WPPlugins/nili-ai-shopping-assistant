@@ -43,21 +43,21 @@ class Plan_Panel {
 				'id'      => '63140',
 				'label'   => __( 'Starter', 'nili-ai-shopping-assistant' ),
 				'price'   => __( '$15 a month', 'nili-ai-shopping-assistant' ),
-				'note'    => __( '500 answers, and the questions your shop could not answer.', 'nili-ai-shopping-assistant' ),
+				'note'    => __( '500 answers, and the questions your shop could not answer', 'nili-ai-shopping-assistant' ),
 				'popular' => false,
 			),
 			'growth'  => array(
 				'id'      => '63142',
 				'label'   => __( 'Growth', 'nili-ai-shopping-assistant' ),
 				'price'   => __( '$25 a month', 'nili-ai-shopping-assistant' ),
-				'note'    => __( '2,500 answers, Shop Health, and handing questions to a person.', 'nili-ai-shopping-assistant' ),
+				'note'    => __( '2,500 answers, Shop Health, and handing questions to a person', 'nili-ai-shopping-assistant' ),
 				'popular' => true,
 			),
 			'pro'     => array(
 				'id'      => '63143',
 				'label'   => __( 'Pro', 'nili-ai-shopping-assistant' ),
 				'price'   => __( '$45 a month', 'nili-ai-shopping-assistant' ),
-				'note'    => __( '6,000 answers, our fastest, and priority support.', 'nili-ai-shopping-assistant' ),
+				'note'    => __( '6,000 answers, our fastest, and priority support', 'nili-ai-shopping-assistant' ),
 				'popular' => false,
 			),
 		);
@@ -179,7 +179,7 @@ class Plan_Panel {
 							<input type="text" id="np-license" data-np-license value=""
 								placeholder="<?php esc_attr_e( 'Paste a different key', 'nili-ai-shopping-assistant' ); ?>"
 								spellcheck="false" autocomplete="off" />
-							<button type="button" class="np-button np-button--primary" data-np-license-apply>
+							<button type="button" class="np-button np-button--ghost" data-np-license-apply>
 								<?php esc_html_e( 'Apply', 'nili-ai-shopping-assistant' ); ?>
 							</button>
 						</div>
@@ -195,7 +195,7 @@ class Plan_Panel {
 						<input type="text" id="np-license" data-np-license value=""
 							placeholder="<?php esc_attr_e( 'Paste the key from your receipt', 'nili-ai-shopping-assistant' ); ?>"
 							spellcheck="false" autocomplete="off" />
-						<button type="button" class="np-button np-button--primary" data-np-license-apply>
+						<button type="button" class="np-button np-button--ghost" data-np-license-apply>
 							<?php esc_html_e( 'Apply', 'nili-ai-shopping-assistant' ); ?>
 						</button>
 					</div>

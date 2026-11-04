@@ -18,12 +18,17 @@ use Nili\Knowledge\Vector_Store;
 use Nili\Providers\Provider_Factory;
 use Nili\Security\Endpoint_Guard;
 use Nili\Security\Rate_Limiter;
+use Nili\Frontend\Consent;
 use Nili\Frontend\Consent_Log;
 use Nili\Frontend\Consent_Scanner;
 use Nili\Frontend\Consent_Services;
 use Nili\Settings;
 use Nili\Settings_Sanitiser;
 use Nili\Support;
+use Nili\Admin\Seo_Tab;
+use Nili\Seo\Questions;
+use Nili\Seo\Scanner;
+use Nili\Seo\Weekly_Email;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -188,6 +193,58 @@ class Admin_Endpoint {
 
 		register_rest_route(
 			$namespace,
+			'/admin/seo/view',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'seo_view' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
+			'/admin/seo/scan',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'seo_scan' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
+			'/admin/seo/questions',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'seo_questions' ),
+				'permission_callback' => $guard,
+				'args'                => array(
+					'ids'  => array(
+						'required'          => true,
+						'validate_callback' => static function ( $value ) {
+							return is_array( $value );
+						},
+					),
+					'done' => array(
+						'required' => false,
+						'default'  => true,
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			$namespace,
+			'/admin/seo/email',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'seo_email' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
 			'/admin/stats',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -218,6 +275,16 @@ class Admin_Endpoint {
 
 		register_rest_route(
 			$namespace,
+			'/admin/consent-reask',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'consent_reask' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
 			'/admin/support',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -225,6 +292,53 @@ class Admin_Endpoint {
 				'permission_callback' => $guard,
 			)
 		);
+	}
+
+	/**
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function seo_view( WP_REST_Request $request ) {
+		return new WP_REST_Response( array( 'html' => Seo_Tab::view( $request->get_query_params() ) ) );
+	}
+
+	/**
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function seo_scan( WP_REST_Request $request ) {
+		if ( $request->get_param( 'start' ) ) {
+			Scanner::start();
+		}
+
+		$state = Scanner::tick( Scanner::ADMIN_SECONDS );
+
+		return new WP_REST_Response(
+			array(
+				'status' => $state['status'],
+				'done'   => min( (int) $state['done'], (int) $state['total'] ),
+				'total'  => (int) $state['total'],
+				'busy'   => ! empty( $state['busy'] ),
+			)
+		);
+	}
+
+	/**
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function seo_questions( WP_REST_Request $request ) {
+		$ids = Questions::mark_group( (array) $request->get_param( 'ids' ), rest_sanitize_boolean( $request->get_param( 'done' ) ) );
+
+		return new WP_REST_Response( array( 'ids' => $ids ) );
+	}
+
+	/**
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function seo_email( WP_REST_Request $request ) {
+		return new WP_REST_Response( array( 'enabled' => Weekly_Email::set( rest_sanitize_boolean( $request->get_param( 'enabled' ) ) ) ) );
 	}
 
 	/**
@@ -251,10 +365,11 @@ class Admin_Endpoint {
 		}
 
 		return array(
-			'found'   => $named,
-			'known'   => max( 0, count( Consent_Services::all() ) - 1 ),
-			'scanned' => count( $report['scanned'] ),
-			'at'      => $report['at'],
+			'found'     => $named,
+			'known'     => max( 0, count( Consent_Services::all() ) - 1 ),
+			'scanned'   => count( $report['scanned'] ),
+			'at'        => $report['at'],
+			'unoffered' => Consent::unoffered_services(),
 		);
 	}
 
@@ -266,14 +381,39 @@ class Admin_Endpoint {
 	 */
 	public function consent_log( WP_REST_Request $request ) {
 		if ( 'csv' === $request->get_param( 'format' ) ) {
-			$response = new WP_REST_Response( Consent_Log::export_csv() );
-			$response->header( 'Content-Type', 'text/csv; charset=utf-8' );
-			$response->header( 'Content-Disposition', 'attachment; filename=nili-consent-log.csv' );
+			nocache_headers();
+			header( 'Content-Type: text/csv; charset=utf-8' );
+			header( 'Content-Disposition: attachment; filename=nili-consent-log.csv' );
 
-			return $response;
+			Consent_Log::export_csv(
+				(string) $request->get_param( 'from' ),
+				(string) $request->get_param( 'to' ),
+				static function ( $piece ) {
+					echo $piece; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				}
+			);
+
+			exit;
 		}
 
 		return Consent_Log::summary();
+	}
+
+	/**
+	 * @param WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function consent_reask( WP_REST_Request $request ) {
+		unset( $request );
+
+		$revision = Consent::revision() + 1;
+
+		Settings::update( array( 'cookie_revision' => $revision ) );
+
+		return array(
+			'revision'       => $revision,
+			'caches_cleared' => \Nili\Cache_Purge::all(),
+		);
 	}
 
 	/**
@@ -722,6 +862,7 @@ class Admin_Endpoint {
 		$done = rest_sanitize_boolean( $request->get_param( 'handled' ) );
 
 		Interactions::mark_handled( (int) $request->get_param( 'id' ), $done );
+		Scanner::questions_changed();
 
 		return new WP_REST_Response( array( 'handled' => (bool) $done ) );
 	}

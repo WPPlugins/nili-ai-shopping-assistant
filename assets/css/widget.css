@@ -503,7 +503,7 @@
 }
 
 /*
- * The sheen: three blurred accent blobs drifting behind the messages. It is
+ * The sheen: three blurred accent blobs resting behind the messages. It is
  * what stops the glass reading as flat grey, and it is the one decorative
  * flourish in the widget. Only the glass skin switches it on.
  */
@@ -519,12 +519,6 @@
 		radial-gradient(38% 34% at 22% 26%, color-mix(in srgb, var(--np-accent) 42%, transparent), transparent 70%),
 		radial-gradient(34% 30% at 78% 44%, color-mix(in srgb, var(--np-accent) 30%, transparent), transparent 70%),
 		radial-gradient(40% 36% at 50% 84%, color-mix(in srgb, var(--np-accent) 24%, transparent), transparent 70%);
-	animation: np-sheen 22s ease-in-out infinite alternate;
-}
-
-@keyframes np-sheen {
-	from { transform: translate3d(-3%, -2%, 0) scale(1); }
-	to   { transform: translate3d(3%, 3%, 0) scale(1.08); }
 }
 
 .np-header,

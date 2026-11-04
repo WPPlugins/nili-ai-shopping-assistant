@@ -11,6 +11,7 @@ use Nili\Activator;
 use Nili\Chat\Answer_Formatter;
 use Nili\Good_Answers;
 use Nili\Handoff;
+use Nili\Interactions;
 use Nili\Providers\Nilicloud_Provider;
 use Nili\Security\Rate_Limiter;
 use Nili\Frontend\Consent_Log;
@@ -28,6 +29,8 @@ defined( 'ABSPATH' ) || exit;
 class Rest_Router {
 
 	const NAMESPACE_V1 = 'nili/v1';
+
+	const ATTRIBUTE_PER_DAY = 100;
 
 	/**
 	 * Register routes.
@@ -105,9 +108,6 @@ class Rest_Router {
 		 * shopper who has no account and no session, so there is no authenticated
 		 * user to check and no reliable nonce to verify: the HTML a CDN serves
 		 * carries a nonce minted once and long expired. It performs no privileged
-		 * action; the only effect is one row in an anonymous consent log, which is
-		 * useless to forge. The control that matters here is the rate limit inside
-		 * the callback, not a nonce, and that is enforced (check_public_write).
 		 */
 		register_rest_route(
 			self::NAMESPACE_V1,
@@ -119,7 +119,19 @@ class Rest_Router {
 				'args'                => array(
 					'answer'   => array( 'required' => true ),
 					'page_url' => array( 'required' => false ),
+					'id'       => array( 'required' => false ),
+					'how'      => array( 'required' => false ),
 				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE_V1,
+			'/region',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'consent_region' ),
+				'permission_callback' => '__return_true',
 			)
 		);
 
@@ -153,6 +165,30 @@ class Rest_Router {
 						'default' => '',
 					),
 					'session_id' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE_V1,
+			'/attribute',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'attribute_order' ),
+				'permission_callback' => array( $this, 'public_permission' ),
+				'args'                => array(
+					'session_id' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'order_id'   => array(
+						'type'    => 'integer',
+						'default' => 0,
+					),
+					'key'        => array(
 						'type'    => 'string',
 						'default' => '',
 					),
@@ -367,15 +403,21 @@ class Rest_Router {
 	 * @return WP_REST_Response
 	 */
 	public function record_consent( WP_REST_Request $request ) {
+		if ( ! self::from_own_site() ) {
+			return new WP_REST_Response( array( 'ok' => true ), 200 );
+		}
+
 		/*
 		 * Unauthenticated by necessity: the visitor answering a cookie notice has no
 		 * session yet. Without a throttle that is an unlimited public INSERT. Not
 		 * the AI limiter, which would refuse a compliance record on a day the
 		 * assistant is off or over budget.
 		 */
-		$allowed = Rate_Limiter::check_public_write( 'consent', 20, 60 );
+		$allowed = Rate_Limiter::check_public_write( 'consent', 120, 60 );
 
 		if ( is_wp_error( $allowed ) ) {
+			Consent_Log::note_dropped();
+
 			return rest_ensure_response( $allowed );
 		}
 
@@ -385,10 +427,29 @@ class Rest_Router {
 			$answer = array();
 		}
 
-		Consent_Log::record( $answer, (string) $request->get_param( 'page_url' ) );
+		Consent_Log::record(
+			$answer,
+			(string) $request->get_param( 'page_url' ),
+			(string) $request->get_param( 'id' ),
+			(string) $request->get_param( 'how' )
+		);
 
 		// Nothing useful to say back, and nothing the browser waits for.
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
+	}
+
+	/**
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function consent_region( WP_REST_Request $request ) {
+		unset( $request );
+
+		$response = new WP_REST_Response( array( 'country' => \Nili\Frontend\Consent::visitor_country() ), 200 );
+		$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0, private' );
+		$response->header( 'CDN-Cache-Control', 'no-store' );
+
+		return $response;
 	}
 
 	/**
@@ -446,6 +507,22 @@ class Rest_Router {
 	}
 
 	/**
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function attribute_order( WP_REST_Request $request ) {
+		if ( self::from_own_site() && ! is_wp_error( Rate_Limiter::check_public_write( 'attribute', self::ATTRIBUTE_PER_DAY, DAY_IN_SECONDS ) ) ) {
+			Interactions::attribute_order(
+				(int) $request->get_param( 'order_id' ),
+				(string) $request->get_param( 'key' ),
+				(string) $request->get_param( 'session_id' )
+			);
+		}
+
+		return new WP_REST_Response( array( 'ok' => true ), 200 );
+	}
+
+	/**
 	 * Store a thumbs up or down.
 	 *
 	 * @param WP_REST_Request $request Request.
@@ -482,6 +559,7 @@ class Rest_Router {
 				'answer'     => mb_substr( Answer_Formatter::to_plain( (string) $request->get_param( 'answer' ) ), 0, 8000 ),
 				'page_url'   => esc_url_raw( (string) $request->get_param( 'page_url' ) ),
 				'ip_hash'    => Rate_Limiter::client_hash(),
+				'user_id'    => get_current_user_id(),
 			)
 		);
 

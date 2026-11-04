@@ -37,12 +37,13 @@ class Consent_Scanner {
 	 * @return array{found:array,scanned:array,at:string}
 	 */
 	public static function run() {
-		$urls  = self::pages();
-		$found = array();
-		$seen  = array();
+		$urls   = self::pages();
+		$found  = array();
+		$seen   = array();
+		$basket = self::basket();
 
 		foreach ( $urls as $url ) {
-			$html = self::fetch( $url );
+			$html = self::fetch( $url, $basket );
 
 			if ( '' === $html ) {
 				continue;
@@ -98,6 +99,14 @@ class Consent_Scanner {
 				$urls[] = $shop;
 			}
 
+			foreach ( array( 'cart', 'checkout', 'myaccount' ) as $page ) {
+				$address = wc_get_page_permalink( $page );
+
+				if ( $address ) {
+					$urls[] = $address;
+				}
+			}
+
 			$products = get_posts(
 				array(
 					'post_type'      => 'product',
@@ -113,6 +122,20 @@ class Consent_Scanner {
 			}
 		}
 
+		$posts = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+
+		if ( $posts ) {
+			$urls[] = get_permalink( $posts[0] );
+		}
+
 		/**
 		 * Filter which pages the consent scan looks at.
 		 *
@@ -122,19 +145,54 @@ class Consent_Scanner {
 	}
 
 	/**
+	 * @return array
+	 */
+	private static function basket() {
+		if ( ! function_exists( 'wc_get_products' ) || ! function_exists( 'wc_get_cart_url' ) ) {
+			return array();
+		}
+
+		$products = wc_get_products(
+			array(
+				'type'         => 'simple',
+				'status'       => 'publish',
+				'stock_status' => 'instock',
+				'limit'        => 1,
+				'return'       => 'ids',
+			)
+		);
+
+		if ( ! $products ) {
+			return array();
+		}
+
+		$response = wp_remote_get(
+			add_query_arg( 'add-to-cart', (int) $products[0], wc_get_cart_url() ),
+			array(
+				'timeout'     => 20,
+				'redirection' => 0,
+				'user-agent'  => 'Nili consent scan',
+			)
+		);
+
+		return is_wp_error( $response ) ? array() : wp_remote_retrieve_cookies( $response );
+	}
+
+	/**
 	 * Fetch one page as an ordinary visitor would see it.
 	 *
-	 * @param string $url Absolute URL.
+	 * @param string $url     Absolute URL.
+	 * @param array  $cookies Cookies to send.
 	 * @return string HTML, or empty on failure.
 	 */
-	private static function fetch( $url ) {
+	private static function fetch( $url, array $cookies = array() ) {
 		$response = wp_remote_get(
 			$url,
 			array(
 				'timeout'     => 20,
 				// Logged out, so the scan sees the page a shopper gets rather
 				// than an admin bar and whatever an editor's session loads.
-				'cookies'     => array(),
+				'cookies'     => $cookies,
 				'sslverify'   => true,
 				'redirection' => 3,
 				'user-agent'  => 'Nili consent scan',
@@ -160,15 +218,10 @@ class Consent_Scanner {
 	 */
 	public static function detect( $html ) {
 		$hits = array();
+		$html = self::loaded_markup( $html );
 
 		foreach ( Consent_Services::all() as $id => $service ) {
-			// Nili's own storage is not something to discover on the page; it
-			// is here by definition and is declared without being detected.
-			if ( ! $service['match'] ) {
-				continue;
-			}
-
-			foreach ( (array) $service['match'] as $needle ) {
+			foreach ( Consent_Services::patterns( $service, array( 'match', 'frames', 'beacon' ) ) as $needle ) {
 				if ( false !== stripos( $html, $needle ) ) {
 					$hits[] = $id;
 					break;
@@ -177,5 +230,37 @@ class Consent_Scanner {
 		}
 
 		return $hits;
+	}
+
+	/**
+	 * @param string $html Page HTML.
+	 * @return string
+	 */
+	private static function loaded_markup( $html ) {
+		$out = preg_replace_callback(
+			'#<!--(?:[^-]++|-(?!->))*+-->|<script\b((?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+)>((?:[^<]++|<(?!/script))*+)</script\s*>#i',
+			static function ( $m ) {
+				if ( '<!--' === substr( $m[0], 0, 4 ) ) {
+					return '';
+				}
+
+				$attrs = $m[1];
+
+				if ( false !== stripos( $attrs, 'data-nili-consent' ) ) {
+					return $m[0];
+				}
+
+				if ( preg_match( '#(?<![\w-])src\s*=#i', $attrs ) ) {
+					return $m[0];
+				}
+
+				$type = preg_match( '#(?<![\w-])type\s*=\s*["\']?([^"\'\s>]*)#i', $attrs, $found ) ? strtolower( $found[1] ) : '';
+
+				return Consent_Services::loads_something( $m[2] ) && in_array( $type, Consent_Blocker::EXECUTABLE, true ) ? $m[0] : '';
+			},
+			(string) $html
+		);
+
+		return null === $out ? (string) $html : $out;
 	}
 }
