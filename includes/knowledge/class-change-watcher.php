@@ -18,6 +18,8 @@ class Change_Watcher {
 	public static function register() {
 		add_action( 'wp_after_insert_post', array( __CLASS__, 'changed' ), 20, 4 );
 		add_action( 'before_delete_post', array( __CLASS__, 'removed' ) );
+		add_action( 'woocommerce_product_set_stock_status', array( __CLASS__, 'stock_changed' ) );
+		add_action( 'woocommerce_variation_set_stock_status', array( __CLASS__, 'stock_changed' ) );
 		add_action( self::HOOK, array( __CLASS__, 'run' ) );
 	}
 
@@ -47,6 +49,12 @@ class Change_Watcher {
 		}
 
 		self::soon();
+	}
+
+	public static function stock_changed() {
+		if ( self::watched( 'product' ) ) {
+			self::soon();
+		}
 	}
 
 	public static function removed( $post_id ) {

@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.7\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.3.0\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "这不是我在这里能做的事情。"
@@ -12,6 +12,60 @@ msgstr "我刚才没能完成操作。"
 
 msgid "I need a little more detail before I can do that."
 msgstr "我需要更多信息才能处理。"
+
+msgid "Please write the email address in your message so I can use it."
+msgstr "请在消息中写下您的电子邮箱地址，以便我使用。"
+
+msgid "Go to checkout"
+msgstr "去结账"
+
+msgid "View basket"
+msgstr "查看购物车"
+
+msgid "I could not find an order with those details."
+msgstr "找不到符合这些信息的订单。"
+
+msgid "The store already has requests for this order from today and will reply by email."
+msgstr "今天店铺已经收到有关此订单的请求，并会通过电子邮件回复。"
+
+msgid "The request was passed to the store. They will reply by email."
+msgstr "请求已转交给店铺，店铺会通过电子邮件回复。"
+
+msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
+msgstr "一位顾客请店铺助手处理退货或换货。订单内容未作任何更改。接下来如何处理由您决定。"
+
+msgid "Order: %s"
+msgstr "订单：%s"
+
+msgid "Open the order: %s"
+msgstr "打开订单：%s"
+
+msgid "Items:"
+msgstr "商品："
+
+msgid "Why:"
+msgstr "原因："
+
+msgid "They would like: %s"
+msgstr "顾客希望：%s"
+
+msgid "Replying to this email goes to the email address on the order."
+msgstr "回复此邮件将发送至订单中填写的电子邮箱地址。"
+
+msgid "The order has no email address, so you will need to contact them another way."
+msgstr "订单中没有电子邮箱地址，因此您需要通过其他方式联系顾客。"
+
+msgid "A return request for order %1$s, %2$s"
+msgstr "订单 %1$s 的退货请求，%2$s"
+
+msgid "A refund"
+msgstr "退款"
+
+msgid "An exchange"
+msgstr "换货"
+
+msgid "Store credit"
+msgstr "店铺余额"
 
 msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
 msgstr "我没有可提供的优惠码。当前优惠会显示在商店自己的页面上。"
@@ -718,14 +772,23 @@ msgstr "已发送。我们会尽快查看。"
 msgid "That could not be sent. Please try again shortly."
 msgstr "发送失败，请稍后重试。"
 
+msgid "Photo search is switched off for this store."
+msgstr "此商店已关闭图片搜索功能。"
+
 msgid "This assistant cannot read photos."
 msgstr "此助手无法读取照片。"
 
 msgid "What is this? Do you have anything like it?"
 msgstr "这是什么？有类似的商品吗？"
 
+msgid "Done, it is in your basket."
+msgstr "好的，已添加到您的购物车。"
+
 msgid "Sorry, something went wrong while looking that up. Please try asking again."
 msgstr "抱歉，查询时出了点问题。请换个问题再试试。"
+
+msgid "Is there anything else I can help you find?"
+msgstr "还有什么我可以帮您找的吗？"
 
 msgid "Lots of questions right now. Please try again in a minute."
 msgstr "目前咨询人数较多，请一分钟后再试。"
@@ -736,14 +799,14 @@ msgstr "此助手暂时无法回答更多问题，请直接联系商店。"
 msgid "The assistant is unavailable right now. Please try again later."
 msgstr "此助手暂时不可用，请稍后再试。"
 
+msgid "The assistant has not been set up yet."
+msgstr "此助手尚未完成设置。"
+
 msgid "That image could not be read."
 msgstr "无法读取该图片。"
 
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr "请上传 JPEG、PNG、WebP 或 GIF 图片。"
-
-msgid "The assistant has not been set up yet."
-msgstr "此助手尚未完成设置。"
 
 msgid "That image is too large. Please use one under 4 MB."
 msgstr "图片太大，请使用小于 4 MB 的图片。"
@@ -753,9 +816,6 @@ msgstr "该文件似乎不是图片。"
 
 msgid "Please type a question."
 msgstr "请输入问题。"
-
-msgid "Photo search is switched off for this store."
-msgstr "此商店已关闭图片搜索功能。"
 
 msgid "Your session expired. Refreshing…"
 msgstr "您的会话已过期。正在刷新…"
@@ -769,6 +829,9 @@ msgstr "该请求并非来自此网站。"
 msgid "Unrecognised rating."
 msgstr "无法识别的评分。"
 
+msgid "You have reached today's limit for the assistant. Please try again tomorrow."
+msgstr "您已达到此助手今天的使用上限，请明天再试。"
+
 msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
 msgstr "您刚刚发送了太多消息，请稍等片刻后再提问。"
 
@@ -780,6 +843,3 @@ msgstr "此助手今天已达到使用上限，明天将恢复。"
 
 msgid "The assistant is currently switched off."
 msgstr "此助手目前已关闭。"
-
-msgid "You have reached today's limit for the assistant. Please try again tomorrow."
-msgstr "您已达到此助手今天的使用上限，请明天再试。"

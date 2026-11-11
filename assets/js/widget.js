@@ -122,6 +122,50 @@
 		return '';
 	}
 
+	function ownUrl( raw ) {
+		var value = safeUrl( raw || '' );
+
+		if ( ! value ) {
+			return '';
+		}
+
+		try {
+			return new URL( value ).host === window.location.host ? value : '';
+		} catch ( e ) {
+			return '';
+		}
+	}
+
+	function refreshShopBasket() {
+		var $ = window.jQuery;
+
+		if ( typeof $ === 'function' && window.wc_cart_fragments_params ) {
+			try {
+				$( document.body ).trigger( 'wc_fragment_refresh' );
+			} catch ( e ) {}
+		}
+
+		var data = window.wp && window.wp.data;
+
+		if ( ! data || typeof data.select !== 'function' || typeof data.dispatch !== 'function' ) {
+			return;
+		}
+
+		try {
+			if ( ! data.select( 'wc/store/cart' ) ) {
+				return;
+			}
+
+			var cart = data.dispatch( 'wc/store/cart' );
+
+			if ( cart && typeof cart.invalidateResolutionForStore === 'function' ) {
+				cart.invalidateResolutionForStore();
+			}
+
+			document.body.dispatchEvent( new CustomEvent( 'wc-blocks_added_to_cart', { bubbles: true } ) );
+		} catch ( e ) {}
+	}
+
 	/**
 	 * Emit an analytics event the host page can pick up.
 	 *
@@ -2024,6 +2068,7 @@
 		this.unprime();
 		this.chips.innerHTML = '';
 		this.lastQuestion = text;
+		this.basket = null;
 		track( 'message', { image: !! this.image } );
 
 		var userHtml = escapeHtml( text || '' );
@@ -2172,6 +2217,7 @@
 
 						if ( event.name === 'done' && event.data ) {
 						self.lastGrounded = event.data.grounded !== false;
+						self.basket = event.data.basket || null;
 						track( 'answer', { grounded: self.lastGrounded } );
 					}
 
@@ -2230,6 +2276,9 @@
 			if ( event && event.name === 'done' && event.data && event.data.html ) {
 				bubble.innerHTML = event.data.html;
 			}
+			if ( event && event.name === 'done' && event.data ) {
+				self.basket = event.data.basket || null;
+			}
 		} );
 
 		setBuffer( text );
@@ -2251,6 +2300,12 @@
 
 		if ( ! bubble.querySelector( '.np-error' ) ) {
 			remember( { r: 'a', t: String( text || '' ) } );
+
+			if ( this.basket && this.basket.added ) {
+				refreshShopBasket();
+				this.addBasketLinks( bubble, this.basket );
+			}
+
 			this.addFeedback( bubble, text );
 
 			/*
@@ -2262,7 +2317,30 @@
 			}
 		}
 
+		this.basket = null;
 		this.release();
+	};
+
+	Widget.prototype.addBasketLinks = function ( bubble, basket ) {
+		var row = el( 'div', 'np-basket-links' );
+		row.style.cssText = 'display:flex;flex-wrap:wrap;gap:7px;margin-top:10px';
+
+		( Array.isArray( basket.buttons ) ? basket.buttons : [] ).forEach( function ( button ) {
+			var url = ownUrl( button && button.url );
+
+			if ( ! url || ! button.label ) {
+				return;
+			}
+
+			var link = el( 'a', 'np-chip', String( button.label ) );
+			link.href = url;
+			link.style.textDecoration = 'none';
+			row.appendChild( link );
+		} );
+
+		if ( row.childNodes.length ) {
+			bubble.appendChild( row );
+		}
 	};
 
 
@@ -2408,19 +2486,50 @@
 
 	/* ------------------------------------------------------------------ */
 
+	var booted = false;
+
 	function boot() {
+		if ( booted ) {
+			return;
+		}
 		if ( ! document.body ) {
 			window.setTimeout( boot, 50 );
 			return;
 		}
 
+		booted = true;
 		dropForeignLog();
 		new Widget();
 	}
 
-	if ( document.readyState === 'loading' ) {
-		document.addEventListener( 'DOMContentLoaded', boot );
+	function midConversation() {
+		try {
+			return ( window.sessionStorage.getItem( STORAGE_LOG ) || '[]' ) !== '[]';
+		} catch ( e ) {
+			return false;
+		}
+	}
+
+	function whenIdle() {
+		if ( window.requestIdleCallback ) {
+			window.requestIdleCallback( boot, { timeout: 2000 } );
+		} else {
+			window.setTimeout( boot, 200 );
+		}
+	}
+
+	if ( midConversation() || cfg.preview ) {
+		if ( document.readyState === 'loading' ) {
+			document.addEventListener( 'DOMContentLoaded', boot );
+		} else {
+			boot();
+		}
 	} else {
-		boot();
+		if ( document.readyState === 'complete' ) {
+			whenIdle();
+		} else {
+			window.addEventListener( 'load', whenIdle );
+		}
+		window.setTimeout( boot, 4000 );
 	}
 } )();

@@ -433,6 +433,28 @@ class Interactions {
 		return array_slice( $merged, 0, $limit );
 	}
 
+	public static function last_at() {
+		global $wpdb;
+
+		$table = Activator::table( 'interactions' );
+		$last  = (string) $wpdb->get_var( "SELECT MAX(created_at) FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		return '' === $last ? 0 : (int) strtotime( $last . ' UTC' );
+	}
+
+	public static function open_gaps( $days = 30 ) {
+		global $wpdb;
+
+		$table = Activator::table( 'interactions' );
+
+		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$table} WHERE grounded = 0 AND handled = 0 AND created_at >= %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				gmdate( 'Y-m-d H:i:s', time() - ( max( 1, (int) $days ) * DAY_IN_SECONDS ) )
+			)
+		);
+	}
+
 	/**
 	 * Mark an unanswered question as dealt with.
 	 *
@@ -492,6 +514,25 @@ class Interactions {
 		}
 
 		return $changed;
+	}
+
+	public static function mark_same_handled( $question ) {
+		global $wpdb;
+
+		$question = trim( (string) $question );
+
+		if ( '' === $question ) {
+			return 0;
+		}
+
+		$table = Activator::table( 'interactions' );
+
+		return (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				"UPDATE {$table} SET handled = 1 WHERE grounded = 0 AND handled = 0 AND LOWER(TRIM(question)) = LOWER(%s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$question
+			)
+		);
 	}
 
 	/**

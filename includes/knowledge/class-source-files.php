@@ -217,7 +217,7 @@ class Source_Files {
 				return self::from_pdf( $raw );
 
 			default:
-				return Record_Formatter::clean( $raw );
+				return Record_Formatter::clean( $raw, true );
 		}
 	}
 
@@ -379,7 +379,7 @@ class Source_Files {
 			}
 		}
 
-		return Record_Formatter::clean( $text );
+		return Record_Formatter::clean( $text, true );
 	}
 
 	/**

@@ -42,6 +42,11 @@ class Privacy_Tools {
 			'callback'               => array( __CLASS__, 'export_ratings' ),
 		);
 
+		$exporters['nili-stock-alerts'] = array(
+			'exporter_friendly_name' => __( 'Back in stock requests made in the Nili assistant', 'nili-ai-shopping-assistant' ),
+			'callback'               => array( Stock_Alerts::class, 'export' ),
+		);
+
 		return $exporters;
 	}
 
@@ -53,6 +58,11 @@ class Privacy_Tools {
 		$erasers['nili-questions'] = array(
 			'eraser_friendly_name' => __( 'Questions and ratings in the Nili assistant', 'nili-ai-shopping-assistant' ),
 			'callback'             => array( __CLASS__, 'erase' ),
+		);
+
+		$erasers['nili-stock-alerts'] = array(
+			'eraser_friendly_name' => __( 'Back in stock requests made in the Nili assistant', 'nili-ai-shopping-assistant' ),
+			'callback'             => array( Stock_Alerts::class, 'erase' ),
 		);
 
 		return $erasers;
@@ -376,7 +386,7 @@ class Privacy_Tools {
 
 		$paragraphs = array(
 			__( 'This store uses Nili, an assistant that answers questions about our products and policies.', 'nili-ai-shopping-assistant' ),
-			__( 'When you use the assistant, your question, the last few turns of the conversation and the store records that match it are sent to the Nili service, run by Sama Nova LLC in the United States, so that an answer can be written. An enterprise AI provider writes the answer under contract, and your words are not used to train any model. If you attach a photo, it is sent for that one request. If you are signed in and ask about your own order, its status, items and total are sent too.', 'nili-ai-shopping-assistant' ),
+			__( 'When you use the assistant, your question, the last few turns of the conversation and the store records that match it are sent to the Nili service, run by Sama Nova LLC in the United States, so that an answer can be written. An enterprise AI provider writes the answer under contract, and your words are not used to train any model. If you attach a photo, it is sent for that one request.', 'nili-ai-shopping-assistant' ),
 			$days > 0
 				? sprintf(
 					/* translators: %s: number of days. */
@@ -393,6 +403,14 @@ class Privacy_Tools {
 
 		if ( $days > 0 && class_exists( 'WooCommerce' ) ) {
 			$paragraphs[] = __( 'If you place an order in the same browser tab within a day of using the assistant, we link that conversation to your order and keep the order number and total with it, so we can see which conversations came before a sale. If you refused analytics in our cookie notice, we do not make this link. This stays on this site and is not sent to the Nili service.', 'nili-ai-shopping-assistant' );
+		}
+
+		if ( Settings::get( 'ability_orders_customers' ) || Settings::get( 'ability_orders_guests' ) || Settings::get( 'ability_returns' ) ) {
+			$paragraphs[] = __( 'If you ask the assistant about an order, it checks the order on this site and shows its number, status, date, items, total and tracking in the chat. To write the reply, these details and your message are sent to the Nili service. Your address, phone number and payment details are never shown or sent. Guests are asked for the order number and the email on the order. If you ask to return or exchange something, the details you give are emailed to the shop, which decides what happens. The chat, including these details, stays in that browser tab until you close it, press Start over or log out.', 'nili-ai-shopping-assistant' );
+		}
+
+		if ( Settings::get( 'ability_back_in_stock' ) ) {
+			$paragraphs[] = __( 'If you ask the assistant to tell you when a product is back in stock, we keep your email address and that product on this site, send you one email when it returns and the shop has approved it, and delete the request 30 days after sending or 90 days after you asked, whichever comes first.', 'nili-ai-shopping-assistant' );
 		}
 
 		$paragraphs = array_merge(

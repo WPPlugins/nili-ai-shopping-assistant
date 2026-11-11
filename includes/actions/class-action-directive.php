@@ -157,7 +157,12 @@ class Action_Directive {
 		if ( false !== $brace ) {
 			$decoded = json_decode( substr( $inner, $brace ), true );
 			if ( is_array( $decoded ) ) {
-				$args = $decoded;
+				$args = array_filter(
+					$decoded,
+					function ( $value ) {
+						return ! ( is_string( $value ) && '...' === trim( $value ) );
+					}
+				);
 			}
 		}
 
@@ -192,28 +197,54 @@ class Action_Directive {
 
 		$lines = array(
 			'ACTIONS:',
-			'You can ask the shop to do a small number of things. To use one, make the FIRST characters of your reply a marker in exactly this form, with nothing before it:',
-			'',
-			'[[nili:action_name {"argument":"value"}]]',
-			'',
-			'Emit the marker alone and stop. Do not describe what you are about to do, do not guess the outcome, and do not invent an action that is not listed. You will be given the result and asked again, and that is when you answer the customer.',
-			'',
-			'Available:',
+			'You can ask the shop to do a small number of things. To use one, make the FIRST characters of your reply that action\'s marker, with nothing before it. A marker is [[nili: followed by the exact action name from the list below, a space, its arguments as one JSON object, and ]]. Each action below shows its own marker: copy the action name exactly and replace every ... with the real value.',
 		);
 
+		if ( isset( $actions['add_to_cart'] ) ) {
+			$lines[] = 'For example, a request to add the medium in blue of a jacket listed with LINK https://shop.example/product/rain-jacket/ starts the reply with:';
+			$lines[] = '[[nili:add_to_cart {"product":"https://shop.example/product/rain-jacket/","options":"M, Blue"}]]';
+		}
+
+		$lines[] = '';
+		$lines[] = 'Emit the marker alone and stop. Do not describe what you are about to do, do not guess the outcome, and do not invent an action that is not listed. You will be given the result and asked again, and that is when you answer the customer.';
+		$lines[] = '';
+		$lines[] = 'Available:';
+
 		foreach ( $actions as $name => $spec ) {
-			$args = array();
+			$fields   = array();
+			$optional = array();
 			foreach ( (array) ( $spec['args'] ?? array() ) as $key => $rule ) {
-				$args[] = $key . ( ! empty( $rule['required'] ) ? ' (required)' : '' );
+				$fields[] = '"' . $key . '":"..."';
+				if ( empty( $rule['required'] ) ) {
+					$optional[] = $key;
+				}
 			}
 
 			$lines[] = sprintf(
-				'- %s, %s%s',
+				'- %s: %s Marker: [[nili:%s {%s}]]%s',
 				$name,
 				$spec['description'],
-				$args ? ' Arguments: ' . implode( ', ', $args ) . '.' : ' No arguments.'
+				$name,
+				implode( ',', $fields ),
+				$optional ? ' Leave out any of these that do not apply: ' . implode( ', ', $optional ) . '.' : ''
 			);
 		}
+
+		return implode( "\n", $lines );
+	}
+
+	public static function follow_up( array $outcomes, $more ) {
+		$lines = array(
+			'WHAT THE SHOP HAS DONE FOR THIS CUSTOMER SO FAR, IN ORDER:',
+			wp_json_encode( array_values( $outcomes ) ),
+			"The shop has carried out these steps for the customer's last request, with the results above.",
+		);
+
+		if ( $more ) {
+			$lines[] = 'If one more listed action is needed to finish what the customer asked, for example adding the product you just found to the basket, reply with that action marker alone and stop. Never repeat a step that is already done. Otherwise answer the customer now.';
+		}
+
+		$lines[] = 'When you answer, tell the customer the outcome in one or two plain sentences, in their language. If added is true, say "I have added" followed by what was added, and point them to the basket link. Never say it was already in the basket. If something could not be done, say so plainly and why, in everyday words. Do not show the raw data. Always write those sentences for the customer before the end marker.';
 
 		return implode( "\n", $lines );
 	}

@@ -259,6 +259,13 @@ class Indexer {
 			return $this->fail( $outcome );
 		}
 
+		$answers = $this->store( Source_Owner_Answers::records(), Source_Owner_Answers::TYPE, $state['mode'] );
+		if ( is_wp_error( $answers ) ) {
+			return $this->fail( $answers );
+		}
+
+		$outcome += $answers;
+
 		return self::save(
 			array(
 				'stage'     => 'prune',
@@ -278,7 +285,7 @@ class Indexer {
 		$since = (string) $state['started'];
 
 		if ( '' !== $since ) {
-			foreach ( array( Source_Products::TYPE, Source_Content::TYPE, Source_Files::TYPE ) as $type ) {
+			foreach ( array( Source_Products::TYPE, Source_Content::TYPE, Source_Files::TYPE, Source_Owner_Answers::TYPE ) as $type ) {
 				// Only prune buckets this run actually visited, or disabling a
 				// source would quietly delete the records of another.
 				if ( Source_Products::TYPE === $type && ! Settings::get( 'index_products' ) ) {

@@ -8,6 +8,7 @@
 namespace Nili\Actions;
 
 use Nili\Logger;
+use Nili\Settings;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -37,6 +38,18 @@ class Action_Registry {
 	 */
 	private static $actions = array();
 
+	private static $shopper_text = null;
+
+	private static $paused = false;
+
+	public static function pause( $paused = true ) {
+		self::$paused = (bool) $paused;
+	}
+
+	public static function set_shopper_text( $text ) {
+		self::$shopper_text = null === $text ? null : strtolower( (string) $text );
+	}
+
 	/**
 	 * Register an action.
 	 *
@@ -54,6 +67,7 @@ class Action_Registry {
 				'mutates'        => false,
 				'handler'        => null,
 				'when'           => null,
+				'ability'        => '',
 			)
 		);
 	}
@@ -70,7 +84,15 @@ class Action_Registry {
 	public static function available() {
 		$available = array();
 
+		if ( self::$paused ) {
+			return $available;
+		}
+
 		foreach ( self::$actions as $name => $spec ) {
+			if ( ! self::allowed_by_owner( $spec ) ) {
+				continue;
+			}
+
 			if ( $spec['requires_login'] && ! is_user_logged_in() ) {
 				continue;
 			}
@@ -105,6 +127,19 @@ class Action_Registry {
 		}
 
 		$spec = self::$actions[ $name ];
+
+		if ( self::$paused ) {
+			return new WP_Error( 'nili_actions_paused', __( 'That is not something I can do here.', 'nili-ai-shopping-assistant' ) );
+		}
+
+		if ( ! self::allowed_by_owner( $spec ) ) {
+			Logger::error(
+				'An action the shop owner has not switched on was requested.',
+				array( 'action' => $name )
+			);
+
+			return new WP_Error( 'nili_ability_off', __( 'That is not something I can do here.', 'nili-ai-shopping-assistant' ) );
+		}
 
 		/*
 		 * The capability check happens here, on every call, and reads the
@@ -181,12 +216,56 @@ class Action_Registry {
 					break;
 
 				default:
+					if ( is_array( $supplied ) ) {
+						$parts = array();
+						foreach ( $supplied as $part_key => $part ) {
+							if ( is_scalar( $part ) ) {
+								$parts[] = is_int( $part_key ) ? (string) $part : $part_key . ': ' . $part;
+							}
+						}
+						$supplied = implode( ', ', $parts );
+					} elseif ( ! is_scalar( $supplied ) ) {
+						$supplied = '';
+					}
 					$clean[ $key ] = sanitize_text_field( (string) $supplied );
 					break;
+			}
+
+			if ( 'email' === $key && null !== self::$shopper_text && '' !== $clean[ $key ] ) {
+				$typed = strtolower( trim( preg_replace( '/\s+/', '', $clean[ $key ] ), '.' ) );
+				preg_match_all( '/[^\s@<>()\[\]"\',;:]+@[^\s@<>()\[\]"\',;:]+/u', self::$shopper_text, $found );
+				$written = array_map(
+					static function ( $address ) {
+						return strtolower( rtrim( $address, '.!?' ) );
+					},
+					$found[0]
+				);
+				if ( ! in_array( $typed, $written, true ) ) {
+					return new WP_Error(
+						'nili_email_not_typed',
+						__( 'Please write the email address in your message so I can use it.', 'nili-ai-shopping-assistant' )
+					);
+				}
 			}
 		}
 
 		return $clean;
+	}
+
+	public static function allowed_by_owner( array $spec ) {
+		$abilities = array_filter( (array) $spec['ability'] );
+
+		if ( ! $abilities ) {
+			return true;
+		}
+
+		foreach ( $abilities as $ability ) {
+			if ( Settings::get( $ability ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/** Forget every registration. Tests only. */

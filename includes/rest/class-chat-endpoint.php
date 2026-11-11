@@ -15,6 +15,7 @@ use Nili\Chat\Attack_Filter;
 use Nili\Chat\Prompt_Builder;
 use Nili\Actions\Action_Directive;
 use Nili\Actions\Action_Registry;
+use Nili\Activity;
 use Nili\Good_Answers;
 use Nili\Interactions;
 use Nili\Knowledge\Retriever;
@@ -57,6 +58,10 @@ class Chat_Endpoint {
 	const CONTEXT_CHARS = 400;
 
 	const SHORT_FOLLOW_UP = 6;
+
+	const MAX_STEPS = 3;
+
+	const ASK_SHOPPER = array( 'needs_option', 'option_not_offered', 'choice_out_of_stock', 'needs_consent' );
 
 	/**
 	 * Handle a chat turn.
@@ -196,6 +201,10 @@ class Chat_Endpoint {
 
 		$wants_stream = (bool) $request->get_param( 'stream' );
 
+		if ( self::foreign_origin( (string) $request->get_header( 'origin' ) ) ) {
+			Action_Registry::pause();
+		}
+
 		if ( isset( Action_Registry::available()['add_to_cart'] ) ) {
 			\Nili\Actions\Cart_Actions::prepare_session();
 		}
@@ -219,10 +228,8 @@ class Chat_Endpoint {
 		 * permission and identity, so a request produced under the influence of a
 		 * hostile product description is refused rather than obeyed.
 		 */
-		$directive = Action_Directive::parse( $result['text'] ?? '' );
-
-		if ( $directive ) {
-			$result = $this->run_directive( $provider, $directive, $records, $messages, $options, $result );
+		if ( Action_Directive::parse( $result['text'] ?? '' ) ) {
+			$result = $this->run_steps( $provider, $result, $records, $messages, $options );
 
 			if ( is_wp_error( $result ) ) {
 				Rate_Limiter::record( array(), true );
@@ -233,10 +240,11 @@ class Chat_Endpoint {
 
 		$grounded       = self::answered( $grounded, $result['text'] ?? '', $records );
 		$measured       = $measured || ! empty( $records );
+		$raw            = (string) ( $result['text'] ?? '' );
 		$result['text'] = Action_Directive::strip( Coupon_Guard::scrub( $result['text'] ) );
 
 		if ( '' === $result['text'] ) {
-			$result['text'] = __( 'Sorry, something went wrong while looking that up. Please try asking again.', 'nili-ai-shopping-assistant' );
+			$result['text'] = self::empty_reply( $raw, (array) ( $result['actions'] ?? array() ) );
 		}
 
 		$conversation->add( 'user', $message );
@@ -256,6 +264,7 @@ class Chat_Endpoint {
 				 * inferred in the browser, which cannot see how well the catalogue matched.
 				 */
 				'grounded' => (bool) $grounded,
+				'basket'   => \Nili\Actions\Cart_Actions::basket_payload(),
 			)
 		);
 	}
@@ -313,53 +322,166 @@ class Chat_Endpoint {
 		);
 	}
 
-	/**
-	 * Execute an action the model asked for and generate the real answer.
-	 *
-	 * @param object $provider  Provider.
-	 * @param array  $directive Parsed directive.
-	 * @param array  $records   Retrieved records for the second prompt.
-	 * @param array  $messages  Conversation so far.
-	 * @param array  $options   Generation options.
-	 * @param array  $first     The first result, for usage accounting.
-	 * @return array|\WP_Error
-	 */
-	private function run_directive( $provider, array $directive, array $records, array $messages, array $options, array $first ) {
-		$outcome = Action_Registry::run( $directive['name'], $directive['args'] );
+	public function run_steps( $provider, array $result, array $records, array $messages, array $options ) {
+		$ticket   = (string) ( $result['ticket'] ?? '' );
+		$usage    = array(
+			'in'  => (int) ( $result['usage']['in'] ?? 0 ),
+			'out' => (int) ( $result['usage']['out'] ?? 0 ),
+		);
+		$outcomes = array();
+		$actions  = array();
+		$typed    = array();
 
-		if ( is_wp_error( $outcome ) ) {
-			// A refusal is information, not a failure. The model is told what
-			// happened and explains it in the shop's own voice.
-			$outcome = array(
-				'ok'     => false,
-				'reason' => $outcome->get_error_message(),
+		foreach ( $messages as $turn ) {
+			if ( 'user' === ( $turn['role'] ?? '' ) && is_string( $turn['content'] ?? null ) ) {
+				$typed[] = $turn['content'];
+			}
+		}
+
+		Action_Registry::set_shopper_text( implode( "\n", $typed ) );
+
+		try {
+			return $this->steps_loop( $provider, $result, $records, $messages, $options, $ticket, $usage, $outcomes, $actions );
+		} finally {
+			Action_Registry::set_shopper_text( null );
+		}
+	}
+
+	private function steps_loop( $provider, array $result, array $records, array $messages, array $options, $ticket, array $usage, array $outcomes, array $actions ) {
+		$seen = array();
+
+		while ( count( $actions ) < self::MAX_STEPS ) {
+			$directive = Action_Directive::parse( $result['text'] ?? '' );
+
+			if ( ! $directive ) {
+				break;
+			}
+
+			$step = $directive['name'] . wp_json_encode( $directive['args'] );
+
+			if ( isset( $seen[ $step ] ) ) {
+				$call = $options;
+				if ( '' !== $ticket ) {
+					$call['ticket'] = $ticket;
+				}
+
+				$next = $provider->generate_answer( $this->follow_up_system( $records, $outcomes, false ), $messages, $call );
+
+				if ( is_wp_error( $next ) ) {
+					return $next;
+				}
+
+				$usage['in']  += (int) ( $next['usage']['in'] ?? 0 );
+				$usage['out'] += (int) ( $next['usage']['out'] ?? 0 );
+				$result        = $next;
+				break;
+			}
+
+			$seen[ $step ] = true;
+
+			$outcome = Action_Registry::run( $directive['name'], $directive['args'] );
+
+			self::note_activity( $directive['name'], $outcome );
+
+			$done = ! is_wp_error( $outcome );
+
+			if ( ! $done ) {
+				$outcome = array(
+					'ok'     => false,
+					'reason' => $outcome->get_error_message(),
+				);
+			}
+
+			$actions[]  = $directive['name'];
+			$outcomes[] = array(
+				'action' => $directive['name'],
+				'result' => $outcome,
 			);
+			$asks       = $done && is_array( $outcome ) && in_array( (string) ( $outcome['reason'] ?? '' ), self::ASK_SHOPPER, true );
+			$more       = $done && ! $asks && count( $actions ) < self::MAX_STEPS;
+			$call       = $options;
+
+			if ( '' !== $ticket ) {
+				$call['ticket'] = $ticket;
+			}
+
+			$next = $provider->generate_answer( $this->follow_up_system( $records, $outcomes, $more ), $messages, $call );
+
+			if ( is_wp_error( $next ) ) {
+				return $next;
+			}
+
+			if ( ! empty( $next['ticket'] ) ) {
+				$ticket = (string) $next['ticket'];
+			}
+
+			$usage['in']  += (int) ( $next['usage']['in'] ?? 0 );
+			$usage['out'] += (int) ( $next['usage']['out'] ?? 0 );
+			$result        = $next;
+
+			if ( ! $more ) {
+				break;
+			}
 		}
 
-		/*
-		 * The follow-up prompt describes no actions. Without that the model can emit
-		 * a second directive on the strength of the first one's result and the
-		 * request never terminates.
-		 */
+		$result['usage']   = $usage;
+		$result['actions'] = $actions;
+
+		if ( $actions ) {
+			$result['action'] = end( $actions );
+		}
+
+		return $result;
+	}
+
+	protected function follow_up_system( array $records, array $outcomes, $more ) {
 		$builder = new Prompt_Builder();
-		$system  = $builder->system( $records, array( 'no_actions' => true ) )
-			. "\n\nWHAT THE SHOP JUST DID FOR THIS CUSTOMER:\n" . wp_json_encode( $outcome )
-			. "\nThe shop has already carried out the customer's last request, with the result above. Tell the customer the outcome in one or two plain sentences, in their language. If added is true, confirm what was added and point them to the basket link. If it is false, say plainly that it could not be done and why, in everyday words. Do not show the raw data.";
 
-		$second = $provider->generate_answer( $system, $messages, $options );
+		return $builder->system( $records, array( 'no_actions' => ! $more ) ) . "\n\n" . Action_Directive::follow_up( $outcomes, $more );
+	}
 
-		if ( is_wp_error( $second ) ) {
-			return $second;
+	public static function foreign_origin( $origin ) {
+		$origin = trim( (string) $origin );
+
+		if ( '' === $origin ) {
+			return false;
 		}
 
-		// Both calls were paid for, so both are metered.
-		foreach ( array( 'in', 'out' ) as $k ) {
-			$second['usage'][ $k ] = (int) ( $second['usage'][ $k ] ?? 0 ) + (int) ( $first['usage'][ $k ] ?? 0 );
+		if ( function_exists( 'is_allowed_http_origin' ) && is_allowed_http_origin( $origin ) ) {
+			return false;
 		}
 
-		$second['action'] = $directive['name'];
+		$host = strtolower( (string) wp_parse_url( $origin, PHP_URL_HOST ) );
 
-		return $second;
+		foreach ( array( home_url(), site_url() ) as $own ) {
+			if ( '' !== $host && strtolower( (string) wp_parse_url( $own, PHP_URL_HOST ) ) === $host ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	public static function empty_reply( $raw, array $actions ) {
+		if ( 'add_to_cart' === end( $actions ) && \Nili\Actions\Cart_Actions::basket_payload() ) {
+			return __( 'Done, it is in your basket.', 'nili-ai-shopping-assistant' );
+		}
+
+		if ( $actions || Action_Directive::says_unknown( $raw ) ) {
+			return __( 'Sorry, something went wrong while looking that up. Please try asking again.', 'nili-ai-shopping-assistant' );
+		}
+
+		return __( 'Is there anything else I can help you find?', 'nili-ai-shopping-assistant' );
+	}
+
+	public static function note_activity( $name, $outcome ) {
+		if ( ! is_array( $outcome ) ) {
+			return;
+		}
+
+		if ( 'look_up_order' === $name && ! empty( $outcome['orders'] ) ) {
+			Activity::record( 'order_check' );
+		}
 	}
 
 	private static function public_error( $error ) {
@@ -499,15 +621,17 @@ class Chat_Endpoint {
 		 * If the reply was a directive, nothing has reached the browser yet. Run the
 		 * action, generate the real answer, and send that instead.
 		 */
-		$directive = Action_Directive::parse( $text );
-
-		if ( $directive ) {
-			$second = $this->run_directive( $provider, $directive, $records, $messages, $options, $result );
+		if ( Action_Directive::parse( $text ) ) {
+			$second = $this->run_steps( $provider, $result, $records, $messages, $options );
 
 			if ( ! is_wp_error( $second ) ) {
 				$result = $second;
 				$text   = isset( $second['text'] ) ? $second['text'] : '';
-				$this->send( 'delta', array( 't' => $text ) );
+				$shown  = Action_Directive::strip( Coupon_Guard::scrub( $text ) );
+
+				if ( '' !== $shown ) {
+					$this->send( 'delta', array( 't' => $shown ) );
+				}
 			} else {
 				/*
 				 * The follow-up call failed, so $text is still the raw directive. Left alone
@@ -524,10 +648,11 @@ class Chat_Endpoint {
 
 		$grounded = self::answered( $grounded, $text, $records );
 		$measured = $measured || ! empty( $records );
+		$raw      = (string) $text;
 		$text     = Action_Directive::strip( Coupon_Guard::scrub( $text ) );
 
 		if ( '' === $text ) {
-			$text = __( 'Sorry, something went wrong while looking that up. Please try asking again.', 'nili-ai-shopping-assistant' );
+			$text = self::empty_reply( $raw, is_array( $result ) ? (array) ( $result['actions'] ?? array() ) : array() );
 			$this->send( 'delta', array( 't' => $text ) );
 		}
 
@@ -549,6 +674,7 @@ class Chat_Endpoint {
 				'html'     => Answer_Formatter::to_html( $shown ),
 				'text'     => Answer_Formatter::strip_citations( $shown ),
 				'grounded' => (bool) $grounded,
+				'basket'   => \Nili\Actions\Cart_Actions::basket_payload(),
 			)
 		);
 

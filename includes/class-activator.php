@@ -17,7 +17,7 @@ class Activator {
 	/**
 	 * Bump whenever a CREATE TABLE below changes so upgrades re-run dbDelta.
 	 */
-	const DB_VERSION = 8;
+	const DB_VERSION = 11;
 
 	const CRON_REFRESH = 'nili_refresh_knowledge';
 
@@ -76,6 +76,7 @@ class Activator {
 		wp_clear_scheduled_hook( \Nili\Knowledge\Change_Watcher::HOOK );
 		\Nili\Seo\Scanner::unschedule();
 		wp_clear_scheduled_hook( \Nili\Seo\Weekly_Email::HOOK );
+		wp_clear_scheduled_hook( \Nili\Alerts::HOOK );
 
 		foreach ( array( self::CRON_REFRESH, self::CRON_RETENTION ) as $hook ) {
 			$timestamp = wp_next_scheduled( $hook );
@@ -334,6 +335,47 @@ class Activator {
 			PRIMARY KEY  (id),
 			KEY source (from_id),
 			KEY target (to_hash)
+		) {$charset};";
+
+		$a = self::table( 'activity' );
+
+		$sql[] = "CREATE TABLE {$a} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			kind VARCHAR(24) NOT NULL DEFAULT '',
+			label VARCHAR(190) NOT NULL DEFAULT '',
+			PRIMARY KEY  (id),
+			KEY created (created_at),
+			KEY kind (kind)
+		) {$charset};";
+
+		$sa = self::table( 'stock_alerts' );
+
+		$sql[] = "CREATE TABLE {$sa} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			product_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			email VARCHAR(190) NOT NULL DEFAULT '',
+			visitor_hash CHAR(32) NOT NULL DEFAULT '',
+			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			status VARCHAR(12) NOT NULL DEFAULT 'pending',
+			sent_at DATETIME NULL DEFAULT NULL,
+			PRIMARY KEY  (id),
+			KEY product_status (product_id, status),
+			KEY email (email),
+			KEY visitor (visitor_hash, created_at),
+			KEY created (created_at)
+		) {$charset};";
+
+		$oa = self::table( 'owner_answers' );
+
+		$sql[] = "CREATE TABLE {$oa} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			question TEXT NULL,
+			answer LONGTEXT NULL,
+			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			updated_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			PRIMARY KEY  (id),
+			KEY updated (updated_at)
 		) {$charset};";
 
 		foreach ( $sql as $statement ) {

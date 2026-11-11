@@ -18,6 +18,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Record_Formatter {
 
+	const MAX_OPTIONS = 40;
+
 	/**
 	 * Render a Store API product as an authoritative record.
 	 *
@@ -117,7 +119,7 @@ class Record_Formatter {
 		$lines   = array();
 		$lines[] = $label . ': ' . $title . ( $of > 1 ? sprintf( ' (part %d of %d)', $part, $of ) : '' );
 		$lines[] = 'LINK: ' . $url;
-		$lines[] = 'CONTENT: ' . $body;
+		$lines[] = 'CONTENT: ' . str_replace( "\n", "\n  ", (string) $body );
 
 		return array(
 			'title' => $title,
@@ -141,7 +143,7 @@ class Record_Formatter {
 
 		$lines   = array();
 		$lines[] = 'DOCUMENT: ' . $title . ( $of > 1 ? sprintf( ' (part %d of %d)', $part, $of ) : '' );
-		$lines[] = 'CONTENT: ' . $body;
+		$lines[] = 'CONTENT: ' . str_replace( "\n", "\n  ", (string) $body );
 
 		return array(
 			'title' => $title,
@@ -312,7 +314,7 @@ class Record_Formatter {
 			return '';
 		}
 
-		$labels = array();
+		$found = array();
 		foreach ( $product['variations'] as $variation ) {
 			if ( empty( $variation['attributes'] ) || ! is_array( $variation['attributes'] ) ) {
 				continue;
@@ -325,14 +327,48 @@ class Record_Formatter {
 				}
 			}
 
-			if ( $parts ) {
-				$labels[] = implode( ' / ', $parts );
+			if ( ! $parts ) {
+				continue;
+			}
+
+			$label = implode( ' / ', $parts );
+
+			if ( ! isset( $found[ $label ] ) ) {
+				$found[ $label ] = $variation;
+			}
+
+			if ( count( $found ) >= self::MAX_OPTIONS ) {
+				break;
 			}
 		}
 
-		$labels = array_unique( $labels );
+		$ids = array();
+		foreach ( $found as $variation ) {
+			if ( ! empty( $variation['id'] ) ) {
+				$ids[] = (int) $variation['id'];
+			}
+		}
 
-		return implode( ' | ', array_slice( $labels, 0, 40 ) );
+		if ( $ids && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( $ids, false, true );
+		}
+
+		$labels = array();
+		foreach ( $found as $label => $variation ) {
+			$labels[] = $label . ( self::sold_out( $variation ) ? ' (sold out)' : '' );
+		}
+
+		return implode( ' | ', $labels );
+	}
+
+	private static function sold_out( array $variation ) {
+		if ( empty( $variation['id'] ) || ! function_exists( 'wc_get_product' ) ) {
+			return false;
+		}
+
+		$item = wc_get_product( (int) $variation['id'] );
+
+		return $item && ! $item->is_in_stock();
 	}
 
 	/**
@@ -341,11 +377,20 @@ class Record_Formatter {
 	 * @param string $value Raw value.
 	 * @return string
 	 */
-	public static function clean( $value ) {
-		$value = preg_replace( '~<(?:br\b[^>]*|/(?:p|div|h[1-6]|li|dt|dd|tr|td|th|caption|blockquote|pre|section|article|header|footer|aside|figure|figcaption|address|table|ul|ol|dl)\s*)>~i', '$0 ', (string) $value );
-		$value = wp_strip_all_tags( (string) $value, true );
+	public static function clean( $value, $keep_lines = false ) {
+		$value = (string) $value;
+		$value = preg_replace( '~</(?:div|section|article|table|ul|ol|dl|blockquote|figure|header|footer|aside|pre|address)\s*>~i', "$0\n\n", $value );
+		$value = preg_replace( '~<br\b[^>]*>|</(?:p|h[1-6]|li|tr|dt|dd|caption|figcaption)\s*>~i', "$0\n", $value );
+		$value = preg_replace( '~</[a-z][a-z0-9]*\s*>(?=<)~i', '$0 ', $value );
+		$value = wp_strip_all_tags( (string) $value, ! $keep_lines );
 		$value = html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		$value = preg_replace( '/[ \t]+/', ' ', $value );
+
+		if ( $keep_lines ) {
+			$value = str_replace( "\r", '', (string) $value );
+			$value = preg_replace( '/ ?\n ?/', "\n", $value );
+		}
+
 		$value = preg_replace( '/\n{3,}/', "\n\n", $value );
 
 		return trim( (string) $value );

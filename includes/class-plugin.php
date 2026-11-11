@@ -10,6 +10,7 @@ namespace Nili;
 use Nili\Actions\Cart_Actions;
 use Nili\Actions\Catalogue_Actions;
 use Nili\Actions\Order_Actions;
+use Nili\Actions\Return_Actions;
 use Nili\Admin\Admin;
 use Nili\Admin\Feedback_Log;
 use Nili\Frontend\Consent;
@@ -69,14 +70,20 @@ class Plugin {
 		 * than one that offers nothing.
 		 */
 		add_action( 'init', array( Order_Actions::class, 'register' ), 20 );
+		add_action( 'init', array( Return_Actions::class, 'register' ), 20 );
 		add_action( 'init', array( Cart_Actions::class, 'register' ), 20 );
 		add_action( 'init', array( Catalogue_Actions::class, 'register' ), 20 );
+		add_action( 'init', array( \Nili\Actions\Suggest_Actions::class, 'register' ), 20 );
+		add_action( 'init', array( \Nili\Actions\Compare_Actions::class, 'register' ), 20 );
+		add_action( 'init', array( \Nili\Actions\Stock_Alert_Actions::class, 'register' ), 20 );
+		Stock_Alerts::register();
 
 		add_action( 'rest_api_init', array( new Rest_Router(), 'register_routes' ) );
 		add_action( Activator::CRON_REFRESH, array( $this, 'run_scheduled_refresh' ) );
 		\Nili\Knowledge\Change_Watcher::register();
 		\Nili\Seo\Scanner::register();
 		\Nili\Seo\Weekly_Email::register();
+		Alerts::register();
 		Privacy_Tools::register();
 		Interactions::register();
 
@@ -108,6 +115,7 @@ class Plugin {
 	public function run_retention() {
 		Feedback_Log::purge_expired();
 		Interactions::purge_expired();
+		Activity::purge_expired();
 		\Nili\Frontend\Consent_Log::prune();
 	}
 
@@ -125,6 +133,7 @@ class Plugin {
 		 */
 		Feedback_Log::purge_expired();
 		Interactions::purge_expired();
+		Activity::purge_expired();
 
 		if ( ! Settings::is_ready() ) {
 			return;

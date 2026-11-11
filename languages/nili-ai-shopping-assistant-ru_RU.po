@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.7\nLanguage: ru_RU\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>=20) ? 1 : 2);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.3.0\nLanguage: ru_RU\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>=20) ? 1 : 2);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Я не могу сделать это здесь."
@@ -12,6 +12,60 @@ msgstr "Сейчас не удалось это выполнить."
 
 msgid "I need a little more detail before I can do that."
 msgstr "Мне нужно немного больше информации, чтобы это сделать."
+
+msgid "Please write the email address in your message so I can use it."
+msgstr "Пожалуйста, укажите адрес электронной почты в сообщении, чтобы я мог его использовать."
+
+msgid "Go to checkout"
+msgstr "Перейти к оформлению заказа"
+
+msgid "View basket"
+msgstr "Посмотреть корзину"
+
+msgid "I could not find an order with those details."
+msgstr "Не удалось найти заказ с такими данными."
+
+msgid "The store already has requests for this order from today and will reply by email."
+msgstr "Сегодня магазин уже получил запросы по этому заказу и ответит по электронной почте."
+
+msgid "The request was passed to the store. They will reply by email."
+msgstr "Запрос передан в магазин. Вам ответят по электронной почте."
+
+msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
+msgstr "Покупатель попросил помощника магазина оформить возврат или обмен. Данные заказа не изменены. Вы решаете, что делать дальше."
+
+msgid "Order: %s"
+msgstr "Заказ: %s"
+
+msgid "Open the order: %s"
+msgstr "Открыть заказ: %s"
+
+msgid "Items:"
+msgstr "Товары:"
+
+msgid "Why:"
+msgstr "Причина:"
+
+msgid "They would like: %s"
+msgstr "Покупатель хочет: %s"
+
+msgid "Replying to this email goes to the email address on the order."
+msgstr "Ответ на это письмо будет отправлен на адрес электронной почты, указанный в заказе."
+
+msgid "The order has no email address, so you will need to contact them another way."
+msgstr "В заказе нет адреса электронной почты, поэтому связаться с покупателем нужно другим способом."
+
+msgid "A return request for order %1$s, %2$s"
+msgstr "Запрос на возврат по заказу %1$s, %2$s"
+
+msgid "A refund"
+msgstr "Возврат средств"
+
+msgid "An exchange"
+msgstr "Обмен"
+
+msgid "Store credit"
+msgstr "Кредит магазина"
 
 msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
 msgstr "У меня нет промокода, которым я мог бы поделиться. Все актуальные предложения указаны на страницах магазина."
@@ -718,14 +772,23 @@ msgstr "Отправлено. Мы скоро рассмотрим сообще�
 msgid "That could not be sent. Please try again shortly."
 msgstr "Не удалось отправить. Попробуйте ещё раз через некоторое время."
 
+msgid "Photo search is switched off for this store."
+msgstr "Поиск по фото отключён для этого магазина."
+
 msgid "This assistant cannot read photos."
 msgstr "Этот помощник не умеет читать фотографии."
 
 msgid "What is this? Do you have anything like it?"
 msgstr "Что это? Есть ли у вас что-нибудь похожее?"
 
+msgid "Done, it is in your basket."
+msgstr "Готово, товар добавлен в корзину."
+
 msgid "Sorry, something went wrong while looking that up. Please try asking again."
 msgstr "Извините, при поиске произошла ошибка. Попробуйте задать вопрос ещё раз."
+
+msgid "Is there anything else I can help you find?"
+msgstr "Могу ли я помочь вам найти что-нибудь ещё?"
 
 msgid "Lots of questions right now. Please try again in a minute."
 msgstr "Сейчас поступает много вопросов. Попробуйте ещё раз через минуту."
@@ -736,14 +799,14 @@ msgstr "Помощник пока не может отвечать на новы
 msgid "The assistant is unavailable right now. Please try again later."
 msgstr "Помощник сейчас недоступен. Попробуйте позже."
 
+msgid "The assistant has not been set up yet."
+msgstr "Помощник ещё не настроен."
+
 msgid "That image could not be read."
 msgstr "Не удалось прочитать это изображение."
 
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr "Загрузите изображение в формате JPEG, PNG, WebP или GIF."
-
-msgid "The assistant has not been set up yet."
-msgstr "Помощник ещё не настроен."
 
 msgid "That image is too large. Please use one under 4 MB."
 msgstr "Это изображение слишком большое. Используйте файл размером менее 4 МБ."
@@ -753,9 +816,6 @@ msgstr "Этот файл не похож на изображение."
 
 msgid "Please type a question."
 msgstr "Введите вопрос."
-
-msgid "Photo search is switched off for this store."
-msgstr "Поиск по фото отключён для этого магазина."
 
 msgid "Your session expired. Refreshing…"
 msgstr "Срок действия сеанса истёк. Обновляем…"
@@ -769,6 +829,9 @@ msgstr "Этот запрос отправлен не с этого сайта."
 msgid "Unrecognised rating."
 msgstr "Неизвестная оценка."
 
+msgid "You have reached today's limit for the assistant. Please try again tomorrow."
+msgstr "Вы достигли дневного лимита для помощника. Попробуйте завтра."
+
 msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
 msgstr "Вы только что отправили много сообщений. Подождите немного и задайте вопрос снова."
 
@@ -780,6 +843,3 @@ msgstr "Помощник достиг дневного лимита и верн�
 
 msgid "The assistant is currently switched off."
 msgstr "Помощник сейчас отключён."
-
-msgid "You have reached today's limit for the assistant. Please try again tomorrow."
-msgstr "Вы достигли дневного лимита для помощника. Попробуйте завтра."

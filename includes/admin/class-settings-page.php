@@ -59,18 +59,28 @@ class Settings_Page {
 				</label>
 			</header>
 
-			<nav class="np-tabs" data-np-tabs>
-				<?php /* Overview leads: an owner opening this wants to know it is working before being told what to fix. */ ?>
-				<button type="button" class="is-active" data-tab="overview"><?php esc_html_e( 'Overview', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="health"><?php esc_html_e( 'SEO improvements', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="questions"><?php esc_html_e( 'Questions', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="appearance"><?php esc_html_e( 'Appearance', 'nili-ai-shopping-assistant' ); ?></button>
+			<?php \Nili\Alerts::render_notice(); ?>
+
+			<nav class="np-tabs" data-np-tabs aria-label="<?php esc_attr_e( 'Nili sections', 'nili-ai-shopping-assistant' ); ?>">
+				<button type="button" class="is-active" data-tab="overview" aria-current="true"><?php esc_html_e( 'Home', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="questions" data-np-group="questions"><?php esc_html_e( 'Questions', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="abilities"><?php esc_html_e( 'What Nili can do', 'nili-ai-shopping-assistant' ); ?></button>
 				<button type="button" data-tab="knowledge"><?php esc_html_e( 'What it knows', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="feedback"><?php esc_html_e( 'Feedback', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="advanced"><?php esc_html_e( 'Advanced', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="privacy"><?php esc_html_e( 'Privacy', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="support"><?php esc_html_e( 'Help', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="health"><?php esc_html_e( 'Improve your store', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="appearance" data-np-group="settings"><?php esc_html_e( 'Settings', 'nili-ai-shopping-assistant' ); ?></button>
 			</nav>
+
+			<div class="np-subtabs" data-np-subtabs="questions" role="group" aria-label="<?php esc_attr_e( 'Questions', 'nili-ai-shopping-assistant' ); ?>" hidden>
+				<button type="button" class="is-active" data-tab="questions"><?php esc_html_e( 'Questions', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="feedback"><?php esc_html_e( 'What shoppers thought', 'nili-ai-shopping-assistant' ); ?></button>
+			</div>
+
+			<div class="np-subtabs" data-np-subtabs="settings" role="group" aria-label="<?php esc_attr_e( 'Settings', 'nili-ai-shopping-assistant' ); ?>" hidden>
+				<button type="button" class="is-active" data-tab="appearance"><?php esc_html_e( 'Appearance', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="privacy"><?php esc_html_e( 'Privacy', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="advanced"><?php esc_html_e( 'Advanced', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="support"><?php esc_html_e( 'Help', 'nili-ai-shopping-assistant' ); ?></button>
+			</div>
 
 			<?php
 			$this->health();
@@ -82,6 +92,7 @@ class Settings_Page {
 			$this->privacy();
 			$this->advanced();
 			$this->support();
+			$this->abilities();
 			?>
 
 			<div class="np-savebar" data-np-savebar hidden>
@@ -394,6 +405,16 @@ class Settings_Page {
 			'image'   => '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4.5 17.5l4.8-4.4 3.4 3 2.6-2.2 4.2 3.6"/>',
 			'pen'     => '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M15 6l3 3"/>',
 			'tag'     => '<path d="M3.5 11.5V4.5h7l9.5 9.5-7 7z"/><circle cx="7.6" cy="7.6" r="1.3"/>',
+			'check'   => '<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/>',
+			'pause'   => '<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>',
+			'info'    => '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+			'basket'  => '<path d="M4 9.5h16l-1.6 9a1.5 1.5 0 0 1-1.5 1.2H7.1a1.5 1.5 0 0 1-1.5-1.2z"/><path d="M8.5 9.5 11 4M15.5 9.5 13 4"/>',
+			'order'   => '<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12.5h6"/>',
+			'handoff' => '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
+			'gift'    => '<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5-3.5-5-1.2C7 7 9.5 7 12 7zM12 7c1.5-3.5 5-3.5 5-1.2C17 7 14.5 7 12 7z"/>',
+			'question' => '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 16.6h.01"/>',
+			'ruler'   => '<path d="M3.5 15.5l12-12 5 5-12 12z"/><path d="M7.5 11.5l2 2M10.5 8.5l2 2M13.5 5.5l2 2"/>',
+			'cart'    => '<path d="M3 4.5h2.5l2.2 10h9.6l1.9-7H6.6"/><circle cx="9" cy="18.5" r="1.4"/><circle cx="16.5" cy="18.5" r="1.4"/>',
 		);
 
 		$path = isset( $paths[ $name ] ) ? $paths[ $name ] : $paths['spark'];
@@ -572,26 +593,242 @@ class Settings_Page {
 		return $score >= 60 ? 'fair' : 'poor';
 	}
 
-	/**
-	 * Overview tab: usage, cost controls, live test.
-	 *
-	 * @return void
-	 */
+	private function home_summary() {
+		$fallback = $this->home_fallback();
+
+		if ( ! class_exists( '\\Nili\\Admin\\Home_Summary' ) ) {
+			return $fallback;
+		}
+
+		$summary = Home_Summary::get();
+
+		if ( ! is_array( $summary ) ) {
+			return $fallback;
+		}
+
+		foreach ( $fallback as $part => $defaults ) {
+			if ( ! isset( $summary[ $part ] ) || ! is_array( $summary[ $part ] ) ) {
+				$summary[ $part ] = $defaults;
+			} elseif ( in_array( $part, array( 'status', 'results', 'activity' ), true ) ) {
+				$summary[ $part ] = array_merge( $defaults, $summary[ $part ] );
+			}
+		}
+
+		return $summary;
+	}
+
+	private function home_fallback() {
+		$allowance = (int) Settings::get( 'cloud_allowance' );
+		$used      = (int) Settings::get( 'cloud_used' );
+
+		$detail    = '';
+
+		if ( ! Settings::is_ready() ) {
+			$state = 'setup';
+			$label = __( 'Nili is not set up yet', 'nili-ai-shopping-assistant' );
+		} elseif ( Settings::get( 'kill_switch' ) ) {
+			$state  = 'off';
+			$label  = __( 'Nili is switched off', 'nili-ai-shopping-assistant' );
+			$detail = __( 'Shoppers do not see the assistant.', 'nili-ai-shopping-assistant' );
+		} else {
+			$state = 'on';
+			$label = __( 'Nili is on and answering', 'nili-ai-shopping-assistant' );
+		}
+
+		return array(
+			'status'   => array(
+				'state'       => $state,
+				'label'       => $label,
+				'detail'      => $detail,
+				'last_answer' => 0,
+			),
+			'results'  => array(
+				'sales_amount'    => 0,
+				'sales_orders'    => 0,
+				'sales_html'      => function_exists( 'wc_price' ) ? wc_price( 0 ) : number_format_i18n( 0, 2 ),
+				'has_shop'        => class_exists( 'WooCommerce' ),
+				'answered_week'   => 0,
+				'unanswered_week' => 0,
+				'allowance'       => $allowance,
+				'used'            => $used,
+				'left'            => max( 0, $allowance - $used ),
+			),
+			'todo'     => array(),
+			'activity' => array(
+				'basket_add'  => 0,
+				'order_check' => 0,
+				'suggestion'  => 0,
+				'handoff'     => 0,
+			),
+			'top'      => array(),
+		);
+	}
+
 	private function overview() {
-		$counts = Vector_Store::counts_by_type();
-		$today  = Rate_Limiter::messages_today();
-		$cap    = Rate_Limiter::daily_cap();
+		$home     = $this->home_summary();
+		$status   = $home['status'];
+		$results  = $home['results'];
+		$activity = $home['activity'];
+		$today    = Rate_Limiter::messages_today();
+		$cap      = Rate_Limiter::daily_cap();
+
+		$states = array(
+			'on'    => 'check',
+			'limit' => 'warning',
+			'off'   => 'pause',
+			'setup' => 'info',
+		);
+		$state  = isset( $states[ $status['state'] ] ) ? $status['state'] : 'on';
+
+		$allowance = max( 0, (int) $results['allowance'] );
+		$used      = max( 0, (int) $results['used'] );
+		$tabs      = array( 'overview', 'home', 'questions', 'feedback', 'abilities', 'knowledge', 'health', 'appearance', 'privacy', 'advanced', 'support' );
+		$did       = array(
+			'basket_add'  => __( 'Added to baskets', 'nili-ai-shopping-assistant' ),
+			'order_check' => __( 'Orders checked', 'nili-ai-shopping-assistant' ),
+			'suggestion'  => __( 'Suggestions taken', 'nili-ai-shopping-assistant' ),
+			'handoff'     => __( 'Passed to you', 'nili-ai-shopping-assistant' ),
+		);
 		?>
 		<section class="np-tab is-active" data-panel="overview">
 
+			<div class="np-statusline np-statusline--<?php echo esc_attr( $state ); ?>">
+				<span class="np-statusline__icon"><?php echo self::icon( $states[ $state ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<strong class="np-statusline__label"><?php echo esc_html( $status['label'] ); ?></strong>
+				<?php if ( '' !== (string) $status['detail'] ) : ?>
+					<span class="np-statusline__detail"><?php echo esc_html( $status['detail'] ); ?></span>
+				<?php endif; ?>
+			</div>
+
+			<div class="np-tiles np-results">
+				<?php if ( ! empty( $results['has_shop'] ) ) : ?>
+					<div class="np-stat-card np-result">
+						<span class="np-result__title"><?php echo self::icon( 'tag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Sales after a chat, this month', 'nili-ai-shopping-assistant' ); ?></span>
+						<strong class="np-stat-card__value"><?php echo wp_kses_post( $results['sales_html'] ); ?></strong>
+						<span class="np-result__sub">
+							<?php
+							printf(
+								/* translators: %s: number of orders. */
+								esc_html( _n( '%s order', '%s orders', (int) $results['sales_orders'], 'nili-ai-shopping-assistant' ) ),
+								esc_html( number_format_i18n( (int) $results['sales_orders'] ) )
+							);
+							?>
+						</span>
+					</div>
+				<?php endif; ?>
+
+				<div class="np-stat-card np-result">
+					<span class="np-result__title"><?php echo self::icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Questions answered, this week', 'nili-ai-shopping-assistant' ); ?></span>
+					<strong class="np-stat-card__value"><?php echo esc_html( number_format_i18n( (int) $results['answered_week'] ) ); ?></strong>
+					<span class="np-result__sub">
+						<?php
+						printf(
+							/* translators: %s: number of questions. */
+							esc_html__( '%s it could not answer', 'nili-ai-shopping-assistant' ),
+							esc_html( number_format_i18n( (int) $results['unanswered_week'] ) )
+						);
+						?>
+					</span>
+				</div>
+
+				<div class="np-stat-card np-result">
+					<?php if ( $allowance > 0 ) : ?>
+						<span class="np-result__title"><?php echo self::icon( 'gauge' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Answers left this month', 'nili-ai-shopping-assistant' ); ?></span>
+						<strong class="np-stat-card__value"><?php echo esc_html( number_format_i18n( max( 0, (int) $results['left'] ) ) ); ?></strong>
+						<span class="np-result__bar" role="presentation"><span style="width:<?php echo (int) min( 100, round( ( $used / $allowance ) * 100 ) ); ?>%"></span></span>
+						<span class="np-result__sub">
+							<?php
+							printf(
+								/* translators: 1: answers used, 2: monthly allowance. */
+								esc_html__( '%1$s of %2$s used', 'nili-ai-shopping-assistant' ),
+								esc_html( number_format_i18n( $used ) ),
+								esc_html( number_format_i18n( $allowance ) )
+							);
+							?>
+						</span>
+					<?php else : ?>
+						<span class="np-result__title"><?php echo self::icon( 'gauge' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Answered today', 'nili-ai-shopping-assistant' ); ?></span>
+						<strong class="np-stat-card__value"><?php echo esc_html( number_format_i18n( $today ) ); ?></strong>
+						<?php if ( $cap > 0 ) : ?>
+							<span class="np-result__bar" role="presentation"><span style="width:<?php echo (int) min( 100, round( ( $today / $cap ) * 100 ) ); ?>%"></span></span>
+						<?php endif; ?>
+						<span class="np-result__sub">
+							<?php
+							if ( $cap > 0 ) {
+								printf(
+									/* translators: 1: answers used, 2: daily cap. */
+									esc_html__( '%1$s of %2$s daily', 'nili-ai-shopping-assistant' ),
+									esc_html( number_format_i18n( $today ) ),
+									esc_html( number_format_i18n( $cap ) )
+								);
+							} else {
+								esc_html_e( 'No daily limit', 'nili-ai-shopping-assistant' );
+							}
+							?>
+						</span>
+					<?php endif; ?>
+				</div>
+			</div>
+
+			<?php Inbox_Panel::render_home(); ?>
+
+			<div class="np-card">
+				<h2><?php esc_html_e( 'Three things to do this week', 'nili-ai-shopping-assistant' ); ?></h2>
+				<?php $todo = array_slice( array_filter( (array) $home['todo'], 'is_array' ), 0, 3 ); ?>
+				<?php if ( ! $todo ) : ?>
+					<p class="np-calm"><?php esc_html_e( 'Nothing needs you this week.', 'nili-ai-shopping-assistant' ); ?></p>
+				<?php else : ?>
+					<ul class="np-todo">
+						<?php foreach ( $todo as $item ) : ?>
+							<?php $goto = isset( $item['tab'] ) ? sanitize_key( $item['tab'] ) : ''; ?>
+							<li data-np-todo="<?php echo esc_attr( isset( $item['id'] ) ? sanitize_key( $item['id'] ) : '' ); ?>">
+								<span class="np-todo__icon"><?php echo self::icon( isset( $item['icon'] ) ? (string) $item['icon'] : 'spark' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+								<span class="np-todo__text"><?php echo esc_html( isset( $item['text'] ) ? $item['text'] : '' ); ?></span>
+								<?php if ( in_array( $goto, $tabs, true ) && ! empty( $item['button'] ) ) : ?>
+									<button type="button" class="np-button np-button--ghost" data-np-goto-tab="<?php echo esc_attr( $goto ); ?>"><?php echo esc_html( $item['button'] ); ?></button>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+			</div>
+
+			<?php Ask_Nili::render_card(); ?>
+
+			<div class="np-pair">
+				<div class="np-card">
+					<h2><?php esc_html_e( 'What Nili did this week', 'nili-ai-shopping-assistant' ); ?></h2>
+					<ul class="np-toplist">
+						<?php foreach ( $did as $kind => $label ) : ?>
+							<li>
+								<span class="np-toplist__q"><?php echo esc_html( $label ); ?></span>
+								<span class="np-toplist__n"><?php echo esc_html( number_format_i18n( isset( $activity[ $kind ] ) ? (int) $activity[ $kind ] : 0 ) ); ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+
+				<div class="np-card">
+					<h2><?php esc_html_e( 'Asked most this week', 'nili-ai-shopping-assistant' ); ?></h2>
+					<?php $asked = array_filter( (array) $home['top'], 'is_array' ); ?>
+					<?php if ( ! $asked ) : ?>
+						<p class="np-calm"><?php esc_html_e( 'No questions yet this week.', 'nili-ai-shopping-assistant' ); ?></p>
+					<?php else : ?>
+						<ul class="np-toplist">
+							<?php foreach ( $asked as $row ) : ?>
+								<li>
+									<span class="np-toplist__q"><?php echo esc_html( isset( $row['label'] ) ? $row['label'] : '' ); ?></span>
+									<span class="np-toplist__n"><?php echo esc_html( number_format_i18n( isset( $row['count'] ) ? (int) $row['count'] : 0 ) ); ?></span>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
+			</div>
+
 			<?php
 			Plan_Panel::render();
-			
-			/*
-			 * Stale-index notice, first thing on the page. An offer rather than an
-			 * automatic scan, because embedding costs the owner money and the decision
-			 * is theirs.
-			 */
+
 			$fresh = Freshness::summary();
 
 			if ( '' !== $fresh ) :
@@ -642,74 +879,18 @@ class Settings_Page {
 				</div>
 				<?php
 			endif;
-
-			$history = Rate_Limiter::history( 14 );
-			$series  = array();
-			foreach ( $history as $row ) {
-				$series[] = (int) $row['messages'];
-			}
-
-			$known_pages = ( isset( $counts['content'] ) ? $counts['content'] : 0 ) + ( isset( $counts['file'] ) ? $counts['file'] : 0 );
-			$used_share  = $cap > 0 ? min( 100, (int) round( ( $today / $cap ) * 100 ) ) : 0;
 			?>
 
-			<div class="np-tiles">
-				<?php
-				/*
-				 * Every value below is escaped inside stat_card(), which runs
-				 * esc_html() over value and label and esc_attr() over tone before
-				 * building any markup. See stat_card() above. The sniff reports
-				 * these lines because it cannot follow a value into a function.
-				 */
-				echo self::stat_card( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					array(
-						'icon'   => 'chat',
-						'tone'   => 'accent',
-						'value'  => number_format_i18n( $today ),
-						'label'  => __( 'Answered today', 'nili-ai-shopping-assistant' ),
-						'series' => $series,
-						'trend'  => self::trend( $series ),
-					)
-				);
+			<div class="np-card">
+				<h2><?php esc_html_e( 'Try a question', 'nili-ai-shopping-assistant' ); ?></h2>
+				<p class="np-lead"><?php esc_html_e( 'See what your assistant would look at before answering. If the wrong things come back, the answer will be wrong too. Add a file or rewrite the product description.', 'nili-ai-shopping-assistant' ); ?></p>
 
-				echo self::stat_card( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					array(
-						'icon'  => 'box',
-						'tone'  => 'good',
-						'value' => number_format_i18n( isset( $counts['product'] ) ? $counts['product'] : 0 ),
-						'label' => __( 'Products it knows', 'nili-ai-shopping-assistant' ),
-					)
-				);
-
-				echo self::stat_card( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					array(
-						'icon'  => 'page',
-						'tone'  => 'info',
-						'value' => number_format_i18n( $known_pages ),
-						'label' => __( 'Pages and files', 'nili-ai-shopping-assistant' ),
-					)
-				);
-
-				echo self::stat_card( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					array(
-						'icon'  => 'gauge',
-						'tone'  => 'warn',
-						'value' => $cap > 0 ? $used_share . '%' : '∞',
-						'label' => $cap > 0
-							/* translators: 1: answers used, 2: daily cap. */
-							? sprintf( __( '%1$s of %2$s daily', 'nili-ai-shopping-assistant' ), number_format_i18n( $today ), number_format_i18n( $cap ) )
-							: __( 'No daily limit', 'nili-ai-shopping-assistant' ),
-					)
-				);
-				?>
-			</div>
-
-			<?php if ( $history ) : ?>
-				<div class="np-card">
-					<h2><?php esc_html_e( 'Questions over the last two weeks', 'nili-ai-shopping-assistant' ); ?></h2>
-					<?php echo self::bar_chart( $history ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<div class="np-inline-form">
+					<input type="text" data-np-preview-input placeholder="<?php esc_attr_e( 'e.g. do you have anything waterproof?', 'nili-ai-shopping-assistant' ); ?>" />
+					<button type="button" class="np-button np-button--ghost" data-np-preview><?php esc_html_e( 'Check', 'nili-ai-shopping-assistant' ); ?></button>
 				</div>
-			<?php endif; ?>
+				<ul class="np-preview-results" data-np-preview-results></ul>
+			</div>
 
 			<div class="np-card">
 				<h2><?php esc_html_e( 'Keeping costs predictable', 'nili-ai-shopping-assistant' ); ?></h2>
@@ -749,17 +930,6 @@ class Settings_Page {
 						</span>
 					</label>
 				</div>
-			</div>
-
-			<div class="np-card">
-				<h2><?php esc_html_e( 'Try a question', 'nili-ai-shopping-assistant' ); ?></h2>
-				<p class="np-lead"><?php esc_html_e( 'See what your assistant would look at before answering. If the wrong things come back, the answer will be wrong too. Add a file or rewrite the product description.', 'nili-ai-shopping-assistant' ); ?></p>
-
-				<div class="np-inline-form">
-					<input type="text" data-np-preview-input placeholder="<?php esc_attr_e( 'e.g. do you have anything waterproof?', 'nili-ai-shopping-assistant' ); ?>" />
-					<button type="button" class="np-button np-button--ghost" data-np-preview><?php esc_html_e( 'Check', 'nili-ai-shopping-assistant' ); ?></button>
-				</div>
-				<ul class="np-preview-results" data-np-preview-results></ul>
 			</div>
 		</section>
 		<?php
@@ -1055,6 +1225,8 @@ class Settings_Page {
 					<?php endforeach; ?>
 				</ul>
 			</div>
+
+			<?php Inbox_Panel::render_answers_card(); ?>
 		</section>
 		<?php
 	}
@@ -1095,6 +1267,7 @@ class Settings_Page {
 		$summary = $logging ? Interactions::summary( 30 ) : array();
 		$gaps    = $detail ? Interactions::unanswered( 40 ) : array();
 		$top     = $detail ? Interactions::top_questions( 12, 30 ) : array();
+		$history = Rate_Limiter::history( 14 );
 		?>
 		<section class="np-tab" data-panel="questions">
 			<?php if ( ! $logging ) : ?>
@@ -1104,6 +1277,13 @@ class Settings_Page {
 						<?php esc_html_e( 'Keeping a record of what shoppers asked is switched off, so there is nothing to show here. Turn it on under Privacy and this fills up on its own.', 'nili-ai-shopping-assistant' ); ?>
 					</p>
 				</div>
+
+				<?php if ( $history ) : ?>
+					<div class="np-card">
+						<h2><?php esc_html_e( 'Questions over the last two weeks', 'nili-ai-shopping-assistant' ); ?></h2>
+						<?php echo self::bar_chart( $history ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</div>
+				<?php endif; ?>
 			<?php else : ?>
 				<div class="np-card">
 					<h2><?php esc_html_e( 'The last 30 days', 'nili-ai-shopping-assistant' ); ?></h2>
@@ -1129,6 +1309,13 @@ class Settings_Page {
 						<?php endif; ?>
 					</div>
 				</div>
+
+				<?php if ( $history ) : ?>
+					<div class="np-card">
+						<h2><?php esc_html_e( 'Questions over the last two weeks', 'nili-ai-shopping-assistant' ); ?></h2>
+						<?php echo self::bar_chart( $history ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</div>
+				<?php endif; ?>
 
 				<?php // The worklist. Free, and shown whenever recording is on. ?>
 				<div class="np-card">
@@ -1161,6 +1348,7 @@ class Settings_Page {
 											&middot; <a href="<?php echo esc_url( $gap['page_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'the page they were on', 'nili-ai-shopping-assistant' ); ?></a>
 										<?php endif; ?>
 									</span>
+									<?php Inbox_Panel::render_answer_controls( $gap ); ?>
 								</li>
 							<?php endforeach; ?>
 						</ul>
@@ -1282,6 +1470,170 @@ class Settings_Page {
 		<?php
 	}
 
+	private function abilities() {
+		$has_shop = class_exists( 'WooCommerce' );
+		$switches = array(
+			array(
+				'key'   => 'ability_basket',
+				'label' => __( 'Add products to the basket', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'A shopper can ask Nili to put a product in their basket.', 'nili-ai-shopping-assistant' ),
+				'shop'  => true,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_orders_customers',
+				'label' => __( 'Check orders for signed-in customers', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'Status, date, items, total and tracking, for their own orders only.', 'nili-ai-shopping-assistant' ),
+				'shop'  => true,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_orders_guests',
+				'label' => __( 'Check orders for guests', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'After the shopper gives the order number and the email on the order.', 'nili-ai-shopping-assistant' ),
+				'shop'  => true,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_purchase_help',
+				'label' => __( 'Answer questions about a purchase', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'For example whether an order can still be returned, from your own policy pages.', 'nili-ai-shopping-assistant' ),
+				'shop'  => false,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_suggest',
+				'label' => __( 'Suggest products that go well together', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'Only from the upsells and cross-sells you set on each product.', 'nili-ai-shopping-assistant' ),
+				'shop'  => false,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_suggest_category',
+				'label' => __( 'Also suggest from the same category', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'When a product has no lists set.', 'nili-ai-shopping-assistant' ),
+				'shop'  => false,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_compare',
+				'label' => __( 'Compare products side by side', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'Two or three products, with what actually differs between them.', 'nili-ai-shopping-assistant' ),
+				'shop'  => false,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_guided_finder',
+				'label' => __( 'Help shoppers choose', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'Nili asks two or three short questions, then recommends products that fit.', 'nili-ai-shopping-assistant' ),
+				'shop'  => false,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_back_in_stock',
+				'label' => __( 'Tell shoppers when something is back in stock', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'Nili takes their email with their permission. You approve each message before it is sent.', 'nili-ai-shopping-assistant' ),
+				'shop'  => true,
+				'soon'  => false,
+			),
+			array(
+				'key'   => 'ability_returns',
+				'label' => __( 'Take return and exchange requests', 'nili-ai-shopping-assistant' ),
+				'note'  => __( 'Nili collects the details and passes the request to you. You decide.', 'nili-ai-shopping-assistant' ),
+				'shop'  => true,
+				'soon'  => false,
+			),
+		);
+		$kinds    = array(
+			'basket_add'  => __( 'Added to a basket', 'nili-ai-shopping-assistant' ),
+			'order_check' => __( 'Checked an order', 'nili-ai-shopping-assistant' ),
+			'suggestion'  => __( 'Suggested a product', 'nili-ai-shopping-assistant' ),
+			'handoff'     => __( 'Passed a question to you', 'nili-ai-shopping-assistant' ),
+			'compare'        => __( 'Compared products', 'nili-ai-shopping-assistant' ),
+			'stock_alert'    => __( 'Took a back in stock request', 'nili-ai-shopping-assistant' ),
+			'return_request' => __( 'Passed a return request to you', 'nili-ai-shopping-assistant' ),
+			'draft'          => __( 'Drafted something for you to approve', 'nili-ai-shopping-assistant' ),
+		);
+		$rows     = array();
+
+		if ( class_exists( '\\Nili\\Activity' ) ) {
+			foreach ( (array) \Nili\Activity::recent( 50 ) as $row ) {
+				if ( is_array( $row ) && isset( $row['kind'], $kinds[ $row['kind'] ] ) ) {
+					$rows[] = $row;
+				}
+			}
+		}
+		?>
+		<section class="np-tab" data-panel="abilities">
+			<div class="np-card">
+				<h2><?php esc_html_e( 'What Nili can do', 'nili-ai-shopping-assistant' ); ?></h2>
+				<p class="np-lead"><?php esc_html_e( 'Nili only does what you switch on here. Everything starts off.', 'nili-ai-shopping-assistant' ); ?></p>
+
+				<ul class="np-abilities">
+					<?php if ( ! $has_shop ) : ?>
+						<li class="np-ability np-ability--note"><?php esc_html_e( 'These need WooCommerce.', 'nili-ai-shopping-assistant' ); ?></li>
+					<?php endif; ?>
+					<?php foreach ( $switches as $switch ) : ?>
+						<?php
+						if ( $switch['shop'] && ! $has_shop ) {
+							continue;
+						}
+
+						$note_id = 'np-' . str_replace( '_', '-', $switch['key'] ) . '-note';
+						?>
+						<li class="np-ability<?php echo $switch['soon'] ? ' is-soon' : ''; ?>">
+							<label class="np-switch">
+								<input type="checkbox" data-np="<?php echo esc_attr( $switch['key'] ); ?>" data-np-autosave aria-describedby="<?php echo esc_attr( $note_id ); ?>" <?php checked( (bool) Settings::get( $switch['key'] ) ); ?> <?php disabled( $switch['soon'] ); ?> />
+								<span class="np-switch__track"><i></i></span>
+								<span class="np-ability__text">
+									<strong><?php echo esc_html( $switch['label'] ); ?></strong>
+									<?php if ( $switch['soon'] ) : ?>
+										<span class="np-tag"><?php esc_html_e( 'Coming soon', 'nili-ai-shopping-assistant' ); ?></span>
+									<?php endif; ?>
+									<em id="<?php echo esc_attr( $note_id ); ?>"><?php echo esc_html( $switch['note'] ); ?></em>
+								</span>
+							</label>
+							<span class="np-status" data-np-autosave-status role="status"></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+
+			<div class="np-card">
+				<h2><?php esc_html_e( 'What Nili did', 'nili-ai-shopping-assistant' ); ?></h2>
+
+				<?php if ( ! $rows ) : ?>
+					<p class="np-calm"><?php esc_html_e( 'Nothing yet. Once Nili does something for a shopper it appears here.', 'nili-ai-shopping-assistant' ); ?></p>
+				<?php else : ?>
+					<ul class="np-activity">
+						<?php foreach ( $rows as $row ) : ?>
+							<li>
+								<span class="np-activity__when">
+									<?php
+									echo esc_html(
+										sprintf(
+											/* translators: %s: how long ago, e.g. "2 hours". */
+											__( '%s ago', 'nili-ai-shopping-assistant' ),
+											human_time_diff( isset( $row['at'] ) ? (int) $row['at'] : time() )
+										)
+									);
+									?>
+								</span>
+								<span class="np-activity__what"><?php echo esc_html( $kinds[ $row['kind'] ] ); ?></span>
+								<?php if ( isset( $row['label'] ) && '' !== (string) $row['label'] ) : ?>
+									<span class="np-activity__label"><?php echo esc_html( $row['label'] ); ?></span>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+
+				<p class="np-tip"><?php esc_html_e( 'Nili never changes or cancels an order. Those requests are passed to you.', 'nili-ai-shopping-assistant' ); ?></p>
+			</div>
+		</section>
+		<?php
+	}
+
 	/**
 	 * Advanced tab.
 	 *
@@ -1310,6 +1662,16 @@ class Settings_Page {
 					<input type="checkbox" data-np="vision_enabled" <?php checked( Settings::get( 'vision_enabled' ) ); ?> <?php disabled( ! $provider->supports_vision() ); ?> />
 					<span><?php esc_html_e( 'Let shoppers search by uploading a photo', 'nili-ai-shopping-assistant' ); ?></span>
 				</label>
+			</div>
+
+			<div class="np-card">
+				<h2><?php esc_html_e( 'Alerts', 'nili-ai-shopping-assistant' ); ?></h2>
+
+				<label class="np-check">
+					<input type="checkbox" data-np="alerts_enabled" <?php checked( Settings::get( 'alerts_enabled' ) ); ?> />
+					<span><?php esc_html_e( 'Tell me when something unusual happens', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
+				<span class="np-field__hint"><?php esc_html_e( 'For example, many shoppers asking something Nili cannot answer, discount codes that do not work, or a quiet day on a busy store. You see a note here and get at most one email a day.', 'nili-ai-shopping-assistant' ); ?></span>
 			</div>
 
 			<div class="np-card">

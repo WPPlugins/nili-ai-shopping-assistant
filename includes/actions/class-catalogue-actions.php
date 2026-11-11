@@ -111,13 +111,21 @@ class Catalogue_Actions {
 				continue;
 			}
 
-			$matches[] = array(
+			$match = array(
 				'id'       => $id,
 				'name'     => $product->get_name(),
 				'price'    => wp_strip_all_tags( (string) wc_price( $product->get_price() ) ),
 				'in_stock' => $product->is_in_stock(),
 				'url'      => get_permalink( $id ),
 			);
+
+			$options = Cart_Actions::shopper_options( $product );
+
+			if ( $options ) {
+				$match['options'] = $options;
+			}
+
+			$matches[] = $match;
 
 			if ( count( $matches ) >= self::SHOWN ) {
 				break;
@@ -137,7 +145,7 @@ class Catalogue_Actions {
 			'products' => $matches,
 			'filtered' => $removed,
 			'note'     => $matches
-				? 'Describe these in your own words. Do not invent any that are not listed.'
+				? 'Describe these in your own words. Do not invent any that are not listed. Where a product lists options, those are the choices in stock right now.'
 				: 'Nothing in the shop met every condition. Say so plainly, and mention how many were ruled out if that number is above zero.',
 		);
 	}

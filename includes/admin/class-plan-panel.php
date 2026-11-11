@@ -43,21 +43,21 @@ class Plan_Panel {
 				'id'      => '63140',
 				'label'   => __( 'Starter', 'nili-ai-shopping-assistant' ),
 				'price'   => __( '$15 a month', 'nili-ai-shopping-assistant' ),
-				'note'    => __( '500 answers, and the questions your shop could not answer', 'nili-ai-shopping-assistant' ),
+				'note'    => __( '500 answers a month, for a shop starting to get real traffic', 'nili-ai-shopping-assistant' ),
 				'popular' => false,
 			),
 			'growth'  => array(
 				'id'      => '63142',
 				'label'   => __( 'Growth', 'nili-ai-shopping-assistant' ),
 				'price'   => __( '$25 a month', 'nili-ai-shopping-assistant' ),
-				'note'    => __( '2,500 answers, Shop Health, and handing questions to a person', 'nili-ai-shopping-assistant' ),
+				'note'    => __( '2,500 answers a month, with faster and more careful replies', 'nili-ai-shopping-assistant' ),
 				'popular' => true,
 			),
 			'pro'     => array(
 				'id'      => '63143',
 				'label'   => __( 'Pro', 'nili-ai-shopping-assistant' ),
 				'price'   => __( '$45 a month', 'nili-ai-shopping-assistant' ),
-				'note'    => __( '6,000 answers, our fastest, and priority support', 'nili-ai-shopping-assistant' ),
+				'note'    => __( '6,000 answers a month, our fastest replies, and priority support', 'nili-ai-shopping-assistant' ),
 				'popular' => false,
 			),
 		);
@@ -141,7 +141,7 @@ class Plan_Panel {
 
 			<?php if ( ! $paid ) : ?>
 				<p class="np-lead">
-					<?php esc_html_e( 'More answers a month, and the reports that tell you what your shop is missing.', 'nili-ai-shopping-assistant' ); ?>
+					<?php esc_html_e( 'Every feature is on every plan. Paid plans give you more answers a month.', 'nili-ai-shopping-assistant' ); ?>
 				</p>
 
 				<div class="np-plan-card__offers">

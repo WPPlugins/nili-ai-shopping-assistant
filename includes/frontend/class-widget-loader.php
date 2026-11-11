@@ -82,7 +82,10 @@ class Widget_Loader {
 			NILI_URL . 'assets/js/widget.js',
 			array(),
 			nili_asset_version( 'assets/js/widget.js' ),
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 
 		wp_localize_script( 'nili-widget', 'niliConfig', $this->config() );
@@ -301,6 +304,7 @@ class Widget_Loader {
 			'badgeUrl'    => 'https://nili.chat/',
 			'pageUrl'     => esc_url_raw( $this->current_url() ),
 			'viewer'      => self::viewer(),
+			'preview'     => self::is_preview(),
 			'strings'     => $this->strings(),
 		);
 	}

@@ -49,6 +49,8 @@ function nili_uninstall_site() {
 	delete_option( 'nili_seo_gapmap' );
 	delete_option( 'nili_seo_history' );
 	delete_option( 'nili_seo_weekly_email' );
+	delete_option( 'nili_alerts' );
+	delete_option( 'nili_ask_store' );
 	$nili_test_page = (int) get_option( 'nili_test_page', 0 );
 	if ( $nili_test_page && 'page' === get_post_type( $nili_test_page ) ) {
 		wp_delete_post( $nili_test_page, true );
@@ -71,6 +73,7 @@ function nili_uninstall_site() {
 	wp_clear_scheduled_hook( 'nili_seo_tick' );
 	wp_clear_scheduled_hook( 'nili_seo_rescan' );
 	wp_clear_scheduled_hook( 'nili_seo_weekly' );
+	wp_clear_scheduled_hook( 'nili_alerts_check' );
 
 	// Conversation and rate-limit transients are named per session, so they
 	// have to be matched rather than listed.
@@ -92,7 +95,7 @@ function nili_uninstall_site() {
 	 * file promises to remove every trace at the top, so this list must be
 	 * checked against class-activator.php whenever a table is added.
 	 */
-	$tables = array( 'knowledge', 'feedback', 'usage', 'interactions', 'consent_log', 'seo_pages', 'seo_links' );
+	$tables = array( 'knowledge', 'feedback', 'usage', 'interactions', 'consent_log', 'seo_pages', 'seo_links', 'activity', 'stock_alerts', 'owner_answers' );
 
 	foreach ( $tables as $suffix ) {
 		$table = $wpdb->prefix . 'nili_' . $suffix;

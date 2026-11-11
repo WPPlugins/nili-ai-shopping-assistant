@@ -178,6 +178,17 @@ class Settings_Sanitiser {
 				case 'cookie_reopen':
 				case 'cookie_reload':
 				case 'handoff_enabled':
+				case 'ability_basket':
+				case 'ability_orders_customers':
+				case 'ability_orders_guests':
+				case 'ability_purchase_help':
+				case 'ability_suggest':
+				case 'ability_suggest_category':
+				case 'ability_compare':
+				case 'ability_guided_finder':
+				case 'ability_back_in_stock':
+				case 'ability_returns':
+				case 'alerts_enabled':
 					$clean[ $key ] = (bool) rest_sanitize_boolean( $value );
 					break;
 

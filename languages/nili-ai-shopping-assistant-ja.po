@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.1.7\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.3.0\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "こちらでは対応できません。"
@@ -12,6 +12,60 @@ msgstr "ただいま処理を完了できませんでした。"
 
 msgid "I need a little more detail before I can do that."
 msgstr "対応するには、もう少し詳しい情報が必要です。"
+
+msgid "Please write the email address in your message so I can use it."
+msgstr "メッセージにメールアドレスを入力してください。使用させていただきます。"
+
+msgid "Go to checkout"
+msgstr "購入手続きへ進む"
+
+msgid "View basket"
+msgstr "買い物かごを見る"
+
+msgid "I could not find an order with those details."
+msgstr "その詳細に一致する注文が見つかりませんでした。"
+
+msgid "The store already has requests for this order from today and will reply by email."
+msgstr "本日のこの注文に関するお問い合わせは、すでにショップに届いています。ショップからメールで返信します。"
+
+msgid "The request was passed to the store. They will reply by email."
+msgstr "お問い合わせをショップに転送しました。ショップからメールで返信します。"
+
+msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
+msgstr "購入者がショップのアシスタントに商品の返品または交換を依頼しました。注文内容は変更されていません。今後の対応はショップでお決めください。"
+
+msgid "Order: %s"
+msgstr "注文: %s"
+
+msgid "Open the order: %s"
+msgstr "注文を開く: %s"
+
+msgid "Items:"
+msgstr "商品:"
+
+msgid "Why:"
+msgstr "理由:"
+
+msgid "They would like: %s"
+msgstr "ご希望: %s"
+
+msgid "Replying to this email goes to the email address on the order."
+msgstr "このメールに返信すると、注文に登録されたメールアドレスに送信されます。"
+
+msgid "The order has no email address, so you will need to contact them another way."
+msgstr "注文にメールアドレスが登録されていないため、別の方法で購入者に連絡してください。"
+
+msgid "A return request for order %1$s, %2$s"
+msgstr "注文 %1$s の返品依頼、%2$s"
+
+msgid "A refund"
+msgstr "返金"
+
+msgid "An exchange"
+msgstr "交換"
+
+msgid "Store credit"
+msgstr "ショップクレジット"
 
 msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
 msgstr "ご案内できる割引コードはありません。現在のキャンペーンは、ショップの各ページに掲載されています。"
@@ -718,14 +772,23 @@ msgstr "送信しました。担当者が確認します。"
 msgid "That could not be sent. Please try again shortly."
 msgstr "送信できませんでした。しばらくしてからもう一度お試しください。"
 
+msgid "Photo search is switched off for this store."
+msgstr "このショップでは写真検索が無効になっています。"
+
 msgid "This assistant cannot read photos."
 msgstr "このアシスタントは写真を読み取れません。"
 
 msgid "What is this? Do you have anything like it?"
 msgstr "これは何ですか？似た商品はありますか？"
 
+msgid "Done, it is in your basket."
+msgstr "完了しました。買い物かごに追加されています。"
+
 msgid "Sorry, something went wrong while looking that up. Please try asking again."
 msgstr "申し訳ありません。検索中に問題が発生しました。もう一度お試しください。"
+
+msgid "Is there anything else I can help you find?"
+msgstr "ほかにお探しのものはございますか？"
 
 msgid "Lots of questions right now. Please try again in a minute."
 msgstr "現在、多くのお問い合わせが寄せられています。1分ほどしてからもう一度お試しください。"
@@ -736,14 +799,14 @@ msgstr "現在、アシスタントはこれ以上質問に回答できません
 msgid "The assistant is unavailable right now. Please try again later."
 msgstr "現在、アシスタントを利用できません。後でもう一度お試しください。"
 
+msgid "The assistant has not been set up yet."
+msgstr "アシスタントの設定がまだ完了していません。"
+
 msgid "That image could not be read."
 msgstr "画像を読み取れませんでした。"
 
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr "JPEG、PNG、WebP、またはGIF形式の画像をアップロードしてください。"
-
-msgid "The assistant has not been set up yet."
-msgstr "アシスタントの設定がまだ完了していません。"
 
 msgid "That image is too large. Please use one under 4 MB."
 msgstr "画像のサイズが大きすぎます。4 MB未満の画像をご使用ください。"
@@ -753,9 +816,6 @@ msgstr "このファイルは画像ではないようです。"
 
 msgid "Please type a question."
 msgstr "質問を入力してください。"
-
-msgid "Photo search is switched off for this store."
-msgstr "このショップでは写真検索が無効になっています。"
 
 msgid "Your session expired. Refreshing…"
 msgstr "セッションの有効期限が切れました。更新しています…"
@@ -769,6 +829,9 @@ msgstr "このリクエストはこのサイトから送信されたものでは
 msgid "Unrecognised rating."
 msgstr "認識できない評価です。"
 
+msgid "You have reached today's limit for the assistant. Please try again tomorrow."
+msgstr "本日のアシスタント利用上限に達しました。明日もう一度お試しください。"
+
 msgid "You have sent a lot of messages just now. Please wait a moment before asking again."
 msgstr "短時間にたくさんのメッセージを送信しました。もう一度質問する前に、しばらくお待ちください。"
 
@@ -780,6 +843,3 @@ msgstr "アシスタントは本日の上限に達しました。明日再びご
 
 msgid "The assistant is currently switched off."
 msgstr "現在、アシスタントはオフになっています。"
-
-msgid "You have reached today's limit for the assistant. Please try again tomorrow."
-msgstr "本日のアシスタント利用上限に達しました。明日もう一度お試しください。"

@@ -95,7 +95,7 @@ class Content_Extractor {
 
 		$text = trim( implode( "\n\n", array_filter( array_map( 'trim', $parts ) ) ) );
 
-		return Record_Formatter::clean( $text );
+		return Record_Formatter::clean( $text, true );
 	}
 
 	/**

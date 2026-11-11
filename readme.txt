@@ -1,14 +1,14 @@
-=== Nili AI Shopping Assistant ===
+=== Nili – AI Chatbot, AI Photo Search & Product Finder ===
 Contributors: niliagent
-Tags: woocommerce, ai, chatbot, product search, customer support
+Tags: woocommerce, chatbot, shopping assistant, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An AI assistant that answers only from your own products and pages, never from the open web. Recommends real products with real links.
+A free AI chatbot for WooCommerce that answers shoppers from your own products and finds the right one from a description or a photo. No API key.
 
 == Description ==
 
@@ -70,7 +70,7 @@ The visitor sees a short, plain error rather than a broken widget, and nothing i
 
 = Does it store my visitors' conversations? =
 
-Conversations are held for 30 minutes so the assistant can follow a thread, then discarded. Thumbs-up and thumbs-down ratings are kept so you can see what is working. Visitor IP addresses are never stored, only a salted, one-way hash used for rate limiting.
+Conversations are held for 30 minutes so the assistant can follow a thread, then discarded. Thumbs-up and thumbs-down ratings are kept so you can see what is working. Visitor IP addresses are never stored, only a salted, one-way hash used for rate limiting. When you turn on return and exchange requests, each request is emailed to you with the order number, the items, the reason, what the shopper would like and a link to the order, with the billing email on the order as the reply address. Nili never changes the order. If you switch on back in stock emails, a shopper's email address is kept on your own site only after they agree to it, used for one email you approve, and deleted 30 days after sending or 90 days after the request, whichever comes first.
 
 = My site uses a page cache or a CDN. Will the widget break? =
 
@@ -126,6 +126,7 @@ Nili sends data to one external service by default, Nili Cloud, operated by Sama
 
 * On registration: your site URL and site name.
 * On each answer: the shopper's question, the last few turns of that conversation, the handful of your own records the site has already matched to it, an uploaded photo if the shopper attached one for that single request, and, when a signed-in customer asks about their own order, that order's status, items and total.
+* When you turn on order checks: for an order the shopper is allowed to see, its number, status, date, item names and quantities, total, tracking number if one was recorded and, when you turn on answers about a purchase, how many days ago it was placed and completed. These are sent to Nili Cloud to answer the question. The order number and email a shopper types are part of their message, like any question. The order's addresses, phone number, payment details and notes are never sent.
 * On indexing: the text of the products, pages and files you chose to include.
 * On a support message: what you typed, your reply address, and, only if you leave the box ticked, details about this installation such as WordPress and PHP versions.
 
@@ -150,6 +151,29 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.3.0 =
+* New name: Nili, AI Chatbot, AI Photo Search & Product Finder.
+* A new Home screen shows what Nili answered, what it did for shoppers, and what is waiting for you. Six tabs replace the old layout.
+* New "What Nili can do" screen. Every new ability has its own switch and starts off, including on stores that already run Nili. Nili never offers an ability you have not switched on.
+* Basket: shoppers can say "add the medium in blue" and the right size and colour goes in the basket. The basket count on the page updates and Nili offers a checkout link.
+* Order checks for signed-in customers, and for guests with their order number and billing email. Guest checks are rate limited and show only status, date, items, total and tracking.
+* Answers about a purchase, such as warranty and returns, from the order and your own policy pages.
+* Return requests: Nili collects the details and emails them to you. It never changes an order.
+* Suggestions from the upsells and cross-sells you already set in WooCommerce, at most one per answer, and never again once a shopper says no.
+* Compare two or three products side by side, and a guided finder that asks a few questions before suggesting.
+* Back in stock: shoppers who ask for it, or say yes when Nili offers, and write their own email get one email when the product returns.
+* Nili can take up to three steps for one question, such as find, then add to basket, and it still counts as one answer.
+* Activity list: every basket add, order check, suggestion and request Nili handled, kept for 30 days.
+* Approval inbox: anything waiting for your yes, in one place.
+* Answer it once: write the answer to a question Nili could not answer, or let Nili draft it for you to edit, and Nili uses it from then on.
+* Alerts: a short notice and an optional daily email when many shoppers ask something Nili cannot answer, when discount codes are failing, when the chat goes quiet, or when your month's answers run low.
+* Ask Nili about your store: questions about the last 30 days, answered from your own figures.
+* The Monday email now shows the week's answers, what Nili did, anything waiting and your store score. It no longer quotes shoppers.
+* Nili now knows which size and colour combinations are sold out, and re-reads a product soon after its stock changes.
+* Page and post text keeps its line breaks and lists, so long policy pages are read correctly.
+* The per-visitor limit now works behind Cloudflare and local proxies without extra setup.
+* Plan descriptions now say plainly that every feature is on every plan. Paid plans add answers a month.
 
 = 1.2.0 =
 * New SEO improvements tab. Nili scores every page and product on your own server, with no keyword to type, and gives you a short list of what to do first.

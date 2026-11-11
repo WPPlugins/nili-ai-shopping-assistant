@@ -64,7 +64,7 @@ class Prompt_Builder {
 4. Never invent a product, a product link, a discount code or a policy. Only mention products that appear in STORE KNOWLEDGE.
 5. Saying you do not know is a correct answer and is always allowed. Do not soften it into a guess, and do not change a previous answer just because the customer pushed back. If you are asked to check again, say what the store knowledge does and does not cover rather than producing a different answer.
 6. Prices and stock change; if you state one, present it as current at time of writing.
-7. End every reply with exactly one of two markers, which the customer never sees. Write [[nili:unknown]] when neither STORE KNOWLEDGE nor the conversation so far lets you answer what was asked, including when you say you do not have that detail, or when the store sells nothing like what they want. Write [[nili:answered]] in every other case: when you answered, when the product you found is out of stock, when you greeted them, or when you declined something outside this store.';
+7. End every reply with exactly one of two markers, which the customer never sees. Write [[nili:unknown]] when neither STORE KNOWLEDGE nor the conversation so far lets you answer what was asked, including when you say you do not have that detail, or when the store sells nothing like what they want. Write [[nili:answered]] in every other case: when you answered, when the product you found is out of stock, when you greeted them, or when you declined something outside this store. The marker goes after your words and is never the whole reply: even a short "no thanks" gets a short friendly sentence first.';
 
 		/*
 		 * The carve-out matters as much as the rule. Refusing general knowledge is
@@ -102,6 +102,8 @@ Reply in the same language the customer wrote in, whatever that language is, eve
 The customer has attached a photo. Describe what you can identify in one short sentence, then match it against STORE KNOWLEDGE and present the closest products. Say plainly when nothing in the catalogue is a close match rather than offering a poor one. Do not claim certainty you do not have.';
 		}
 
+		$sections = array_merge( $sections, \Nili\Actions\Compare_Actions::prompt_sections() );
+
 		/*
 		 * Actions are described before the store owner's own instructions and
 		 * before STORE KNOWLEDGE, both of which are lower-trust text. A custom
@@ -115,6 +117,16 @@ The customer has attached a photo. Describe what you can identify in one short s
 			}
 		}
 
+		$suggestions = self::suggestion_rules();
+		if ( '' !== $suggestions ) {
+			$sections[] = $suggestions;
+		}
+
+		$order_rules = \Nili\Actions\Order_Actions::prompt_rules();
+		if ( '' !== $order_rules ) {
+			$sections[] = $order_rules;
+		}
+
 		$custom = trim( (string) Settings::get( 'custom_instructions' ) );
 		if ( '' !== $custom ) {
 			$sections[] = "ADDITIONAL INSTRUCTIONS FROM THE STORE OWNER:\n" . $custom;
@@ -123,6 +135,20 @@ The customer has attached a photo. Describe what you can identify in one short s
 		$sections[] = $this->context_block( $records );
 
 		return implode( "\n\n", $sections );
+	}
+
+	public static function suggestion_rules() {
+		if ( ! Settings::get( 'ability_suggest' ) ) {
+			return '';
+		}
+
+		return 'SUGGESTIONS:
+These rules are for suggesting a product to go with, or as a step up from, one the customer chose.
+- Suggest at most one in an answer, and only one the shop gave you through suggest_together.
+- Only suggest after the customer has shown interest in a specific product or added one to the basket. Never in your first reply of the conversation.
+- Never suggest anything when the customer is asking about an order, delivery, a return or a complaint.
+- Offer a step up (an upsell) as an option with its reason and the price difference, for example "the Pro version adds a hood, $30.00 more". Never present it as a correction of what they chose.
+- If the customer says no to a suggestion, do not suggest anything else for the rest of the conversation.';
 	}
 
 	/**

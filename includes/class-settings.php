@@ -105,6 +105,17 @@ class Settings {
 			'suggestions'            => array(),
 			'launcher_questions'     => array(),
 			'vision_enabled'         => true,
+			'ability_basket'         => false,
+			'ability_orders_customers' => false,
+			'ability_orders_guests'  => false,
+			'ability_purchase_help'  => false,
+			'ability_suggest'        => false,
+			'ability_suggest_category' => false,
+			'ability_compare'        => false,
+			'ability_guided_finder'  => false,
+			'ability_back_in_stock'  => false,
+			'ability_returns'        => false,
+			'alerts_enabled'         => true,
 
 			// Proactive opener: a one-time nudge above the launcher.
 			'proactive_enabled'      => false,

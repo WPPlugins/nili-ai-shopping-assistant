@@ -150,6 +150,8 @@ class Handoff {
 			);
 		}
 
+		Activity::record( 'handoff' );
+
 		return true;
 	}
 }

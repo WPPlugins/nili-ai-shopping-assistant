@@ -433,10 +433,20 @@ class Nilicloud_Provider extends Abstract_Provider {
 			$payload['grounded'] = (bool) $options['grounded'];
 		}
 
+		if ( ! empty( $options['ticket'] ) && is_string( $options['ticket'] ) ) {
+			$payload['ticket'] = $options['ticket'];
+		}
+
+		$ticket = '';
+
 		$result = $this->post_stream(
 			$this->endpoint( '/chat' ),
 			$payload,
-			function ( array $event ) use ( &$text, &$failure, $on_delta ) {
+			function ( array $event ) use ( &$text, &$failure, &$ticket, $on_delta ) {
+				if ( isset( $event['ticket'] ) && is_string( $event['ticket'] ) && preg_match( '/^[A-Za-z0-9_-]{16,100}$/', $event['ticket'] ) ) {
+					$ticket = $event['ticket'];
+				}
+
 				if ( isset( $event['t'] ) ) {
 					$fragment = (string) $event['t'];
 					if ( '' !== $fragment ) {
@@ -462,12 +472,13 @@ class Nilicloud_Provider extends Abstract_Provider {
 		}
 
 		return array(
-			'text'  => $text,
+			'text'   => $text,
 			// The service meters usage; the site does not need token counts.
-			'usage' => array(
+			'usage'  => array(
 				'in'  => 0,
 				'out' => 0,
 			),
+			'ticket' => $ticket,
 		);
 	}
 

@@ -1,0 +1,400 @@
+<?php
+
+namespace Nili\Admin;
+
+use Nili\Activity;
+use Nili\Interactions;
+use Nili\Knowledge\Health_Check;
+use Nili\Knowledge\Vector_Store;
+use Nili\Plan;
+use Nili\Security\Rate_Limiter;
+use Nili\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+class Home_Summary {
+
+	const ABILITIES = array(
+		'ability_basket',
+		'ability_orders_customers',
+		'ability_orders_guests',
+		'ability_purchase_help',
+		'ability_suggest',
+		'ability_suggest_category',
+	);
+
+	const TODO_LIMIT = 3;
+
+	const FINDING_LIMIT = 2;
+
+	const TOP_LIMIT = 4;
+
+	const TOP_LABEL_LENGTH = 60;
+
+	const NEARLY_USED = 0.8;
+
+	const GAP_DAYS = 30;
+
+	const WEEK_DAYS = 7;
+
+	public static function get() {
+		return self::build( self::gather() );
+	}
+
+	public static function build( array $facts ) {
+		$facts = self::complete( $facts );
+
+		return array(
+			'status'   => self::status( $facts ),
+			'results'  => self::results( $facts ),
+			'todo'     => self::todo( $facts ),
+			'activity' => self::activity( $facts['activity'] ),
+			'top'      => self::top( $facts['top'] ),
+		);
+	}
+
+	public static function gather() {
+		$now     = time();
+		$summary = (array) self::read( array( Interactions::class, 'summary' ), array( self::WEEK_DAYS ), array() );
+		$sales   = (array) self::read( array( Interactions::class, 'sales' ), array( self::month_start( $now ), $now + 1 ), array() );
+		$report  = self::read( array( Health_Check::class, 'latest' ), array(), array() );
+		$own     = (bool) self::read( array( Plan::class, 'own_account' ), array(), false );
+		$asked   = (int) ( $summary['turns'] ?? 0 );
+		$missed  = (int) ( $summary['unanswered'] ?? 0 );
+
+		$abilities = array();
+
+		foreach ( self::ABILITIES as $ability ) {
+			$abilities[ $ability ] = (bool) Settings::get( $ability );
+		}
+
+		return array(
+			'now'             => $now,
+			'ready'           => (bool) self::read( array( Settings::class, 'is_ready' ), array(), false ),
+			'learned'         => (int) self::read( array( Vector_Store::class, 'count' ), array(), 0 ),
+			'off'             => (bool) Settings::get( 'kill_switch' ),
+			'allowance'       => $own ? 0 : (int) Settings::get( 'cloud_allowance' ),
+			'used'            => $own ? 0 : (int) Settings::get( 'cloud_used' ),
+			'today'           => (int) self::read( array( Rate_Limiter::class, 'messages_today' ), array(), 0 ),
+			'daily_cap'       => (int) self::read( array( Rate_Limiter::class, 'daily_cap' ), array(), 0 ),
+			'last_answer'     => (int) self::read( array( Interactions::class, 'last_at' ), array(), 0 ),
+			'sales_amount'    => (float) ( $sales['revenue'] ?? 0 ),
+			'sales_orders'    => (int) ( $sales['orders'] ?? 0 ),
+			'has_shop'        => class_exists( 'WooCommerce' ),
+			'answered_week'   => max( 0, $asked - $missed ),
+			'unanswered_week' => $missed,
+			'open_questions'  => (int) self::read( array( Interactions::class, 'open_gaps' ), array( self::GAP_DAYS ), 0 ),
+			'waiting'         => (int) self::read( array( 'Nili\\Inbox', 'count' ), array(), 0 ),
+			'findings'        => is_array( $report ) ? (array) ( $report['findings'] ?? array() ) : array(),
+			'abilities'       => $abilities,
+			'activity'        => (array) self::read( array( Activity::class, 'counts' ), array( self::WEEK_DAYS ), array() ),
+			'top'             => (array) self::read( array( Interactions::class, 'top_questions' ), array( self::TOP_LIMIT, self::WEEK_DAYS ), array() ),
+		);
+	}
+
+	public static function complete( array $facts ) {
+		$facts = array_merge(
+			array(
+				'now'             => 0,
+				'ready'           => false,
+				'learned'         => 0,
+				'off'             => false,
+				'allowance'       => 0,
+				'used'            => 0,
+				'today'           => 0,
+				'daily_cap'       => 0,
+				'last_answer'     => 0,
+				'sales_amount'    => 0.0,
+				'sales_orders'    => 0,
+				'has_shop'        => false,
+				'answered_week'   => 0,
+				'unanswered_week' => 0,
+				'open_questions'  => 0,
+				'waiting'         => 0,
+				'findings'        => array(),
+				'abilities'       => array(),
+				'activity'        => array(),
+				'top'             => array(),
+			),
+			$facts
+		);
+
+		foreach ( array( 'findings', 'abilities', 'activity', 'top' ) as $list ) {
+			$facts[ $list ] = is_array( $facts[ $list ] ) ? $facts[ $list ] : array();
+		}
+
+		foreach ( array( 'learned', 'allowance', 'used', 'today', 'daily_cap', 'last_answer', 'sales_orders', 'answered_week', 'unanswered_week', 'open_questions', 'waiting' ) as $number ) {
+			$facts[ $number ] = max( 0, (int) $facts[ $number ] );
+		}
+
+		$facts['now']          = (int) $facts['now'] > 0 ? (int) $facts['now'] : time();
+		$facts['sales_amount'] = max( 0.0, (float) $facts['sales_amount'] );
+
+		return $facts;
+	}
+
+	public static function state( array $facts ) {
+		$facts = self::complete( $facts );
+
+		if ( ! $facts['ready'] || $facts['learned'] <= 0 ) {
+			return 'setup';
+		}
+
+		if ( $facts['off'] ) {
+			return 'off';
+		}
+
+		if ( self::month_used_up( $facts ) || self::day_used_up( $facts ) ) {
+			return 'limit';
+		}
+
+		return 'on';
+	}
+
+	public static function status( array $facts ) {
+		$facts = self::complete( $facts );
+		$state = self::state( $facts );
+		$last  = $facts['last_answer'];
+
+		switch ( $state ) {
+			case 'setup':
+				$label  = __( 'Nili is not set up yet', 'nili-ai-shopping-assistant' );
+				$detail = $facts['ready']
+					? __( 'Nili has not read your store yet. Once it has, it can start answering shoppers.', 'nili-ai-shopping-assistant' )
+					: __( 'Finish the setup so Nili can start answering shoppers.', 'nili-ai-shopping-assistant' );
+				break;
+
+			case 'off':
+				$label  = __( 'Nili is switched off', 'nili-ai-shopping-assistant' );
+				$detail = __( 'Shoppers do not see the assistant.', 'nili-ai-shopping-assistant' );
+				break;
+
+			case 'limit':
+				$label  = __( 'Nili has stopped answering for now', 'nili-ai-shopping-assistant' );
+				$detail = self::month_used_up( $facts )
+					? __( 'All of the answers for this month are used.', 'nili-ai-shopping-assistant' )
+					: __( 'The limit for today is reached. Nili answers again tomorrow.', 'nili-ai-shopping-assistant' );
+				break;
+
+			default:
+				$label  = __( 'Nili is on and answering', 'nili-ai-shopping-assistant' );
+				$detail = self::last_answer_line( $facts );
+				break;
+		}
+
+		return array(
+			'state'       => $state,
+			'label'       => $label,
+			'detail'      => $detail,
+			'last_answer' => $last,
+		);
+	}
+
+	public static function todo( array $facts ) {
+		$facts = self::complete( $facts );
+		$items = array();
+		$open  = $facts['open_questions'];
+
+		if ( $facts['waiting'] > 0 ) {
+			$items[] = array(
+				'id'     => 'inbox',
+				'icon'   => 'check',
+				'text'   => sprintf(
+					/* translators: %s: number of things waiting for the owner's approval. */
+					_n( '%s thing is waiting for your yes.', '%s things are waiting for your yes.', $facts['waiting'], 'nili-ai-shopping-assistant' ),
+					number_format_i18n( $facts['waiting'] )
+				),
+				'button' => '',
+				'tab'    => 'overview',
+			);
+		}
+
+		if ( $open > 0 ) {
+			$items[] = array(
+				'id'     => 'questions',
+				'icon'   => 'question',
+				'text'   => sprintf(
+					/* translators: %s: number of shoppers. */
+					_n( '%s shopper asked something Nili could not answer.', '%s shoppers asked something Nili could not answer.', $open, 'nili-ai-shopping-assistant' ),
+					number_format_i18n( $open )
+				),
+				'button' => __( 'See the questions', 'nili-ai-shopping-assistant' ),
+				'tab'    => 'questions',
+			);
+		}
+
+		foreach ( self::worst_findings( $facts['findings'] ) as $finding ) {
+			$items[] = array(
+				'id'     => 'health-' . sanitize_key( (string) ( $finding['id'] ?? '' ) ),
+				'icon'   => 'ruler',
+				'text'   => wp_strip_all_tags( (string) $finding['title'] ),
+				'button' => __( 'Show them', 'nili-ai-shopping-assistant' ),
+				'tab'    => 'health',
+			);
+		}
+
+		if ( ! array_filter( $facts['abilities'] ) ) {
+			$items[] = array(
+				'id'     => 'abilities',
+				'icon'   => 'cart',
+				'text'   => __( 'Nili can do more for shoppers, such as adding products to the basket. These are switched off.', 'nili-ai-shopping-assistant' ),
+				'button' => __( 'Review', 'nili-ai-shopping-assistant' ),
+				'tab'    => 'abilities',
+			);
+		}
+
+		if ( self::nearly_used( $facts ) ) {
+			$items[] = array(
+				'id'     => 'plan',
+				'icon'   => 'gauge',
+				'text'   => __( "You have used most of this month's answers.", 'nili-ai-shopping-assistant' ),
+				'button' => __( 'See plans', 'nili-ai-shopping-assistant' ),
+				'tab'    => 'overview',
+			);
+		}
+
+		return array_slice( $items, 0, self::TODO_LIMIT );
+	}
+
+	public static function top( array $rows ) {
+		$top = array();
+
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			$label = trim( wp_strip_all_tags( (string) ( $row['q'] ?? ( $row['label'] ?? '' ) ) ) );
+			$count = (int) ( $row['hits'] ?? ( $row['count'] ?? 0 ) );
+
+			if ( '' === $label || $count <= 0 ) {
+				continue;
+			}
+
+			$label = mb_strtoupper( mb_substr( $label, 0, 1 ) ) . mb_substr( $label, 1 );
+
+			$top[] = array(
+				'label' => self::shorten( $label, self::TOP_LABEL_LENGTH ),
+				'count' => $count,
+			);
+		}
+
+		return array_slice( $top, 0, self::TOP_LIMIT );
+	}
+
+	public static function activity( array $counts ) {
+		$activity = array();
+
+		foreach ( array( 'basket_add', 'order_check', 'suggestion', 'handoff' ) as $kind ) {
+			$activity[ $kind ] = max( 0, (int) ( $counts[ $kind ] ?? 0 ) );
+		}
+
+		return $activity;
+	}
+
+	public static function month_start( $now ) {
+		$zone = function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' );
+		$date = ( new \DateTimeImmutable( '@' . (int) $now ) )->setTimezone( $zone );
+
+		return $date->modify( 'first day of this month midnight' )->getTimestamp();
+	}
+
+	private static function results( array $facts ) {
+		return array(
+			'sales_amount'    => $facts['sales_amount'],
+			'sales_orders'    => $facts['sales_orders'],
+			'sales_html'      => self::money( $facts['sales_amount'] ),
+			'has_shop'        => (bool) $facts['has_shop'],
+			'answered_week'   => $facts['answered_week'],
+			'unanswered_week' => $facts['unanswered_week'],
+			'allowance'       => $facts['allowance'],
+			'used'            => $facts['used'],
+			'left'            => max( 0, $facts['allowance'] - $facts['used'] ),
+		);
+	}
+
+	private static function money( $amount ) {
+		if ( function_exists( 'wc_price' ) ) {
+			return (string) wc_price( (float) $amount );
+		}
+
+		return (string) number_format_i18n( (float) $amount, 2 );
+	}
+
+	private static function last_answer_line( array $facts ) {
+		if ( $facts['last_answer'] > 0 ) {
+			return sprintf(
+				/* translators: %s: a length of time, such as 4 minutes. */
+				__( 'Last answer %s ago', 'nili-ai-shopping-assistant' ),
+				human_time_diff( $facts['last_answer'], max( $facts['last_answer'], $facts['now'] ) )
+			);
+		}
+
+		if ( $facts['today'] > 0 ) {
+			return sprintf(
+				/* translators: %s: number of questions. */
+				_n( '%s question answered today', '%s questions answered today', $facts['today'], 'nili-ai-shopping-assistant' ),
+				number_format_i18n( $facts['today'] )
+			);
+		}
+
+		return __( 'Waiting for the first question from a shopper.', 'nili-ai-shopping-assistant' );
+	}
+
+	private static function worst_findings( array $findings ) {
+		$worst = array();
+
+		foreach ( $findings as $finding ) {
+			if ( ! is_array( $finding ) || (int) ( $finding['count'] ?? 0 ) <= 0 || '' === trim( (string) ( $finding['title'] ?? '' ) ) ) {
+				continue;
+			}
+
+			$worst[] = $finding;
+		}
+
+		return array_slice( $worst, 0, self::FINDING_LIMIT );
+	}
+
+	private static function month_used_up( array $facts ) {
+		return $facts['allowance'] > 0 && $facts['used'] >= $facts['allowance'];
+	}
+
+	private static function day_used_up( array $facts ) {
+		return $facts['daily_cap'] > 0 && $facts['today'] >= $facts['daily_cap'];
+	}
+
+	private static function nearly_used( array $facts ) {
+		return $facts['allowance'] > 0 && $facts['used'] > $facts['allowance'] * self::NEARLY_USED;
+	}
+
+	private static function read( $callback, array $args, $fallback ) {
+		if ( ! is_callable( $callback ) ) {
+			return $fallback;
+		}
+
+		try {
+			$value = call_user_func_array( $callback, $args );
+		} catch ( \Throwable $e ) {
+			return $fallback;
+		}
+
+		return null === $value ? $fallback : $value;
+	}
+
+	public static function shorten( $text, $max ) {
+		$text = trim( (string) $text );
+
+		if ( mb_strlen( $text ) <= $max ) {
+			return $text;
+		}
+
+		$cut   = mb_substr( $text, 0, $max );
+		$space = mb_strrpos( $cut, ' ' );
+
+		if ( false !== $space && $space > $max / 2 ) {
+			$cut = mb_substr( $cut, 0, $space );
+		}
+
+		return rtrim( $cut, " ,.;:" ) . "\u{2026}";
+	}
+}

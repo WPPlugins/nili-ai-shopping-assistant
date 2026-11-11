@@ -59,6 +59,8 @@ class Admin_Endpoint {
 		$namespace = Rest_Router::NAMESPACE_V1;
 		$guard     = array( $this, 'permission' );
 
+		\Nili\Admin\Inbox_Panel::register_routes( $namespace, $guard );
+
 		register_rest_route(
 			$namespace,
 			'/admin/connect',
@@ -245,6 +247,26 @@ class Admin_Endpoint {
 
 		register_rest_route(
 			$namespace,
+			'/admin/ask',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'ask_store' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
+			'/admin/alerts/dismiss',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'dismiss_alert' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
 			'/admin/stats',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -339,6 +361,16 @@ class Admin_Endpoint {
 	 */
 	public function seo_email( WP_REST_Request $request ) {
 		return new WP_REST_Response( array( 'enabled' => Weekly_Email::set( rest_sanitize_boolean( $request->get_param( 'enabled' ) ) ) ) );
+	}
+
+	public function ask_store( WP_REST_Request $request ) {
+		$result = \Nili\Admin\Ask_Nili::ask( (string) $request->get_param( 'question' ) );
+
+		return is_wp_error( $result ) ? $result : new WP_REST_Response( $result );
+	}
+
+	public function dismiss_alert( WP_REST_Request $request ) {
+		return new WP_REST_Response( array( 'dismissed' => \Nili\Alerts::dismiss( (string) $request->get_param( 'id' ) ) ) );
 	}
 
 	/**

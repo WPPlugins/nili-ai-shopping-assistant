@@ -5,6 +5,9 @@
 
 namespace Nili\Seo;
 
+use Nili\Admin\Home_Summary;
+use Nili\Alerts;
+
 defined( 'ABSPATH' ) || exit;
 
 class Weekly_Email {
@@ -66,7 +69,7 @@ class Weekly_Email {
 			return false;
 		}
 
-		return (bool) wp_mail( (string) get_option( 'admin_email' ), self::subject(), self::body() );
+		return (bool) wp_mail( (string) get_option( 'admin_email' ), self::subject(), self::body(), array( 'Content-Type: text/html; charset=UTF-8' ) );
 	}
 
 	/**
@@ -81,69 +84,103 @@ class Weekly_Email {
 	}
 
 	/**
+	 * @param array|null $home   Home summary.
+	 * @param array|null $alerts Open alerts.
+	 * @param array|null $report Store report.
 	 * @return string
 	 */
-	public static function body() {
-		$report = Report::build();
-		$lines  = array();
+	public static function body( $home = null, $alerts = null, $report = null ) {
+		$home    = is_array( $home ) ? $home : Home_Summary::get();
+		$alerts  = is_array( $alerts ) ? $alerts : ( class_exists( Alerts::class ) && Alerts::enabled() ? Alerts::open() : array() );
+		$report  = is_array( $report ) ? $report : self::report();
+		$results = isset( $home['results'] ) && is_array( $home['results'] ) ? $home['results'] : array();
+		$todo    = isset( $home['todo'] ) && is_array( $home['todo'] ) ? array_slice( array_filter( $home['todo'], 'is_array' ), 0, 3 ) : array();
+		$did     = isset( $home['activity'] ) && is_array( $home['activity'] ) ? $home['activity'] : array();
+		$blocks  = array();
 
-		if ( null === $report['score'] ) {
-			$lines[] = __( 'Nili has not finished reading your store yet.', 'nili-ai-shopping-assistant' );
+		if ( ! empty( $results['has_shop'] ) ) {
+			$orders   = (int) ( $results['sales_orders'] ?? 0 );
+			$blocks[] = self::block(
+				__( 'Sales after a chat, this month', 'nili-ai-shopping-assistant' ),
+				'<p style="margin:0;font-size:22px;font-weight:bold">' . esc_html( self::plain( (string) ( $results['sales_html'] ?? '' ) ) ) . '</p>'
+				. '<p style="margin:4px 0 0;color:#6b6b66">' . esc_html(
+					sprintf(
+						/* translators: %s: number of orders. */
+						_n( '%s order', '%s orders', $orders, 'nili-ai-shopping-assistant' ),
+						number_format_i18n( $orders )
+					)
+				) . '</p>'
+			);
+		}
+
+		$blocks[] = self::block(
+			__( 'Questions this week', 'nili-ai-shopping-assistant' ),
+			self::rows(
+				array(
+					__( 'Answered', 'nili-ai-shopping-assistant' )      => (int) ( $results['answered_week'] ?? 0 ),
+					__( 'Could not answer', 'nili-ai-shopping-assistant' ) => (int) ( $results['unanswered_week'] ?? 0 ),
+				)
+			)
+		);
+
+		if ( $todo ) {
+			$items = '';
+
+			foreach ( $todo as $item ) {
+				$items .= '<li style="margin:0 0 8px">' . esc_html( (string) ( $item['text'] ?? '' ) ) . '</li>';
+			}
+
+			$todo_html = '<ol style="margin:0;padding-left:20px">' . $items . '</ol>';
 		} else {
-			$lines[] = sprintf(
+			$todo_html = '<p style="margin:0">' . esc_html__( 'Nothing needs you this week.', 'nili-ai-shopping-assistant' ) . '</p>';
+		}
+
+		$blocks[] = self::block( __( 'Three things to do this week', 'nili-ai-shopping-assistant' ), $todo_html );
+
+		$blocks[] = self::block(
+			__( 'What Nili did this week', 'nili-ai-shopping-assistant' ),
+			self::rows(
+				array(
+					__( 'Added to baskets', 'nili-ai-shopping-assistant' )  => (int) ( $did['basket_add'] ?? 0 ),
+					__( 'Orders checked', 'nili-ai-shopping-assistant' )    => (int) ( $did['order_check'] ?? 0 ),
+					__( 'Suggestions taken', 'nili-ai-shopping-assistant' ) => (int) ( $did['suggestion'] ?? 0 ),
+					__( 'Passed to you', 'nili-ai-shopping-assistant' )     => (int) ( $did['handoff'] ?? 0 ),
+				)
+			)
+		);
+
+		if ( $alerts ) {
+			$items = '';
+
+			foreach ( $alerts as $alert ) {
+				$items .= '<li style="margin:0 0 8px">' . esc_html( (string) ( $alert['text'] ?? '' ) ) . '</li>';
+			}
+
+			$blocks[] = self::block( __( 'Something unusual', 'nili-ai-shopping-assistant' ), '<ul style="margin:0;padding-left:20px">' . $items . '</ul>' );
+		}
+
+		if ( null !== ( $report['score'] ?? null ) ) {
+			$score = sprintf(
 				/* translators: 1: score out of 100, 2: grade words. */
 				__( 'Store score: %1$s out of 100 (%2$s).', 'nili-ai-shopping-assistant' ),
 				number_format_i18n( (int) $report['score'] ),
-				$report['grade']
+				(string) ( $report['grade'] ?? '' )
 			);
-		}
 
-		if ( null !== $report['change'] ) {
-			$lines[] = self::change_line( (int) $report['change'] );
-		}
-
-		$fresh = self::new_groups( $report['asked'] ? $report['asked']['gaps'] : array() );
-
-		$lines[] = '';
-		$lines[] = sprintf(
-			/* translators: %s: number of new groups of questions. */
-			_n( '%s new question this week had no answer.', '%s new questions this week had no answer.', count( $fresh ), 'nili-ai-shopping-assistant' ),
-			number_format_i18n( count( $fresh ) )
-		);
-
-		foreach ( array_slice( $fresh, 0, 5 ) as $gap ) {
-			$lines[] = '- ' . Jobs::quote( $gap['q'] );
-		}
-
-		$jobs = Jobs::build(
-			$report['checks'],
-			$report['asked'] ? $report['asked']['gaps'] : array(),
-			$report['hidden'],
-			'' !== Meta_Reader::active()
-		);
-
-		if ( $jobs ) {
-			$lines[] = '';
-			$lines[] = sprintf(
-				/* translators: %s: the most useful job to do next. */
-				__( 'Next job: %s', 'nili-ai-shopping-assistant' ),
-				$jobs[0]['title']
-			);
-			$lines[] = $jobs[0]['why'];
-
-			if ( ! empty( $jobs[0]['quote'] ) ) {
-				$lines[] = $jobs[0]['quote'];
+			if ( null !== ( $report['change'] ?? null ) ) {
+				$score .= ' ' . self::change_line( (int) $report['change'] ) . '.';
 			}
+
+			$blocks[] = self::block( __( 'Your store in search', 'nili-ai-shopping-assistant' ), '<p style="margin:0">' . esc_html( $score ) . '</p>' );
 		}
 
-		$lines[] = '';
-		$lines[] = sprintf(
-			/* translators: %s: link to the report. */
-			__( 'See the full report: %s', 'nili-ai-shopping-assistant' ),
-			Report::view_url( array() )
-		);
-
-		return implode( "\n", $lines );
+		return '<!doctype html><html><body style="margin:0;padding:24px;background:#f6f6f4;font-family:Arial,Helvetica,sans-serif;color:#1d1d1b;font-size:15px;line-height:1.5">'
+			. '<div style="max-width:560px;margin:0 auto;background:#ffffff;padding:24px;border:1px solid #e4e4df">'
+			. '<h1 style="font-size:20px;margin:0 0 20px">' . esc_html( self::subject() ) . '</h1>'
+			. implode( '', $blocks )
+			. '<p style="margin:24px 0 0"><a href="' . esc_url( admin_url( 'admin.php?page=nili' ) ) . '" style="color:#1d1d1b;font-weight:bold">' . esc_html__( 'Open Nili', 'nili-ai-shopping-assistant' ) . '</a></p>'
+			. '<p style="margin:12px 0 0;color:#6b6b66;font-size:13px">' . esc_html__( 'You get this each Monday because you asked for it in Nili. You can turn it off there.', 'nili-ai-shopping-assistant' ) . '</p>'
+			. '</div></body></html>';
 	}
 
 	/**
@@ -164,20 +201,34 @@ class Weekly_Email {
 		return __( 'No change since last week', 'nili-ai-shopping-assistant' );
 	}
 
-	/**
-	 * @param array $gaps Question groups.
-	 * @return array
-	 */
-	private static function new_groups( array $gaps ) {
-		$since = time() - WEEK_IN_SECONDS;
+	private static function report() {
+		try {
+			$report = Report::build();
+		} catch ( \Throwable $e ) {
+			return array();
+		}
 
-		return array_values(
-			array_filter(
-				$gaps,
-				static function ( $gap ) use ( $since ) {
-					return (int) $gap['first'] >= $since;
-				}
-			)
-		);
+		return is_array( $report ) ? $report : array();
+	}
+
+	private static function block( $title, $html ) {
+		return '<div style="margin:0 0 20px;padding:0 0 16px;border-bottom:1px solid #e4e4df">'
+			. '<h2 style="font-size:15px;margin:0 0 8px;color:#1d1d1b">' . esc_html( $title ) . '</h2>'
+			. $html
+			. '</div>';
+	}
+
+	private static function rows( array $rows ) {
+		$html = '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse">';
+
+		foreach ( $rows as $label => $count ) {
+			$html .= '<tr><td style="padding:4px 0">' . esc_html( (string) $label ) . '</td><td style="padding:4px 0;text-align:right;font-weight:bold">' . esc_html( number_format_i18n( (int) $count ) ) . '</td></tr>';
+		}
+
+		return $html . '</table>';
+	}
+
+	private static function plain( $html ) {
+		return trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
 	}
 }

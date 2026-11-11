@@ -22,6 +22,43 @@ defined( 'ABSPATH' ) || exit;
  */
 class Rate_Limiter {
 
+	private const CLOUDFLARE_RANGES = array(
+		'173.245.48.0/20',
+		'103.21.244.0/22',
+		'103.22.200.0/22',
+		'103.31.4.0/22',
+		'141.101.64.0/18',
+		'108.162.192.0/18',
+		'190.93.240.0/20',
+		'188.114.96.0/20',
+		'197.234.240.0/22',
+		'198.41.128.0/17',
+		'162.158.0.0/15',
+		'104.16.0.0/13',
+		'104.24.0.0/14',
+		'172.64.0.0/13',
+		'131.0.72.0/22',
+		'2400:cb00::/32',
+		'2606:4700::/32',
+		'2803:f800::/32',
+		'2405:b500::/32',
+		'2405:8100::/32',
+		'2a06:98c0::/29',
+		'2c0f:f248::/32',
+	);
+
+	private const LOCAL_RANGES = array(
+		'10.0.0.0/8',
+		'172.16.0.0/12',
+		'192.168.0.0/16',
+		'127.0.0.0/8',
+		'169.254.0.0/16',
+		'100.64.0.0/10',
+		'::1/128',
+		'fc00::/7',
+		'fe80::/10',
+	);
+
 	/**
 	 * Check every gate before a request is allowed to reach the provider.
 	 *
@@ -274,10 +311,124 @@ class Rate_Limiter {
 	 * @return string
 	 */
 	public static function client_hash() {
-		$ip = '';
+		return substr( hash_hmac( 'sha256', self::visitor_block( self::client_ip() ), wp_salt( 'auth' ) ), 0, 32 );
+	}
 
-		// Only consult proxy headers when the site is actually behind one; any
-		// visitor can otherwise set them and reset their own limit at will.
+	public static function visitor_block( $ip ) {
+		$ip = (string) $ip;
+
+		if ( false === strpos( $ip, ':' ) || ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			return $ip;
+		}
+
+		$packed = inet_pton( $ip );
+
+		if ( false === $packed || 16 !== strlen( $packed ) ) {
+			return $ip;
+		}
+
+		if ( 0 === strncmp( $packed, str_repeat( "\0", 10 ) . "\xff\xff", 12 ) ) {
+			return (string) inet_ntop( substr( $packed, 12 ) );
+		}
+
+		return (string) inet_ntop( substr( $packed, 0, 8 ) . str_repeat( "\0", 8 ) ) . '/64';
+	}
+
+	public static function hits( $bucket, $id ) {
+		$data = get_transient( self::hit_key( $bucket, $id ) );
+
+		if ( ! is_array( $data ) || (int) ( $data['until'] ?? 0 ) <= time() ) {
+			return 0;
+		}
+
+		return max( 0, (int) ( $data['n'] ?? 0 ) );
+	}
+
+	public static function hit( $bucket, $id, $window ) {
+		$key  = self::hit_key( $bucket, $id );
+		$held = self::hold( $key );
+		$data = get_transient( $key );
+		$now  = time();
+
+		if ( ! is_array( $data ) || (int) ( $data['until'] ?? 0 ) <= $now ) {
+			$data = array(
+				'n'     => 0,
+				'until' => $now + max( 1, (int) $window ),
+			);
+		}
+
+		$data['n'] = (int) $data['n'] + 1;
+
+		set_transient( $key, $data, max( 1, (int) $data['until'] - $now ) );
+		self::release( $key, $held );
+
+		return $data['n'];
+	}
+
+	public static function unhit( $bucket, $id ) {
+		$key  = self::hit_key( $bucket, $id );
+		$held = self::hold( $key );
+		$data = get_transient( $key );
+		$now  = time();
+
+		if ( is_array( $data ) && (int) ( $data['until'] ?? 0 ) > $now && (int) ( $data['n'] ?? 0 ) > 0 ) {
+			$data['n'] = (int) $data['n'] - 1;
+			set_transient( $key, $data, max( 1, (int) $data['until'] - $now ) );
+		}
+
+		self::release( $key, $held );
+	}
+
+	private static function hold( $key ) {
+		global $wpdb;
+
+		if ( ! is_object( $wpdb ) || ! method_exists( $wpdb, 'get_var' ) || ! method_exists( $wpdb, 'prepare' ) || ! empty( $wpdb->is_sqlite ) || defined( 'DB_ENGINE' ) && 'sqlite' === DB_ENGINE ) {
+			return false;
+		}
+
+		$suppress = $wpdb->suppress_errors( true );
+		$got      = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 2)', 'nili_' . md5( $key ) ) );
+		$wpdb->suppress_errors( $suppress );
+
+		return '1' === (string) $got;
+	}
+
+	private static function release( $key, $held ) {
+		global $wpdb;
+
+		if ( ! $held ) {
+			return;
+		}
+
+		$suppress = $wpdb->suppress_errors( true );
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', 'nili_' . md5( $key ) ) );
+		$wpdb->suppress_errors( $suppress );
+	}
+
+	public static function lock( $bucket, $id, $seconds ) {
+		$seconds = max( 1, (int) $seconds );
+
+		set_transient(
+			self::hit_key( $bucket . '_lock', $id ),
+			array(
+				'n'     => 1,
+				'until' => time() + $seconds,
+			),
+			$seconds
+		);
+	}
+
+	public static function locked( $bucket, $id ) {
+		return self::hits( $bucket . '_lock', $id ) > 0;
+	}
+
+	public static function hit_key( $bucket, $id ) {
+		return 'nili_h_' . preg_replace( '/[^a-z0-9_]/', '', strtolower( (string) $bucket ) ) . '_' . substr( hash_hmac( 'sha256', (string) $id, wp_salt( 'auth' ) ), 0, 32 );
+	}
+
+	public static function client_ip() {
+		$peer = empty( $_SERVER['REMOTE_ADDR'] ) ? '' : sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
+
 		if ( defined( 'NILI_TRUST_PROXY' ) && constant( 'NILI_TRUST_PROXY' ) ) {
 			$named   = is_string( constant( 'NILI_TRUST_PROXY' ) ) ? strtoupper( str_replace( '-', '_', constant( 'NILI_TRUST_PROXY' ) ) ) : '';
 			$headers = array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR' );
@@ -287,22 +438,93 @@ class Rate_Limiter {
 			}
 
 			foreach ( $headers as $header ) {
+				if ( 'HTTP_CF_CONNECTING_IP' === $header && ! self::in_ranges( $peer, self::CLOUDFLARE_RANGES ) && ! self::in_ranges( $peer, self::LOCAL_RANGES ) ) {
+					continue;
+				}
+
 				if ( ! empty( $_SERVER[ $header ] ) ) {
 					$hops      = array_map( 'trim', explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) ) ) );
 					$candidate = (string) end( $hops );
 
 					if ( filter_var( $candidate, FILTER_VALIDATE_IP ) ) {
-						$ip = $candidate;
-						break;
+						return $candidate;
 					}
+				}
+			}
+
+			return $peer;
+		}
+
+		if ( ! filter_var( $peer, FILTER_VALIDATE_IP ) ) {
+			return $peer;
+		}
+
+		if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) && self::in_ranges( $peer, self::LOCAL_RANGES ) ) {
+			$hops = array_map( 'trim', explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) ) );
+
+			foreach ( array_reverse( $hops ) as $hop ) {
+				if ( filter_var( $hop, FILTER_VALIDATE_IP ) ) {
+					$peer = $hop;
+					break;
 				}
 			}
 		}
 
-		if ( '' === $ip && ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
-			$ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
+		if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) && self::in_ranges( $peer, self::CLOUDFLARE_RANGES ) ) {
+			$visitor = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
+
+			if ( filter_var( $visitor, FILTER_VALIDATE_IP ) ) {
+				return $visitor;
+			}
 		}
 
-		return substr( hash_hmac( 'sha256', $ip, wp_salt( 'auth' ) ), 0, 32 );
+		return $peer;
+	}
+
+	private static function in_ranges( $ip, array $ranges ) {
+		foreach ( $ranges as $cidr ) {
+			if ( self::in_cidr( $ip, $cidr ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static function in_cidr( $ip, $cidr ) {
+		$parts = explode( '/', (string) $cidr, 2 );
+
+		if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) || ! filter_var( $parts[0], FILTER_VALIDATE_IP ) ) {
+			return false;
+		}
+
+		$addr = inet_pton( $ip );
+		$net  = inet_pton( $parts[0] );
+
+		if ( false === $addr || false === $net || strlen( $addr ) !== strlen( $net ) ) {
+			return false;
+		}
+
+		$width = 8 * strlen( $net );
+		$bits  = isset( $parts[1] ) ? (int) $parts[1] : $width;
+
+		if ( $bits < 0 || $bits > $width ) {
+			return false;
+		}
+
+		$whole = (int) floor( $bits / 8 );
+		$rest  = $bits % 8;
+
+		if ( substr( $addr, 0, $whole ) !== substr( $net, 0, $whole ) ) {
+			return false;
+		}
+
+		if ( 0 === $rest ) {
+			return true;
+		}
+
+		$mask = 0xFF & ( 0xFF << ( 8 - $rest ) );
+
+		return ( ord( $addr[ $whole ] ) & $mask ) === ( ord( $net[ $whole ] ) & $mask );
 	}
 }
