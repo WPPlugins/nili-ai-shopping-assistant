@@ -233,7 +233,7 @@ class Indexer {
 		}
 
 		$processed = (int) $state['processed'] + self::CONTENT_PAGE;
-		$done      = $page >= (int) $result['total_pages'] || ! $result['records'];
+		$done      = $page >= (int) $result['total_pages'];
 
 		return self::save(
 			array(
