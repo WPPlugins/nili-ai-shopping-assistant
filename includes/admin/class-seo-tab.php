@@ -772,6 +772,18 @@ class Seo_Tab {
 		<div class="np-card">
 			<h2><?php esc_html_e( 'Weekly email', 'nili-ai-shopping-assistant' ); ?></h2>
 			<p class="np-seo-muted"><?php esc_html_e( 'One short email each Monday: what Nili answered, what it did for shoppers, anything waiting for you and your store score. Off until you turn it on.', 'nili-ai-shopping-assistant' ); ?></p>
+			<p class="np-weekly-to">
+				<?php
+				printf(
+					/* translators: 1: email address, 2: link to the WordPress General settings screen. */
+					esc_html__( 'It goes to %1$s, the administration email in %2$s. Your own site sends it, the same way it sends your WooCommerce order emails.', 'nili-ai-shopping-assistant' ),
+					'<strong>' . esc_html( (string) get_option( 'admin_email' ) ) . '</strong>',
+					current_user_can( 'manage_options' )
+						? '<a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . esc_html__( 'Settings, General', 'nili-ai-shopping-assistant' ) . '</a>'
+						: esc_html__( 'Settings, General', 'nili-ai-shopping-assistant' )
+				);
+				?>
+			</p>
 			<label class="np-switch np-seo-email">
 				<input type="checkbox" data-np-seo-email <?php checked( Weekly_Email::enabled() ); ?> />
 				<span class="np-switch__track"><i></i></span>

@@ -64,20 +64,20 @@ class Settings_Page {
 			<nav class="np-tabs" data-np-tabs aria-label="<?php esc_attr_e( 'Nili sections', 'nili-ai-shopping-assistant' ); ?>">
 				<button type="button" class="is-active" data-tab="overview" aria-current="true"><?php esc_html_e( 'Home', 'nili-ai-shopping-assistant' ); ?></button>
 				<button type="button" data-tab="questions" data-np-group="questions"><?php esc_html_e( 'Questions', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="abilities"><?php esc_html_e( 'What Nili can do', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="knowledge"><?php esc_html_e( 'What it knows', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="health"><?php esc_html_e( 'Improve your store', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="appearance" data-np-group="settings"><?php esc_html_e( 'Settings', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="abilities"><?php esc_html_e( 'Abilities', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="knowledge"><?php esc_html_e( 'Knowledge base', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="health"><?php esc_html_e( 'SEO improvements', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="appearance"><?php esc_html_e( 'Appearance', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="privacy" data-np-group="settings"><?php esc_html_e( 'Settings', 'nili-ai-shopping-assistant' ); ?></button>
 			</nav>
 
 			<div class="np-subtabs" data-np-subtabs="questions" role="group" aria-label="<?php esc_attr_e( 'Questions', 'nili-ai-shopping-assistant' ); ?>" hidden>
 				<button type="button" class="is-active" data-tab="questions"><?php esc_html_e( 'Questions', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="feedback"><?php esc_html_e( 'What shoppers thought', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" data-tab="feedback"><?php esc_html_e( 'Shopper feedback', 'nili-ai-shopping-assistant' ); ?></button>
 			</div>
 
 			<div class="np-subtabs" data-np-subtabs="settings" role="group" aria-label="<?php esc_attr_e( 'Settings', 'nili-ai-shopping-assistant' ); ?>" hidden>
-				<button type="button" class="is-active" data-tab="appearance"><?php esc_html_e( 'Appearance', 'nili-ai-shopping-assistant' ); ?></button>
-				<button type="button" data-tab="privacy"><?php esc_html_e( 'Privacy', 'nili-ai-shopping-assistant' ); ?></button>
+				<button type="button" class="is-active" data-tab="privacy"><?php esc_html_e( 'Privacy', 'nili-ai-shopping-assistant' ); ?></button>
 				<button type="button" data-tab="advanced"><?php esc_html_e( 'Advanced', 'nili-ai-shopping-assistant' ); ?></button>
 				<button type="button" data-tab="support"><?php esc_html_e( 'Help', 'nili-ai-shopping-assistant' ); ?></button>
 			</div>
@@ -941,8 +941,25 @@ class Settings_Page {
 	 * @return void
 	 */
 	private function appearance() {
+		$provider = Provider_Factory::current();
+		$vision   = $provider->supports_vision();
 		?>
 		<section class="np-tab" data-panel="appearance">
+			<div class="np-card np-feature-card">
+				<div class="np-feature-card__text">
+					<h2><?php esc_html_e( 'Photo search', 'nili-ai-shopping-assistant' ); ?></h2>
+					<p class="np-lead"><?php esc_html_e( 'Shoppers can tap the camera in the chat and upload a photo of something they like. Nili finds the closest products in your shop.', 'nili-ai-shopping-assistant' ); ?></p>
+					<?php if ( ! $vision ) : ?>
+						<span class="np-field__hint"><?php esc_html_e( 'Not available with the AI account this shop is connected to.', 'nili-ai-shopping-assistant' ); ?></span>
+					<?php endif; ?>
+				</div>
+				<label class="np-switch">
+					<input type="checkbox" data-np="vision_enabled" <?php checked( Settings::get( 'vision_enabled' ) && $vision ); ?> <?php disabled( ! $vision ); ?> />
+					<span class="np-switch__track"><i></i></span>
+					<span class="np-switch__label"><?php esc_html_e( 'Let shoppers search by uploading a photo', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
+			</div>
+
 			<div class="np-card">
 				<h2><?php esc_html_e( 'Personality', 'nili-ai-shopping-assistant' ); ?></h2>
 
@@ -1390,7 +1407,7 @@ class Settings_Page {
 		?>
 		<section class="np-tab" data-panel="feedback">
 			<div class="np-card">
-				<h2><?php esc_html_e( 'What shoppers thought', 'nili-ai-shopping-assistant' ); ?></h2>
+				<h2><?php esc_html_e( 'Shopper feedback', 'nili-ai-shopping-assistant' ); ?></h2>
 
 				<div class="np-stats np-stats--small">
 					<div class="np-stat">
@@ -1566,7 +1583,7 @@ class Settings_Page {
 		?>
 		<section class="np-tab" data-panel="abilities">
 			<div class="np-card">
-				<h2><?php esc_html_e( 'What Nili can do', 'nili-ai-shopping-assistant' ); ?></h2>
+				<h2><?php esc_html_e( 'Abilities', 'nili-ai-shopping-assistant' ); ?></h2>
 				<p class="np-lead"><?php esc_html_e( 'Nili only does what you switch on here. Everything starts off.', 'nili-ai-shopping-assistant' ); ?></p>
 
 				<ul class="np-abilities">
@@ -1658,10 +1675,6 @@ class Settings_Page {
 					<input type="url" data-np="privacy_url" value="<?php echo esc_attr( Settings::get( 'privacy_url' ) ); ?>" placeholder="<?php echo esc_attr( get_privacy_policy_url() ); ?>" />
 				</label>
 
-				<label class="np-check">
-					<input type="checkbox" data-np="vision_enabled" <?php checked( Settings::get( 'vision_enabled' ) ); ?> <?php disabled( ! $provider->supports_vision() ); ?> />
-					<span><?php esc_html_e( 'Let shoppers search by uploading a photo', 'nili-ai-shopping-assistant' ); ?></span>
-				</label>
 			</div>
 
 			<div class="np-card">
@@ -1833,7 +1846,7 @@ class Settings_Page {
 				<ul class="np-tips">
 					<li>
 						<strong><?php esc_html_e( 'The assistant does not know about something new.', 'nili-ai-shopping-assistant' ); ?></strong>
-						<?php esc_html_e( 'It answers only from what it has read. Open "What it knows" and read your shop again.', 'nili-ai-shopping-assistant' ); ?>
+						<?php esc_html_e( 'It answers only from what it has read. Open "Knowledge base" and read your shop again.', 'nili-ai-shopping-assistant' ); ?>
 					</li>
 					<li>
 						<strong><?php esc_html_e( 'You changed something and cannot see it on your site.', 'nili-ai-shopping-assistant' ); ?></strong>

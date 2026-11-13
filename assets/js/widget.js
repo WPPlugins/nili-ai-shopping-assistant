@@ -1000,6 +1000,10 @@
 			window.setTimeout( function () { self.syncContrast(); }, delay );
 		} );
 
+		[ 0, 400, 1200, 3000 ].forEach( function ( delay ) {
+			window.setTimeout( function () { self.syncLift(); }, delay );
+		} );
+
 		if ( this.canvas ) {
 			this.fx = new Aura( this.canvas, accent, style );
 			this.fx.hue = this.hue;
@@ -1104,6 +1108,78 @@
 		};
 
 		tick();
+	};
+
+	Widget.prototype.bottomBarHeight = function () {
+		var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+		var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+
+		if ( vw < 2 || vh < 2 || ! document.elementsFromPoint ) {
+			return 0;
+		}
+
+		var box   = ( this.launcher && this.launcher.getBoundingClientRect().width ) ? this.launcher.getBoundingClientRect() : this.wrap.getBoundingClientRect();
+		var left  = box.width ? box.left : vw - 90;
+		var right = box.width ? box.right : vw;
+		var xs    = [ left + 8, ( left + right ) / 2, right - 8 ];
+		var limit = vh * 0.35;
+		var lift  = 0;
+		var seen  = [];
+
+		for ( var i = 0; i < xs.length; i++ ) {
+			var x = Math.min( vw - 1, Math.max( 0, xs[ i ] ) );
+			var stack = document.elementsFromPoint( x, vh - 2 );
+
+			for ( var j = 0; j < stack.length; j++ ) {
+				var node = stack[ j ];
+
+				while ( node && node !== document.body && node !== document.documentElement ) {
+					if ( node.hasAttribute && node.hasAttribute( 'data-nili' ) ) {
+						break;
+					}
+
+					if ( seen.indexOf( node ) === -1 ) {
+						seen.push( node );
+
+						var cs = getComputedStyle( node );
+
+						if ( ( cs.position === 'fixed' || cs.position === 'sticky' ) && cs.visibility !== 'hidden' && parseFloat( cs.opacity ) > 0.05 ) {
+							var r = node.getBoundingClientRect();
+
+							if ( r.height > 0 && r.height <= limit && r.bottom >= vh - 4 && r.top > vh - limit ) {
+								lift = Math.max( lift, Math.round( vh - r.top ) );
+							}
+						}
+					}
+
+					node = node.parentElement;
+				}
+			}
+		}
+
+		return lift;
+	};
+
+	Widget.prototype.syncLift = function () {
+		if ( ! this.wrap ) {
+			return;
+		}
+
+		var lift = this.bottomBarHeight();
+
+		if ( lift === this.lift ) {
+			return;
+		}
+
+		this.lift = lift;
+
+		if ( lift > 0 ) {
+			this.wrap.style.setProperty( '--np-lift', ( lift + 8 ) + 'px' );
+			this.wrap.setAttribute( 'data-lifted', '1' );
+		} else {
+			this.wrap.style.removeProperty( '--np-lift' );
+			this.wrap.removeAttribute( 'data-lifted' );
+		}
 	};
 
 	Widget.prototype.syncContrast = function () {
@@ -1349,7 +1425,7 @@
 		var self          = this;
 		var recheck       = function () {
 			clearTimeout( contrastTimer );
-			contrastTimer = setTimeout( function () { self.syncContrast(); }, 180 );
+			contrastTimer = setTimeout( function () { self.syncContrast(); self.syncLift(); }, 180 );
 		};
 
 		window.addEventListener( 'resize', recheck, { passive: true } );

@@ -344,7 +344,7 @@ class Site_Check {
 			'detail'   => $scheduled
 				? esc_html__( 'Nili now finds the right product more often, especially when shoppers write in another language. Your store switches over by itself at its next scheduled refresh.', 'nili-ai-shopping-assistant' )
 				: esc_html__( 'Nili now finds the right product more often, especially when shoppers write in another language. Your store switches over once Nili reads it again.', 'nili-ai-shopping-assistant' ),
-			'fix'      => '<p>' . esc_html__( 'To switch now, open Nili, go to What it knows and press Read everything again. It takes a few minutes, and Nili keeps answering while it reads.', 'nili-ai-shopping-assistant' ) . '</p>',
+			'fix'      => '<p>' . esc_html__( 'To switch now, open Nili, go to Knowledge base and press Read everything again. It takes a few minutes, and Nili keeps answering while it reads.', 'nili-ai-shopping-assistant' ) . '</p>',
 		);
 	}
 

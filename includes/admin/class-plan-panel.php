@@ -105,7 +105,9 @@ class Plan_Panel {
 		$allowance = (int) Settings::get( 'cloud_allowance' );
 		$used      = (int) Settings::get( 'cloud_used' );
 		$key       = (string) Settings::get( 'license_key' );
-		$paid      = '' !== $key;
+		$current   = self::current_slug();
+		$paid      = '' !== $key || '' !== $current;
+		$higher    = self::higher_than( $current );
 
 		/*
 		 * A site on its own AI account is not billed by us at all, so offering
@@ -164,12 +166,20 @@ class Plan_Panel {
 				<div class="np-field np-plan-card__key">
 					<p class="np-plan-card__licensed">
 						<?php
-						printf(
-							/* translators: 1: plan name, 2: masked licence key. */
-							esc_html__( 'This shop is on the %1$s plan. Licence %2$s.', 'nili-ai-shopping-assistant' ),
-							'<strong>' . esc_html( $label ) . '</strong>',
-							'<span class="np-plan-card__masked">' . esc_html( self::mask_key( $key ) ) . '</span>'
-						);
+						if ( '' !== $key ) {
+							printf(
+								/* translators: 1: plan name, 2: masked licence key. */
+								esc_html__( 'This shop is on the %1$s plan. Licence %2$s.', 'nili-ai-shopping-assistant' ),
+								'<strong>' . esc_html( $label ) . '</strong>',
+								'<span class="np-plan-card__masked">' . esc_html( self::mask_key( $key ) ) . '</span>'
+							);
+						} else {
+							printf(
+								/* translators: %s: plan name. */
+								esc_html__( 'This shop is on the %s plan.', 'nili-ai-shopping-assistant' ),
+								'<strong>' . esc_html( $label ) . '</strong>'
+							);
+						}
 						?>
 					</p>
 					<?php // Collapsed by default: a licensed shop rarely needs to touch the key. ?>
@@ -188,6 +198,25 @@ class Plan_Panel {
 						</span>
 					</details>
 				</div>
+
+				<?php if ( $higher ) : ?>
+					<details class="np-plan-card__upgrade">
+						<summary><?php esc_html_e( 'Upgrade plan', 'nili-ai-shopping-assistant' ); ?></summary>
+						<div class="np-plan-card__offers">
+							<?php foreach ( $higher as $slug => $plan ) : ?>
+								<a class="np-plan-card__offer np-plan-card__offer--<?php echo esc_attr( $slug ); ?>"
+									href="<?php echo esc_url( self::checkout_url( $plan['id'] ) ); ?>"
+									target="_blank" rel="noopener">
+									<strong><?php echo esc_html( $plan['label'] ); ?></strong>
+									<span class="np-plan-card__price"><?php echo esc_html( $plan['price'] ); ?></span>
+									<span class="np-plan-card__note"><?php echo esc_html( $plan['note'] ); ?></span>
+								</a>
+							<?php endforeach; ?>
+						</div>
+					</details>
+				<?php else : ?>
+					<p class="np-plan-card__top"><?php esc_html_e( 'You are on our largest plan.', 'nili-ai-shopping-assistant' ); ?></p>
+				<?php endif; ?>
 			<?php else : ?>
 				<div class="np-field np-plan-card__key">
 					<label for="np-license"><?php esc_html_e( 'Licence key', 'nili-ai-shopping-assistant' ); ?></label>
@@ -218,6 +247,25 @@ class Plan_Panel {
 	 * @param string $key The full licence key.
 	 * @return string
 	 */
+	private static function current_slug() {
+		$slug = sanitize_key( (string) Settings::get( 'cloud_plan' ) );
+
+		return array_key_exists( $slug, self::plans() ) ? $slug : '';
+	}
+
+	private static function higher_than( $slug ) {
+		$plans = self::plans();
+
+		if ( '' === $slug ) {
+			return $plans;
+		}
+
+		$order = array_keys( $plans );
+		$at    = array_search( $slug, $order, true );
+
+		return array_slice( $plans, (int) $at + 1, null, true );
+	}
+
 	private static function mask_key( $key ) {
 		$key = (string) $key;
 		$len = strlen( $key );

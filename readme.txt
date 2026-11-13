@@ -4,7 +4,7 @@ Tags: woocommerce, chatbot, shopping assistant, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,6 +151,13 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.3.2 =
+* Clearer Nili screens. The tabs are now Home, Questions, Abilities, Knowledge base, SEO improvements, Appearance and Settings. Questions holds Questions and Shopper feedback, and the smaller tabs under a main tab are easier to see.
+* Photo search has its own switch at the top of the new Appearance tab.
+* On a paid plan, the plan card shows your plan, how many answers you have used and your licence key with most of it hidden. An Upgrade plan button shows the bigger plans.
+* The weekly email card now says which address it goes to and that your own site sends it.
+* Fixed: on phones, the chat button could sit on top of a bar fixed to the bottom of the screen, such as the Storefront theme's bar with the basket button, so shoppers tapped the chat instead of the basket. The chat button now moves up above any such bar, and back down when the bar goes away.
 
 = 1.3.1 =
 * Fixed: on some stores Nili read the products but none of the pages, so it could not answer from the shipping, returns or size guide pages. This happened when the first published pages were Shop, Cart, Checkout and My account. After you update, Nili reads your pages at its next check for changes, with nothing for you to do.
