@@ -4,7 +4,7 @@ Tags: woocommerce, chatbot, shopping assistant, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,6 +151,10 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 4. Questions: what shoppers asked, and the ones your shop could not answer.
 
 == Changelog ==
+
+= 1.3.3 =
+* Fixed: on WordPress 6.0 the store check on the SEO improvements tab could stop with an error.
+* Fixed: on servers without PHP's multibyte text extension, the discount code filter and the hiding of personal details in shopper questions now work.
 
 = 1.3.2 =
 * Clearer Nili screens. The tabs are now Home, Questions, Abilities, Knowledge base, SEO improvements, Appearance and Settings. Questions holds Questions and Shopper feedback, and the smaller tabs under a main tab are easier to see.

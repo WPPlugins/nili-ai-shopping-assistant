@@ -23,13 +23,13 @@ class Links {
 			return '';
 		}
 
-		$parts = parse_url( $url );
+		$parts = wp_parse_url( $url );
 
 		if ( false === $parts ) {
 			return '';
 		}
 
-		$own = (string) parse_url( (string) $home, PHP_URL_HOST );
+		$own = (string) wp_parse_url( (string) $home, PHP_URL_HOST );
 
 		if ( ! empty( $parts['host'] ) && self::bare( $parts['host'] ) !== self::bare( $own ) ) {
 			return '';

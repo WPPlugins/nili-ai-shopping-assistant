@@ -122,7 +122,7 @@ class Coupon_Guard {
 		return (string) preg_replace_callback(
 			'/[\x{FF01}-\x{FF5E}]/u',
 			static function ( $m ) {
-				return chr( mb_ord( $m[0], 'UTF-8' ) - 0xFEE0 );
+				return chr( \Nili\Text_Codes::ord( $m[0] ) - 0xFEE0 );
 			},
 			$text
 		);

@@ -240,8 +240,8 @@ class Site_Check {
 			'severity' => $looks_temporary ? 'high' : 'medium',
 			'banner'   => true,
 			'title'    => __( 'Your site address settings do not match', 'nili-ai-shopping-assistant' ),
-			/* translators: 1: the configured WordPress Address host, 2: the host currently being used. */
 			'detail'   => sprintf(
+				/* translators: 1: the configured WordPress Address host, 2: the host currently being used. */
 				__( 'Your WordPress Address is set to %1$s, but you are viewing the site at %2$s. This can send pages into a redirect loop. It is not caused by Nili.', 'nili-ai-shopping-assistant' ),
 				'<code>' . esc_html( $home_host ) . '</code>',
 				'<code>' . esc_html( $served_host ) . '</code>'

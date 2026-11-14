@@ -167,7 +167,7 @@ class Privacy_Mask {
 		$place = 0;
 
 		foreach ( array_reverse( $found[0] ) as $char ) {
-			$code  = mb_ord( $char, 'UTF-8' );
+			$code  = \Nili\Text_Codes::ord( $char );
 			$digit = $code >= 0x06F0 ? $code - 0x06F0 : ( $code >= 0x0660 ? $code - 0x0660 : $code - 48 );
 
 			if ( 1 === $place % 2 ) {

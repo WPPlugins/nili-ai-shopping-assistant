@@ -1148,7 +1148,8 @@ class Seo_Tab {
 		?>
 		<section class="np-card np-seo-hero np-seo-hero--page">
 			<?php
-			echo self::dial( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo self::dial(
 				$score,
 				sprintf(
 					/* translators: %s: score. */
@@ -1164,6 +1165,7 @@ class Seo_Tab {
 				),
 				'np-seo-dial--small'
 			);
+			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 			?>
 			<div class="np-seo-hero__text">
 				<h2 tabindex="-1" data-np-seo-focus><?php echo esc_html( $name ); ?></h2>

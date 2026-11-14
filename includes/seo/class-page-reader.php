@@ -54,7 +54,7 @@ class Page_Reader {
 				'order'                  => 'ASC',
 				'ignore_sticky_posts'    => true,
 				'no_found_rows'          => true,
-				'suppress_filters'       => true,
+				'suppress_filters'       => true, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters
 				'update_post_meta_cache' => true,
 				'update_post_term_cache' => true,
 			)
