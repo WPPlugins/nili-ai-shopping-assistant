@@ -11,6 +11,7 @@ use Nili\Chat\Answer_Formatter;
 use Nili\Chat\Conversation;
 use Nili\Chat\Coupon_Guard;
 use Nili\Chat\Product_Links;
+use Nili\Chat\Product_Cards;
 use Nili\Chat\Attack_Filter;
 use Nili\Chat\Prompt_Builder;
 use Nili\Actions\Action_Directive;
@@ -19,6 +20,7 @@ use Nili\Activity;
 use Nili\Good_Answers;
 use Nili\Interactions;
 use Nili\Knowledge\Retriever;
+use Nili\Knowledge\Vector_Store;
 use Nili\Logger;
 use Nili\Providers\Abstract_Provider;
 use Nili\Providers\Provider_Factory;
@@ -60,6 +62,10 @@ class Chat_Endpoint {
 	const SHORT_FOLLOW_UP = 6;
 
 	const MAX_STEPS = 3;
+
+	const DESCRIBE_CHARS = 500;
+
+	const EARLIER_PRODUCTS = 6;
 
 	const ASK_SHOPPER = array( 'needs_option', 'option_not_offered', 'choice_out_of_stock', 'needs_consent' );
 
@@ -152,16 +158,29 @@ class Chat_Endpoint {
 		 * search that already succeeded must not be widened.
 		 */
 		if ( ! $image ) {
+			$earlier = Vector_Store::by_urls( self::linked_urls( self::last_answer( $conversation->turns() ), self::EARLIER_PRODUCTS ), self::EARLIER_PRODUCTS );
 			$widened = trim( $this->recent_questions( $conversation ) . ' ' . $search_query );
 			$short   = count( preg_split( '/\s+/u', $search_query ) ) <= self::SHORT_FOLLOW_UP;
+			$follow  = ! $grounded || $short;
 
-			if ( $widened !== $search_query && ( ! $grounded || $short ) ) {
+			if ( $widened !== $search_query && $follow ) {
 				$retry = $retriever->search( $widened );
 
 				if ( $retriever->grounded() ) {
 					$records  = self::blend( $retry, $records );
 					$grounded = true;
 				}
+			}
+
+			if ( $earlier && $follow ) {
+				$records = self::blend( $earlier, $records, count( $earlier ) + max( count( $records ), (int) Settings::get( 'max_context_chunks' ) ) );
+			}
+
+			$limits = function_exists( 'wc_get_product' ) ? \Nili\Actions\Catalogue_Actions::price_limits( $message ) : null;
+
+			if ( $limits ) {
+				$priced  = Vector_Store::by_urls( \Nili\Actions\Catalogue_Actions::within( $records, $limits ), \Nili\Actions\Catalogue_Actions::SHOWN );
+				$records = self::blend( $priced, $records, count( $priced ) + max( count( $records ), (int) Settings::get( 'max_context_chunks' ) ) );
 			}
 		}
 
@@ -197,6 +216,7 @@ class Chat_Endpoint {
 			// Passed through to providers that keep their own metrics, so the
 			// service does not have to guess from the wording of the answer.
 			'grounded'    => $grounded,
+			'knowledge'   => \Nili\Knowledge\Indexer::version(),
 		);
 
 		$wants_stream = (bool) $request->get_param( 'stream' );
@@ -209,15 +229,19 @@ class Chat_Endpoint {
 			\Nili\Actions\Cart_Actions::prepare_session();
 		}
 
+		$planned = self::planned_step( $message, $image );
+
 		if ( $wants_stream && Abstract_Provider::can_stream() ) {
-			$this->stream( $provider, $system, $messages, $options, $conversation, $message, $records, $grounded, $request, $measured );
+			$this->stream( $provider, $system, $messages, $options, $conversation, $message, $records, $grounded, $request, $measured, $planned );
 			// stream() never returns; it writes SSE and exits.
 		}
 
-		$result = $provider->generate_answer( $system, $messages, $options );
+		$result = '' !== $planned ? self::planned_result( $planned ) : $provider->generate_answer( $system, $messages, $options );
 
 		if ( is_wp_error( $result ) ) {
-			Rate_Limiter::record( array(), true );
+			$photo = self::has_photo( $messages );
+			Rate_Limiter::record( array(), ! \Nili\Service_Health::caller_caused( $result, $photo ) );
+			\Nili\Service_Health::failed( $result, 0, $photo );
 
 			return self::public_error( $result );
 		}
@@ -228,11 +252,16 @@ class Chat_Endpoint {
 		 * permission and identity, so a request produced under the influence of a
 		 * hostile product description is refused rather than obeyed.
 		 */
-		if ( Action_Directive::parse( $result['text'] ?? '' ) ) {
-			$result = $this->run_steps( $provider, $result, $records, $messages, $options );
+		$lifted = Action_Directive::lift( $result['text'] ?? '' );
+
+		if ( Action_Directive::parse( $lifted ) ) {
+			$result['text'] = $lifted;
+			$result         = $this->run_steps( $provider, $result, $records, $messages, $options );
 
 			if ( is_wp_error( $result ) ) {
-				Rate_Limiter::record( array(), true );
+				$photo = self::has_photo( $messages );
+				Rate_Limiter::record( array(), ! \Nili\Service_Health::caller_caused( $result, $photo ) );
+				\Nili\Service_Health::failed( $result, 0, $photo );
 
 				return self::public_error( $result );
 			}
@@ -244,27 +273,31 @@ class Chat_Endpoint {
 		$result['text'] = Action_Directive::strip( Coupon_Guard::scrub( $result['text'] ) );
 
 		if ( '' === $result['text'] ) {
-			$result['text'] = self::empty_reply( $raw, (array) ( $result['actions'] ?? array() ) );
+			$result['text'] = self::empty_reply( $raw, (array) ( $result['actions'] ?? array() ), (array) ( $result['outcomes'] ?? array() ) );
 		}
 
 		$conversation->add( 'user', $message );
-		$conversation->add( 'assistant', $result['text'] );
-		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array() );
+		$answer_id = $conversation->add( 'assistant', $result['text'], \Nili\Actions\Stock_Alert_Actions::asked(), \Nili\Actions\Stock_Alert_Actions::asked_for() );
+		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array(), false, self::counts_toward_cap( (array) ( $result['outcomes'] ?? array() ) ) );
+		\Nili\Service_Health::answered();
 
 		$this->log_turn( $request, $message, $result['text'], $grounded, $measured );
 
-		$shown = Product_Links::enrich( $result['text'], $records );
+		$carded = Product_Cards::build( Product_Links::enrich( $result['text'], $records ), $records );
+		$shown  = $carded['text'];
 
 		return new WP_REST_Response(
 			array(
-				'text'     => Answer_Formatter::strip_citations( $shown ),
-				'html'     => Answer_Formatter::to_html( $shown ),
+				'text'      => Answer_Formatter::strip_citations( $shown ),
+				'html'      => Answer_Formatter::to_html( $shown ),
+				'cards'     => $carded['cards'],
 				/*
 				 * The widget uses this to decide whether to offer a person. Sent rather than
 				 * inferred in the browser, which cannot see how well the catalogue matched.
 				 */
-				'grounded' => (bool) $grounded,
-				'basket'   => \Nili\Actions\Cart_Actions::basket_payload(),
+				'grounded'  => (bool) $grounded,
+				'basket'    => \Nili\Actions\Cart_Actions::basket_payload(),
+				'answer_id' => $answer_id,
 			)
 		);
 	}
@@ -306,6 +339,10 @@ class Chat_Endpoint {
 			return;
 		}
 
+		if ( '' === trim( (string) $question ) && '' !== (string) $request->get_param( 'image' ) ) {
+			$question = __( '(The shopper sent a photo with no words)', 'nili-ai-shopping-assistant' );
+		}
+
 		Interactions::record(
 			array(
 				'question'   => $question,
@@ -338,7 +375,7 @@ class Chat_Endpoint {
 			}
 		}
 
-		Action_Registry::set_shopper_text( implode( "\n", $typed ) );
+		Action_Registry::set_shopper_text( implode( "\n", $typed ), $typed, self::asked_before( $messages ), self::asked_for( $messages ) );
 
 		try {
 			return $this->steps_loop( $provider, $result, $records, $messages, $options, $ticket, $usage, $outcomes, $actions );
@@ -351,7 +388,7 @@ class Chat_Endpoint {
 		$seen = array();
 
 		while ( count( $actions ) < self::MAX_STEPS ) {
-			$directive = Action_Directive::parse( $result['text'] ?? '' );
+			$directive = Action_Directive::parse( Action_Directive::lift( $result['text'] ?? '' ) );
 
 			if ( ! $directive ) {
 				break;
@@ -424,14 +461,39 @@ class Chat_Endpoint {
 			}
 		}
 
-		$result['usage']   = $usage;
-		$result['actions'] = $actions;
+		$result['usage']    = $usage;
+		$result['actions']  = $actions;
+		$result['outcomes'] = $outcomes;
 
 		if ( $actions ) {
 			$result['action'] = end( $actions );
 		}
 
 		return $result;
+	}
+
+	public static function has_photo( array $messages ) {
+		foreach ( $messages as $turn ) {
+			if ( is_array( $turn ) && ! empty( $turn['images'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	public static function asked_before( array $messages ) {
+		$count = count( $messages );
+
+		if ( $count < 2 || 'user' !== ( $messages[ $count - 1 ]['role'] ?? '' ) || 'assistant' !== ( $messages[ $count - 2 ]['role'] ?? '' ) ) {
+			return 0;
+		}
+
+		return (int) ( $messages[ $count - 2 ]['consent_for'] ?? 0 );
+	}
+
+	public static function asked_for( array $messages ) {
+		return self::asked_before( $messages ) > 0 ? (string) ( $messages[ count( $messages ) - 2 ]['consent_key'] ?? '' ) : '';
 	}
 
 	protected function follow_up_system( array $records, array $outcomes, $more ) {
@@ -462,9 +524,88 @@ class Chat_Endpoint {
 		return true;
 	}
 
-	public static function empty_reply( $raw, array $actions ) {
+	public static function planned_step( $message, $image = null ) {
+		if ( $image || ! function_exists( 'wc_get_orders' ) ) {
+			return '';
+		}
+
+		if ( ! isset( Action_Registry::available()['look_up_guest_order'] ) ) {
+			return '';
+		}
+
+		$args = \Nili\Actions\Order_Actions::spotted( $message );
+
+		return $args ? Action_Directive::marker( 'look_up_guest_order', $args ) : '';
+	}
+
+	public static function planned_result( $marker ) {
+		return array(
+			'text'   => (string) $marker,
+			'usage'  => array(
+				'in'  => 0,
+				'out' => 0,
+			),
+			'ticket' => '',
+		);
+	}
+
+	const FREE_FAILED_CHECKS = 30;
+
+	public static function counts_toward_cap( array $outcomes ) {
+		if ( ! $outcomes ) {
+			return true;
+		}
+
+		foreach ( $outcomes as $outcome ) {
+			$result = is_array( $outcome ) ? ( $outcome['result'] ?? null ) : null;
+
+			if ( ! in_array( (string) ( $outcome['action'] ?? '' ), array( 'look_up_guest_order', 'look_up_order' ), true ) || ! is_array( $result ) || false !== ( $result['found'] ?? null ) ) {
+				return true;
+			}
+		}
+
+		if ( class_exists( '\\Nili\\Actions\\Order_Actions' ) && \Nili\Actions\Order_Actions::visitor_limited() ) {
+			return true;
+		}
+
+		$key  = 'nili_free_checks_' . gmdate( 'Ymd' );
+		$used = (int) get_transient( $key );
+
+		if ( $used >= self::FREE_FAILED_CHECKS ) {
+			return true;
+		}
+
+		set_transient( $key, $used + 1, DAY_IN_SECONDS );
+
+		return false;
+	}
+
+	public static function cannot_do() {
+		return __( 'Sorry, I can\'t do that here.', 'nili-ai-shopping-assistant' ) . ' ' . \Nili\Store_Contact::sentence();
+	}
+
+	public static function empty_reply( $raw, array $actions, array $outcomes = array() ) {
 		if ( 'add_to_cart' === end( $actions ) && \Nili\Actions\Cart_Actions::basket_payload() ) {
 			return __( 'Done, it is in your basket.', 'nili-ai-shopping-assistant' );
+		}
+
+		$last = $outcomes ? end( $outcomes ) : null;
+		$done = is_array( $last ) ? ( $last['result'] ?? null ) : null;
+
+		if ( is_array( $done ) && false === ( $done['ok'] ?? null ) ) {
+			return self::cannot_do();
+		}
+
+		if ( is_array( $done ) && ! empty( $done['orders'] ) && is_array( $done['orders'][0] ) ) {
+			return \Nili\Actions\Order_Actions::summary( $done['orders'][0] );
+		}
+
+		if ( is_array( $done ) && isset( $done['orders'] ) && array() === $done['orders'] && 'look_up_order' === ( $last['action'] ?? '' ) ) {
+			return __( 'I could not find any orders on your account.', 'nili-ai-shopping-assistant' );
+		}
+
+		if ( is_array( $done ) && is_string( $done['reply'] ?? null ) && '' !== $done['reply'] ) {
+			return $done['reply'];
 		}
 
 		if ( $actions || Action_Directive::says_unknown( $raw ) ) {
@@ -487,8 +628,17 @@ class Chat_Endpoint {
 	private static function public_error( $error ) {
 		$data   = $error->get_error_data();
 		$status = is_array( $data ) && isset( $data['status'] ) ? (int) $data['status'] : 502;
+		$out    = array( 'status' => $status );
 
-		return new WP_Error( $error->get_error_code(), self::shopper_message( $error->get_error_code() ), array( 'status' => $status ) );
+		if ( self::calm( $error->get_error_code() ) ) {
+			$out['calm'] = true;
+		}
+
+		return new WP_Error( $error->get_error_code(), self::shopper_message( $error->get_error_code() ), $out );
+	}
+
+	public static function calm( $code ) {
+		return in_array( (string) $code, array( 'nili_allowance', 'nili_paused', 'nili_quota', 'nili_daily_cap' ), true );
 	}
 
 	public static function shopper_message( $code ) {
@@ -497,8 +647,9 @@ class Chat_Endpoint {
 				return __( 'Lots of questions right now. Please try again in a minute.', 'nili-ai-shopping-assistant' );
 
 			case 'nili_allowance':
+			case 'nili_paused':
 			case 'nili_quota':
-				return __( 'The assistant cannot answer more questions right now. Please contact the shop directly.', 'nili-ai-shopping-assistant' );
+				return __( 'The assistant cannot answer more questions right now.', 'nili-ai-shopping-assistant' ) . ' ' . \Nili\Store_Contact::sentence();
 
 			default:
 				return __( 'The assistant is unavailable right now. Please try again later.', 'nili-ai-shopping-assistant' );
@@ -520,7 +671,7 @@ class Chat_Endpoint {
 	 * @param array        $records      Retrieved records, for a follow-up prompt.
 	 * @return void
 	 */
-	private function stream( $provider, $system, array $messages, array $options, Conversation $conversation, $message, array $records = array(), $grounded = true, $request = null, $measured = true ) {
+	private function stream( $provider, $system, array $messages, array $options, Conversation $conversation, $message, array $records = array(), $grounded = true, $request = null, $measured = true, $planned = '' ) {
 		$this->open_stream();
 
 		/*
@@ -554,7 +705,7 @@ class Chat_Endpoint {
 			$pending = $tail;
 		};
 
-		$result = $provider->stream_answer(
+		$result = '' !== $planned ? self::planned_result( $planned ) : $provider->stream_answer(
 			$system,
 			$messages,
 			$options,
@@ -603,26 +754,32 @@ class Chat_Endpoint {
 		}
 
 		if ( is_wp_error( $result ) ) {
-			Rate_Limiter::record( array(), true );
+			$photo = self::has_photo( $messages );
+			Rate_Limiter::record( array(), ! \Nili\Service_Health::caller_caused( $result, $photo ) );
+			\Nili\Service_Health::failed( $result, 0, $photo );
 
 			$this->send(
 				'error',
 				array(
 					'code'    => $result->get_error_code(),
 					'message' => self::shopper_message( $result->get_error_code() ),
+					'calm'    => self::calm( $result->get_error_code() ),
 				)
 			);
 			$this->close_stream();
 		}
 
-		$text = isset( $result['text'] ) ? $result['text'] : '';
+		$text   = isset( $result['text'] ) ? $result['text'] : '';
+		$lifted = Action_Directive::lift( $text );
 
 		/*
 		 * If the reply was a directive, nothing has reached the browser yet. Run the
 		 * action, generate the real answer, and send that instead.
 		 */
-		if ( Action_Directive::parse( $text ) ) {
-			$second = $this->run_steps( $provider, $result, $records, $messages, $options );
+		if ( Action_Directive::parse( $lifted ) ) {
+			$late           = ! $deciding;
+			$result['text'] = $lifted;
+			$second         = $this->run_steps( $provider, $result, $records, $messages, $options );
 
 			if ( ! is_wp_error( $second ) ) {
 				$result = $second;
@@ -630,7 +787,7 @@ class Chat_Endpoint {
 				$shown  = Action_Directive::strip( Coupon_Guard::scrub( $text ) );
 
 				if ( '' !== $shown ) {
-					$this->send( 'delta', array( 't' => $shown ) );
+					$this->send( 'delta', array( 't' => ( $late ? "\n\n" : '' ) . $shown ) );
 				}
 			} else {
 				/*
@@ -652,13 +809,14 @@ class Chat_Endpoint {
 		$text     = Action_Directive::strip( Coupon_Guard::scrub( $text ) );
 
 		if ( '' === $text ) {
-			$text = self::empty_reply( $raw, is_array( $result ) ? (array) ( $result['actions'] ?? array() ) : array() );
+			$text = self::empty_reply( $raw, is_array( $result ) ? (array) ( $result['actions'] ?? array() ) : array(), is_array( $result ) ? (array) ( $result['outcomes'] ?? array() ) : array() );
 			$this->send( 'delta', array( 't' => $text ) );
 		}
 
 		$conversation->add( 'user', $message );
-		$conversation->add( 'assistant', $text );
-		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array() );
+		$answer_id = $conversation->add( 'assistant', $text, \Nili\Actions\Stock_Alert_Actions::asked(), \Nili\Actions\Stock_Alert_Actions::asked_for() );
+		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array(), false, self::counts_toward_cap( is_array( $result ) ? (array) ( $result['outcomes'] ?? array() ) : array() ) );
+		\Nili\Service_Health::answered();
 
 		// The widget renders deltas optimistically; this final payload is the
 		// sanitised version it swaps in, so the DOM never holds unvetted markup.
@@ -666,15 +824,18 @@ class Chat_Endpoint {
 			$this->log_turn( $request, $message, $text, $grounded, $measured );
 		}
 
-		$shown = Product_Links::enrich( $text, $records );
+		$carded = Product_Cards::build( Product_Links::enrich( $text, $records ), $records );
+		$shown  = $carded['text'];
 
 		$this->send(
 			'done',
 			array(
-				'html'     => Answer_Formatter::to_html( $shown ),
-				'text'     => Answer_Formatter::strip_citations( $shown ),
-				'grounded' => (bool) $grounded,
-				'basket'   => \Nili\Actions\Cart_Actions::basket_payload(),
+				'html'      => Answer_Formatter::to_html( $shown ),
+				'text'      => Answer_Formatter::strip_citations( $shown ),
+				'cards'     => $carded['cards'],
+				'grounded'  => (bool) $grounded,
+				'basket'    => \Nili\Actions\Cart_Actions::basket_payload(),
+				'answer_id' => $answer_id,
 			)
 		);
 
@@ -780,6 +941,39 @@ class Chat_Endpoint {
 		return $out;
 	}
 
+	public static function last_answer( array $turns ) {
+		foreach ( array_reverse( $turns ) as $turn ) {
+			if ( is_array( $turn ) && 'assistant' === ( $turn['role'] ?? '' ) ) {
+				return (string) ( $turn['content'] ?? '' );
+			}
+		}
+
+		return '';
+	}
+
+	public static function linked_urls( $text, $limit = 3 ) {
+		preg_match_all( '/\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()\[\]"\']+)/i', (string) $text, $found, PREG_SET_ORDER );
+
+		$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+		$urls = array();
+
+		foreach ( $found as $match ) {
+			$url = rtrim( '' !== ( $match[1] ?? '' ) ? $match[1] : ( $match[2] ?? '' ), '.,;:!?' );
+
+			if ( '' === $url || strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) ) !== $host || preg_match( '/\.(jpe?g|png|gif|webp|avif|svg)(\?|$)/i', $url ) ) {
+				continue;
+			}
+
+			$urls[ untrailingslashit( $url ) ] = $url;
+
+			if ( count( $urls ) >= $limit ) {
+				break;
+			}
+		}
+
+		return array_values( $urls );
+	}
+
 	private function recent_questions( Conversation $conversation ) {
 		$questions = array();
 
@@ -820,7 +1014,7 @@ class Chat_Endpoint {
 			array(
 				array(
 					'role'    => 'user',
-					'content' => '' !== trim( $message ) ? $message : 'Describe this item for a product search.',
+					'content' => self::describe_text( $message ),
 					'images'  => array( $image ),
 				),
 			),
@@ -829,12 +1023,14 @@ class Chat_Endpoint {
 				'temperature' => 0,
 				'vision'      => true,
 				'model'       => Provider_Factory::model_for( 'vision' ),
+				'purpose'     => 'describe',
 			)
 		);
 
 		if ( is_wp_error( $result ) ) {
 			Logger::error( 'Image description failed: ' . $result->get_error_message() );
-			Rate_Limiter::record( array(), true );
+			Rate_Limiter::record( array(), ! \Nili\Service_Health::caller_caused( $result, true ), false );
+			\Nili\Service_Health::failed( $result, 0, true );
 
 			return '';
 		}
@@ -843,9 +1039,38 @@ class Chat_Endpoint {
 		 * Photo search costs two provider calls, not one: this description and then
 		 * the answer built from it. Recording only the second understated the bill.
 		 */
-		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array() );
+		Rate_Limiter::record( isset( $result['usage'] ) ? $result['usage'] : array(), false, false );
 
 		return trim( (string) $result['text'] );
+	}
+
+	public static function describe_text( $message ) {
+		$text = trim( (string) $message );
+
+		if ( '' === $text ) {
+			return 'Describe this item for a product search.';
+		}
+
+		$chars = preg_split( '//u', mb_substr( $text, 0, self::DESCRIBE_CHARS ), -1, PREG_SPLIT_NO_EMPTY );
+
+		if ( ! is_array( $chars ) ) {
+			return mb_substr( $text, 0, (int) ( self::DESCRIBE_CHARS / 2 ) );
+		}
+
+		$out   = '';
+		$units = 0;
+
+		foreach ( $chars as $char ) {
+			$units += strlen( $char ) >= 4 ? 2 : 1;
+
+			if ( $units > self::DESCRIBE_CHARS ) {
+				break;
+			}
+
+			$out .= $char;
+		}
+
+		return $out;
 	}
 
 	/**

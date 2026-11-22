@@ -173,7 +173,7 @@ class Cart_Actions {
 			);
 		}
 
-		if ( ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+		if ( self::restricted( $product ) || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
 			return array(
 				'added'   => false,
 				'reason'  => 'unavailable',
@@ -186,7 +186,21 @@ class Cart_Actions {
 		$chosen       = array();
 		$priced       = $product;
 
-		if ( $product->is_type( 'variable' ) ) {
+		if ( $product->is_type( 'variation' ) ) {
+			$parent = wc_get_product( $product->get_parent_id() );
+
+			if ( ! $parent || self::restricted( $parent ) ) {
+				return array(
+					'added'   => false,
+					'reason'  => 'unavailable',
+					'product' => $product->get_name(),
+				);
+			}
+
+			$variation_id = (int) $product->get_id();
+			$variation    = (array) $product->get_variation_attributes();
+			$product_id   = (int) $parent->get_id();
+		} elseif ( $product->is_type( 'variable' ) ) {
 			$pick = self::pick( self::option_table( $product ), self::parse_options( (string) ( $args['options'] ?? '' ) ) );
 
 			if ( 'ok' !== $pick['status'] ) {
@@ -232,6 +246,14 @@ class Cart_Actions {
 
 		WC()->cart->get_cart();
 
+		if ( ! apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, $quantity, $variation_id, $variation ) ) {
+			return array(
+				'added'   => false,
+				'reason'  => 'refused',
+				'product' => $product->get_name(),
+			);
+		}
+
 		$key = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation );
 
 		if ( ! $key ) {
@@ -263,6 +285,24 @@ class Cart_Actions {
 			'checkout_url' => $links['checkout_url'],
 			'cart_count'   => self::$last_added['count'],
 		);
+	}
+
+	public static function restricted( $product ) {
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+			return true;
+		}
+
+		$base = $product;
+
+		if ( method_exists( $product, 'get_parent_id' ) && $product->get_parent_id() && function_exists( 'wc_get_product' ) ) {
+			$parent = wc_get_product( $product->get_parent_id() );
+			$base   = $parent ? $parent : $product;
+		}
+
+		$password = method_exists( $base, 'get_post_password' ) ? (string) $base->get_post_password() : '';
+		$status   = method_exists( $base, 'get_status' ) ? (string) $base->get_status() : 'publish';
+
+		return '' !== $password || 'publish' !== $status;
 	}
 
 	public static function links() {

@@ -38,6 +38,10 @@ class Change_Watcher {
 
 		\Nili\Seo\Scanner::post_changed( $post_id, $post, $before );
 
+		if ( 'page' === $post->post_type ) {
+			\Nili\Store_Contact::forget();
+		}
+
 		if ( ! self::watched( $post->post_type ) ) {
 			return;
 		}

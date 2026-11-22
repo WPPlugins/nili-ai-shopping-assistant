@@ -112,24 +112,57 @@ class Alerts {
 				continue;
 			}
 
-			$who = (string) ( $row['visitor_hash'] ?? '' );
-			$who = '' !== $who ? 'v' . $who : ( '' !== (string) ( $row['session_id'] ?? '' ) ? 's' . $row['session_id'] : 'r' . (int) ( $row['id'] ?? 0 ) );
-
-			$missed[ $topic ][ $who ] = true;
+			$missed[ $topic ][ Interactions::shopper_key( $row ) ] = true;
 		}
 
-		return array(
+		$logging = Interactions::enabled();
+		$facts   = array(
 			'missed'    => array_map( 'count', $missed ),
 			'coupon'    => $coupon,
 			'recent'    => count( $rows ),
 			'week'      => $before,
 			'last'      => (int) Interactions::last_at(),
-			'logging'   => Interactions::enabled(),
+			'logging'   => $logging,
 			'off'       => (bool) Settings::get( 'kill_switch' ),
 			'allowance' => $own ? 0 : (int) Settings::get( 'cloud_allowance' ),
 			'used'      => $own ? 0 : (int) Settings::get( 'cloud_used' ),
 			'month'     => gmdate( 'Y-m', $now ),
+			'problems'  => self::problems( $now ),
 		);
+
+		if ( ! $logging ) {
+			$quiet = self::quietly( array( Status_Check::class, 'activity' ), array( $now, false ), array() );
+
+			$facts['recent']    = (int) ( $quiet['recent'] ?? 0 );
+			$facts['week']      = (int) ( $quiet['week'] ?? 0 );
+			$facts['quiet_key'] = (string) ( $quiet['quiet_key'] ?? '' );
+		}
+
+		return $facts;
+	}
+
+	public static function problems( $now ) {
+		$facts = self::quietly( array( Status_Check::class, 'gather' ), array( $now ), null );
+
+		if ( ! is_array( $facts ) ) {
+			return array();
+		}
+
+		return (array) self::quietly( array( Status_Check::class, 'detect' ), array( $facts ), array() );
+	}
+
+	private static function quietly( $callback, array $args, $fallback ) {
+		if ( ! is_callable( $callback ) ) {
+			return $fallback;
+		}
+
+		try {
+			$value = call_user_func_array( $callback, $args );
+		} catch ( \Throwable $e ) {
+			return $fallback;
+		}
+
+		return null === $value ? $fallback : $value;
 	}
 
 	public static function detect( array $facts ) {
@@ -145,12 +178,31 @@ class Alerts {
 				'allowance' => 0,
 				'used'      => 0,
 				'month'     => '',
+				'problems'  => array(),
+				'quiet_key' => '',
 			),
 			$facts
 		);
 
 		$found  = array();
 		$labels = self::topic_labels();
+
+		foreach ( (array) $facts['problems'] as $problem ) {
+			if ( ! is_array( $problem ) || empty( $problem['email'] ) || '' === (string) ( $problem['key'] ?? '' ) ) {
+				continue;
+			}
+
+			$found[] = array(
+				'key'    => (string) $problem['key'],
+				'repeat' => 0,
+				'rule'   => (string) ( $problem['id'] ?? 'problem' ),
+				'text'   => (string) ( $problem['label'] ?? '' ),
+				'detail' => (string) ( $problem['detail'] ?? '' ),
+				'button' => (string) ( $problem['button'] ?? '' ),
+				'tab'    => '' !== (string) ( $problem['tab'] ?? '' ) ? (string) $problem['tab'] : 'overview',
+				'notice' => false,
+			);
+		}
 
 		foreach ( (array) $facts['missed'] as $topic => $shoppers ) {
 			$shoppers = (int) $shoppers;
@@ -192,9 +244,9 @@ class Alerts {
 
 		$average = (int) floor( (int) $facts['week'] / 7 );
 
-		if ( $facts['logging'] && ! $facts['off'] && 0 === (int) $facts['recent'] && $average >= self::BUSY_DAY ) {
+		if ( ! $facts['off'] && 0 === (int) $facts['recent'] && $average >= self::BUSY_DAY ) {
 			$found[] = array(
-				'key'    => 'quiet-' . (int) $facts['last'],
+				'key'    => '' !== (string) $facts['quiet_key'] ? (string) $facts['quiet_key'] : 'quiet-' . (int) $facts['last'],
 				'repeat' => 0,
 				'rule'   => 'quiet',
 				'text'   => sprintf(
@@ -265,8 +317,10 @@ class Alerts {
 				'id'        => $id,
 				'rule'      => (string) $alert['rule'],
 				'text'      => (string) $alert['text'],
+				'detail'    => (string) ( $alert['detail'] ?? '' ),
 				'button'    => (string) $alert['button'],
 				'tab'       => sanitize_key( (string) $alert['tab'] ),
+				'notice'    => ! isset( $alert['notice'] ) || (bool) $alert['notice'],
 				'at'        => $now,
 				'emailed'   => 0,
 				'dismissed' => 0,
@@ -375,7 +429,8 @@ class Alerts {
 		$items = '';
 
 		foreach ( $alerts as $alert ) {
-			$items .= '<li style="margin:0 0 10px">' . esc_html( (string) $alert['text'] ) . '</li>';
+			$detail = (string) ( $alert['detail'] ?? '' );
+			$items .= '<li style="margin:0 0 10px">' . ( '' !== $detail ? '<strong>' . esc_html( (string) $alert['text'] ) . '</strong><br />' . esc_html( $detail ) : esc_html( (string) $alert['text'] ) ) . '</li>';
 		}
 
 		return '<!doctype html><html><body style="margin:0;padding:24px;background:#f6f6f4;font-family:Arial,Helvetica,sans-serif;color:#1d1d1b;font-size:15px;line-height:1.5">'
@@ -396,7 +451,14 @@ class Alerts {
 			return;
 		}
 
-		$alerts = self::open();
+		$alerts = array_values(
+			array_filter(
+				self::open(),
+				static function ( $alert ) {
+					return ! isset( $alert['notice'] ) || (bool) $alert['notice'];
+				}
+			)
+		);
 
 		if ( ! $alerts ) {
 			return;
@@ -442,14 +504,57 @@ class Alerts {
 		return $labels;
 	}
 
+	public static function first_win_seen() {
+		return self::state()['first_win'] > 0;
+	}
+
+	public static function mark_first_win( $now = 0 ) {
+		$state              = self::state();
+		$state['first_win'] = $now ? (int) $now : time();
+
+		self::save( $state );
+	}
+
+	public static function first_win( $product, $now = 0 ) {
+		$now = $now ? (int) $now : time();
+
+		if ( ! self::enabled() || self::first_win_seen() ) {
+			return false;
+		}
+
+		self::mark_first_win( $now );
+
+		$raised = self::raise(
+			array(
+				array(
+					'key'    => 'first-win',
+					'repeat' => 0,
+					'rule'   => 'first_win',
+					'text'   => sprintf(
+						/* translators: %s: what was bought, such as the Linen Shirt. */
+						__( 'A shopper who talked to Nili just bought %s. You will see every sale like this on Nili\'s Home screen.', 'nili-ai-shopping-assistant' ),
+						(string) $product
+					),
+					'button' => '',
+					'tab'    => 'overview',
+					'notice' => false,
+				),
+			),
+			$now
+		);
+
+		return (bool) $raised;
+	}
+
 	private static function state() {
 		$state = get_option( self::OPTION, array() );
 		$state = is_array( $state ) ? $state : array();
 
 		return array(
-			'open'    => isset( $state['open'] ) && is_array( $state['open'] ) ? $state['open'] : array(),
-			'history' => isset( $state['history'] ) && is_array( $state['history'] ) ? $state['history'] : array(),
-			'mailed'  => isset( $state['mailed'] ) ? (string) $state['mailed'] : '',
+			'open'      => isset( $state['open'] ) && is_array( $state['open'] ) ? $state['open'] : array(),
+			'history'   => isset( $state['history'] ) && is_array( $state['history'] ) ? $state['history'] : array(),
+			'mailed'    => isset( $state['mailed'] ) ? (string) $state['mailed'] : '',
+			'first_win' => isset( $state['first_win'] ) ? (int) $state['first_win'] : 0,
 		);
 	}
 

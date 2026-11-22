@@ -121,6 +121,18 @@ class Interactions {
 		return (int) Settings::get( 'feedback_retention_days' ) > 0;
 	}
 
+	public static function shopper_key( array $row ) {
+		$visitor = (string) ( $row['visitor_hash'] ?? '' );
+
+		if ( '' !== $visitor ) {
+			return 'v' . $visitor;
+		}
+
+		$session = (string) ( $row['session_id'] ?? '' );
+
+		return '' !== $session ? 's' . $session : 'r' . (int) ( $row['id'] ?? 0 );
+	}
+
 	/**
 	 * Attribute an order to the conversation that preceded it.
 	 *
@@ -197,6 +209,10 @@ class Interactions {
 			$order->update_meta_data( self::ORDER_META, time() );
 			$order->save_meta_data();
 			Seo\Questions::forget();
+
+			if ( self::is_paid( $order ) ) {
+				self::paid_win( $order->get_id() );
+			}
 		}
 
 		return $rows;
@@ -229,6 +245,10 @@ class Interactions {
 					(int) $order_id
 				)
 			);
+
+			if ( $rows && self::is_paid( $order ) ) {
+				self::paid_win( (int) $order_id );
+			}
 		} else {
 			$rows = (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
 				$wpdb->prepare( "UPDATE {$table} SET paid = 0 WHERE order_id = %d", (int) $order_id ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -240,6 +260,18 @@ class Interactions {
 		}
 
 		return $rows;
+	}
+
+	private static function paid_win( $order_id ) {
+		if ( ! class_exists( Wins::class ) ) {
+			return;
+		}
+
+		try {
+			Wins::note_paid( (int) $order_id );
+		} catch ( \Throwable $e ) {
+			return;
+		}
 	}
 
 	/**
@@ -433,6 +465,71 @@ class Interactions {
 		return array_slice( $merged, 0, $limit );
 	}
 
+	public static function recent( $limit = 20 ) {
+		global $wpdb;
+
+		$table = Activator::table( 'interactions' );
+
+		return (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				"SELECT id, created_at, question, grounded, page_url FROM {$table} WHERE question <> '' ORDER BY created_at DESC, id DESC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				max( 1, (int) $limit )
+			),
+			ARRAY_A
+		);
+	}
+
+	public static function local_day( $created_at, $zone = null ) {
+		$zone = $zone instanceof \DateTimeZone ? $zone : ( function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' ) );
+
+		try {
+			return ( new \DateTimeImmutable( (string) $created_at, new \DateTimeZone( 'UTC' ) ) )->setTimezone( $zone )->format( 'Y-m-d' );
+		} catch ( \Exception $e ) {
+			return '';
+		}
+	}
+
+	public static function daily( $days = 14, $now = null, $zone = null ) {
+		global $wpdb;
+
+		$days  = max( 1, (int) $days );
+		$now   = null === $now ? time() : (int) $now;
+		$zone  = $zone instanceof \DateTimeZone ? $zone : ( function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' ) );
+		$table = Activator::table( 'interactions' );
+		$today = ( new \DateTimeImmutable( '@' . $now ) )->setTimezone( $zone );
+		$rows  = array();
+
+		for ( $i = $days - 1; $i >= 0; $i-- ) {
+			$rows[ $today->modify( '-' . $i . ' days' )->format( 'Y-m-d' ) ] = 0;
+		}
+
+		$times = (array) $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				"SELECT created_at FROM {$table} WHERE created_at >= %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				gmdate( 'Y-m-d H:i:s', $now - ( ( $days + 1 ) * DAY_IN_SECONDS ) )
+			)
+		);
+
+		foreach ( $times as $created_at ) {
+			$day = self::local_day( $created_at, $zone );
+
+			if ( isset( $rows[ $day ] ) ) {
+				++$rows[ $day ];
+			}
+		}
+
+		$out = array();
+
+		foreach ( $rows as $day => $count ) {
+			$out[] = array(
+				'day'      => $day,
+				'messages' => $count,
+			);
+		}
+
+		return $out;
+	}
+
 	public static function last_at() {
 		global $wpdb;
 
@@ -535,21 +632,15 @@ class Interactions {
 		);
 	}
 
-	/**
-	 * Delete records past the retention period.
-	 *
-	 * @return int Rows removed.
-	 */
 	public static function purge_expired() {
 		global $wpdb;
 
-		$days = (int) Settings::get( 'feedback_retention_days' );
-
-		if ( $days <= 0 ) {
-			return 0;
-		}
-
+		$days  = max( 0, (int) Settings::get( 'feedback_retention_days' ) );
 		$table = Activator::table( 'interactions' );
+
+		if ( 0 === $days ) {
+			return (int) $wpdb->query( "DELETE FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		}
 
 		return (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
 			$wpdb->prepare(

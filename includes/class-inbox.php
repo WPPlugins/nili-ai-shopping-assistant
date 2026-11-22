@@ -26,6 +26,7 @@ class Inbox {
 				'items'   => $source['items'],
 				'approve' => isset( $source['approve'] ) && is_callable( $source['approve'] ) ? $source['approve'] : null,
 				'dismiss' => isset( $source['dismiss'] ) && is_callable( $source['dismiss'] ) ? $source['dismiss'] : null,
+				'report'  => isset( $source['report'] ) && is_callable( $source['report'] ) ? $source['report'] : null,
 			);
 		}
 
@@ -73,6 +74,19 @@ class Inbox {
 
 	public static function dismiss( $source, $id ) {
 		return self::decide( $source, $id, 'dismiss' );
+	}
+
+	public static function report( $source ) {
+		$sources = self::sources();
+		$source  = sanitize_key( (string) $source );
+
+		if ( ! isset( $sources[ $source ] ) || ! $sources[ $source ]['report'] ) {
+			return '';
+		}
+
+		$report = call_user_func( $sources[ $source ]['report'] );
+
+		return is_string( $report ) ? $report : '';
 	}
 
 	private static function decide( $source, $id, $verb ) {

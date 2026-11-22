@@ -11,7 +11,11 @@ class Stock_Alerts {
 
 	const SOURCE = 'stock_alerts';
 
-	const PER_VISITOR = 3;
+	const PER_VISITOR = 10;
+
+	const RESULTS_OPTION = 'nili_stock_alert_results';
+
+	const RESULTS_KEEP = 5;
 
 	const PER_EMAIL = 5;
 
@@ -140,13 +144,38 @@ class Stock_Alerts {
 			'items'   => array( __CLASS__, 'items' ),
 			'approve' => array( __CLASS__, 'approve' ),
 			'dismiss' => array( __CLASS__, 'dismiss' ),
+			'report'  => array( __CLASS__, 'report' ),
 		);
 
 		return $sources;
 	}
 
+	public static function catch_up() {
+		global $wpdb;
+
+		if ( ! function_exists( 'wc_get_product' ) ) {
+			return 0;
+		}
+
+		$table = self::table();
+		$ids   = (array) $wpdb->get_col( "SELECT DISTINCT product_id FROM {$table} WHERE status = 'pending' LIMIT 50" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+		$moved = 0;
+
+		foreach ( $ids as $id ) {
+			$product = wc_get_product( (int) $id );
+
+			if ( $product && $product->is_in_stock() ) {
+				$moved += self::stock_changed( (int) $id, 'instock', $product );
+			}
+		}
+
+		return $moved;
+	}
+
 	public static function items() {
 		global $wpdb;
+
+		self::catch_up();
 
 		$table = self::table();
 		$rows  = (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
@@ -206,6 +235,7 @@ class Stock_Alerts {
 
 		$message = self::message( $product );
 		$sent    = 0;
+		$failed  = 0;
 
 		foreach ( $rows as $row ) {
 			$claimed = (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -225,16 +255,67 @@ class Stock_Alerts {
 				continue;
 			}
 
+			++$failed;
+
 			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				$wpdb->prepare( "UPDATE {$table} SET status = 'ready', sent_at = NULL WHERE id = %d", (int) $row['id'] ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			);
 		}
+
+		self::remember( wp_strip_all_tags( (string) $product->get_name() ), $sent, $failed );
 
 		if ( ! $sent ) {
 			return new WP_Error( 'nili_stock_not_sent', __( 'Your site could not send the emails just now. Nothing was lost, so you can try again later.', 'nili-ai-shopping-assistant' ) );
 		}
 
 		return true;
+	}
+
+	private static $report = '';
+
+	public static function remember( $name, $sent, $failed, $now = null ) {
+		$results   = self::results();
+		$results[] = array(
+			'product' => (string) $name,
+			'sent'    => (int) $sent,
+			'failed'  => (int) $failed,
+			'at'      => null === $now ? time() : (int) $now,
+		);
+
+		update_option( self::RESULTS_OPTION, array_slice( $results, -self::RESULTS_KEEP ), false );
+
+		self::$report = self::describe( (int) $sent, (int) $failed );
+	}
+
+	public static function results() {
+		$results = get_option( self::RESULTS_OPTION, array() );
+
+		return is_array( $results ) ? array_values( array_filter( $results, 'is_array' ) ) : array();
+	}
+
+	public static function describe( $sent, $failed ) {
+		if ( $sent > 0 && $failed > 0 ) {
+			return sprintf(
+				/* translators: 1: shoppers emailed, 2: shoppers not emailed. */
+				__( 'Sent to %1$s. Could not send to %2$s, kept here so you can try again later.', 'nili-ai-shopping-assistant' ),
+				sprintf( /* translators: %s: a number. */ _n( '%s shopper', '%s shoppers', $sent, 'nili-ai-shopping-assistant' ), number_format_i18n( $sent ) ),
+				sprintf( /* translators: %s: a number. */ _n( '%s shopper', '%s shoppers', $failed, 'nili-ai-shopping-assistant' ), number_format_i18n( $failed ) )
+			);
+		}
+
+		if ( $sent > 0 ) {
+			return sprintf(
+				/* translators: %s: number of shoppers. */
+				_n( 'Sent to %s shopper.', 'Sent to %s shoppers.', $sent, 'nili-ai-shopping-assistant' ),
+				number_format_i18n( $sent )
+			);
+		}
+
+		return __( 'Your site could not send the emails just now. Nothing was lost, so you can try again later.', 'nili-ai-shopping-assistant' );
+	}
+
+	public static function report() {
+		return self::$report;
 	}
 
 	public static function dismiss( $id ) {

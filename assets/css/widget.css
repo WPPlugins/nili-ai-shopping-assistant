@@ -465,6 +465,14 @@
  * Panel
  * ------------------------------------------------------------------- */
 
+.np--at-end:not(.np--open) .np-launcher,
+.np--at-end:not(.np--open) .np-nudge {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 200ms ease, visibility 0s linear 200ms;
+}
+
 .np-panel {
 	display: flex;
 	flex-direction: column;
@@ -728,6 +736,17 @@
 	color: currentColor;
 }
 
+.np-bubble code {
+	font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	font-size: 0.92em;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	padding: 1px 6px;
+	border-radius: 5px;
+	background: color-mix(in srgb, currentColor 9%, transparent);
+	white-space: nowrap;
+}
+
 .np-bubble img {
 	display: block;
 	max-width: 100%;
@@ -743,6 +762,194 @@
    recommendations rendered as full-width photographs push the rest of the
    answer off the screen, and a shopper comparing options wants them next to
    each other, comparison is the entire reason more than one was offered. */
+.np-bubble:has(.np-cards) {
+	max-width: 94%;
+	width: 94%;
+}
+
+.np-cards {
+	display: grid;
+	gap: 8px;
+	margin: 10px 0;
+}
+
+.np-cards:first-child {
+	margin-top: 0;
+}
+
+.np-cards:last-child {
+	margin-bottom: 0;
+}
+
+.np-card {
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr);
+	gap: 12px;
+	padding: 10px;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--np-surface-solid, #fff) 72%, transparent);
+	border: 1px solid var(--np-line);
+	overflow-wrap: normal;
+	word-wrap: normal;
+}
+
+.np-card--plain {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.np-card__frame {
+	display: block;
+	width: 64px;
+	height: 64px;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #fff;
+}
+
+.np-card__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.np-card__body {
+	display: grid;
+	gap: 3px;
+	min-width: 0;
+	align-content: start;
+}
+
+.np-bubble .np-card__name {
+	color: inherit;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+
+.np-bubble .np-card__name:hover {
+	text-decoration: underline;
+}
+
+.np-card__name:focus-visible,
+.np-card__btn:focus-visible {
+	outline: 2px solid var(--np-accent);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+.np-card__why {
+	margin: 0;
+	color: var(--np-muted);
+	font-size: 13px;
+	line-height: 1.35;
+}
+
+.np-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	margin-top: 2px;
+	font-size: 14px;
+}
+
+.np-card__price {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.np-card__was {
+	color: var(--np-muted);
+	font-size: 12.5px;
+	font-variant-numeric: tabular-nums;
+}
+
+.np-card__stock {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	color: color-mix(in srgb, #1f9d63 78%, var(--np-text));
+}
+
+.np-card__stock::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.np-card__stock--out {
+	color: color-mix(in srgb, #c2410c 78%, var(--np-text));
+}
+
+.np-card__stock--backorder {
+	color: color-mix(in srgb, #b7791f 78%, var(--np-text));
+}
+
+.np-card__acts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.np-bubble .np-card__btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 30px;
+	padding: 5px 12px;
+	border-radius: 8px;
+	border: 1px solid var(--np-line);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.np-bubble .np-card__btn:hover {
+	border-color: color-mix(in srgb, var(--np-accent) 55%, var(--np-line));
+}
+
+.np-bubble .np-card__btn--main {
+	background: var(--np-accent-strong, var(--np-accent));
+	border-color: var(--np-accent-strong, var(--np-accent));
+	color: var(--np-on-accent, #fff);
+}
+
+.np-bubble .np-card__btn--main:hover {
+	filter: brightness(1.06);
+}
+
+.np-bubble .np-card__btn:disabled {
+	cursor: default;
+	opacity: 0.85;
+}
+
+.np-bubble .np-card__btn--done,
+.np-bubble .np-card__btn--done:disabled {
+	background: transparent;
+	border-color: color-mix(in srgb, #1f9d63 70%, var(--np-line));
+	color: color-mix(in srgb, #1f9d63 78%, var(--np-text));
+	opacity: 1;
+}
+
+.np-card__btn--done::before {
+	content: "✓";
+	margin-right: 5px;
+}
+
 .np-products {
 	display: flex;
 	gap: 10px;
@@ -909,6 +1116,15 @@
 .np-feedback__btn:hover {
 	background: var(--np-line);
 	color: var(--np-text);
+}
+
+.np-feedback__btn:focus-visible,
+.np-consent .np-btn:focus-visible,
+.np-send:focus-visible,
+.np-chip:focus-visible,
+.np-log a:focus-visible {
+	outline: 2px solid var(--np-accent);
+	outline-offset: 2px;
 }
 
 .np-feedback__btn svg {

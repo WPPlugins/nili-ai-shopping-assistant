@@ -194,6 +194,7 @@ class Ask_Nili {
 			'compare'        => 'comparisons made',
 			'stock_alert'    => 'back in stock requests',
 			'return_request' => 'return requests',
+			'order_change'   => 'order change requests',
 			'draft'          => 'replies drafted for the owner',
 		);
 		$parts = array();

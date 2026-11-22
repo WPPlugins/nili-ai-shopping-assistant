@@ -56,6 +56,10 @@ class Retriever {
 
 	const AGREED_FLOOR = 0.35;
 
+	const PAGE_SLOTS = 2;
+
+	const PAGE_MARGIN = 0.06;
+
 	private $agreed = false;
 
 	/**
@@ -217,10 +221,61 @@ class Retriever {
 		}
 
 		if ( ! $lexical ) {
-			return array_slice( $vector, 0, $limit );
+			return self::make_room( $vector, $vector, $limit );
 		}
 
-		return array_slice( $this->fuse( array( $vector, $lexical ) ), 0, $limit );
+		return self::make_room( $this->fuse( array( $vector, $lexical ) ), $vector, $limit );
+	}
+
+	public static function make_room( array $ranked, array $vector, $limit ) {
+		$limit  = max( 1, (int) $limit );
+		$chosen = array_slice( array_values( $ranked ), 0, $limit );
+
+		if ( ! $vector ) {
+			return $chosen;
+		}
+
+		$best  = (float) ( $vector[0]['score'] ?? 0 );
+		$floor = max( (float) apply_filters( 'nili_grounded_agreed_floor', self::AGREED_FLOOR ), $best - self::PAGE_MARGIN );
+		$have  = array_map(
+			static function ( $row ) {
+				return (int) ( $row['id'] ?? 0 );
+			},
+			$chosen
+		);
+		$pages = array();
+
+		foreach ( $vector as $row ) {
+			if ( count( $pages ) >= self::PAGE_SLOTS ) {
+				break;
+			}
+
+			if ( 'product' !== ( $row['source_type'] ?? 'product' ) && (float) ( $row['score'] ?? 0 ) >= $floor ) {
+				$pages[] = $row;
+			}
+		}
+
+		foreach ( $pages as $page ) {
+			if ( in_array( (int) ( $page['id'] ?? 0 ), $have, true ) ) {
+				continue;
+			}
+
+			if ( count( $chosen ) < $limit ) {
+				$chosen[] = $page;
+				$have[]   = (int) ( $page['id'] ?? 0 );
+				continue;
+			}
+
+			for ( $i = count( $chosen ) - 1; $i >= 0; $i-- ) {
+				if ( 'product' === ( $chosen[ $i ]['source_type'] ?? '' ) ) {
+					$chosen[ $i ] = $page;
+					$have[ $i ]   = (int) ( $page['id'] ?? 0 );
+					break;
+				}
+			}
+		}
+
+		return $chosen;
 	}
 
 	/**
@@ -267,7 +322,7 @@ class Retriever {
 			}
 		}
 
-		return Vector_Store::search_by_vector( $result['vectors'][0], $pool, $candidates );
+		return Vector_Store::search_by_vector( $result['vectors'][0], $pool, $candidates, self::PAGE_SLOTS );
 	}
 
 	/**

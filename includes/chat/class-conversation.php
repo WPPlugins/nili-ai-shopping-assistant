@@ -88,16 +88,16 @@ class Conversation {
 	 *
 	 * @param string $role    user|assistant.
 	 * @param string $content Message text.
-	 * @return void
+	 * @return string
 	 */
-	public function add( $role, $content ) {
+	public function add( $role, $content, $consent_for = 0, $consent_key = '' ) {
 		if ( ! $this->is_valid() ) {
-			return;
+			return '';
 		}
 
 		$content = trim( (string) $content );
 		if ( '' === $content ) {
-			return;
+			return '';
 		}
 
 		$turns   = $this->turns();
@@ -108,11 +108,51 @@ class Conversation {
 			'content' => mb_substr( $content, 0, 4000 ),
 		);
 
+		$id = '';
+
+		if ( 'assistant' === $role ) {
+			$id = bin2hex( random_bytes( 8 ) );
+
+			$turns[ count( $turns ) - 1 ]['id'] = $id;
+		}
+
+		if ( 'assistant' === $role && (int) $consent_for > 0 ) {
+			$turns[ count( $turns ) - 1 ]['consent_for'] = (int) $consent_for;
+			$turns[ count( $turns ) - 1 ]['consent_key'] = (string) $consent_key;
+		}
+
 		if ( count( $turns ) > self::MAX_TURNS ) {
 			$turns = array_slice( $turns, -self::MAX_TURNS );
 		}
 
 		set_transient( $this->key(), $turns, self::TTL );
+
+		return $id;
+	}
+
+	public function rated( $answer_id ) {
+		$answer_id = (string) $answer_id;
+
+		if ( ! preg_match( '/^[a-f0-9]{16}$/', $answer_id ) ) {
+			return null;
+		}
+
+		$turns = array_values( $this->turns() );
+
+		foreach ( $turns as $i => $turn ) {
+			if ( 'assistant' !== ( $turn['role'] ?? '' ) || ! is_string( $turn['id'] ?? null ) || ! hash_equals( $turn['id'], $answer_id ) ) {
+				continue;
+			}
+
+			$before = $turns[ $i - 1 ] ?? array();
+
+			return array(
+				'question' => 'user' === ( $before['role'] ?? '' ) ? (string) ( $before['content'] ?? '' ) : '',
+				'answer'   => (string) ( $turn['content'] ?? '' ),
+			);
+		}
+
+		return null;
 	}
 
 	/**

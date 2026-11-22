@@ -150,6 +150,96 @@ class Catalogue_Actions {
 		);
 	}
 
+	const BELOW = '(?:under|below|less than|cheaper than|up to|no more than|at most|max(?:imum)?|menos de|por debajo de|hasta|moins de|jusqu\'à|jusqu\'a|unter|weniger als|höchstens|meno di|sotto|fino a|abaixo de|onder|minder dan)';
+
+	const ABOVE = '(?:over|above|more than|at least|min(?:imum)?|más de|plus de|über|mehr als|più di|oltre|mais de|acima de|boven|meer dan)';
+
+	const AMOUNT = '[$£€¥₹]?\\s*(\\d{1,3}(?:[,. ]\\d{3})*(?:[.,]\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)\\s*(?:[$£€¥₹]|dollars?|euros?|pounds?|usd|eur|gbp)?';
+
+	public static function price_limits( $text ) {
+		$text = mb_strtolower( (string) $text );
+		$text = preg_replace( '/(?:size|talla|taille|größe|taglia|tamanho|maat)\s*\d+/u', ' ', $text );
+		$text = preg_replace( '/\d+(?:[.,]\d+)?\s*(?:working\s+)?(?:days?|hours?|weeks?|months?|years?|yrs?|cm|mm|m|kg|g|ml|l|inch(?:es)?|in|%|d[ií]as?|jours?|tage?n?|giorni|dias|dagen|ans|años|jahre)(?![\p{L}])/u', ' ', (string) $text );
+
+		if ( ! preg_match( '/\d/', (string) $text ) ) {
+			return null;
+		}
+
+		$between = '/(?:between|entre|zwischen|tra|tussen)\s+' . self::AMOUNT . '\s+(?:and|y|et|und|e|en|-)\s+' . self::AMOUNT . '/u';
+
+		if ( preg_match( $between, $text, $m ) ) {
+			$low  = self::amount( $m[1] );
+			$high = self::amount( $m[2] );
+
+			return $low < $high ? array( 'min' => $low, 'max' => $high ) : array( 'min' => $high, 'max' => $low );
+		}
+
+		$limits = array();
+
+		if ( preg_match( '/(?<![\p{L}])' . self::BELOW . '\s+' . self::AMOUNT . '/u', $text, $m ) || preg_match( '/' . self::AMOUNT . '\s+(?:or less|or under|and under|or cheaper|max)(?![\p{L}])/u', $text, $m ) ) {
+			$limits['max'] = self::amount( $m[1] );
+		}
+
+		if ( preg_match( '/(?<![\p{L}])' . self::ABOVE . '\s+' . self::AMOUNT . '/u', $text, $m ) || preg_match( '/' . self::AMOUNT . '\s+(?:or more|and up|and over|or above|plus)(?![\p{L}])/u', $text, $m ) ) {
+			$limits['min'] = self::amount( $m[1] );
+		}
+
+		$limits = array_filter( $limits );
+
+		return $limits ? $limits : null;
+	}
+
+	private static function amount( $raw ) {
+		$raw = preg_replace( '/\s+/u', '', (string) $raw );
+
+		if ( preg_match( '/^\d{1,3}(?:[,.]\d{3})+$/', $raw ) ) {
+			return (float) preg_replace( '/[,.]/', '', $raw );
+		}
+
+		return (float) str_replace( ',', '.', $raw );
+	}
+
+	public static function within( array $records, array $limits, $count = self::SHOWN ) {
+		$urls = array();
+
+		foreach ( $records as $record ) {
+			if ( 'product' !== ( $record['source_type'] ?? '' ) ) {
+				continue;
+			}
+
+			$product = wc_get_product( (int) ( $record['source_id'] ?? 0 ) );
+
+			if ( $product && $product->is_visible() && self::passes( $product, array( 'max_price' => $limits['max'] ?? null, 'min_price' => $limits['min'] ?? null ) ) ) {
+				$urls[ $product->get_id() ] = (string) get_permalink( $product->get_id() );
+			}
+		}
+
+		if ( count( $urls ) < $count && function_exists( 'wc_get_products' ) ) {
+			$more = (array) wc_get_products(
+				array(
+					'status'       => 'publish',
+					'limit'        => 60,
+					'visibility'   => 'catalog',
+					'stock_status' => 'instock',
+					'orderby'      => 'popularity',
+					'return'       => 'objects',
+				)
+			);
+
+			foreach ( $more as $product ) {
+				if ( count( $urls ) >= $count ) {
+					break;
+				}
+
+				if ( is_object( $product ) && ! isset( $urls[ $product->get_id() ] ) && self::passes( $product, array( 'max_price' => $limits['max'] ?? null, 'min_price' => $limits['min'] ?? null ) ) ) {
+					$urls[ $product->get_id() ] = (string) get_permalink( $product->get_id() );
+				}
+			}
+		}
+
+		return array_slice( array_values( $urls ), 0, $count );
+	}
+
 	/**
 	 * Whether one product survives the stated conditions.
 	 *

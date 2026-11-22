@@ -206,8 +206,6 @@ class Settings_Sanitiser {
 					break;
 
 				case 'feedback_retention_days':
-					// 0 means keep indefinitely; the cap stops a typo becoming
-					// a de facto forever.
 					$clean[ $key ] = max( 0, min( 3650, (int) $value ) );
 					break;
 

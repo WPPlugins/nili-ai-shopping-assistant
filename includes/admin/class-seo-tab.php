@@ -501,7 +501,7 @@ class Seo_Tab {
 			?>
 			<section class="np-card">
 				<h2 tabindex="-1" data-np-seo-focus><?php esc_html_e( 'What shoppers ask', 'nili-ai-shopping-assistant' ); ?></h2>
-				<p class="np-lead"><?php esc_html_e( 'Keeping a record of what shoppers asked is switched off, so there is nothing to show here. Turn it on under Privacy and this fills up on its own.', 'nili-ai-shopping-assistant' ); ?></p>
+				<p class="np-lead"><?php esc_html_e( 'Keeping a record of what shoppers asked is switched off, so there is nothing to show here. Turn it on under Settings, then Privacy, and this fills up on its own.', 'nili-ai-shopping-assistant' ); ?></p>
 			</section>
 			<?php
 			self::email_card();

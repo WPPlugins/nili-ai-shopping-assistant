@@ -201,8 +201,27 @@
 			source = source.replace( /!?\[[^\]]*$/, '' ).replace( /!?\[[^\]]*\]\([^)]*$/, '' );
 		}
 
+		source = source.replace( /([:：])[ \t]+([-*]|\d+\.)[ \t]+(?=\S[^\n]*\n[ \t]*(?:[-*]|\d+\.)[ \t])/g, '$1\n$2 ' );
+
 		var blocks = source.split( /\n{2,}/ );
 		var html = '';
+		var marker = /^\s*(?:[-*]|\d+\.)\s+/;
+
+		var runHtml = function ( lines, kind ) {
+			if ( ! lines.length ) {
+				return '';
+			}
+
+			if ( 'list' !== kind ) {
+				return '<p>' + inline( escapeHtml( lines.join( '\n' ) ).replace( /\n/g, '<br>' ) ).replace( /(?:\s*<br>)+\s*$/, '' ) + '</p>';
+			}
+
+			var items = lines.map( function ( line ) {
+				return '<li>' + inline( escapeHtml( line.replace( marker, '' ) ) ) + '</li>';
+			} ).join( '' );
+
+			return /^\s*\d+\.\s+/.test( lines[ 0 ] ) ? '<ol>' + items + '</ol>' : '<ul>' + items + '</ul>';
+		};
 
 		blocks.forEach( function ( block ) {
 			block = block.trim();
@@ -210,22 +229,29 @@
 				return;
 			}
 
-			var lines = block.split( '\n' );
-			var bullets = lines.every( function ( line ) {
-				return /^\s*(?:[-*]|\d+\.)\s+/.test( line );
-			} );
+			var cardToken = /^\[\[np-cards:(\d+(?:,\d+)*)\]\]$/.exec( block );
 
-			if ( bullets ) {
-				var ordered = /^\s*\d+\.\s+/.test( lines[ 0 ] );
-				var items = lines.map( function ( line ) {
-					return '<li>' + inline( escapeHtml( line.replace( /^\s*(?:[-*]|\d+\.)\s+/, '' ) ) ) + '</li>';
-				} ).join( '' );
-
-				html += ordered ? '<ol>' + items + '</ol>' : '<ul>' + items + '</ul>';
+			if ( cardToken ) {
+				html += '<div class="np-cards" data-np-cards="' + cardToken[1] + '"></div>';
 				return;
 			}
 
-			html += '<p>' + inline( escapeHtml( block ).replace( /\n/g, '<br>' ) ) + '</p>';
+			var run = [];
+			var kind = '';
+
+			block.split( '\n' ).forEach( function ( line ) {
+				var thisKind = marker.test( line ) ? 'list' : 'text';
+
+				if ( thisKind !== kind ) {
+					html += runHtml( run, kind );
+					run = [];
+					kind = thisKind;
+				}
+
+				run.push( line );
+			} );
+
+			html += runHtml( run, kind );
 		} );
 
 		return html;
@@ -254,18 +280,27 @@
 			if ( bang ) {
 				return clean && imageAllowed( clean )
 					? stash( '<img src="' + escapeHtml( clean ) + '" alt="' + label.replace( /<[^>]*>/g, '' ) + '" loading="lazy">' )
-					: label;
+					: '';
 			}
 
 			return clean && label ? stash( '<a href="' + escapeHtml( clean ) + '" rel="nofollow">' + label + '</a>' ) : label;
 		} );
 
+		out = out.replace( /`([^`\n]+)`/g, function ( m, code ) {
+			return stash( '<code>' + code + '</code>' );
+		} );
 		out = out.replace( /\*\*([^*]+)\*\*/g, '<strong>$1</strong>' );
 		out = out.replace( /\*([^*\n]+)\*/g, '<em>$1</em>' );
 
-		return out.replace( /\u001A(\d+)\u001A/g, function ( m, i ) {
+		var restore = function ( m, i ) {
 			return tokens[ +i ] || '';
-		} );
+		};
+
+		for ( var pass = 0; pass <= tokens.length && out.indexOf( '\u001A' ) !== -1; pass++ ) {
+			out = out.replace( /\u001A(\d+)\u001A/g, restore );
+		}
+
+		return out.replace( /\u001A/g, '' );
 	}
 
 
@@ -781,12 +816,22 @@
 		this.busy = false;
 		this.image = null;
 		this.lastQuestion = '';
+		this.answerId = '';
 		this.hue = 250;
+
+		this.warmed = null;
 
 		this.build();
 		this.bind();
-		this.refreshNonce();
 	}
+
+	Widget.prototype.warm = function () {
+		if ( ! this.warmed ) {
+			this.warmed = this.refreshNonce();
+		}
+
+		return this.warmed;
+	};
 
 	Widget.prototype.build = function () {
 		var host = el( 'div' );
@@ -1122,42 +1167,83 @@
 		var left  = box.width ? box.left : vw - 90;
 		var right = box.width ? box.right : vw;
 		var xs    = [ left + 8, ( left + right ) / 2, right - 8 ];
-		var limit = vh * 0.35;
-		var lift  = 0;
+		var floor = vh - vh * 0.35;
+		var line  = vh;
 		var seen  = [];
 
-		for ( var i = 0; i < xs.length; i++ ) {
-			var x = Math.min( vw - 1, Math.max( 0, xs[ i ] ) );
-			var stack = document.elementsFromPoint( x, vh - 2 );
+		var shown = function ( node ) {
+			var cs = getComputedStyle( node );
+			return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat( cs.opacity ) > 0.05;
+		};
 
-			for ( var j = 0; j < stack.length; j++ ) {
-				var node = stack[ j ];
+		var overlaps = function ( r ) {
+			return r.width > 0 && r.height > 0 && r.right > left && r.left < right;
+		};
 
-				while ( node && node !== document.body && node !== document.documentElement ) {
-					if ( node.hasAttribute && node.hasAttribute( 'data-nili' ) ) {
-						break;
-					}
+		var reach = function ( node, top ) {
+			var r = node.getBoundingClientRect();
 
-					if ( seen.indexOf( node ) === -1 ) {
-						seen.push( node );
+			if ( ! overlaps( r ) || r.top <= floor || r.bottom < line - 4 ) {
+				return top;
+			}
 
-						var cs = getComputedStyle( node );
+			top = Math.min( top, r.top );
 
-						if ( ( cs.position === 'fixed' || cs.position === 'sticky' ) && cs.visibility !== 'hidden' && parseFloat( cs.opacity ) > 0.05 ) {
-							var r = node.getBoundingClientRect();
+			var inner = node.querySelectorAll ? node.querySelectorAll( '*' ) : [];
 
-							if ( r.height > 0 && r.height <= limit && r.bottom >= vh - 4 && r.top > vh - limit ) {
-								lift = Math.max( lift, Math.round( vh - r.top ) );
-							}
-						}
-					}
+			for ( var k = 0; k < inner.length && k < 120; k++ ) {
+				var ir = inner[ k ].getBoundingClientRect();
 
-					node = node.parentElement;
+				if ( overlaps( ir ) && ir.top > floor && ir.top < top && ir.bottom > top - 2 && shown( inner[ k ] ) ) {
+					top = ir.top;
 				}
 			}
+
+			return top;
+		};
+
+		for ( var round = 0; round < 4; round++ ) {
+			var top = line;
+			var found = Array.prototype.slice.call( document.querySelectorAll( '.woocommerce-store-notice, p.demo_store' ) );
+
+			for ( var i = 0; i < xs.length; i++ ) {
+				var x = Math.min( vw - 1, Math.max( 0, xs[ i ] ) );
+				var stack = document.elementsFromPoint( x, Math.max( 0, line - 2 ) );
+
+				for ( var j = 0; j < stack.length; j++ ) {
+					var node = stack[ j ];
+
+					while ( node && node !== document.body && node !== document.documentElement ) {
+						if ( node.hasAttribute && node.hasAttribute( 'data-nili' ) ) {
+							break;
+						}
+
+						if ( seen.indexOf( node ) === -1 ) {
+							seen.push( node );
+							found.push( node );
+						}
+
+						node = node.parentElement;
+					}
+				}
+			}
+
+			for ( var f = 0; f < found.length; f++ ) {
+				var cs = getComputedStyle( found[ f ] );
+
+				if ( ( cs.position === 'fixed' || cs.position === 'sticky' ) && shown( found[ f ] ) ) {
+					top = reach( found[ f ], top );
+				}
+			}
+
+			if ( top >= line - 1 ) {
+				break;
+			}
+
+			line = top;
 		}
 
-		return lift;
+		return Math.round( vh - line );
 	};
 
 	Widget.prototype.syncLift = function () {
@@ -1248,6 +1334,13 @@
 
 	Widget.prototype.bind = function () {
 		var self = this;
+		var warm = function () {
+			self.warm();
+		};
+
+		[ 'pointerenter', 'pointerdown', 'focus', 'touchstart' ].forEach( function ( name ) {
+			self.launcher.addEventListener( name, warm, { passive: true } );
+		} );
 
 		this.launcher.addEventListener( 'click', function () {
 			self.toggle();
@@ -1404,6 +1497,30 @@
 		track( 'proactive' );
 	};
 
+	function phoneSheet( vv ) {
+		var coarse = false;
+
+		try {
+			coarse = !! ( window.matchMedia && window.matchMedia( '(pointer: coarse)' ).matches );
+		} catch ( e ) {}
+
+		return !! vv && ( vv.width <= 560 || ( coarse && window.innerHeight <= 520 ) );
+	}
+
+	Widget.prototype.syncEnd = function () {
+		if ( ! this.wrap || cfg.skin === 'halo' ) {
+			return;
+		}
+
+		var doc   = document.documentElement;
+		var total = Math.max( doc.scrollHeight, document.body ? document.body.scrollHeight : 0 );
+		var y     = window.pageYOffset || doc.scrollTop || 0;
+		var view  = window.innerHeight || doc.clientHeight || 0;
+		var atEnd = phoneSheet( window.visualViewport || { width: window.innerWidth } ) && ! this.open && total > view + 200 && y + view >= total - 48;
+
+		this.wrap.classList.toggle( 'np--at-end', atEnd );
+	};
+
 	Widget.prototype.dismissNudge = function () {
 		if ( this.nudge && this.nudge.parentNode ) {
 			this.nudge.parentNode.removeChild( this.nudge );
@@ -1425,11 +1542,22 @@
 		var self          = this;
 		var recheck       = function () {
 			clearTimeout( contrastTimer );
-			contrastTimer = setTimeout( function () { self.syncContrast(); self.syncLift(); }, 180 );
+			contrastTimer = setTimeout( function () { self.syncContrast(); self.syncLift(); self.syncEnd(); }, 180 );
 		};
 
 		window.addEventListener( 'resize', recheck, { passive: true } );
 		window.addEventListener( 'scroll', recheck, { passive: true } );
+
+		var later = function ( event ) {
+			if ( self.wrap && event.target && self.wrap.contains( event.target ) ) {
+				return;
+			}
+
+			setTimeout( function () { self.syncLift(); }, 450 );
+		};
+
+		document.addEventListener( 'click', later, true );
+		document.addEventListener( 'focusin', later, true );
 
 		var vv = window.visualViewport;
 		if ( ! vv ) {
@@ -1453,7 +1581,7 @@
 			this.wrap.style.setProperty( '--np-keyboard', overlap + 'px' );
 		}
 
-		var mobile = vv && vv.width <= 560;
+		var mobile = phoneSheet( vv );
 
 		if ( ! this.open || ! mobile || cfg.skin === 'halo' ) {
 			s.position = '';
@@ -1463,17 +1591,20 @@
 			s.bottom = '';
 			s.height = '';
 			s.maxHeight = '';
+			s.width = '';
 			return;
 		}
 
+		var wide   = vv.width > 560;
 		var kbOpen = overlap > 90;
 		var h      = kbOpen
-			? Math.max( 220, Math.round( vv.height - 12 ) )
-			: Math.min( Math.round( vv.height - 20 ), Math.max( 360, Math.round( vv.height * 0.64 ) ) );
+			? Math.max( wide ? 120 : 220, Math.round( vv.height - 12 ) )
+			: Math.min( Math.round( vv.height - 20 ), Math.max( wide ? 200 : 360, Math.round( vv.height * ( wide ? 0.9 : 0.64 ) ) ) );
 
 		s.position = 'fixed';
-		s.left = '10px';
+		s.left = wide ? 'auto' : '10px';
 		s.right = '10px';
+		s.width = wide ? Math.min( 480, Math.round( vv.width - 20 ) ) + 'px' : '';
 		s.top = 'auto';
 		s.bottom = kbOpen ? ( overlap + 6 ) + 'px' : 'calc(' + ( overlap + 10 ) + 'px + env(safe-area-inset-bottom, 0px))';
 		s.height = h + 'px';
@@ -1483,7 +1614,7 @@
 	Widget.prototype.lockScroll = function ( on ) {
 		try {
 			var vv = window.visualViewport;
-			document.documentElement.style.overflow = ( on && vv && vv.width <= 560 ) ? 'hidden' : '';
+			document.documentElement.style.overflow = ( on && phoneSheet( vv ) ) ? 'hidden' : '';
 		} catch ( e ) {}
 	};
 
@@ -1492,6 +1623,9 @@
 		// ink is re-checked at the moment the panel is actually shown.
 		var contrastSelf = this;
 		requestAnimationFrame( function () { contrastSelf.syncContrast(); } );
+
+		var active = this.root.activeElement || document.activeElement;
+		var focusInside = !! ( this.open && active && this.panel.contains( active ) );
 
 		this.open = typeof force === 'boolean' ? force : ! this.open;
 
@@ -1512,6 +1646,7 @@
 		}
 
 		if ( this.open ) {
+			this.warm();
 			this.fx.stop();
 			this.ensureStarted();
 			track( 'open' );
@@ -1520,12 +1655,13 @@
 			this.lockScroll( true );
 
 			var self = this;
+			var target = this.consentBtn && this.consentBtn.isConnected ? this.consentBtn : this.input;
 
 			if ( CHROMELESS[ this.wrap.getAttribute( 'data-skin' ) ] ) {
-				this.input.focus( { preventScroll: true } );
+				target.focus( { preventScroll: true } );
 			} else {
 				window.setTimeout( function () {
-					self.input.focus();
+					target.focus();
 				}, 220 );
 			}
 		} else {
@@ -1534,6 +1670,10 @@
 			}
 			this.layoutSheet();
 			this.lockScroll( false );
+
+			if ( focusInside ) {
+				this.launcher.focus( { preventScroll: true } );
+			}
 		}
 	};
 
@@ -1587,6 +1727,7 @@
 		} );
 
 		gate.appendChild( accept );
+		this.consentBtn = accept;
 		this.log.appendChild( gate );
 		this.composer.classList.add( 'np-composer--locked' );
 	};
@@ -1631,7 +1772,7 @@
 				self.addMessage( 'user', escapeHtml( item.t || ( item.p ? S.attach || '' : '' ) ) );
 				self.lastQuestion = item.t;
 			} else {
-				self.addMessage( 'assistant', renderMarkdown( item.t, false ) );
+				self.addMessage( 'assistant', renderMarkdown( item.t, false ), item.c );
 			}
 		} );
 
@@ -1897,11 +2038,12 @@
 		} );
 	}
 
-	Widget.prototype.addMessage = function ( role, html ) {
+	Widget.prototype.addMessage = function ( role, html, cards ) {
 		var row = el( 'div', 'np-msg np-msg--' + role );
 		var bubble = el( 'div', 'np-bubble' );
 
 		bubble.innerHTML = html;
+		this.fillCards( bubble, cards );
 		groupProducts( bubble );
 		row.appendChild( bubble );
 		this.log.appendChild( row );
@@ -2135,6 +2277,10 @@
 		if ( cfg.consent && ! this.hasConsent() ) {
 			this.ensureStarted();
 
+			if ( this.consentBtn && this.consentBtn.isConnected ) {
+				this.consentBtn.focus();
+			}
+
 			return;
 		}
 
@@ -2144,7 +2290,9 @@
 		this.unprime();
 		this.chips.innerHTML = '';
 		this.lastQuestion = text;
+		this.answerId = '';
 		this.basket = null;
+		this.cards = [];
 		track( 'message', { image: !! this.image } );
 
 		var userHtml = escapeHtml( text || '' );
@@ -2173,33 +2321,45 @@
 		var buffer = '';
 		var pending = '';
 		var painting = false;
+		var settled = false;
+
+		var settle = function () {
+			settled = true;
+		};
 
 		var paint = function () {
-			if ( painting ) {
+			if ( painting || settled ) {
 				return;
 			}
 			painting = true;
 
 			window.requestAnimationFrame( function () {
 				painting = false;
+
+				if ( settled ) {
+					return;
+				}
+
 				bubble.innerHTML = renderMarkdown( buffer, true );
 				self.scroll();
 			} );
 		};
 
-		fetch( cfg.restUrl + '/chat', {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: self.authHeaders( {
-				'Content-Type': 'application/json'
-			} ),
-			body: JSON.stringify( {
-				message: text,
-				session_id: self.session,
-				stream: true,
-				image: image || '',
-				page_url: cfg.pageUrl || window.location.href
-			} )
+		self.warm().then( function () {
+			return fetch( cfg.restUrl + '/chat', {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: self.authHeaders( {
+					'Content-Type': 'application/json'
+				} ),
+				body: JSON.stringify( {
+					message: text,
+					session_id: self.session,
+					stream: true,
+					image: image || '',
+					page_url: cfg.pageUrl || window.location.href
+				} )
+			} );
 		} ).then( function ( response ) {
 			/*
 			 * Only the two codes that actually mean a rejected nonce trigger the retry.
@@ -2240,6 +2400,11 @@
 				return response.json().catch( function () {
 					return null;
 				} ).then( function ( body ) {
+					if ( body && body.message && body.data && body.data.calm ) {
+						self.calm( bubble, body.message );
+						return null;
+					}
+
 					throw new Error( ( body && body.message ) || S.error );
 				} );
 			}
@@ -2249,7 +2414,8 @@
 				return response.text().then( function ( raw ) {
 					self.consume( raw, bubble, function ( t ) {
 						buffer = t;
-					}, paint );
+					}, paint, settle );
+					settle();
 					self.finish( bubble, buffer );
 					return null;
 				} );
@@ -2261,6 +2427,7 @@
 			var pump = function () {
 				return reader.read().then( function ( result ) {
 					if ( result.done ) {
+						settle();
 						self.finish( bubble, buffer );
 						return null;
 					}
@@ -2286,6 +2453,13 @@
 						}
 
 						if ( event.name === 'error' ) {
+							if ( event.data && event.data.calm && event.data.message ) {
+								settle();
+								self.calm( bubble, event.data.message );
+								buffer = '';
+								return;
+							}
+
 							self.fail( bubble, ( event.data && event.data.message ) || S.error );
 							buffer = '';
 							return;
@@ -2293,14 +2467,18 @@
 
 						if ( event.name === 'done' && event.data ) {
 						self.lastGrounded = event.data.grounded !== false;
+						self.cards = Array.isArray( event.data.cards ) ? event.data.cards : [];
 						self.basket = event.data.basket || null;
+						self.answerId = event.data.answer_id || '';
 						track( 'answer', { grounded: self.lastGrounded } );
 					}
 
 					if ( event.name === 'done' && event.data && event.data.html ) {
 							// Swap the optimistic render for the server's
 							// sanitised HTML before anything is interactive.
+							settle();
 							bubble.innerHTML = event.data.html;
+							self.fillCards( bubble, self.cards );
 							groupProducts( bubble );
 							buffer = event.data.text || buffer;
 							self.scroll();
@@ -2340,7 +2518,7 @@
 		}
 	};
 
-	Widget.prototype.consume = function ( raw, bubble, setBuffer, paint ) {
+	Widget.prototype.consume = function ( raw, bubble, setBuffer, paint, settle ) {
 		var self = this;
 		var text = '';
 
@@ -2350,15 +2528,29 @@
 				text += event.data.t;
 			}
 			if ( event && event.name === 'done' && event.data && event.data.html ) {
+				self.cards = Array.isArray( event.data.cards ) ? event.data.cards : [];
 				bubble.innerHTML = event.data.html;
+				self.fillCards( bubble, self.cards );
+
+				if ( settle ) {
+					settle();
+				}
 			}
 			if ( event && event.name === 'done' && event.data ) {
 				self.basket = event.data.basket || null;
+				self.answerId = event.data.answer_id || '';
 			}
 		} );
 
 		setBuffer( text );
 		paint();
+	};
+
+	Widget.prototype.calm = function ( bubble, message ) {
+		bubble.innerHTML = renderMarkdown( String( message || '' ), false );
+		bubble.setAttribute( 'data-np-calm', '' );
+		this.release();
+		this.scroll();
 	};
 
 	Widget.prototype.fail = function ( bubble, message ) {
@@ -2374,15 +2566,15 @@
 			return;
 		}
 
-		if ( ! bubble.querySelector( '.np-error' ) ) {
-			remember( { r: 'a', t: String( text || '' ) } );
+		if ( ! bubble.querySelector( '.np-error' ) && ! bubble.hasAttribute( 'data-np-calm' ) ) {
+			remember( this.cards && this.cards.length ? { r: 'a', t: String( text || '' ), c: this.cards } : { r: 'a', t: String( text || '' ) } );
 
 			if ( this.basket && this.basket.added ) {
 				refreshShopBasket();
 				this.addBasketLinks( bubble, this.basket );
 			}
 
-			this.addFeedback( bubble, text );
+			this.addFeedback( bubble, this.answerId );
 
 			/*
 			 * The flag is decided on the server from how well the catalogue matched; the
@@ -2394,7 +2586,180 @@
 		}
 
 		this.basket = null;
+		this.cards = [];
 		this.release();
+	};
+
+	Widget.prototype.fillCards = function ( scope, cards ) {
+		var self = this;
+		var holders = scope ? scope.querySelectorAll( '.np-cards' ) : [];
+		var list = Array.isArray( cards ) ? cards : [];
+
+		Array.prototype.forEach.call( holders, function ( holder ) {
+			if ( holder.childNodes.length ) {
+				return;
+			}
+
+			( holder.getAttribute( 'data-np-cards' ) || '' ).split( ',' ).forEach( function ( at ) {
+				var card = self.buildCard( list[ parseInt( at, 10 ) ] );
+
+				if ( card ) {
+					holder.appendChild( card );
+				}
+			} );
+
+			if ( ! holder.childNodes.length && holder.parentNode ) {
+				holder.parentNode.removeChild( holder );
+			}
+		} );
+	};
+
+	Widget.prototype.buildCard = function ( data ) {
+		var self = this;
+
+		if ( ! data || typeof data !== 'object' ) {
+			return null;
+		}
+
+		var url = ownUrl( data.url );
+		var name = String( data.name || '' );
+
+		if ( ! url || ! name ) {
+			return null;
+		}
+
+		var card = el( 'div', 'np-card' );
+		var image = String( data.image || '' );
+
+		if ( image && /^https?:\/\//i.test( image ) && imageAllowed( image ) ) {
+			var frame = el( 'a', 'np-card__frame' );
+			frame.href = url;
+			frame.tabIndex = -1;
+			frame.setAttribute( 'aria-hidden', 'true' );
+
+			var img = el( 'img', 'np-card__img' );
+			img.src = image;
+			img.alt = '';
+			img.loading = 'lazy';
+			img.decoding = 'async';
+			img.addEventListener( 'error', function () {
+				if ( frame.parentNode ) {
+					frame.parentNode.removeChild( frame );
+				}
+				card.classList.add( 'np-card--plain' );
+			} );
+
+			frame.appendChild( img );
+			card.appendChild( frame );
+		} else {
+			card.classList.add( 'np-card--plain' );
+		}
+
+		var body = el( 'div', 'np-card__body' );
+		var title = el( 'a', 'np-card__name', name );
+		title.href = url;
+		title.rel = 'nofollow';
+		body.appendChild( title );
+
+		if ( data.reason ) {
+			body.appendChild( el( 'p', 'np-card__why', String( data.reason ) ) );
+		}
+
+		var meta = el( 'div', 'np-card__meta' );
+
+		if ( data.price ) {
+			meta.appendChild( el( 'span', 'np-card__price', String( data.price ) ) );
+		}
+
+		if ( data.was ) {
+			var was = el( 's', 'np-card__was', String( data.was ) );
+			was.setAttribute( 'aria-label', ( S.wasPrice || 'Original price' ) + ': ' + String( data.was ) );
+			meta.appendChild( was );
+		}
+
+		var stockText = { 'in': S.inStock, out: S.outOfStock, backorder: S.onBackorder }[ data.stock ];
+
+		if ( stockText ) {
+			meta.appendChild( el( 'span', 'np-card__stock np-card__stock--' + data.stock, stockText ) );
+		}
+
+		if ( meta.childNodes.length ) {
+			body.appendChild( meta );
+		}
+
+		var acts = el( 'div', 'np-card__acts' );
+		var productId = parseInt( data.id, 10 );
+
+		if ( data.buy === 'add' && productId > 0 ) {
+			var add = el( 'button', 'np-card__btn np-card__btn--main', S.addToBasket || 'Add to basket' );
+			add.type = 'button';
+			add.addEventListener( 'click', function () {
+				self.addFromCard( add, productId, acts );
+			} );
+			acts.appendChild( add );
+		} else if ( data.buy === 'options' ) {
+			var choose = el( 'a', 'np-card__btn np-card__btn--main', S.chooseOptions || 'Choose options' );
+			choose.href = url;
+			acts.appendChild( choose );
+		}
+
+		if ( data.buy !== 'options' ) {
+			var view = el( 'a', 'np-card__btn', S.viewProduct || 'View' );
+			view.href = url;
+			view.rel = 'nofollow';
+			acts.appendChild( view );
+		}
+
+		body.appendChild( acts );
+		card.appendChild( body );
+
+		return card;
+	};
+
+	Widget.prototype.addFromCard = function ( button, productId, acts ) {
+		var self = this;
+
+		if ( button.disabled ) {
+			return;
+		}
+
+		var label = button.textContent;
+		button.disabled = true;
+		button.textContent = S.adding || label;
+
+		this.warm().then( function () {
+			return fetch( cfg.restUrl + '/basket', {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: self.authHeaders( { 'Content-Type': 'application/json' } ),
+				body: JSON.stringify( { product: productId } )
+			} );
+		} ).then( function ( response ) {
+			return response.ok ? response.json() : null;
+		} ).then( function ( body ) {
+			if ( ! body || ! body.added ) {
+				throw new Error( 'not added' );
+			}
+
+			button.textContent = S.added || 'Added';
+			button.classList.add( 'np-card__btn--done' );
+			refreshShopBasket();
+			track( 'basket_add', { from: 'card' } );
+
+			var cart = ownUrl( body.cart_url );
+
+			if ( cart && acts && ! acts.querySelector( '.np-card__basket' ) ) {
+				var go = el( 'a', 'np-card__btn np-card__basket', S.viewBasket || 'View basket' );
+				go.href = cart;
+				acts.appendChild( go );
+			}
+		} ).catch( function () {
+			button.textContent = S.addFailed || label;
+			window.setTimeout( function () {
+				button.textContent = label;
+				button.disabled = false;
+			}, 2400 );
+		} );
 	};
 
 	Widget.prototype.addBasketLinks = function ( bubble, basket ) {
@@ -2498,11 +2863,15 @@
 	 * POST to one of our own routes, resolving true only on a real success.
 	 */
 	Widget.prototype.post = function ( path, payload ) {
-		return fetch( cfg.restUrl + path, {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: this.authHeaders( { 'Content-Type': 'application/json' } ),
-			body: JSON.stringify( payload )
+		var self = this;
+
+		return this.warm().then( function () {
+			return fetch( cfg.restUrl + path, {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: self.authHeaders( { 'Content-Type': 'application/json' } ),
+				body: JSON.stringify( payload )
+			} );
 		} ).then( function ( response ) {
 			return response.ok;
 		} ).catch( function () {
@@ -2517,7 +2886,7 @@
 		this.scroll();
 	};
 
-	Widget.prototype.addFeedback = function ( bubble, answer ) {
+	Widget.prototype.addFeedback = function ( bubble, answerId ) {
 		var self = this;
 		var bar = el( 'div', 'np-feedback' );
 
@@ -2531,7 +2900,7 @@
 				: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V4h3v10zM17 14l-4 7a2 2 0 0 1-3-2l1-5H6a2 2 0 0 1-2-2.4l1.3-6A2 2 0 0 1 7.3 4H17z"/></svg>';
 
 			btn.addEventListener( 'click', function () {
-				self.rate( rating, answer, bar );
+				self.rate( rating, answerId, bar );
 			} );
 
 			bar.appendChild( btn );
@@ -2540,24 +2909,58 @@
 		bubble.appendChild( bar );
 	};
 
-	Widget.prototype.rate = function ( rating, answer, bar ) {
-		bar.innerHTML = '';
-		bar.appendChild( el( 'span', 'np-feedback__thanks', S.thanks || '' ) );
+	Widget.prototype.rate = function ( rating, answerId, bar ) {
+		var self = this;
+		var buttons = bar.querySelectorAll( 'button' );
+		var payload = {
+			session_id: this.session,
+			rating: rating,
+			answer_id: answerId || '',
+			page_url: cfg.pageUrl || window.location.href
+		};
 
-		fetch( cfg.restUrl + '/feedback', {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: this.authHeaders( {
-				'Content-Type': 'application/json'
-			} ),
-			body: JSON.stringify( {
-				session_id: this.session,
-				rating: rating,
-				question: this.lastQuestion,
-				answer: answer || '',
-				page_url: cfg.pageUrl || window.location.href
-			} )
-		} ).catch( function () {} );
+		var active = this.root.activeElement || document.activeElement;
+		var hadFocus = !! ( active && bar.contains( active ) );
+
+		Array.prototype.forEach.call( buttons, function ( btn ) {
+			btn.disabled = true;
+		} );
+
+		var old = bar.querySelector( '.np-feedback__thanks' );
+
+		if ( old ) {
+			bar.removeChild( old );
+		}
+
+		this.post( '/feedback', payload ).then( function ( ok ) {
+			if ( ok ) {
+				return true;
+			}
+
+			return self.refreshNonce().then( function () {
+				return self.post( '/feedback', payload );
+			} );
+		} ).then( function ( ok ) {
+			if ( ok ) {
+				bar.innerHTML = '';
+				bar.appendChild( el( 'span', 'np-feedback__thanks', S.thanks || '' ) );
+
+				if ( hadFocus && self.open ) {
+					self.input.focus( { preventScroll: true } );
+				}
+
+				return;
+			}
+
+			Array.prototype.forEach.call( buttons, function ( btn ) {
+				btn.disabled = false;
+			} );
+			bar.appendChild( el( 'span', 'np-feedback__thanks', S.ratingFailed || '' ) );
+
+			if ( hadFocus && buttons[0] ) {
+				buttons[0].focus( { preventScroll: true } );
+			}
+		} );
 	};
 
 	/* ------------------------------------------------------------------ */

@@ -73,6 +73,11 @@ class Record_Formatter {
 			$lines[] = 'OPTIONS: ' . $variations;
 		}
 
+		$together = self::together( $product );
+		if ( '' !== $together ) {
+			$lines[] = 'GOES WELL WITH: ' . $together;
+		}
+
 		if ( $image ) {
 			$lines[] = 'IMAGE: ' . $image;
 		}
@@ -111,6 +116,21 @@ class Record_Formatter {
 	 * @param int      $of   Total chunks for the post.
 	 * @return array{title:string,url:string,image:string,body:string}
 	 */
+	public static function together( array $product ) {
+		$parts = array();
+
+		foreach ( array_slice( (array) ( $product['together'] ?? array() ), 0, 4 ) as $other ) {
+			$name = self::clean( (string) ( $other['name'] ?? '' ) );
+			$link = esc_url_raw( (string) ( $other['link'] ?? '' ) );
+
+			if ( '' !== $name ) {
+				$parts[] = '' !== $link ? $name . ' (' . $link . ')' : $name;
+			}
+		}
+
+		return implode( '; ', $parts );
+	}
+
 	public static function content( $post, $body, $part = 1, $of = 1 ) {
 		$title = self::clean( get_the_title( $post ) );
 		$url   = esc_url_raw( get_permalink( $post ) );
@@ -233,9 +253,20 @@ class Record_Formatter {
 	 * @param array $product Store API product payload.
 	 * @return string
 	 */
-	private static function availability( array $product ) {
-		if ( isset( $product['is_purchasable'] ) && ! $product['is_purchasable'] ) {
-			return 'Not available to buy online';
+	public static function availability( array $product ) {
+		$type    = (string) ( $product['type'] ?? '' );
+		$buyable = (string) ( $product['buyable'] ?? '' );
+
+		if ( 'external' === $type || 'external' === $buyable ) {
+			return 'Sold through another website, which the product link leads to';
+		}
+
+		if ( 'grouped' === $type || 'grouped' === $buyable ) {
+			return 'A set of products, each one bought on its own page';
+		}
+
+		if ( isset( $product['is_purchasable'] ) && ! $product['is_purchasable'] && 'yes' !== $buyable ) {
+			return 'no_price' === $buyable ? 'Not available to buy online yet, because no price is set' : 'Not available to buy online';
 		}
 
 		if ( isset( $product['is_in_stock'] ) && ! $product['is_in_stock'] ) {

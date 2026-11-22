@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.3.0\nLanguage: it_IT\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.0\nLanguage: it_IT\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Non è qualcosa che posso fare qui."
@@ -19,26 +19,59 @@ msgstr "Scrivi l'indirizzo email nel tuo messaggio, così posso usarlo."
 msgid "Go to checkout"
 msgstr "Vai al pagamento"
 
-msgid "View basket"
-msgstr "Visualizza il carrello"
-
 msgid "I could not find an order with those details."
 msgstr "Non ho trovato un ordine con questi dati."
+
+msgid "Order %1$s is %2$s."
+msgstr "Ordine %1$s: %2$s."
+
+msgid "It was placed on %s."
+msgstr "È stato effettuato il %s."
+
+msgid "It contains %s."
+msgstr "Contiene %s."
+
+msgid "The total is %s."
+msgstr "Il totale è %s."
+
+msgid "Tracking number: %s."
+msgstr "Numero di tracking: %s."
 
 msgid "The store already has requests for this order from today and will reply by email."
 msgstr "Il negozio ha già ricevuto oggi delle richieste per questo ordine e risponderà via email."
 
+msgid "That could not be sent to the store just now."
+msgstr "Non è stato possibile inviarlo al negozio in questo momento."
+
 msgid "The request was passed to the store. They will reply by email."
 msgstr "La richiesta è stata inoltrata al negozio. Risponderanno via email."
 
-msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
-msgstr "Un cliente ha chiesto all'assistente del tuo negozio di restituire o cambiare un articolo. L'ordine non è stato modificato. Decidi tu cosa fare."
+msgid "I have passed your request to the store. Nothing has been changed yet, and they will reply by email."
+msgstr "Ho inoltrato la tua richiesta al negozio. Non è stata ancora apportata alcuna modifica e riceverai una risposta via email."
+
+msgid "A shopper asked your shop assistant to cancel or change an order. Nothing on the order has been changed. You decide what happens next."
+msgstr "Un cliente ha chiesto all'assistente del tuo negozio di annullare o modificare un ordine. Non è stata apportata alcuna modifica all'ordine. Decidi tu come procedere."
 
 msgid "Order: %s"
 msgstr "Ordine: %s"
 
 msgid "Open the order: %s"
 msgstr "Apri l'ordine: %s"
+
+msgid "What they asked for:"
+msgstr "La richiesta:"
+
+msgid "Replying to this email goes to the email address on the order."
+msgstr "Rispondendo a questa email, il messaggio verrà inviato all'indirizzo email associato all'ordine."
+
+msgid "The order has no email address, so you will need to contact them another way."
+msgstr "L'ordine non contiene un indirizzo email, quindi dovrai contattare il cliente in un altro modo."
+
+msgid "A request to cancel or change order %1$s, %2$s"
+msgstr "Richiesta di annullamento o modifica dell'ordine %1$s, %2$s"
+
+msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
+msgstr "Un cliente ha chiesto all'assistente del tuo negozio di restituire o cambiare un articolo. L'ordine non è stato modificato. Decidi tu cosa fare."
 
 msgid "Items:"
 msgstr "Articoli:"
@@ -48,12 +81,6 @@ msgstr "Motivo:"
 
 msgid "They would like: %s"
 msgstr "Desidera: %s"
-
-msgid "Replying to this email goes to the email address on the order."
-msgstr "Rispondendo a questa email, il messaggio verrà inviato all'indirizzo email associato all'ordine."
-
-msgid "The order has no email address, so you will need to contact them another way."
-msgstr "L'ordine non contiene un indirizzo email, quindi dovrai contattare il cliente in un altro modo."
 
 msgid "A return request for order %1$s, %2$s"
 msgstr "Richiesta di reso per l'ordine %1$s, %2$s"
@@ -69,6 +96,9 @@ msgstr "Credito del negozio"
 
 msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
 msgstr "Non ho un codice sconto da condividere. Le offerte attive sono indicate nelle pagine del negozio."
+
+msgid "%1$s to %2$s"
+msgstr "%1$s a %2$s"
 
 msgid "Friendly"
 msgstr "Amichevole"
@@ -703,6 +733,39 @@ msgstr "Rimuovi foto"
 msgid "Thinking…"
 msgstr "Sto pensando…"
 
+msgid "Add to basket"
+msgstr "Aggiungi al carrello"
+
+msgid "Adding…"
+msgstr "Aggiunta in corso…"
+
+msgid "Added"
+msgstr "Aggiunto"
+
+msgid "Could not add it"
+msgstr "Impossibile aggiungerlo"
+
+msgid "Choose options"
+msgstr "Scegli le opzioni"
+
+msgid "View"
+msgstr "Visualizza"
+
+msgid "View basket"
+msgstr "Visualizza il carrello"
+
+msgid "In stock"
+msgstr "Disponibile"
+
+msgid "Out of stock"
+msgstr "Esaurito"
+
+msgid "On backorder"
+msgstr "Ordinabile"
+
+msgid "Original price"
+msgstr "Prezzo originale"
+
 msgid "AI can make mistakes."
 msgstr "L’IA può commettere errori."
 
@@ -726,6 +789,9 @@ msgstr "Non è stato utile"
 
 msgid "Thanks for the feedback."
 msgstr "Grazie per il feedback."
+
+msgid "Your rating was not saved. Please try again."
+msgstr "La tua valutazione non è stata salvata. Riprova."
 
 msgid "Something went wrong. Please try again."
 msgstr "Qualcosa è andato storto. Riprova."
@@ -772,8 +838,23 @@ msgstr "Inviato. Qualcuno lo esaminerà."
 msgid "That could not be sent. Please try again shortly."
 msgstr "Non è stato possibile inviarlo. Riprova tra poco."
 
+msgid "Please type a question."
+msgstr "Scrivi una domanda."
+
+msgid "That image could not be read."
+msgstr "Non è stato possibile leggere l'immagine."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Carica un'immagine JPEG, PNG, WebP o GIF."
+
 msgid "Photo search is switched off for this store."
 msgstr "La ricerca tramite foto è disattivata per questo negozio."
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "L'immagine è troppo grande. Usane una inferiore a 4 MB."
+
+msgid "That file does not look like an image."
+msgstr "Il file non sembra essere un'immagine."
 
 msgid "This assistant cannot read photos."
 msgstr "Questo assistente non può leggere le foto."
@@ -781,8 +862,17 @@ msgstr "Questo assistente non può leggere le foto."
 msgid "What is this? Do you have anything like it?"
 msgstr "Che cos'è? Hai qualcosa di simile?"
 
+msgid "(The shopper sent a photo with no words)"
+msgstr "(Il cliente ha inviato una foto senza testo)"
+
+msgid "Sorry, I can't do that here."
+msgstr "Mi dispiace, qui non posso farlo."
+
 msgid "Done, it is in your basket."
 msgstr "Fatto, è nel tuo carrello."
+
+msgid "I could not find any orders on your account."
+msgstr "Non ho trovato ordini nel tuo account."
 
 msgid "Sorry, something went wrong while looking that up. Please try asking again."
 msgstr "Si è verificato un errore durante la ricerca. Prova a chiedere di nuovo."
@@ -793,29 +883,14 @@ msgstr "C’è qualcos’altro che posso aiutarti a trovare?"
 msgid "Lots of questions right now. Please try again in a minute."
 msgstr "In questo momento ci sono molte richieste. Riprova tra un minuto."
 
-msgid "The assistant cannot answer more questions right now. Please contact the shop directly."
-msgstr "L'assistente non può rispondere ad altre domande in questo momento. Contatta direttamente il negozio."
+msgid "The assistant cannot answer more questions right now."
+msgstr "L'assistente non può rispondere ad altre domande al momento."
 
 msgid "The assistant is unavailable right now. Please try again later."
 msgstr "L'assistente non è disponibile in questo momento. Riprova più tardi."
 
 msgid "The assistant has not been set up yet."
 msgstr "L'assistente non è ancora stato configurato."
-
-msgid "That image could not be read."
-msgstr "Non è stato possibile leggere l'immagine."
-
-msgid "Please upload a JPEG, PNG, WebP or GIF image."
-msgstr "Carica un'immagine JPEG, PNG, WebP o GIF."
-
-msgid "That image is too large. Please use one under 4 MB."
-msgstr "L'immagine è troppo grande. Usane una inferiore a 4 MB."
-
-msgid "That file does not look like an image."
-msgstr "Il file non sembra essere un'immagine."
-
-msgid "Please type a question."
-msgstr "Scrivi una domanda."
 
 msgid "Your session expired. Refreshing…"
 msgstr "La sessione è scaduta. Aggiornamento…"
@@ -825,6 +900,9 @@ msgstr "L'assistente non è disponibile."
 
 msgid "That request did not come from this site."
 msgstr "La richiesta non proviene da questo sito."
+
+msgid "Adding to the basket is not available here."
+msgstr "Non puoi aggiungere prodotti al carrello qui."
 
 msgid "Unrecognised rating."
 msgstr "Valutazione non riconosciuta."
@@ -838,8 +916,8 @@ msgstr "Hai inviato molti messaggi in poco tempo. Attendi un momento prima di ch
 msgid "Too many requests. Please wait a moment."
 msgstr "Troppe richieste. Attendi un momento."
 
-msgid "The assistant has reached its limit for today and will be back tomorrow."
-msgstr "L'assistente ha raggiunto il limite di oggi e tornerà domani."
+msgid "Thanks for stopping by. The assistant is taking a break until tomorrow."
+msgstr "Grazie per essere passato. L'assistente si prende una pausa fino a domani."
 
 msgid "The assistant is currently switched off."
 msgstr "L'assistente è momentaneamente disattivato."

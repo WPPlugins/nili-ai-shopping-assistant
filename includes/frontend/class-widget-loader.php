@@ -339,6 +339,17 @@ class Widget_Loader {
 			'attach'        => __( 'Search with a photo', 'nili-ai-shopping-assistant' ),
 			'removeImage'   => __( 'Remove photo', 'nili-ai-shopping-assistant' ),
 			'thinking'      => __( 'Thinking…', 'nili-ai-shopping-assistant' ),
+			'addToBasket'   => __( 'Add to basket', 'nili-ai-shopping-assistant' ),
+			'adding'        => __( 'Adding…', 'nili-ai-shopping-assistant' ),
+			'added'         => __( 'Added', 'nili-ai-shopping-assistant' ),
+			'addFailed'     => __( 'Could not add it', 'nili-ai-shopping-assistant' ),
+			'chooseOptions' => __( 'Choose options', 'nili-ai-shopping-assistant' ),
+			'viewProduct'   => __( 'View', 'nili-ai-shopping-assistant' ),
+			'viewBasket'    => __( 'View basket', 'nili-ai-shopping-assistant' ),
+			'inStock'       => __( 'In stock', 'nili-ai-shopping-assistant' ),
+			'outOfStock'    => __( 'Out of stock', 'nili-ai-shopping-assistant' ),
+			'onBackorder'   => __( 'On backorder', 'nili-ai-shopping-assistant' ),
+			'wasPrice'      => __( 'Original price', 'nili-ai-shopping-assistant' ),
 			/*
 			 * "Check important details" said the same thing twice. One short line under a
 			 * composer is read; two are skimmed past.
@@ -351,6 +362,7 @@ class Widget_Loader {
 			'helpful'       => __( 'This was helpful', 'nili-ai-shopping-assistant' ),
 			'notHelpful'    => __( 'This was not helpful', 'nili-ai-shopping-assistant' ),
 			'thanks'        => __( 'Thanks for the feedback.', 'nili-ai-shopping-assistant' ),
+			'ratingFailed'  => __( 'Your rating was not saved. Please try again.', 'nili-ai-shopping-assistant' ),
 			'error'         => __( 'Something went wrong. Please try again.', 'nili-ai-shopping-assistant' ),
 			'offline'       => __( 'You appear to be offline.', 'nili-ai-shopping-assistant' ),
 			'imageTooBig'   => __( 'That image is too large.', 'nili-ai-shopping-assistant' ),

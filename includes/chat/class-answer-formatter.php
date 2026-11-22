@@ -28,8 +28,9 @@ class Answer_Formatter {
 	public static function to_html( $text ) {
 		$text = self::strip_citations( str_replace( "\x1A", '', (string) $text ) );
 		$text = esc_html( $text );
+		$text = preg_replace( '/([:\x{FF1A}])[ \t]+([-*]|\d+\.)[ \t]+(?=\S[^\n]*\n[ \t]*(?:[-*]|\d+\.)[ \t])/u', "$1\n$2 ", (string) $text );
 
-		$blocks = preg_split( '/\n{2,}/', $text, -1, PREG_SPLIT_NO_EMPTY );
+		$blocks = preg_split( '/\n{2,}/', (string) $text, -1, PREG_SPLIT_NO_EMPTY );
 		if ( ! $blocks ) {
 			return '';
 		}
@@ -42,33 +43,51 @@ class Answer_Formatter {
 				continue;
 			}
 
-			$lines     = preg_split( '/\n/', $block );
-			$is_bullet = true;
+			$cards = Product_Cards::token_indexes( $block );
 
-			foreach ( $lines as $line ) {
-				if ( ! preg_match( '/^\s*(?:[-*]|\d+\.)\s+/', $line ) ) {
-					$is_bullet = false;
-					break;
-				}
-			}
-
-			if ( $is_bullet && $lines ) {
-				$ordered = (bool) preg_match( '/^\s*\d+\.\s+/', $lines[0] );
-				$items   = '';
-
-				foreach ( $lines as $line ) {
-					$item   = preg_replace( '/^\s*(?:[-*]|\d+\.)\s+/', '', $line );
-					$items .= '<li>' . self::inline( $item ) . '</li>';
-				}
-
-				$html .= $ordered ? '<ol>' . $items . '</ol>' : '<ul>' . $items . '</ul>';
+			if ( null !== $cards ) {
+				$html .= '<div class="np-cards" data-np-cards="' . esc_attr( implode( ',', $cards ) ) . '"></div>';
 				continue;
 			}
 
-			$html .= '<p>' . self::inline( str_replace( "\n", '<br />', $block ) ) . '</p>';
+			$run  = array();
+			$kind = '';
+
+			foreach ( preg_split( '/\n/', $block ) as $line ) {
+				$this_kind = preg_match( '/^\s*(?:[-*]|\d+\.)\s+/', $line ) ? 'list' : 'text';
+
+				if ( $this_kind !== $kind ) {
+					$html .= self::run_html( $run, $kind );
+					$run   = array();
+					$kind  = $this_kind;
+				}
+
+				$run[] = $line;
+			}
+
+			$html .= self::run_html( $run, $kind );
 		}
 
 		return $html;
+	}
+
+	private static function run_html( array $lines, $kind ) {
+		if ( ! $lines ) {
+			return '';
+		}
+
+		if ( 'list' !== $kind ) {
+			return '<p>' . preg_replace( '#(?:\s*<br />)+\s*$#', '', self::inline( implode( '<br />', $lines ) ) ) . '</p>';
+		}
+
+		$ordered = (bool) preg_match( '/^\s*\d+\.\s+/', $lines[0] );
+		$items   = '';
+
+		foreach ( $lines as $line ) {
+			$items .= '<li>' . self::inline( preg_replace( '/^\s*(?:[-*]|\d+\.)\s+/', '', $line ) ) . '</li>';
+		}
+
+		return $ordered ? '<ol>' . $items . '</ol>' : '<ul>' . $items . '</ul>';
 	}
 
 	/**
@@ -78,8 +97,8 @@ class Answer_Formatter {
 	 * @return string
 	 */
 	public static function to_plain( $text ) {
-		$text = self::strip_citations( (string) $text );
-		$text = preg_replace( '/!\[([^\]]*)\]\(([^)\s]+)\)/', '$1', $text );
+		$text = self::strip_citations( Product_Cards::strip_tokens( (string) $text ) );
+		$text = preg_replace( '/!\[([^\]]*)\]\(([^)\s]+)\)/', '', $text );
 		$text = preg_replace( '/\[([^\]]+)\]\(([^)\s]+)\)/', '$1', (string) $text );
 		$text = str_replace( array( '**', '__', '*', '`' ), '', (string) $text );
 
@@ -95,11 +114,36 @@ class Answer_Formatter {
 	 * @param string $text Raw model output.
 	 * @return string
 	 */
+	public static function undash( $text ) {
+		$parts = preg_split( '/(!?\[[^\[\]]*\]\([^)\s]*\)|https?:\/\/\S+|`[^`\n]*`)/u', (string) $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+
+		if ( ! is_array( $parts ) ) {
+			return (string) $text;
+		}
+
+		foreach ( $parts as $i => $part ) {
+			if ( 1 === $i % 2 ) {
+				continue;
+			}
+
+			$part = preg_replace( '/(?<=[\p{L}\p{N}])[\x{2013}\x{2014}](?=[\p{L}\p{N}])/u', '-', (string) $part );
+			$part = preg_replace( '/^([ \t]*)[\x{2013}\x{2014}][ \t]*/mu', '$1', (string) $part );
+			$part = preg_replace( '/[ \t]*[\x{2013}\x{2014}]+[ \t]*/u', ', ', (string) $part );
+			$part = preg_replace( '/,\s*([,.;:!?])/u', '$1', (string) $part );
+
+			$parts[ $i ] = $part;
+		}
+
+		return implode( '', $parts );
+	}
+
 	public static function strip_citations( $text ) {
+		$text = self::undash( (string) $text );
 		$text = preg_replace( '/【[^】]*】/u', '', (string) $text );
 		$text = preg_replace( '/\x{3010}[^\x{3011}]*\x{3011}/u', '', (string) $text );
 		$text = preg_replace( '/\[\s*\d+\s*:\s*\d+\s*[^\]]*source[^\]]*\]/iu', '', (string) $text );
-		$text = preg_replace( '/\s{2,}/u', ' ', (string) $text );
+		$text = preg_replace( '/[^\S\n]{2,}/u', ' ', (string) $text );
+		$text = preg_replace( '/[^\S\n]*\n[^\S\n]*\n\s*/u', "\n\n", (string) $text );
 
 		return trim( (string) $text );
 	}
@@ -119,7 +163,7 @@ class Answer_Formatter {
 
 				if ( '!' === $m[1] ) {
 					if ( '' === $url || ! self::image_allowed( $url ) ) {
-						return $m[2];
+						return '';
 					}
 
 					return $stash(
@@ -140,16 +184,26 @@ class Answer_Formatter {
 			(string) $text
 		);
 
-		$text = preg_replace( '/\*\*([^*]+)\*\*/', '<strong>$1</strong>', (string) $text );
-		$text = preg_replace( '/(?<!\*)\*([^*\n]+)\*(?!\*)/', '<em>$1</em>', (string) $text );
-
-		return (string) preg_replace_callback(
-			'/\x1A(\d+)\x1A/',
-			static function ( $m ) use ( &$tokens ) {
-				return isset( $tokens[ (int) $m[1] ] ) ? $tokens[ (int) $m[1] ] : '';
+		$text = preg_replace_callback(
+			'/`([^`\n]+)`/',
+			static function ( $m ) use ( $stash ) {
+				return $stash( '<code>' . $m[1] . '</code>' );
 			},
 			(string) $text
 		);
+
+		$text = preg_replace( '/\*\*([^*]+)\*\*/', '<strong>$1</strong>', (string) $text );
+		$text = preg_replace( '/(?<!\*)\*([^*\n]+)\*(?!\*)/', '<em>$1</em>', (string) $text );
+
+		$restore = static function ( $m ) use ( &$tokens ) {
+			return isset( $tokens[ (int) $m[1] ] ) ? $tokens[ (int) $m[1] ] : '';
+		};
+
+		for ( $pass = 0; $pass <= count( $tokens ) && false !== strpos( (string) $text, "\x1A" ); $pass++ ) {
+			$text = preg_replace_callback( '/\x1A(\d+)\x1A/', $restore, (string) $text );
+		}
+
+		return str_replace( "\x1A", '', (string) $text );
 	}
 
 	public static function image_hosts() {
@@ -172,7 +226,7 @@ class Answer_Formatter {
 		return array_values( array_unique( array_filter( array_map( 'strtolower', array_map( 'strval', $hosts ) ) ) ) );
 	}
 
-	private static function image_allowed( $url ) {
+	public static function image_allowed( $url ) {
 		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 
 		return '' !== $host && in_array( $host, self::image_hosts(), true );

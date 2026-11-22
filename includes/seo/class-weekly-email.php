@@ -113,6 +113,18 @@ class Weekly_Email {
 			);
 		}
 
+		$wins = self::wins( $home );
+
+		if ( $wins ) {
+			$items = '';
+
+			foreach ( $wins as $win ) {
+				$items .= '<li style="margin:0 0 8px">' . esc_html( (string) $win['text'] ) . '</li>';
+			}
+
+			$blocks[] = self::block( __( 'Recent sales after a chat', 'nili-ai-shopping-assistant' ), '<ul style="margin:0;padding-left:20px">' . $items . '</ul>' );
+		}
+
 		$blocks[] = self::block(
 			__( 'Questions this week', 'nili-ai-shopping-assistant' ),
 			self::rows(
@@ -153,7 +165,8 @@ class Weekly_Email {
 			$items = '';
 
 			foreach ( $alerts as $alert ) {
-				$items .= '<li style="margin:0 0 8px">' . esc_html( (string) ( $alert['text'] ?? '' ) ) . '</li>';
+				$detail = (string) ( $alert['detail'] ?? '' );
+				$items .= '<li style="margin:0 0 8px">' . esc_html( (string) ( $alert['text'] ?? '' ) ) . ( '' !== $detail ? '<br />' . esc_html( $detail ) : '' ) . '</li>';
 			}
 
 			$blocks[] = self::block( __( 'Something unusual', 'nili-ai-shopping-assistant' ), '<ul style="margin:0;padding-left:20px">' . $items . '</ul>' );
@@ -181,6 +194,25 @@ class Weekly_Email {
 			. '<p style="margin:24px 0 0"><a href="' . esc_url( admin_url( 'admin.php?page=nili' ) ) . '" style="color:#1d1d1b;font-weight:bold">' . esc_html__( 'Open Nili', 'nili-ai-shopping-assistant' ) . '</a></p>'
 			. '<p style="margin:12px 0 0;color:#6b6b66;font-size:13px">' . esc_html__( 'You get this each Monday because you asked for it in Nili. You can turn it off there.', 'nili-ai-shopping-assistant' ) . '</p>'
 			. '</div></body></html>';
+	}
+
+	public static function wins( $home, $now = 0 ) {
+		$now  = $now ? (int) $now : time();
+		$home = is_array( $home ) ? $home : array();
+
+		if ( empty( $home['results']['has_shop'] ) || empty( $home['wins']['logging'] ) ) {
+			return array();
+		}
+
+		$wins = array();
+
+		foreach ( (array) ( $home['wins']['items'] ?? array() ) as $win ) {
+			if ( is_array( $win ) && '' !== (string) ( $win['text'] ?? '' ) && (int) ( $win['at'] ?? 0 ) >= $now - 7 * DAY_IN_SECONDS ) {
+				$wins[] = $win;
+			}
+		}
+
+		return array_slice( $wins, 0, 3 );
 	}
 
 	/**

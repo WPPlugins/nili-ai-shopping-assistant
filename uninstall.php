@@ -51,6 +51,11 @@ function nili_uninstall_site() {
 	delete_option( 'nili_seo_weekly_email' );
 	delete_option( 'nili_alerts' );
 	delete_option( 'nili_ask_store' );
+	delete_option( 'nili_suggestions' );
+	delete_option( 'nili_stock_alert_results' );
+	delete_option( 'nili_service_health' );
+	delete_option( 'nili_status_hidden_ok' );
+	delete_transient( 'nili_suggest_counts' );
 	$nili_test_page = (int) get_option( 'nili_test_page', 0 );
 	if ( $nili_test_page && 'page' === get_post_type( $nili_test_page ) ) {
 		wp_delete_post( $nili_test_page, true );

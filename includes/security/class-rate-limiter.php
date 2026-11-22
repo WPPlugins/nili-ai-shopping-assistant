@@ -206,29 +206,68 @@ class Rate_Limiter {
 		return 'auto' === self::daily_cap_mode() ? \Nili\Plan::daily_default() : (int) Settings::get( 'daily_cap' );
 	}
 
+	public static function is_owner() {
+		if ( ! function_exists( 'current_user_can' ) || ! function_exists( 'is_user_logged_in' ) || ! is_user_logged_in() ) {
+			return false;
+		}
+
+		return self::owner( true, current_user_can( 'manage_woocommerce' ), current_user_can( 'manage_options' ) );
+	}
+
+	public static function owner( $logged_in, $manages_shop, $manages_site ) {
+		return (bool) $logged_in && ( (bool) $manages_shop || (bool) $manages_site );
+	}
+
+	public static function over_cap( $cap, $counted, $owner ) {
+		return (int) $cap > 0 && ! $owner && (int) $counted >= (int) $cap;
+	}
+
+	public static function owner_messages_today() {
+		$data = get_transient( self::hit_key( 'owner_day', gmdate( 'Y-m-d' ) ) );
+
+		return is_array( $data ) && (int) ( $data['until'] ?? 0 ) > time() ? max( 0, (int) ( $data['n'] ?? 0 ) ) : 0;
+	}
+
+	public static function counted( $all, $owner ) {
+		return max( 0, (int) $all - max( 0, (int) $owner ) );
+	}
+
 	private static function check_daily_cap() {
 		$cap = self::daily_cap();
 		if ( $cap <= 0 ) {
 			return true;
 		}
 
-		if ( self::messages_today() >= $cap ) {
+		$owner = self::is_owner();
+
+		if ( self::over_cap( $cap, $owner ? 0 : self::messages_today(), $owner ) ) {
 			return new WP_Error(
 				'nili_daily_cap',
-				__( 'The assistant has reached its limit for today and will be back tomorrow.', 'nili-ai-shopping-assistant' ),
-				array( 'status' => 429 )
+				self::cap_message(),
+				array(
+					'status' => 429,
+					'calm'   => true,
+				)
 			);
 		}
 
 		return true;
 	}
 
+	public static function cap_message() {
+		return __( 'Thanks for stopping by. The assistant is taking a break until tomorrow.', 'nili-ai-shopping-assistant' ) . ' ' . \Nili\Store_Contact::sentence();
+	}
+
 	/**
-	 * Messages answered so far today.
+	 * Messages answered so far today that count toward the daily cap.
 	 *
 	 * @return int
 	 */
 	public static function messages_today() {
+		return self::counted( self::all_messages_today(), self::owner_messages_today() );
+	}
+
+	public static function all_messages_today() {
 		global $wpdb;
 
 		$table = Activator::table( 'usage' );
@@ -246,9 +285,10 @@ class Rate_Limiter {
 	 *
 	 * @param array $usage Token counts from the provider.
 	 * @param bool  $error Whether the exchange failed.
+	 * @param bool  $count Whether it counts as a message toward the daily cap.
 	 * @return void
 	 */
-	public static function record( array $usage = array(), $error = false ) {
+	public static function record( array $usage = array(), $error = false, $count = true ) {
 		global $wpdb;
 
 		$table = Activator::table( 'usage' );
@@ -256,22 +296,29 @@ class Rate_Limiter {
 		$in    = isset( $usage['in'] ) ? (int) $usage['in'] : 0;
 		$out   = isset( $usage['out'] ) ? (int) $usage['out'] : 0;
 		$fail  = $error ? 1 : 0;
+		$one   = $count ? 1 : 0;
+
+		if ( $count && self::is_owner() ) {
+			self::hit( 'owner_day', $day, DAY_IN_SECONDS );
+		}
 
 		// A single upsert avoids the read-modify-write race two visitors
 		// arriving in the same second would otherwise cause.
 		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
 			$wpdb->prepare(
 				"INSERT INTO {$table} (day, messages, tokens_in, tokens_out, errors)
-				 VALUES (%s, 1, %d, %d, %d)
+				 VALUES (%s, %d, %d, %d, %d)
 				 ON DUPLICATE KEY UPDATE
-					messages = messages + 1,
+					messages = messages + %d,
 					tokens_in = tokens_in + %d,
 					tokens_out = tokens_out + %d,
 					errors = errors + %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				$day,
+				$one,
 				$in,
 				$out,
 				$fail,
+				$one,
 				$in,
 				$out,
 				$fail

@@ -81,6 +81,7 @@ class Plugin {
 		add_action( 'rest_api_init', array( new Rest_Router(), 'register_routes' ) );
 		add_action( Activator::CRON_REFRESH, array( $this, 'run_scheduled_refresh' ) );
 		\Nili\Knowledge\Change_Watcher::register();
+		\Nili\Knowledge\Source_Shipping::register();
 		\Nili\Seo\Scanner::register();
 		\Nili\Seo\Weekly_Email::register();
 		Alerts::register();
@@ -115,6 +116,7 @@ class Plugin {
 	public function run_retention() {
 		Feedback_Log::purge_expired();
 		Interactions::purge_expired();
+		Suggestions::forget();
 		Activity::purge_expired();
 		\Nili\Frontend\Consent_Log::prune();
 	}

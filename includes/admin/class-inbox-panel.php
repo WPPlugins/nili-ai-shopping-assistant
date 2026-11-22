@@ -96,8 +96,9 @@ class Inbox_Panel {
 
 		return new WP_REST_Response(
 			array(
-				'done'  => true,
-				'count' => Inbox::count(),
+				'done'    => true,
+				'count'   => Inbox::count(),
+				'message' => 'approve' === $verb ? Inbox::report( $source ) : '',
 			)
 		);
 	}
@@ -170,8 +171,68 @@ class Inbox_Panel {
 		);
 	}
 
+	public static function sent_lines( array $results, $now = null ) {
+		$now   = null === $now ? time() : (int) $now;
+		$lines = array();
+
+		foreach ( array_reverse( $results ) as $row ) {
+			$at = (int) ( $row['at'] ?? 0 );
+
+			if ( $at < $now - 14 * DAY_IN_SECONDS ) {
+				continue;
+			}
+
+			$sent   = (int) ( $row['sent'] ?? 0 );
+			$failed = (int) ( $row['failed'] ?? 0 );
+			$when   = sprintf( /* translators: %s: how long ago, e.g. "2 hours". */ __( '%s ago', 'nili-ai-shopping-assistant' ), human_time_diff( $at, $now ) );
+
+			if ( $failed > 0 ) {
+				$lines[] = sprintf(
+					/* translators: 1: product name, 2: shoppers emailed, 3: shoppers not emailed, 4: how long ago. */
+					__( '%1$s: sent to %2$s, could not be sent to %3$s, %4$s.', 'nili-ai-shopping-assistant' ),
+					(string) ( $row['product'] ?? '' ),
+					number_format_i18n( $sent ),
+					number_format_i18n( $failed ),
+					$when
+				);
+				continue;
+			}
+
+			$lines[] = sprintf(
+				/* translators: 1: product name, 2: number of shoppers, 3: how long ago. */
+				_n( '%1$s: sent to %2$s shopper, %3$s.', '%1$s: sent to %2$s shoppers, %3$s.', $sent, 'nili-ai-shopping-assistant' ),
+				(string) ( $row['product'] ?? '' ),
+				number_format_i18n( $sent ),
+				$when
+			);
+		}
+
+		return $lines;
+	}
+
+	public static function render_sent() {
+		$lines = self::sent_lines( \Nili\Stock_Alerts::results() );
+
+		if ( ! $lines ) {
+			return;
+		}
+		?>
+		<div class="np-card" data-np-stock-sent>
+			<h2><?php esc_html_e( 'Back in stock emails you approved', 'nili-ai-shopping-assistant' ); ?></h2>
+			<ul class="np-toplist">
+				<?php foreach ( $lines as $line ) : ?>
+					<li><span class="np-toplist__q"><?php echo esc_html( $line ); ?></span></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="np-field__hint"><?php esc_html_e( 'These go from your site\'s own email address. If a shopper says one never arrived, check that your site can send email, for example with an email sending plugin.', 'nili-ai-shopping-assistant' ); ?></p>
+		</div>
+		<?php
+	}
+
 	public static function render_home() {
 		$items = Inbox::items();
+
+		self::render_sent();
 
 		if ( ! $items ) {
 			return;
@@ -230,7 +291,7 @@ class Inbox_Panel {
 			<form class="np-answer__form" id="<?php echo esc_attr( $form ); ?>" data-np-answer-form hidden>
 				<label class="np-field" for="<?php echo esc_attr( $text ); ?>-q">
 					<span class="np-field__label"><?php esc_html_e( 'The question, as shoppers will see it answered', 'nili-ai-shopping-assistant' ); ?></span>
-					<input type="text" id="<?php echo esc_attr( $text ); ?>-q" name="question" maxlength="<?php echo esc_attr( Owner_Answers::QUESTION_LENGTH ); ?>" value="<?php echo esc_attr( Owner_Answers::clean_question( (string) ( $gap['question'] ?? '' ) ) ); ?>" />
+					<input type="text" id="<?php echo esc_attr( $text ); ?>-q" name="question" maxlength="<?php echo esc_attr( Owner_Answers::QUESTION_LENGTH ); ?>" value="<?php echo esc_attr( Owner_Answers::clean_question( \Nili\Privacy_Tools::mask_details( (string) ( $gap['question'] ?? '' ) ) ) ); ?>" />
 				</label>
 				<label class="np-field" for="<?php echo esc_attr( $text ); ?>">
 					<span class="np-field__label"><?php esc_html_e( 'Your answer', 'nili-ai-shopping-assistant' ); ?></span>

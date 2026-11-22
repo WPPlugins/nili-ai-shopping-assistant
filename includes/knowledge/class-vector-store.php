@@ -295,7 +295,7 @@ class Vector_Store {
 	 * @param array $candidates   Optional id whitelist from the lexical pass.
 	 * @return array List of rows with a 'score' key.
 	 */
-	public static function search_by_vector( array $query_vector, $limit = 8, array $candidates = array() ) {
+	public static function search_by_vector( array $query_vector, $limit = 8, array $candidates = array(), $pages = 0 ) {
 		global $wpdb;
 
 		if ( ! $query_vector ) {
@@ -310,7 +310,7 @@ class Vector_Store {
 			$placeholders = implode( ', ', array_fill( 0, count( $candidates ), '%d' ) );
 			$rows         = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
 				$wpdb->prepare(
-					"SELECT id, embedding FROM {$table} WHERE embedding IS NOT NULL AND dimensions = %d AND id IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					"SELECT id, source_type, embedding FROM {$table} WHERE embedding IS NOT NULL AND dimensions = %d AND id IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 					array_merge( array( $dims ), array_map( 'intval', $candidates ) )
 				),
 				ARRAY_A
@@ -318,7 +318,7 @@ class Vector_Store {
 		} else {
 			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
 				$wpdb->prepare(
-					"SELECT id, embedding FROM {$table} WHERE embedding IS NOT NULL AND dimensions = %d ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					"SELECT id, source_type, embedding FROM {$table} WHERE embedding IS NOT NULL AND dimensions = %d ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 					$dims,
 					self::SCAN_LIMIT
 				),
@@ -339,7 +339,8 @@ class Vector_Store {
 			);
 		}
 
-		$scored = array();
+		$scored  = array();
+		$content = array();
 		foreach ( (array) $rows as $row ) {
 			$vector = self::unpack( $row['embedding'] );
 			if ( count( $vector ) !== $dims ) {
@@ -352,6 +353,10 @@ class Vector_Store {
 			}
 
 			$scored[ (int) $row['id'] ] = $dot;
+
+			if ( 'product' !== ( $row['source_type'] ?? 'product' ) ) {
+				$content[ (int) $row['id'] ] = $dot;
+			}
 		}
 
 		if ( ! $scored ) {
@@ -360,6 +365,16 @@ class Vector_Store {
 
 		arsort( $scored );
 		$top = array_slice( $scored, 0, max( 1, (int) $limit ), true );
+
+		if ( $pages > 0 && $content ) {
+			arsort( $content );
+
+			foreach ( array_slice( $content, 0, (int) $pages, true ) as $id => $dot ) {
+				if ( ! isset( $top[ $id ] ) ) {
+					$top[ $id ] = $dot;
+				}
+			}
+		}
 
 		return self::hydrate( array_keys( $top ), $top );
 	}
@@ -386,6 +401,12 @@ class Vector_Store {
 		$table = self::table();
 
 		if ( self::has_fulltext_index() ) {
+			$terms = self::fulltext_terms( $terms );
+
+			if ( ! $terms ) {
+				return array();
+			}
+
 			$expression = implode( ' ', array_map( static function ( $term ) {
 				return '+' . $term . '*';
 			}, array_slice( $terms, 0, 12 ) ) );
@@ -435,6 +456,79 @@ class Vector_Store {
 		}
 
 		return $scores ? self::hydrate( array_keys( $scores ), $scores ) : array();
+	}
+
+	public static function fulltext_terms( array $terms ) {
+		$out = array();
+
+		foreach ( $terms as $term ) {
+			foreach ( preg_split( '/[-_]+/u', (string) $term, -1, PREG_SPLIT_NO_EMPTY ) as $part ) {
+				if ( mb_strlen( $part ) >= 3 ) {
+					$out[] = $part;
+				}
+			}
+		}
+
+		$out = array_values( array_unique( $out ) );
+
+		if ( $out ) {
+			return $out;
+		}
+
+		return array_values( array_filter( array_map( static function ( $term ) {
+			return preg_replace( '/[-_]+/u', '', (string) $term );
+		}, $terms ) ) );
+	}
+
+	public static function by_urls( array $urls, $limit = 3 ) {
+		global $wpdb;
+
+		$wanted = array();
+
+		foreach ( $urls as $url ) {
+			$url = trim( (string) $url );
+
+			if ( '' !== $url ) {
+				$wanted[] = untrailingslashit( $url );
+				$wanted[] = trailingslashit( $url );
+			}
+		}
+
+		$wanted = array_values( array_unique( $wanted ) );
+
+		if ( ! $wanted ) {
+			return array();
+		}
+
+		$table        = self::table();
+		$placeholders = implode( ', ', array_fill( 0, count( $wanted ), '%s' ) );
+		$rows         = (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				"SELECT id, source_type, source_id, title, url, image_url, body FROM {$table} WHERE chunk_index = 0 AND url IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$wanted
+			),
+			ARRAY_A
+		);
+
+		$by_url = array();
+
+		foreach ( $rows as $row ) {
+			$row['id']    = (int) $row['id'];
+			$row['score'] = 1.0;
+			$by_url[ untrailingslashit( (string) $row['url'] ) ] = $row;
+		}
+
+		$out = array();
+
+		foreach ( $urls as $url ) {
+			$key = untrailingslashit( trim( (string) $url ) );
+
+			if ( isset( $by_url[ $key ] ) && ! isset( $out[ $key ] ) ) {
+				$out[ $key ] = $by_url[ $key ];
+			}
+		}
+
+		return array_slice( array_values( $out ), 0, max( 1, (int) $limit ) );
 	}
 
 	/**

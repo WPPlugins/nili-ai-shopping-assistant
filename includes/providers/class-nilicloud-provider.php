@@ -30,6 +30,8 @@ class Nilicloud_Provider extends Abstract_Provider {
 
 	const PRIVACY_URL = 'https://nili.chat/privacy/';
 
+	const ANSWERED_KEY = 'nili_cloud_answered';
+
 	/**
 	 * {@inheritDoc}
 	 *
@@ -179,8 +181,11 @@ class Nilicloud_Provider extends Abstract_Provider {
 				'cloud_plan_label' => isset( $body['plan_label'] ) ? (string) $body['plan_label'] : '',
 				'cloud_allowance'  => isset( $body['monthly_answers'] ) ? (int) $body['monthly_answers'] : 0,
 				'cloud_features'   => self::features( $body ),
+				'cloud_lost_at'    => 0,
 			)
 		);
+
+		\Nili\Service_Health::answered();
 
 		// Whether semantic matching is available is answered by /status, which
 		// is also the call that proves the freshly issued token works.
@@ -224,7 +229,7 @@ class Nilicloud_Provider extends Abstract_Provider {
 		if ( 401 === $code ) {
 			// The token was revoked or rotated on our side. Clearing it makes
 			// the next request re-activate rather than fail forever.
-			Settings::update( array( 'cloud_token' => '' ) );
+			Settings::update( self::lost_changes( (int) Settings::get( 'cloud_lost_at' ), time() ) );
 
 			return new WP_Error( 'nili_cloud_token', __( 'This site needs to reconnect to Nili.', 'nili-ai-shopping-assistant' ) );
 		}
@@ -239,6 +244,7 @@ class Nilicloud_Provider extends Abstract_Provider {
 				'cloud_plan_label' => isset( $body['plan_label'] ) ? (string) $body['plan_label'] : '',
 				'cloud_allowance'  => isset( $body['limit'] ) ? (int) $body['limit'] : 0,
 				'cloud_used'       => isset( $body['used'] ) ? (int) $body['used'] : 0,
+				'cloud_status'     => self::status_of( $body ),
 				'cloud_embeddings'    => ! empty( $body['embeddings'] ),
 				'cloud_features'      => self::features( $body ),
 				'cloud_search_latest' => isset( $body['search'] ) && isset( self::SPACES[ $body['search'] ] ) ? (string) $body['search'] : (string) Settings::get( 'cloud_search_latest' ),
@@ -246,6 +252,64 @@ class Nilicloud_Provider extends Abstract_Provider {
 		);
 
 		return $body;
+	}
+
+	public static function lost_changes( $lost_at, $now ) {
+		return array(
+			'cloud_token'   => '',
+			'cloud_lost_at' => (int) $lost_at > 0 ? (int) $lost_at : (int) $now,
+		);
+	}
+
+	public static function answer_counted( $now = null ) {
+		set_transient( self::ANSWERED_KEY, null === $now ? time() : (int) $now, DAY_IN_SECONDS );
+	}
+
+	public static function status_of( $body ) {
+		return is_array( $body ) && isset( $body['status'] ) && 'frozen' === $body['status'] ? 'frozen' : '';
+	}
+
+	public static function remember_refusal( $error ) {
+		if ( is_wp_error( $error ) && 'nili_paused' === $error->get_error_code() ) {
+			$data = $error->get_error_data();
+
+			if ( is_array( $data ) && 'frozen' === ( $data['upstream'] ?? '' ) ) {
+				Settings::flush();
+				Settings::update( array( 'cloud_status' => 'frozen' ) );
+
+				return true;
+			}
+
+			return false;
+		}
+
+		if ( ! is_wp_error( $error ) || 'nili_allowance' !== $error->get_error_code() ) {
+			return false;
+		}
+
+		$data = $error->get_error_data();
+
+		if ( ! is_array( $data ) || 'quota_reached' !== ( $data['upstream'] ?? '' ) || ! isset( $data['used'], $data['limit'] ) ) {
+			return false;
+		}
+
+		Settings::flush();
+		Settings::update(
+			array(
+				'cloud_used'      => max( 0, (int) $data['used'] ),
+				'cloud_allowance' => max( 0, (int) $data['limit'] ),
+			)
+		);
+
+		return true;
+	}
+
+	protected function normalise_error( $code, $raw ) {
+		$error = parent::normalise_error( $code, $raw );
+
+		self::remember_refusal( $error );
+
+		return $error;
 	}
 
 	/**
@@ -433,8 +497,16 @@ class Nilicloud_Provider extends Abstract_Provider {
 			$payload['grounded'] = (bool) $options['grounded'];
 		}
 
+		if ( ! empty( $options['knowledge'] ) && is_string( $options['knowledge'] ) ) {
+			$payload['knowledge'] = substr( $options['knowledge'], 0, 64 );
+		}
+
 		if ( ! empty( $options['ticket'] ) && is_string( $options['ticket'] ) ) {
 			$payload['ticket'] = $options['ticket'];
+		}
+
+		if ( isset( $options['purpose'] ) && 'describe' === $options['purpose'] ) {
+			$payload['purpose'] = 'describe';
 		}
 
 		$ticket = '';
@@ -445,6 +517,7 @@ class Nilicloud_Provider extends Abstract_Provider {
 			function ( array $event ) use ( &$text, &$failure, &$ticket, $on_delta ) {
 				if ( isset( $event['ticket'] ) && is_string( $event['ticket'] ) && preg_match( '/^[A-Za-z0-9_-]{16,100}$/', $event['ticket'] ) ) {
 					$ticket = $event['ticket'];
+					self::answer_counted();
 				}
 
 				if ( isset( $event['t'] ) ) {
@@ -458,7 +531,7 @@ class Nilicloud_Provider extends Abstract_Provider {
 				}
 
 				if ( isset( $event['message'] ) ) {
-					$failure = new WP_Error( 'nili_cloud_error', (string) $event['message'] );
+					$failure = new WP_Error( 'nili_cloud_error', (string) $event['message'], array( 'upstream' => isset( $event['code'] ) && is_string( $event['code'] ) ? sanitize_key( $event['code'] ) : '' ) );
 				}
 			}
 		);

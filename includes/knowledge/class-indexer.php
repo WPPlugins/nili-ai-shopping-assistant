@@ -69,6 +69,12 @@ class Indexer {
 		);
 	}
 
+	public static function version() {
+		$state = self::state();
+
+		return substr( sha1( (string) $state['started'] . '|' . (string) $state['finished'] ), 0, 16 );
+	}
+
 	/**
 	 * Persist run state.
 	 *
@@ -266,6 +272,13 @@ class Indexer {
 
 		$outcome += $answers;
 
+		$shipping = $this->store( Source_Shipping::records(), Source_Shipping::TYPE, $state['mode'] );
+		if ( is_wp_error( $shipping ) ) {
+			return $this->fail( $shipping );
+		}
+
+		$outcome += $shipping;
+
 		return self::save(
 			array(
 				'stage'     => 'prune',
@@ -285,7 +298,7 @@ class Indexer {
 		$since = (string) $state['started'];
 
 		if ( '' !== $since ) {
-			foreach ( array( Source_Products::TYPE, Source_Content::TYPE, Source_Files::TYPE, Source_Owner_Answers::TYPE ) as $type ) {
+			foreach ( array( Source_Products::TYPE, Source_Content::TYPE, Source_Files::TYPE, Source_Owner_Answers::TYPE, Source_Shipping::TYPE ) as $type ) {
 				// Only prune buckets this run actually visited, or disabling a
 				// source would quietly delete the records of another.
 				if ( Source_Products::TYPE === $type && ! Settings::get( 'index_products' ) ) {

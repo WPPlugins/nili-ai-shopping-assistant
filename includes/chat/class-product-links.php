@@ -54,6 +54,21 @@ class Product_Links {
 			}
 		);
 
+		foreach ( $candidates as $candidate ) {
+			$trimmed = self::drop_trailing_links( $text, array( $candidate['url'] ) );
+
+			if ( $trimmed === rtrim( $text ) ) {
+				continue;
+			}
+
+			foreach ( $candidate['phrases'] as $phrase ) {
+				if ( null !== self::link_first( $trimmed, $phrase, $candidate['url'] ) ) {
+					$text = $trimmed;
+					break;
+				}
+			}
+		}
+
 		$mentioned = array();
 
 		foreach ( $candidates as $candidate ) {
@@ -80,15 +95,17 @@ class Product_Links {
 			}
 		);
 
-		$cards = array();
+		$cards  = array();
+		$carded = array();
 
 		foreach ( $mentioned as $candidate ) {
-			if ( ! $candidate['product'] || '' === $candidate['image'] || false !== strpos( $text, '](' . $candidate['image'] . ')' ) ) {
+			if ( ! $candidate['product'] || '' === $candidate['image'] || false !== strpos( $text, '](' . $candidate['image'] . ')' ) || ! Answer_Formatter::image_allowed( $candidate['image'] ) ) {
 				continue;
 			}
 
 			$name    = str_replace( array( '[', ']' ), '', $candidate['title'] );
-			$cards[] = '[' . $name . '](' . $candidate['url'] . ")\n![" . $name . '](' . $candidate['image'] . ')';
+			$cards[]  = '[' . $name . '](' . $candidate['url'] . ")\n![" . $name . '](' . $candidate['image'] . ')';
+			$carded[] = $candidate['url'];
 
 			if ( count( $cards ) >= self::MAX_CARDS ) {
 				break;
@@ -96,7 +113,17 @@ class Product_Links {
 		}
 
 		if ( $cards ) {
-			$text = rtrim( $text ) . "\n\n" . implode( "\n", $cards );
+			$text = rtrim( self::drop_trailing_links( $text, $carded ) ) . "\n\n" . implode( "\n", $cards );
+		}
+
+		return $text;
+	}
+
+	public static function drop_trailing_links( $text, array $urls ) {
+		$text = rtrim( (string) $text );
+
+		while ( preg_match( '/(^|[.!?:;।。！？]\s*|\n\s*)\[[^\[\]]*\]\(([^)\s]+)\)[.!]?$/u', $text, $match, PREG_OFFSET_CAPTURE ) && in_array( $match[2][0], $urls, true ) ) {
+			$text = rtrim( substr( $text, 0, $match[0][1] + strlen( $match[1][0] ) ) );
 		}
 
 		return $text;

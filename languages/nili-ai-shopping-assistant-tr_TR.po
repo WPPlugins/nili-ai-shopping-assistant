@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.3.0\nLanguage: tr_TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.0\nLanguage: tr_TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Bunu burada yapamam."
@@ -19,26 +19,59 @@ msgstr "Lütfen mesajınıza e-posta adresinizi yazın, böylece onu kullanabili
 msgid "Go to checkout"
 msgstr "Ödeme sayfasına git"
 
-msgid "View basket"
-msgstr "Sepeti görüntüle"
-
 msgid "I could not find an order with those details."
 msgstr "Bu bilgilerle eşleşen bir sipariş bulamadım."
+
+msgid "Order %1$s is %2$s."
+msgstr "%1$s numaralı siparişin durumu: %2$s."
+
+msgid "It was placed on %s."
+msgstr "%s tarihinde verildi."
+
+msgid "It contains %s."
+msgstr "İçeriği: %s."
+
+msgid "The total is %s."
+msgstr "Toplam tutar: %s."
+
+msgid "Tracking number: %s."
+msgstr "Kargo takip numarası: %s."
 
 msgid "The store already has requests for this order from today and will reply by email."
 msgstr "Mağaza bugün bu siparişle ilgili zaten talepler aldı ve e-posta ile yanıt verecek."
 
+msgid "That could not be sent to the store just now."
+msgstr "Bu işlem şu anda mağazaya gönderilemedi."
+
 msgid "The request was passed to the store. They will reply by email."
 msgstr "Talep mağazaya iletildi. E-posta ile yanıt verecekler."
 
-msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
-msgstr "Bir müşteri, mağaza asistanınızdan bir ürünü iade etmek veya değiştirmek istedi. Siparişte hiçbir değişiklik yapılmadı. Bundan sonra ne olacağına siz karar verirsiniz."
+msgid "I have passed your request to the store. Nothing has been changed yet, and they will reply by email."
+msgstr "Talebinizi mağazaya ilettim. Henüz hiçbir değişiklik yapılmadı. Mağaza size e-postayla yanıt verecek."
+
+msgid "A shopper asked your shop assistant to cancel or change an order. Nothing on the order has been changed. You decide what happens next."
+msgstr "Bir müşteri, mağaza asistanınızdan bir siparişi iptal etmesini veya değiştirmesini istedi. Siparişte hiçbir değişiklik yapılmadı. Bundan sonra ne olacağına siz karar verin."
 
 msgid "Order: %s"
 msgstr "Sipariş: %s"
 
 msgid "Open the order: %s"
 msgstr "Siparişi aç: %s"
+
+msgid "What they asked for:"
+msgstr "İstedikleri:"
+
+msgid "Replying to this email goes to the email address on the order."
+msgstr "Bu e-postayı yanıtladığınızda yanıt siparişteki e-posta adresine gönderilir."
+
+msgid "The order has no email address, so you will need to contact them another way."
+msgstr "Siparişte e-posta adresi bulunmuyor, bu nedenle müşteriyle başka bir yoldan iletişime geçmeniz gerekir."
+
+msgid "A request to cancel or change order %1$s, %2$s"
+msgstr "%1$s numaralı siparişi iptal etme veya değiştirme talebi, %2$s"
+
+msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
+msgstr "Bir müşteri, mağaza asistanınızdan bir ürünü iade etmek veya değiştirmek istedi. Siparişte hiçbir değişiklik yapılmadı. Bundan sonra ne olacağına siz karar verirsiniz."
 
 msgid "Items:"
 msgstr "Ürünler:"
@@ -48,12 +81,6 @@ msgstr "Neden:"
 
 msgid "They would like: %s"
 msgstr "Şunu istiyor: %s"
-
-msgid "Replying to this email goes to the email address on the order."
-msgstr "Bu e-postayı yanıtladığınızda yanıt siparişteki e-posta adresine gönderilir."
-
-msgid "The order has no email address, so you will need to contact them another way."
-msgstr "Siparişte e-posta adresi bulunmuyor, bu nedenle müşteriyle başka bir yoldan iletişime geçmeniz gerekir."
 
 msgid "A return request for order %1$s, %2$s"
 msgstr "%1$s, %2$s numaralı sipariş için iade talebi"
@@ -69,6 +96,9 @@ msgstr "Mağaza kredisi"
 
 msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
 msgstr "Paylaşabileceğim bir indirim kodu yok. Güncel teklifler mağazanın kendi sayfalarında gösterilir."
+
+msgid "%1$s to %2$s"
+msgstr "%1$s - %2$s"
 
 msgid "Friendly"
 msgstr "Samimi"
@@ -703,6 +733,39 @@ msgstr "Fotoğrafı kaldır"
 msgid "Thinking…"
 msgstr "Düşünüyor…"
 
+msgid "Add to basket"
+msgstr "Sepete ekle"
+
+msgid "Adding…"
+msgstr "Ekleniyor…"
+
+msgid "Added"
+msgstr "Eklendi"
+
+msgid "Could not add it"
+msgstr "Eklenemedi"
+
+msgid "Choose options"
+msgstr "Seçenekleri belirleyin"
+
+msgid "View"
+msgstr "Görüntüle"
+
+msgid "View basket"
+msgstr "Sepeti görüntüle"
+
+msgid "In stock"
+msgstr "Stokta var"
+
+msgid "Out of stock"
+msgstr "Stokta yok"
+
+msgid "On backorder"
+msgstr "Ön siparişe açık"
+
+msgid "Original price"
+msgstr "Orijinal fiyat"
+
 msgid "AI can make mistakes."
 msgstr "Yapay zekâ hata yapabilir."
 
@@ -726,6 +789,9 @@ msgstr "Bu yardımcı olmadı"
 
 msgid "Thanks for the feedback."
 msgstr "Geri bildiriminiz için teşekkürler."
+
+msgid "Your rating was not saved. Please try again."
+msgstr "Puanınız kaydedilemedi. Lütfen tekrar deneyin."
 
 msgid "Something went wrong. Please try again."
 msgstr "Bir şeyler ters gitti. Lütfen tekrar deneyin."
@@ -772,8 +838,23 @@ msgstr "Gönderildi. Birisi inceleyecek."
 msgid "That could not be sent. Please try again shortly."
 msgstr "Gönderilemedi. Lütfen kısa süre sonra tekrar deneyin."
 
+msgid "Please type a question."
+msgstr "Lütfen bir soru yazın."
+
+msgid "That image could not be read."
+msgstr "Bu görsel okunamadı."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Lütfen JPEG, PNG, WebP veya GIF görseli yükleyin."
+
 msgid "Photo search is switched off for this store."
 msgstr "Bu mağazada fotoğrafla arama kapalı."
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "Bu görsel çok büyük. Lütfen 4 MB'tan küçük bir görsel kullanın."
+
+msgid "That file does not look like an image."
+msgstr "Bu dosya bir görsele benzemiyor."
 
 msgid "This assistant cannot read photos."
 msgstr "Bu asistan fotoğrafları okuyamaz."
@@ -781,8 +862,17 @@ msgstr "Bu asistan fotoğrafları okuyamaz."
 msgid "What is this? Do you have anything like it?"
 msgstr "Bu nedir? Buna benzer bir ürününüz var mı?"
 
+msgid "(The shopper sent a photo with no words)"
+msgstr "(Müşteri hiçbir açıklama yazmadan bir fotoğraf gönderdi)"
+
+msgid "Sorry, I can't do that here."
+msgstr "Üzgünüm, bunu burada yapamam."
+
 msgid "Done, it is in your basket."
 msgstr "Tamam, sepetinize eklendi."
+
+msgid "I could not find any orders on your account."
+msgstr "Hesabınızda hiç sipariş bulamadım."
 
 msgid "Sorry, something went wrong while looking that up. Please try asking again."
 msgstr "Üzgünüz, arama sırasında bir sorun oluştu. Lütfen tekrar sormayı deneyin."
@@ -793,29 +883,14 @@ msgstr "Başka bulmanıza yardımcı olabileceğim bir şey var mı?"
 msgid "Lots of questions right now. Please try again in a minute."
 msgstr "Şu anda çok fazla soru var. Lütfen bir dakika sonra tekrar deneyin."
 
-msgid "The assistant cannot answer more questions right now. Please contact the shop directly."
-msgstr "Asistan şu anda daha fazla soruyu yanıtlayamıyor. Lütfen doğrudan mağazayla iletişime geçin."
+msgid "The assistant cannot answer more questions right now."
+msgstr "Asistan şu anda daha fazla soruyu yanıtlayamıyor."
 
 msgid "The assistant is unavailable right now. Please try again later."
 msgstr "Asistan şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
 
 msgid "The assistant has not been set up yet."
 msgstr "Asistan henüz kurulmadı."
-
-msgid "That image could not be read."
-msgstr "Bu görsel okunamadı."
-
-msgid "Please upload a JPEG, PNG, WebP or GIF image."
-msgstr "Lütfen JPEG, PNG, WebP veya GIF görseli yükleyin."
-
-msgid "That image is too large. Please use one under 4 MB."
-msgstr "Bu görsel çok büyük. Lütfen 4 MB'tan küçük bir görsel kullanın."
-
-msgid "That file does not look like an image."
-msgstr "Bu dosya bir görsele benzemiyor."
-
-msgid "Please type a question."
-msgstr "Lütfen bir soru yazın."
 
 msgid "Your session expired. Refreshing…"
 msgstr "Oturumunuzun süresi doldu. Yenileniyor…"
@@ -825,6 +900,9 @@ msgstr "Asistan kullanılamıyor."
 
 msgid "That request did not come from this site."
 msgstr "Bu istek bu siteden gönderilmedi."
+
+msgid "Adding to the basket is not available here."
+msgstr "Burada sepete ekleme kullanılamıyor."
 
 msgid "Unrecognised rating."
 msgstr "Tanınmayan puan."
@@ -838,8 +916,8 @@ msgstr "Az önce çok fazla mesaj gönderdiniz. Lütfen tekrar sormadan önce bi
 msgid "Too many requests. Please wait a moment."
 msgstr "Çok fazla istek gönderildi. Lütfen biraz bekleyin."
 
-msgid "The assistant has reached its limit for today and will be back tomorrow."
-msgstr "Asistan bugün için sınırına ulaştı ve yarın tekrar kullanılabilecek."
+msgid "Thanks for stopping by. The assistant is taking a break until tomorrow."
+msgstr "Uğradığınız için teşekkürler. Asistan yarına kadar dinleniyor."
 
 msgid "The assistant is currently switched off."
 msgstr "Asistan şu anda kapalı."

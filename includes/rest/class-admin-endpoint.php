@@ -267,6 +267,26 @@ class Admin_Endpoint {
 
 		register_rest_route(
 			$namespace,
+			'/admin/suggestions',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'suggestion_choice' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
+			'/admin/status/keep',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'keep_status' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
 			'/admin/stats',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -371,6 +391,27 @@ class Admin_Endpoint {
 
 	public function dismiss_alert( WP_REST_Request $request ) {
 		return new WP_REST_Response( array( 'dismissed' => \Nili\Alerts::dismiss( (string) $request->get_param( 'id' ) ) ) );
+	}
+
+	public function suggestion_choice( WP_REST_Request $request ) {
+		$choice  = (string) $request->get_param( 'choice' );
+		$ability = (string) $request->get_param( 'ability' );
+
+		if ( 'again' === $choice ) {
+			return new WP_REST_Response( array( 'saved' => \Nili\Suggestions::show_again() ) );
+		}
+
+		if ( ! in_array( $ability, \Nili\Suggestions::ABILITIES, true ) || ! in_array( $choice, array( 'later', 'never' ), true ) ) {
+			return new WP_Error( 'nili_bad_choice', __( 'That choice was not recognised.', 'nili-ai-shopping-assistant' ), array( 'status' => 400 ) );
+		}
+
+		return new WP_REST_Response( array( 'saved' => \Nili\Suggestions::choose( $ability, $choice ) ) );
+	}
+
+	public function keep_status( WP_REST_Request $request ) {
+		unset( $request );
+
+		return new WP_REST_Response( array( 'saved' => \Nili\Status_Check::keep_hidden() ) );
 	}
 
 	/**
@@ -596,6 +637,8 @@ class Admin_Endpoint {
 			return $check;
 		}
 
+		\Nili\Service_Health::answered();
+
 		return new WP_REST_Response(
 			array(
 				'connected'  => true,
@@ -688,6 +731,11 @@ class Admin_Endpoint {
 
 		$changes = Settings_Sanitiser::apply( $incoming );
 		Settings::update( $changes );
+
+		if ( array_key_exists( 'feedback_retention_days', $changes ) && 0 === (int) $changes['feedback_retention_days'] ) {
+			\Nili\Interactions::purge_expired();
+			\Nili\Admin\Feedback_Log::purge_expired();
+		}
 
 		// The refresh cadence may have changed; re-sync the scheduled event.
 		Activator::deactivate();

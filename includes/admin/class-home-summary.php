@@ -9,6 +9,9 @@ use Nili\Knowledge\Vector_Store;
 use Nili\Plan;
 use Nili\Security\Rate_Limiter;
 use Nili\Settings;
+use Nili\Status_Check;
+use Nili\Suggestions;
+use Nili\Wins;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +24,38 @@ class Home_Summary {
 		'ability_purchase_help',
 		'ability_suggest',
 		'ability_suggest_category',
+		'ability_compare',
+		'ability_guided_finder',
+		'ability_back_in_stock',
+		'ability_returns',
 	);
+
+	const TODO_KEYS = array(
+		'id'          => '',
+		'icon'        => 'spark',
+		'text'        => '',
+		'button'      => '',
+		'tab'         => '',
+		'focus'       => '',
+		'dismissible' => false,
+	);
+
+	const STATUS_KEYS = array(
+		'state'       => 'on',
+		'label'       => '',
+		'detail'      => '',
+		'last_answer' => 0,
+		'button'      => '',
+		'action'      => '',
+		'tab'         => '',
+		'focus'       => '',
+		'href'        => '',
+		'keep'        => false,
+	);
+
+	const WINS_DAYS = 30;
+
+	const WINS_LIMIT = 3;
 
 	const TODO_LIMIT = 3;
 
@@ -50,6 +84,25 @@ class Home_Summary {
 			'todo'     => self::todo( $facts ),
 			'activity' => self::activity( $facts['activity'] ),
 			'top'      => self::top( $facts['top'] ),
+			'wins'     => self::wins( $facts ),
+		);
+	}
+
+	public static function wins( array $facts ) {
+		$items = array();
+
+		foreach ( (array) ( $facts['wins'] ?? array() ) as $win ) {
+			if ( is_array( $win ) && '' !== trim( (string) ( $win['text'] ?? '' ) ) ) {
+				$items[] = array(
+					'text' => (string) $win['text'],
+					'at'   => max( 0, (int) ( $win['at'] ?? 0 ) ),
+				);
+			}
+		}
+
+		return array(
+			'logging' => (bool) ( $facts['logging'] ?? true ),
+			'items'   => array_slice( $items, 0, self::WINS_LIMIT ),
 		);
 	}
 
@@ -61,6 +114,8 @@ class Home_Summary {
 		$own     = (bool) self::read( array( Plan::class, 'own_account' ), array(), false );
 		$asked   = (int) ( $summary['turns'] ?? 0 );
 		$missed  = (int) ( $summary['unanswered'] ?? 0 );
+		$logging = (bool) self::read( array( Interactions::class, 'enabled' ), array(), false );
+		$shop    = class_exists( 'WooCommerce' );
 
 		$abilities = array();
 
@@ -80,7 +135,7 @@ class Home_Summary {
 			'last_answer'     => (int) self::read( array( Interactions::class, 'last_at' ), array(), 0 ),
 			'sales_amount'    => (float) ( $sales['revenue'] ?? 0 ),
 			'sales_orders'    => (int) ( $sales['orders'] ?? 0 ),
-			'has_shop'        => class_exists( 'WooCommerce' ),
+			'has_shop'        => $shop,
 			'answered_week'   => max( 0, $asked - $missed ),
 			'unanswered_week' => $missed,
 			'open_questions'  => (int) self::read( array( Interactions::class, 'open_gaps' ), array( self::GAP_DAYS ), 0 ),
@@ -89,6 +144,10 @@ class Home_Summary {
 			'abilities'       => $abilities,
 			'activity'        => (array) self::read( array( Activity::class, 'counts' ), array( self::WEEK_DAYS ), array() ),
 			'top'             => (array) self::read( array( Interactions::class, 'top_questions' ), array( self::TOP_LIMIT, self::WEEK_DAYS ), array() ),
+			'problems'        => (array) self::read( array( Status_Check::class, 'detect' ), array( (array) self::read( array( Status_Check::class, 'gather' ), array( $now ), array() ) ), array() ),
+			'logging'         => $logging,
+			'suggestion'      => $logging ? self::read( array( Suggestions::class, 'current' ), array( $now ), null ) : null,
+			'wins'            => $logging && $shop ? (array) self::read( array( Wins::class, 'recent' ), array( $now - self::WINS_DAYS * DAY_IN_SECONDS, self::WINS_LIMIT ), array() ) : array(),
 		);
 	}
 
@@ -115,11 +174,17 @@ class Home_Summary {
 				'abilities'       => array(),
 				'activity'        => array(),
 				'top'             => array(),
+				'problems'        => array(),
+				'logging'         => true,
+				'suggestion'      => null,
+				'wins'            => array(),
 			),
 			$facts
 		);
 
-		foreach ( array( 'findings', 'abilities', 'activity', 'top' ) as $list ) {
+		$facts['suggestion'] = is_array( $facts['suggestion'] ) && ! empty( $facts['suggestion']['ability'] ) ? $facts['suggestion'] : null;
+
+		foreach ( array( 'findings', 'abilities', 'activity', 'top', 'problems', 'wins' ) as $list ) {
 			$facts[ $list ] = is_array( $facts[ $list ] ) ? $facts[ $list ] : array();
 		}
 
@@ -134,7 +199,12 @@ class Home_Summary {
 	}
 
 	public static function state( array $facts ) {
-		$facts = self::complete( $facts );
+		$facts   = self::complete( $facts );
+		$problem = self::problem( $facts );
+
+		if ( $problem ) {
+			return (string) ( $problem['state'] ?? $problem['id'] );
+		}
 
 		if ( ! $facts['ready'] || $facts['learned'] <= 0 ) {
 			return 'setup';
@@ -152,9 +222,26 @@ class Home_Summary {
 	}
 
 	public static function status( array $facts ) {
-		$facts = self::complete( $facts );
-		$state = self::state( $facts );
-		$last  = $facts['last_answer'];
+		$facts   = self::complete( $facts );
+		$state   = self::state( $facts );
+		$last    = $facts['last_answer'];
+		$problem = self::problem( $facts );
+
+		if ( $problem ) {
+			return self::status_shape(
+				array_merge(
+					array_intersect_key( $problem, self::STATUS_KEYS ),
+					array(
+						'state'       => $state,
+						'label'       => (string) $problem['label'],
+						'detail'      => (string) $problem['detail'],
+						'last_answer' => $last,
+					)
+				)
+			);
+		}
+
+		$fix = array();
 
 		switch ( $state ) {
 			case 'setup':
@@ -174,6 +261,14 @@ class Home_Summary {
 				$detail = self::month_used_up( $facts )
 					? __( 'All of the answers for this month are used.', 'nili-ai-shopping-assistant' )
 					: __( 'The limit for today is reached. Nili answers again tomorrow.', 'nili-ai-shopping-assistant' );
+
+				if ( ! self::month_used_up( $facts ) ) {
+					$fix = array(
+						'button' => __( 'Change the daily limit', 'nili-ai-shopping-assistant' ),
+						'tab'    => 'overview',
+						'focus'  => 'daily_cap_mode',
+					);
+				}
 				break;
 
 			default:
@@ -182,18 +277,60 @@ class Home_Summary {
 				break;
 		}
 
-		return array(
-			'state'       => $state,
-			'label'       => $label,
-			'detail'      => $detail,
-			'last_answer' => $last,
+		return self::status_shape(
+			array_merge(
+				$fix,
+				array(
+					'state'       => $state,
+					'label'       => $label,
+					'detail'      => $detail,
+					'last_answer' => $last,
+				)
+			)
 		);
 	}
 
+	public static function status_shape( array $status ) {
+		$shaped = array();
+
+		foreach ( self::STATUS_KEYS as $key => $default ) {
+			$value          = $status[ $key ] ?? $default;
+			$shaped[ $key ] = is_bool( $default ) ? (bool) $value : ( is_int( $default ) ? (int) $value : (string) $value );
+		}
+
+		return $shaped;
+	}
+
+	public static function todo_item( array $item ) {
+		$shaped = array();
+
+		foreach ( self::TODO_KEYS as $key => $default ) {
+			$value          = $item[ $key ] ?? $default;
+			$shaped[ $key ] = is_bool( $default ) ? (bool) $value : (string) $value;
+		}
+
+		return $shaped;
+	}
+
+	public static function problem( array $facts ) {
+		foreach ( (array) ( $facts['problems'] ?? array() ) as $problem ) {
+			if ( is_array( $problem ) && ! empty( $problem['id'] ) && isset( $problem['label'], $problem['detail'] ) ) {
+				return $problem;
+			}
+		}
+
+		return null;
+	}
+
 	public static function todo( array $facts ) {
-		$facts = self::complete( $facts );
-		$items = array();
-		$open  = $facts['open_questions'];
+		$facts   = self::complete( $facts );
+		$items   = array();
+		$open    = $facts['open_questions'];
+		$suggest = $facts['suggestion'] && class_exists( Suggestions::class ) ? Suggestions::item( $facts['suggestion'] ) : null;
+
+		if ( $suggest ) {
+			$items[] = $suggest;
+		}
 
 		if ( $facts['waiting'] > 0 ) {
 			$items[] = array(
@@ -233,7 +370,7 @@ class Home_Summary {
 			);
 		}
 
-		if ( ! array_filter( $facts['abilities'] ) ) {
+		if ( ! $suggest && ! array_filter( $facts['abilities'] ) ) {
 			$items[] = array(
 				'id'     => 'abilities',
 				'icon'   => 'cart',
@@ -253,7 +390,7 @@ class Home_Summary {
 			);
 		}
 
-		return array_slice( $items, 0, self::TODO_LIMIT );
+		return array_slice( array_map( array( __CLASS__, 'todo_item' ), $items ), 0, self::TODO_LIMIT );
 	}
 
 	public static function top( array $rows ) {

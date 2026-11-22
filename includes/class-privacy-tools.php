@@ -21,6 +21,18 @@ class Privacy_Tools {
 	/**
 	 * @return void
 	 */
+	const ORDER_WORDS = 'orders?|order\\s+(?:number|no\\.?|id)|pedidos?|commandes?|bestellung(?:en)?|bestellnummer|ordine|ordini|zam[oó]wienie|encomendas?|bestellings?|sipari[sş]|заказ[а-я]*';
+
+	public static function mask_details( $text ) {
+		$text = (string) $text;
+		$text = preg_replace( '/[\p{L}\p{N}._%+\-]+@[\p{L}\p{N}.\-]+\.[\p{L}]{2,}/u', '•••@•••', $text );
+		$text = preg_replace( '/((?:' . self::ORDER_WORDS . ')\s*(?:#|n[ºo°]\.?|nr\.?|number|nummer|numero|número)?\s*:?\s*)#?[A-Za-z]{0,4}[\-]?\d[\d\-]{1,}/iu', '$1•••', (string) $text );
+		$text = preg_replace( '/#\s?\d{3,}/u', '#•••', (string) $text );
+		$text = preg_replace( '/(?<![\p{L}\p{N}])\+?\d[\d\s().\-]{6,}\d(?![\p{L}\p{N}])/u', '•••', (string) $text );
+
+		return (string) $text;
+	}
+
 	public static function register() {
 		add_filter( 'wp_privacy_personal_data_exporters', array( __CLASS__, 'exporters' ) );
 		add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'erasers' ), 5 );
@@ -267,6 +279,10 @@ class Privacy_Tools {
 
 		if ( $removed ) {
 			Scanner::questions_changed();
+
+			if ( class_exists( Suggestions::class ) ) {
+				Suggestions::forget();
+			}
 		}
 
 		$out['items_removed'] = $removed > 0;

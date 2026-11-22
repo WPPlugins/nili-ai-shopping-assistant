@@ -113,6 +113,12 @@ class Settings_Page {
 		$provider = Provider_Factory::current();
 		$records  = Vector_Store::count();
 
+		$problem = \Nili\Status_Check::first();
+
+		if ( $problem ) {
+			return (string) $problem['label'];
+		}
+
 		if ( Settings::get( 'kill_switch' ) ) {
 			return __( 'Switched off. Visitors do not see the assistant.', 'nili-ai-shopping-assistant' );
 		}
@@ -609,7 +615,7 @@ class Settings_Page {
 		foreach ( $fallback as $part => $defaults ) {
 			if ( ! isset( $summary[ $part ] ) || ! is_array( $summary[ $part ] ) ) {
 				$summary[ $part ] = $defaults;
-			} elseif ( in_array( $part, array( 'status', 'results', 'activity' ), true ) ) {
+			} elseif ( in_array( $part, array( 'status', 'results', 'activity', 'wins' ), true ) ) {
 				$summary[ $part ] = array_merge( $defaults, $summary[ $part ] );
 			}
 		}
@@ -623,7 +629,13 @@ class Settings_Page {
 
 		$detail    = '';
 
-		if ( ! Settings::is_ready() ) {
+		$problem = \Nili\Status_Check::first();
+
+		if ( $problem ) {
+			$state  = (string) $problem['id'];
+			$label  = (string) $problem['label'];
+			$detail = (string) $problem['detail'];
+		} elseif ( ! Settings::is_ready() ) {
 			$state = 'setup';
 			$label = __( 'Nili is not set up yet', 'nili-ai-shopping-assistant' );
 		} elseif ( Settings::get( 'kill_switch' ) ) {
@@ -641,6 +653,12 @@ class Settings_Page {
 				'label'       => $label,
 				'detail'      => $detail,
 				'last_answer' => 0,
+				'button'      => $problem ? (string) $problem['button'] : '',
+				'action'      => $problem ? (string) $problem['action'] : '',
+				'tab'         => $problem ? (string) ( $problem['tab'] ?? '' ) : '',
+				'focus'       => $problem ? (string) ( $problem['focus'] ?? '' ) : '',
+				'href'        => $problem ? (string) ( $problem['href'] ?? '' ) : '',
+				'keep'        => $problem ? ! empty( $problem['keep'] ) : false,
 			),
 			'results'  => array(
 				'sales_amount'    => 0,
@@ -661,6 +679,10 @@ class Settings_Page {
 				'handoff'     => 0,
 			),
 			'top'      => array(),
+			'wins'     => array(
+				'logging' => Interactions::enabled(),
+				'items'   => array(),
+			),
 		);
 	}
 
@@ -673,10 +695,15 @@ class Settings_Page {
 		$cap      = Rate_Limiter::daily_cap();
 
 		$states = array(
-			'on'    => 'check',
-			'limit' => 'warning',
-			'off'   => 'pause',
-			'setup' => 'info',
+			'on'           => 'check',
+			'limit'        => 'warning',
+			'off'          => 'pause',
+			'setup'        => 'info',
+			'disconnected' => 'warning',
+			'failing'      => 'warning',
+			'hidden'       => 'info',
+			'unread'       => 'info',
+			'quiet'        => 'info',
 		);
 		$state  = isset( $states[ $status['state'] ] ) ? $status['state'] : 'on';
 
@@ -698,6 +725,7 @@ class Settings_Page {
 				<?php if ( '' !== (string) $status['detail'] ) : ?>
 					<span class="np-statusline__detail"><?php echo esc_html( $status['detail'] ); ?></span>
 				<?php endif; ?>
+				<?php $this->status_fix( $status, $tabs ); ?>
 			</div>
 
 			<div class="np-tiles np-results">
@@ -770,6 +798,8 @@ class Settings_Page {
 				</div>
 			</div>
 
+			<?php $this->wins_card( $home, $results ); ?>
+
 			<?php Inbox_Panel::render_home(); ?>
 
 			<div class="np-card">
@@ -780,16 +810,29 @@ class Settings_Page {
 				<?php else : ?>
 					<ul class="np-todo">
 						<?php foreach ( $todo as $item ) : ?>
-							<?php $goto = isset( $item['tab'] ) ? sanitize_key( $item['tab'] ) : ''; ?>
+							<?php
+							$goto  = isset( $item['tab'] ) ? sanitize_key( $item['tab'] ) : '';
+							$focus = isset( $item['focus'] ) ? sanitize_key( $item['focus'] ) : '';
+							?>
 							<li data-np-todo="<?php echo esc_attr( isset( $item['id'] ) ? sanitize_key( $item['id'] ) : '' ); ?>">
 								<span class="np-todo__icon"><?php echo self::icon( isset( $item['icon'] ) ? (string) $item['icon'] : 'spark' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								<span class="np-todo__text"><?php echo esc_html( isset( $item['text'] ) ? $item['text'] : '' ); ?></span>
 								<?php if ( in_array( $goto, $tabs, true ) && ! empty( $item['button'] ) ) : ?>
-									<button type="button" class="np-button np-button--ghost" data-np-goto-tab="<?php echo esc_attr( $goto ); ?>"><?php echo esc_html( $item['button'] ); ?></button>
+									<button type="button" class="np-button np-button--ghost" data-np-goto-tab="<?php echo esc_attr( $goto ); ?>"<?php echo '' !== $focus ? ' data-np-focus="' . esc_attr( $focus ) . '"' : ''; ?>><?php echo esc_html( $item['button'] ); ?></button>
+								<?php endif; ?>
+								<?php if ( ! empty( $item['dismissible'] ) && '' !== $focus ) : ?>
+									<span class="np-todo__later">
+										<button type="button" class="np-linkbutton" data-np-suggest="later" data-np-suggest-ability="<?php echo esc_attr( $focus ); ?>"><?php esc_html_e( 'Not now', 'nili-ai-shopping-assistant' ); ?></button>
+										<button type="button" class="np-linkbutton" data-np-suggest="never" data-np-suggest-ability="<?php echo esc_attr( $focus ); ?>"><?php esc_html_e( 'Do not suggest this', 'nili-ai-shopping-assistant' ); ?></button>
+										<span class="np-status" data-np-suggest-status role="status"></span>
+									</span>
 								<?php endif; ?>
 							</li>
 						<?php endforeach; ?>
 					</ul>
+				<?php endif; ?>
+				<?php if ( empty( $home['wins']['logging'] ) && isset( $home['wins'] ) ) : ?>
+					<p class="np-calm"><?php esc_html_e( 'Suggestions need the record of what shoppers asked to be switched on.', 'nili-ai-shopping-assistant' ); ?></p>
 				<?php endif; ?>
 			</div>
 
@@ -912,7 +955,7 @@ class Settings_Page {
 							</option>
 							<option value="custom" <?php selected( $np_cap_mode, 'custom' ); ?>><?php esc_html_e( 'My own number', 'nili-ai-shopping-assistant' ); ?></option>
 						</select>
-						<input type="number" min="0" max="100000" data-np="daily_cap" data-np-cap-number value="<?php echo esc_attr( (int) Settings::get( 'daily_cap' ) ); ?>" <?php echo 'custom' === $np_cap_mode ? '' : 'hidden'; ?> />
+						<input type="number" min="0" max="100000" data-np="daily_cap" data-np-cap-number value="<?php echo esc_attr( 'custom' === $np_cap_mode ? (int) Settings::get( 'daily_cap' ) : (int) \Nili\Plan::daily_default() ); ?>" <?php echo 'custom' === $np_cap_mode ? '' : 'hidden'; ?> />
 						<span class="np-field__hint"><?php esc_html_e( 'Automatic follows your plan, so no single day can use up more than a third of your monthly answers. With your own number, 0 means no daily limit. Either way, the assistant politely pauses once it is reached.', 'nili-ai-shopping-assistant' ); ?></span>
 					</div>
 
@@ -932,6 +975,87 @@ class Settings_Page {
 				</div>
 			</div>
 		</section>
+		<?php
+	}
+
+	private function status_fix( array $status, array $tabs ) {
+		$button = (string) ( $status['button'] ?? '' );
+		$action = (string) ( $status['action'] ?? '' );
+		$tab    = sanitize_key( (string) ( $status['tab'] ?? '' ) );
+		$focus  = sanitize_key( (string) ( $status['focus'] ?? '' ) );
+		$href   = (string) ( $status['href'] ?? '' );
+		$keep   = ! empty( $status['keep'] );
+
+		if ( '' === $button && ! $keep ) {
+			return;
+		}
+		?>
+		<span class="np-statusline__fix">
+			<?php if ( '' !== $button ) : ?>
+				<?php if ( 'reconnect' === $action ) : ?>
+					<button type="button" class="np-button np-button--primary" data-np-reconnect><?php echo esc_html( $button ); ?></button>
+					<span class="np-status" data-np-reconnect-status></span>
+				<?php elseif ( 'scan' === $action ) : ?>
+					<button type="button" class="np-button np-button--primary" data-np-scan data-mode="full"><?php echo esc_html( $button ); ?></button>
+					<span class="np-status" data-np-scan-status></span>
+				<?php elseif ( 'visibility' === $action ) : ?>
+					<button type="button" class="np-button np-button--primary" data-np-visibility-open><?php echo esc_html( $button ); ?></button>
+					<span class="np-status" data-np-visibility-status></span>
+				<?php elseif ( '' !== $href ) : ?>
+					<a class="np-button np-button--primary" href="<?php echo esc_url( $href ); ?>"<?php echo false === strpos( $href, '/wp-admin/' ) ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $button ); ?></a>
+				<?php elseif ( in_array( $tab, $tabs, true ) ) : ?>
+					<button type="button" class="np-button np-button--primary" data-np-goto-tab="<?php echo esc_attr( $tab ); ?>"<?php echo '' !== $focus ? ' data-np-focus="' . esc_attr( $focus ) . '"' : ''; ?>><?php echo esc_html( $button ); ?></button>
+				<?php endif; ?>
+			<?php endif; ?>
+			<?php if ( $keep ) : ?>
+				<button type="button" class="np-linkbutton" data-np-status-keep><?php esc_html_e( 'Keep it this way', 'nili-ai-shopping-assistant' ); ?></button>
+				<span class="np-status" data-np-status-keep-note role="status"></span>
+			<?php endif; ?>
+		</span>
+		<?php
+	}
+
+	private function wins_card( array $home, array $results ) {
+		if ( empty( $results['has_shop'] ) ) {
+			return;
+		}
+
+		$wins    = isset( $home['wins'] ) && is_array( $home['wins'] ) ? $home['wins'] : array();
+		$logging = ! empty( $wins['logging'] );
+		$items   = $logging ? array_filter( (array) ( $wins['items'] ?? array() ), 'is_array' ) : array();
+		?>
+		<div class="np-card np-wins">
+			<h2><?php esc_html_e( 'Recent sales after a chat', 'nili-ai-shopping-assistant' ); ?></h2>
+			<?php if ( ! $logging ) : ?>
+				<p class="np-calm"><?php esc_html_e( 'Sales after a chat need the record of what shoppers asked to be switched on.', 'nili-ai-shopping-assistant' ); ?></p>
+			<?php elseif ( ! $items ) : ?>
+				<p class="np-calm"><?php esc_html_e( 'No sales after a chat yet. When a shopper who talked to Nili buys something, it shows here.', 'nili-ai-shopping-assistant' ); ?></p>
+			<?php else : ?>
+				<ul class="np-toplist np-wins__list">
+					<?php foreach ( $items as $win ) : ?>
+						<li>
+							<span class="np-toplist__q"><?php echo esc_html( (string) ( $win['text'] ?? '' ) ); ?></span>
+							<?php if ( ! empty( $win['at'] ) ) : ?>
+								<span class="np-wins__when">
+									<?php
+									echo esc_html(
+										sprintf(
+											/* translators: %s: how long ago, e.g. "2 hours". */
+											__( '%s ago', 'nili-ai-shopping-assistant' ),
+											human_time_diff( (int) $win['at'], max( (int) $win['at'], time() ) )
+										)
+									);
+									?>
+								</span>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+			<?php if ( $logging ) : ?>
+				<p class="np-tip"><?php esc_html_e( 'Counted when a shopper talked to Nili in the 24 hours before buying.', 'nili-ai-shopping-assistant' ); ?></p>
+			<?php endif; ?>
+		</div>
 		<?php
 	}
 
@@ -1284,15 +1408,20 @@ class Settings_Page {
 		$summary = $logging ? Interactions::summary( 30 ) : array();
 		$gaps    = $detail ? Interactions::unanswered( 40 ) : array();
 		$top     = $detail ? Interactions::top_questions( 12, 30 ) : array();
-		$history = Rate_Limiter::history( 14 );
+		$recent  = $detail ? Interactions::recent( 20 ) : array();
+		$history = $logging ? Interactions::daily( 14 ) : Rate_Limiter::history( 14 );
+		$history = array_sum( array_map( 'intval', array_column( $history, 'messages' ) ) ) > 0 ? $history : array();
 		?>
 		<section class="np-tab" data-panel="questions">
 			<?php if ( ! $logging ) : ?>
 				<div class="np-card">
 					<h2><?php esc_html_e( 'Questions', 'nili-ai-shopping-assistant' ); ?></h2>
 					<p class="np-lead">
-						<?php esc_html_e( 'Keeping a record of what shoppers asked is switched off, so there is nothing to show here. Turn it on under Privacy and this fills up on its own.', 'nili-ai-shopping-assistant' ); ?>
+						<?php esc_html_e( 'Keeping a record of what shoppers asked is switched off, so there is nothing to show here. Turn it on under Settings, then Privacy, and this fills up on its own.', 'nili-ai-shopping-assistant' ); ?>
 					</p>
+					<div class="np-actions">
+						<button type="button" class="np-button np-button--ghost" data-np-goto-tab="privacy" data-np-focus="feedback_retention_days"><?php esc_html_e( 'Open Privacy', 'nili-ai-shopping-assistant' ); ?></button>
+					</div>
 				</div>
 
 				<?php if ( $history ) : ?>
@@ -1334,6 +1463,39 @@ class Settings_Page {
 					</div>
 				<?php endif; ?>
 
+				<div class="np-card">
+					<h2><?php esc_html_e( 'Latest questions', 'nili-ai-shopping-assistant' ); ?></h2>
+					<p class="np-lead">
+						<?php esc_html_e( 'The newest questions asked in the chat, including any you asked yourself.', 'nili-ai-shopping-assistant' ); ?>
+					</p>
+
+					<?php if ( ! $recent ) : ?>
+						<p class="np-field__hint"><?php esc_html_e( 'Nothing yet. Questions appear here as soon as Nili answers them.', 'nili-ai-shopping-assistant' ); ?></p>
+					<?php else : ?>
+						<ul class="np-toplist" data-np-recent>
+							<?php foreach ( $recent as $row ) : ?>
+								<li>
+									<span class="np-toplist__q"><?php echo esc_html( \Nili\Privacy_Tools::mask_details( $row['question'] ) ); ?></span>
+									<span class="np-toplist__n">
+										<?php
+										echo esc_html(
+											sprintf(
+												/* translators: %s: how long ago, e.g. "2 hours". */
+												__( '%s ago', 'nili-ai-shopping-assistant' ),
+												human_time_diff( strtotime( $row['created_at'] . ' UTC' ) )
+											)
+										);
+										?>
+										<?php if ( '0' === (string) $row['grounded'] ) : ?>
+											<em><?php esc_html_e( 'Could not answer', 'nili-ai-shopping-assistant' ); ?></em>
+										<?php endif; ?>
+									</span>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
+
 				<?php // The worklist. Free, and shown whenever recording is on. ?>
 				<div class="np-card">
 					<h2><?php esc_html_e( 'Questions you could not answer', 'nili-ai-shopping-assistant' ); ?></h2>
@@ -1349,7 +1511,7 @@ class Settings_Page {
 								<li class="np-worklist__item <?php echo (int) $gap['handled'] ? 'is-done' : ''; ?>">
 									<label>
 										<input type="checkbox" data-np-handled="<?php echo esc_attr( $gap['id'] ); ?>" <?php checked( (int) $gap['handled'] ); ?> />
-										<span class="np-worklist__q"><?php echo esc_html( $gap['question'] ); ?></span>
+										<span class="np-worklist__q"><?php echo esc_html( \Nili\Privacy_Tools::mask_details( $gap['question'] ) ); ?></span>
 									</label>
 									<span class="np-worklist__meta">
 										<?php
@@ -1384,7 +1546,7 @@ class Settings_Page {
 						<ul class="np-toplist">
 							<?php foreach ( $top as $row ) : ?>
 								<li>
-									<span class="np-toplist__q"><?php echo esc_html( $row['q'] ); ?></span>
+									<span class="np-toplist__q"><?php echo esc_html( \Nili\Privacy_Tools::mask_details( $row['q'] ) ); ?></span>
 									<span class="np-toplist__n">
 										<?php echo esc_html( number_format_i18n( $row['hits'] ) ); ?>&times;
 										<?php if ( (int) $row['misses'] ) : ?>
@@ -1443,11 +1605,11 @@ class Settings_Page {
 
 						<?php foreach ( array_slice( $unhappy, 0, 6 ) as $row ) : ?>
 							<div class="np-opportunity">
-								<p class="np-opportunity__q"><?php echo esc_html( $row['question'] ); ?></p>
+								<p class="np-opportunity__q"><?php echo esc_html( \Nili\Privacy_Tools::mask_details( $row['question'] ) ); ?></p>
 								<div class="np-opportunity__acts">
-									<?php echo self::action_link( 'pen', __( 'Write a page answering it', 'nili-ai-shopping-assistant' ), admin_url( 'post-new.php?post_type=page&post_title=' . rawurlencode( $row['question'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									<?php echo self::action_link( 'pen', __( 'Write a page answering it', 'nili-ai-shopping-assistant' ), admin_url( 'post-new.php?post_type=page&post_title=' . rawurlencode( \Nili\Privacy_Tools::mask_details( $row['question'] ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									<?php echo self::action_link( 'tag', __( 'Add it to a product description', 'nili-ai-shopping-assistant' ), admin_url( 'edit.php?post_type=product' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-									<?php echo self::action_link( 'search', __( 'See what it matched', 'nili-ai-shopping-assistant' ), '#', 'data-np-preview-jump="' . esc_attr( $row['question'] ) . '"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									<?php echo self::action_link( 'search', __( 'See what it matched', 'nili-ai-shopping-assistant' ), '#', 'data-np-preview-jump="' . esc_attr( \Nili\Privacy_Tools::mask_details( $row['question'] ) ) . '"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</div>
 							</div>
 						<?php endforeach; ?>
@@ -1475,7 +1637,7 @@ class Settings_Page {
 								<tr>
 									<td><?php echo esc_html( mysql2date( get_option( 'date_format' ) . ' H:i', $row['created_at'] ) ); ?></td>
 									<td><span class="np-seo-state np-seo-state--<?php echo (int) $row['rating'] > 0 ? 'good' : 'fault'; ?>"><?php echo (int) $row['rating'] > 0 ? esc_html__( 'Helpful', 'nili-ai-shopping-assistant' ) : esc_html__( 'Not helpful', 'nili-ai-shopping-assistant' ); ?></span></td>
-									<td><?php echo esc_html( $row['question'] ); ?></td>
+									<td><?php echo esc_html( \Nili\Privacy_Tools::mask_details( $row['question'] ) ); ?></td>
 									<td class="np-table__answer"><?php echo esc_html( wp_trim_words( $row['answer'], 40 ) ); ?></td>
 								</tr>
 							<?php endforeach; ?>
@@ -1569,6 +1731,7 @@ class Settings_Page {
 			'compare'        => __( 'Compared products', 'nili-ai-shopping-assistant' ),
 			'stock_alert'    => __( 'Took a back in stock request', 'nili-ai-shopping-assistant' ),
 			'return_request' => __( 'Passed a return request to you', 'nili-ai-shopping-assistant' ),
+			'order_change'   => __( 'Passed a request to cancel or change an order to you', 'nili-ai-shopping-assistant' ),
 			'draft'          => __( 'Drafted something for you to approve', 'nili-ai-shopping-assistant' ),
 		);
 		$rows     = array();
@@ -1614,6 +1777,14 @@ class Settings_Page {
 						</li>
 					<?php endforeach; ?>
 				</ul>
+
+				<?php if ( class_exists( '\\Nili\\Suggestions' ) && \Nili\Suggestions::any_hidden() ) : ?>
+					<p class="np-calm np-suggest-again">
+						<?php esc_html_e( 'You asked Nili not to suggest some of these.', 'nili-ai-shopping-assistant' ); ?>
+						<button type="button" class="np-linkbutton" data-np-suggest-show><?php esc_html_e( 'Show those suggestions again', 'nili-ai-shopping-assistant' ); ?></button>
+						<span class="np-status" data-np-suggest-show-status role="status"></span>
+					</p>
+				<?php endif; ?>
 			</div>
 
 			<div class="np-card">
@@ -1870,8 +2041,39 @@ class Settings_Page {
 	 */
 	private function privacy() {
 		$categories = (array) Settings::get( 'cookie_categories' );
+		$keep_days  = max( 0, (int) Settings::get( 'feedback_retention_days' ) );
+		$keep_list  = array(
+			0   => __( 'Off, keep nothing', 'nili-ai-shopping-assistant' ),
+			30  => __( 'For 30 days', 'nili-ai-shopping-assistant' ),
+			90  => __( 'For 90 days (default)', 'nili-ai-shopping-assistant' ),
+			365 => __( 'For 1 year', 'nili-ai-shopping-assistant' ),
+		);
+
+		if ( ! isset( $keep_list[ $keep_days ] ) ) {
+			$keep_list[ $keep_days ] = sprintf(
+				/* translators: %s: number of days. */
+				_n( 'For %s day', 'For %s days', $keep_days, 'nili-ai-shopping-assistant' ),
+				number_format_i18n( $keep_days )
+			);
+			ksort( $keep_list );
+		}
 		?>
 		<section class="np-tab" data-panel="privacy">
+			<div class="np-card">
+				<h2><?php esc_html_e( 'What shoppers ask', 'nili-ai-shopping-assistant' ); ?></h2>
+
+				<label class="np-field">
+					<span class="np-field__label"><?php esc_html_e( 'Keep a record of what shoppers asked', 'nili-ai-shopping-assistant' ); ?></span>
+					<select data-np="feedback_retention_days">
+						<?php foreach ( $keep_list as $days => $label ) : ?>
+							<option value="<?php echo esc_attr( (string) $days ); ?>" <?php selected( $keep_days, $days ); ?>><?php echo esc_html( $label ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<span class="np-field__hint"><?php esc_html_e( 'The record stays on your own site. It fills the Questions tab, the suggestions on Home and the sales after a chat. Off keeps nothing new, and anything already kept is removed within a day.', 'nili-ai-shopping-assistant' ); ?></span>
+					<span class="np-field__hint"><?php esc_html_e( 'This is separate from chat memory. During a chat, Nili remembers the last few messages for 30 minutes so it can follow the conversation.', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
+			</div>
+
 			<div class="np-card">
 				<h2><?php esc_html_e( 'Cookie notice', 'nili-ai-shopping-assistant' ); ?></h2>
 				<p class="np-lead">

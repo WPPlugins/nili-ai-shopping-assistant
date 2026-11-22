@@ -304,9 +304,9 @@ class Wizard {
 				<div class="np-scope" role="radiogroup" aria-label="<?php esc_attr_e( 'Where Nili appears', 'nili-ai-shopping-assistant' ); ?>">
 					<?php
 					$np_choices = array(
-						'selected' => array( __( 'Only the pages I choose', 'nili-ai-shopping-assistant' ), __( 'Best for a first try. Test Nili on a private page that only you can see.', 'nili-ai-shopping-assistant' ), true ),
+						'selected' => array( __( 'Only the pages I choose', 'nili-ai-shopping-assistant' ), __( 'For a quiet first try. Test Nili on a private page that only you can see.', 'nili-ai-shopping-assistant' ), false ),
 						'products' => array( __( 'Shop and product pages only', 'nili-ai-shopping-assistant' ), __( 'Shoppers meet Nili where they are choosing what to buy.', 'nili-ai-shopping-assistant' ), false ),
-						'all'      => array( __( 'Every page', 'nili-ai-shopping-assistant' ), __( 'Nili is on your whole site, ready for any question.', 'nili-ai-shopping-assistant' ), false ),
+						'all'      => array( __( 'Every page', 'nili-ai-shopping-assistant' ), __( 'Nili is on your whole site, ready for any question.', 'nili-ai-shopping-assistant' ), true ),
 					);
 					foreach ( $np_choices as $np_value => $np_choice ) :
 						?>
@@ -315,7 +315,7 @@ class Wizard {
 							<span class="np-scope__body">
 								<strong><?php echo esc_html( $np_choice[0] ); ?></strong>
 								<?php if ( $np_choice[2] ) : ?>
-									<em class="np-scope__badge"><?php esc_html_e( 'Recommended to start', 'nili-ai-shopping-assistant' ); ?></em>
+									<em class="np-scope__badge"><?php esc_html_e( 'Recommended', 'nili-ai-shopping-assistant' ); ?></em>
 								<?php endif; ?>
 								<span><?php echo esc_html( $np_choice[1] ); ?></span>
 							</span>
@@ -423,11 +423,11 @@ class Wizard {
 				</div>
 
 				<p class="np-tip">
-					<?php esc_html_e( 'Good to know: before their first question, shoppers see a short "Start chatting" step with your privacy link. You can change this under Advanced, then Privacy.', 'nili-ai-shopping-assistant' ); ?>
+					<?php esc_html_e( 'Good to know: before their first question, shoppers see a short "Start chatting" step with your privacy link. You can change this under Settings, then Privacy.', 'nili-ai-shopping-assistant' ); ?>
 				</p>
 
 				<p class="np-tip">
-					<?php esc_html_e( 'Tip: set a spending limit in your AI account. Nili also caps how many questions it answers per day, you can change that in Settings.', 'nili-ai-shopping-assistant' ); ?>
+					<?php esc_html_e( 'Tip: Nili caps how many questions it answers per day, and you can change that in Settings. If you use your own AI key, also set a spending limit in your AI account.', 'nili-ai-shopping-assistant' ); ?>
 				</p>
 			</section>
 

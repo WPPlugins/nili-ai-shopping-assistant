@@ -40,14 +40,35 @@ class Action_Registry {
 
 	private static $shopper_text = null;
 
+	private static $shopper_messages = null;
+
+	private static $asked = 0;
+
+	private static $asked_for = '';
+
 	private static $paused = false;
 
 	public static function pause( $paused = true ) {
 		self::$paused = (bool) $paused;
 	}
 
-	public static function set_shopper_text( $text ) {
-		self::$shopper_text = null === $text ? null : strtolower( (string) $text );
+	public static function set_shopper_text( $text, $messages = null, $asked = 0, $asked_for = '' ) {
+		self::$shopper_text     = null === $text ? null : strtolower( (string) $text );
+		self::$shopper_messages = null === $text ? null : array_values( array_map( 'strval', null === $messages ? array( (string) $text ) : (array) $messages ) );
+		self::$asked            = null === $text ? 0 : (int) $asked;
+		self::$asked_for        = null === $text ? '' : (string) $asked_for;
+	}
+
+	public static function shopper_messages() {
+		return self::$shopper_messages;
+	}
+
+	public static function asked_before() {
+		return self::$asked;
+	}
+
+	public static function asked_for() {
+		return self::$asked_for;
 	}
 
 	/**

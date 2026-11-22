@@ -50,34 +50,16 @@ class Feedback_Log {
 		);
 	}
 
-	/**
-	 * Thumbs up and down totals.
-	 *
-	 * @return array{up:int,down:int}
-	 */
-	/**
-	 * Delete feedback older than the configured retention period.
-	 *
-	 * Feedback rows carry what a shopper typed and what they were told. That is
-	 * the merchant's data on the merchant's server, which is where it belongs,
-	 * but keeping it forever is a liability rather than an asset, and under GDPR
-	 * an indefinite retention period is not a retention period at all.
-	 *
-	 * Zero days means keep everything, which stays available for anyone who has
-	 * a reason to and knows they are choosing it.
-	 *
-	 * @return int Rows removed.
-	 */
 	public static function purge_expired() {
 		global $wpdb;
 
-		$days = (int) Settings::get( 'feedback_retention_days' );
+		$days  = max( 0, (int) Settings::get( 'feedback_retention_days' ) );
+		$table = Activator::table( 'feedback' );
 
-		if ( $days <= 0 ) {
-			return 0;
+		if ( 0 === $days ) {
+			return (int) $wpdb->query( "DELETE FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		}
 
-		$table  = Activator::table( 'feedback' );
 		$cutoff = gmdate( 'Y-m-d H:i:s', time() - ( $days * DAY_IN_SECONDS ) );
 
 		$removed = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared

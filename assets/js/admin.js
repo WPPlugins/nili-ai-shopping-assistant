@@ -420,6 +420,28 @@
 		}
 	}
 
+	function highlight( root, key ) {
+		var field = $( '[data-np="' + key + '"]', root );
+
+		if ( ! field ) {
+			return;
+		}
+
+		var box = ( field.closest && field.closest( '.np-ability, .np-field, .np-check, .np-card' ) ) || field;
+
+		box.scrollIntoView( { block: 'center' } );
+		box.classList.add( 'is-highlit' );
+		window.setTimeout( function () {
+			box.classList.remove( 'is-highlit' );
+		}, 3000 );
+
+		try {
+			field.focus( { preventScroll: true } );
+		} catch ( e ) {
+			field.focus();
+		}
+	}
+
 	/**
 	 * Read every [data-np] control into a settings object.
 	 */
@@ -1118,10 +1140,10 @@
 
 		function openFromHash() {
 			var name = window.location.hash.replace( '#', '' );
-			var button = /^[a-z]+$/.test( name ) ? tabButton( name ) : null;
+			var panel = /^[a-z]+$/.test( name ) && tabButton( name ) ? $( '[data-panel="' + tabName( name ) + '"]', root ) : null;
 
-			if ( button && ! button.classList.contains( 'is-active' ) ) {
-				button.click();
+			if ( panel && ! panel.classList.contains( 'is-active' ) ) {
+				openTab( name );
 			}
 		}
 
@@ -1147,10 +1169,9 @@
 		 * Saved on its own rather than through the save bar: the setting no longer
 		 * has a control, so there is nothing for the form to collect.
 		 */
-		var openUp = $( '[data-np-visibility-open]', root );
-
-		if ( openUp ) {
-			var openStatus = $( '[data-np-visibility-status]', root );
+		$$( '[data-np-visibility-open]', root ).forEach( function ( openUp ) {
+			var holder = openUp.parentNode;
+			var openStatus = ( holder && $( '[data-np-visibility-status]', holder ) ) || $( '[data-np-visibility-status]', root );
 
 			openUp.addEventListener( 'click', function () {
 				openUp.disabled = true;
@@ -1167,7 +1188,7 @@
 					openUp.disabled = false;
 				} );
 			} );
-		}
+		} );
 
 		/*
 		 * The consent categories are several checkboxes standing for one setting, so
@@ -1200,8 +1221,15 @@
 				var tab  = tabButton( name );
 				var here = link.closest ? link.closest( '[data-panel="' + name + '"]' ) : null;
 				var spot = here ? $( '.np-notice--action, .np-plan-card', here ) : null;
+				var focus = link.getAttribute( 'data-np-focus' );
 
-				if ( spot ) {
+				if ( focus ) {
+					if ( tab && ! here ) {
+						tab.click();
+					}
+
+					highlight( root, focus );
+				} else if ( spot ) {
 					spot.scrollIntoView( { block: 'start' } );
 				} else if ( tab ) {
 					tab.click();
@@ -1209,6 +1237,100 @@
 				}
 			} );
 		} );
+
+		$$( '[data-np-suggest]', root ).forEach( function ( button ) {
+			button.addEventListener( 'click', function () {
+				var row = button.closest ? button.closest( '[data-np-todo]' ) : null;
+				var note = row ? $( '[data-np-suggest-status]', row ) : null;
+				var never = button.getAttribute( 'data-np-suggest' ) === 'never';
+
+				$$( '[data-np-suggest]', row || root ).forEach( function ( other ) {
+					other.disabled = true;
+				} );
+				status( note, S.saving || '' );
+
+				api( '/admin/suggestions', {
+					method: 'POST',
+					body: {
+						ability: button.getAttribute( 'data-np-suggest-ability' ),
+						choice: button.getAttribute( 'data-np-suggest' )
+					}
+				} ).then( function () {
+					status( note, never ? S.suggestNever : S.suggestLater, 'ok' );
+					window.setTimeout( function () {
+						if ( ! row ) {
+							return;
+						}
+
+						var had = row.contains( document.activeElement ) || document.activeElement === document.body;
+						var next = row.nextElementSibling;
+
+						while ( next && next.hidden ) {
+							next = next.nextElementSibling;
+						}
+
+						row.hidden = true;
+
+						if ( had ) {
+							var card = row.closest( '.np-card' );
+							var target = ( next && $( 'button, a[href]', next ) ) || ( card && $( 'h2', card ) );
+
+							if ( target ) {
+								if ( target.tagName === 'H2' ) {
+									target.setAttribute( 'tabindex', '-1' );
+								}
+
+								target.focus();
+							}
+						}
+					}, 2000 );
+				} ).catch( function ( error ) {
+					status( note, error.message || S.saveFailed, 'error' );
+					$$( '[data-np-suggest]', row || root ).forEach( function ( other ) {
+						other.disabled = false;
+					} );
+				} );
+			} );
+		} );
+
+		var showAgain = $( '[data-np-suggest-show]', root );
+
+		if ( showAgain ) {
+			showAgain.addEventListener( 'click', function () {
+				var note = $( '[data-np-suggest-show-status]', root );
+
+				showAgain.disabled = true;
+				status( note, S.saving || '' );
+
+				api( '/admin/suggestions', { method: 'POST', body: { choice: 'again' } } ).then( function () {
+					status( note, S.saved, 'ok' );
+				} ).catch( function ( error ) {
+					status( note, error.message || S.saveFailed, 'error' );
+					showAgain.disabled = false;
+				} );
+			} );
+		}
+
+		var keep = $( '[data-np-status-keep]', root );
+
+		if ( keep ) {
+			keep.addEventListener( 'click', function () {
+				var note = $( '[data-np-status-keep-note]', root );
+
+				keep.disabled = true;
+				status( note, S.saving || '' );
+
+				api( '/admin/status/keep', { method: 'POST', body: {} } ).then( function () {
+					status( note, S.saved, 'ok' );
+					window.setTimeout( function () {
+						window.location.reload();
+					}, 600 );
+				} ).catch( function ( error ) {
+					status( note, error.message || S.saveFailed, 'error' );
+					keep.disabled = false;
+				} );
+			} );
+		}
 
 		// The page picker is only meaningful for one of the scope choices.
 		var scope = $( '[data-np-scope]', root );
@@ -1789,7 +1911,33 @@
 
 	/* ------------------------------------------------------------------ */
 
+	function initReconnect( root ) {
+		var button = $( '[data-np-reconnect]', root );
+		var note = $( '[data-np-reconnect-status]', root );
+
+		if ( ! button ) {
+			return;
+		}
+
+		button.addEventListener( 'click', function () {
+			button.disabled = true;
+			status( note, S.reconnecting );
+
+			api( '/admin/connect', { method: 'POST', body: { provider: ( cfg.settings && cfg.settings.provider ) || 'nilicloud' } } ).then( function () {
+				status( note, S.reconnected, 'ok' );
+				window.setTimeout( function () {
+					window.location.reload();
+				}, 600 );
+			} ).catch( function ( error ) {
+				status( note, error.message, 'error' );
+				button.disabled = false;
+			} );
+		} );
+	}
+
 	document.addEventListener( 'DOMContentLoaded', function () {
+		initReconnect( document );
+
 		var wizard = $( '[data-np-wizard]' );
 		if ( wizard ) {
 			initWizard( wizard );
@@ -2223,8 +2371,16 @@
 			call( '/admin/inbox/' + verb, 'POST', {
 				source: item.getAttribute( 'data-source' ),
 				id: item.getAttribute( 'data-id' )
-			} ).then( function () {
+			} ).then( function ( data ) {
 				var next = item.nextElementSibling || item.previousElementSibling;
+
+				if ( data && data.message ) {
+					var done = document.createElement( 'p' );
+					done.className = 'np-note';
+					done.setAttribute( 'role', 'status' );
+					done.textContent = data.message;
+					card.parentNode.insertBefore( done, card );
+				}
 
 				item.remove();
 

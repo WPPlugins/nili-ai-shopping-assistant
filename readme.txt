@@ -1,14 +1,14 @@
-=== Nili – AI Chatbot, AI Photo Search & Product Finder ===
+=== Nili for WooCommerce: AI Shopping Assistant, Chatbot & Product Finder ===
 Contributors: niliagent
 Tags: woocommerce, chatbot, shopping assistant, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A free AI chatbot for WooCommerce that answers shoppers from your own products and finds the right one from a description or a photo. No API key.
+Free AI shopping assistant and product finder. Answers shoppers from your own WooCommerce products and finds items by photo. No API key.
 
 == Description ==
 
@@ -149,8 +149,54 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 2. What it knows: everything the assistant has read, and which sources to include.
 3. Shop health: what is worth fixing, ranked, with the exact products named.
 4. Questions: what shoppers asked, and the ones your shop could not answer.
+5. Answers: each product Nili recommends appears once as a card, with its photo, a short reason, the price and whether it is in stock.
+6. Add to basket: one press on a card, and the shop's own basket updates straight away.
+7. Search by photo: a shopper sends a picture and gets the closest products in your shop.
+8. Latest questions: the newest ones shoppers asked, with email addresses and order numbers shown as dots.
 
 == Changelog ==
+
+= 1.4.0 =
+* New name: Nili for WooCommerce: AI Shopping Assistant, Chatbot & Product Finder. The plugin's address and your settings stay the same.
+* New answer layout: when Nili recommends products, each one appears once as a small card in the order Nili recommends it, with its photo, name, a short reason it fits, the current price and whether it is in stock. No more repeated links or large photos at the end of an answer.
+* With "Add products to the basket" switched on, product cards get an Add to basket button. Products with sizes or colours get Choose options, which opens the product page. The shop's own basket updates straight away.
+* New on Home: when shoppers keep asking for something Nili could do with one more switch, Home suggests that switch with your own numbers, for example how many shoppers asked where their order is this week. The button opens the switch for you to turn on. Nili never turns anything on by itself. Choose Not now, or Do not suggest this.
+* New on Home: a plain line at the top says when Nili is not working and the one thing to do about it. It covers a lost connection, answers that keep failing, a paused store, a month's answers used up, coming soon mode, Nili hidden from shoppers, pages or products not read, and a quiet chat. The serious ones also come in the daily alert email.
+* New on Home: Recent sales after a chat shows what a shopper asked about and what they then bought. It names products only, never the shopper.
+* New: one email the first time a shopper buys after talking to Nili. The weekly email now includes recent sales after a chat.
+* New under Questions: Latest questions lists the 20 newest questions, answered or not. The two week chart now counts by your shop's own day.
+* The question lists under Questions hide email addresses, order numbers and phone numbers that shoppers typed.
+* New under Settings, then Privacy: Keep a record of what shoppers asked. Choose Off, 30 days, 90 days or 1 year. Choosing Off removes what was already kept as soon as you save.
+* Nili now knows your delivery costs from your WooCommerce shipping settings, including free delivery over an amount and collecting in person.
+* Nili now reads the products you set to go well together, and suggests them when a shopper asks what goes with something.
+* Shoppers can ask for products under, over or between prices, and Nili names matching products with their prices.
+* A shopper can give the order number and email in one message to check an order.
+* Nili never offers to cancel or change an order. With return requests or Pass to a person switched on, it passes the request to you by email and leaves the order as it is.
+* Back in stock: after you approve the emails, Nili says how many were sent, and Home lists the recent sends.
+* The daily limit message is friendlier, gives your shop's contact details and no longer looks like an error.
+* The chat no longer contacts your site on every page view, only when a shopper reaches for it, so your pages load faster.
+* The review request now shows only on Nili's own screen.
+* Fixed: the answers counter on Home could stay at 0 for a while. It now catches up within a minute.
+* Fixed: your own test questions, asked while signed in as the store owner, no longer use up the daily limit. Failed order checks no longer count toward it either.
+* Fixed: a store that lost its connection now opens on Home with a Reconnect button, instead of the first step of setup.
+* Fixed: a photo search no longer counts as two answers, and a paused store is no longer told its answers are used up.
+* Fixed: shopper ratings could be refused once the day's limit was reached. They are now saved, and the chat says thanks only when the rating was saved.
+* Fixed: a back in stock request could save an email address given for someone else. Nili now saves only the shopper's own address, after asking and hearing yes.
+* Fixed: a follow up such as "does it come in black?" now stays on the product Nili just named.
+* Fixed: an answer could repeat one from another conversation, and new products could be missed after Nili read your shop again.
+* Fixed: Draft an answer could come back empty, and questions about a long policy page could miss part of it.
+* Fixed: a greeting or suggested questions saved during setup could be lost.
+* Fixed: My own number for the daily limit now starts at your plan's number.
+* Fixed: products with options but no main price were described as not available to buy online. Grouped products and products sold on another website are described correctly too.
+* Fixed: "Where is my last order?" could stop at "I can check that" with no answer, and Nili could carry over an order number that belongs to someone else.
+* Fixed: a product name could show twice at the end of an answer when its picture came from another website.
+* Fixed: lists that start in the middle of a sentence now show as lists, and short code words and links inside them show clearly.
+* Fixed: on phones, the chat button stays above every bar fixed to the bottom of the screen, and long questions no longer push the Questions tab sideways.
+* Fixed: a question that was only a photo shows in your list as a photo, not a blank row.
+* Easier by keyboard: the chat opens on its consent button, closing it returns you to the chat button, rating an answer keeps your place, and every new button on Home and in the chat shows clearly where you are.
+* Safer: a rating is tied to the answer it rates, a yes to back in stock emails covers only the address that was asked about, and problems caused by a shopper's own request, such as a photo that cannot be read, are no longer counted as Nili failing.
+* Fairer: each plan has a daily share of free photo readings, so one busy store cannot slow photo search for others.
+* Clearer setup: "Every page" is marked as recommended, and the tips point to the right place in Settings.
 
 = 1.3.3 =
 * Fixed: on WordPress 6.0 the store check on the SEO improvements tab could stop with an error.

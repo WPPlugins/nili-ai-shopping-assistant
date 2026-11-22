@@ -1812,6 +1812,20 @@
 	font-style: normal;
 }
 
+.nili-wrap .np-toplist__q,
+.nili-wrap .np-worklist__q,
+.nili-wrap .np-worklist__item label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.nili-wrap .np-stat strong span {
+	display: inline;
+	margin: 0;
+	color: inherit;
+	font-size: inherit;
+}
+
 .nili-wrap .np-plan-card__now {
 	display: flex;
 	flex-wrap: wrap;
@@ -2918,6 +2932,86 @@
 	--np-state: var(--np-indigo);
 }
 
+.nili-wrap .np-statusline--disconnected {
+	--np-state: var(--np-gold-deep);
+}
+
+.nili-wrap .np-statusline--failing {
+	--np-state: var(--np-gold-deep);
+}
+
+.nili-wrap .np-statusline--hidden,
+.nili-wrap .np-statusline--unread,
+.nili-wrap .np-statusline--quiet {
+	--np-state: var(--np-indigo);
+}
+
+.nili-wrap .np-linkbutton {
+	min-height: 24px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--np-text-2);
+	font: inherit;
+	font-size: 13px;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.nili-wrap .np-linkbutton:hover,
+.nili-wrap .np-linkbutton:focus-visible {
+	color: var(--np-indigo);
+}
+
+.nili-wrap .np-linkbutton:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+.nili-wrap .np-todo__later {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	flex-basis: 100%;
+	padding-inline-start: 32px;
+}
+
+.nili-wrap .is-highlit {
+	outline: 2px solid var(--np-indigo);
+	outline-offset: 4px;
+	border-radius: 8px;
+	transition: outline-color 0.3s ease;
+}
+
+.nili-wrap .np-wins__list li {
+	align-items: baseline;
+	gap: 12px;
+}
+
+.nili-wrap .np-wins__when {
+	flex: none;
+	color: var(--np-muted);
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.nili-wrap .np-suggest-again {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 8px;
+	margin-block-start: 16px;
+}
+
+.nili-wrap .np-statusline__fix {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	flex-basis: 100%;
+}
+
 .nili-wrap .np-statusline__icon {
 	display: flex;
 	flex: none;
@@ -3904,6 +3998,20 @@
 
 	.nili-wrap .np-inbox__actions {
 		flex-basis: 100%;
+	}
+
+	.nili-wrap .np-toplist li {
+		flex-wrap: wrap;
+		gap: 2px 16px;
+	}
+
+	.nili-wrap .np-toplist__q {
+		flex: 1 1 14rem;
+	}
+
+	.nili-wrap .np-todo__later .np-linkbutton,
+	.nili-wrap .np-statusline__fix .np-linkbutton {
+		min-height: 44px;
 	}
 }
 

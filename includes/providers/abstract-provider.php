@@ -328,14 +328,35 @@ abstract class Abstract_Provider implements Provider_Interface {
 					)
 				);
 
-			case ( 429 === $code || 503 === $code ) && in_array( $upstream, array( 'quota_reached', 'frozen', 'free_tier_paused', 'service_paused' ), true ):
+			case ( 429 === $code || 503 === $code ) && in_array( $upstream, array( 'frozen', 'free_tier_paused', 'service_paused' ), true ):
+				return new WP_Error(
+					'nili_paused',
+					'frozen' === $upstream
+						? __( 'Nili is paused for this store. Write to us and we will sort it out.', 'nili-ai-shopping-assistant' )
+						: __( 'Nili is paused for today and will be back tomorrow.', 'nili-ai-shopping-assistant' ),
+					array(
+						'status'   => 429,
+						'detail'   => $detail,
+						'upstream' => $upstream,
+					)
+				);
+
+			case ( 429 === $code || 503 === $code ) && 'quota_reached' === $upstream:
+				$data = array(
+					'status'   => 429,
+					'detail'   => $detail,
+					'upstream' => $upstream,
+				);
+
+				if ( isset( $decoded['used'], $decoded['limit'] ) && is_numeric( $decoded['used'] ) && is_numeric( $decoded['limit'] ) ) {
+					$data['used']  = max( 0, (int) $decoded['used'] );
+					$data['limit'] = max( 0, (int) $decoded['limit'] );
+				}
+
 				return new WP_Error(
 					'nili_allowance',
 					__( 'This shop has used the answers its plan allows for now. They start again with the next period.', 'nili-ai-shopping-assistant' ),
-					array(
-						'status' => 429,
-						'detail' => $detail,
-					)
+					$data
 				);
 
 			case 429 === $code:
@@ -343,8 +364,9 @@ abstract class Abstract_Provider implements Provider_Interface {
 					'nili_rate_limited',
 					__( 'The AI service is rate limiting this key. Wait a moment and try again.', 'nili-ai-shopping-assistant' ),
 					array(
-						'status' => 429,
-						'detail' => $detail,
+						'status'   => 429,
+						'detail'   => $detail,
+						'upstream' => $upstream,
 					)
 				);
 
@@ -373,8 +395,10 @@ abstract class Abstract_Provider implements Provider_Interface {
 					'nili_upstream',
 					__( 'The AI service returned an error.', 'nili-ai-shopping-assistant' ),
 					array(
-						'status' => 502,
-						'detail' => $detail,
+						'status'   => 502,
+						'detail'   => $detail,
+						'upstream' => $upstream,
+						'http'     => (int) $code,
 					)
 				);
 		}

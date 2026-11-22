@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 class Activity {
 
-	const KINDS = array( 'basket_add', 'order_check', 'suggestion', 'handoff', 'compare', 'stock_alert', 'return_request', 'draft' );
+	const KINDS = array( 'basket_add', 'order_check', 'suggestion', 'handoff', 'compare', 'stock_alert', 'return_request', 'order_change', 'draft' );
 
 	const UNLABELLED = array( 'order_check', 'handoff' );
 

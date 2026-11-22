@@ -61,6 +61,8 @@ class Settings {
 			'cloud_plan_label'       => '',
 			'cloud_allowance'        => 0,
 			'cloud_used'             => 0,
+			'cloud_lost_at'          => 0,
+			'cloud_status'           => '',
 			'cloud_embeddings'       => false,
 			'cloud_search'           => '',
 			'cloud_search_latest'    => '',
@@ -272,7 +274,7 @@ class Settings {
 	 * @return void
 	 */
 	public static function update( array $changes ) {
-		$merged  = array_merge( self::all(), $changes );
+		$merged  = array_merge( self::stored(), $changes );
 		$secrets = array_intersect_key( $merged, array_flip( self::secret_keys() ) );
 		$public  = array_diff_key( $merged, $secrets );
 
@@ -285,6 +287,24 @@ class Settings {
 		}
 
 		self::$cache = $merged;
+	}
+
+	public static function stored() {
+		global $wpdb;
+
+		if ( ! is_object( $wpdb ) || ! method_exists( $wpdb, 'get_var' ) || ! isset( $wpdb->options ) ) {
+			return self::all();
+		}
+
+		$read = static function ( $name ) use ( $wpdb ) {
+			$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+			$value = null === $raw ? array() : maybe_unserialize( $raw );
+
+			return is_array( $value ) ? $value : array();
+		};
+
+		return wp_parse_args( array_merge( $read( self::OPTION ), $read( self::SECRETS_OPTION ) ), self::defaults() );
 	}
 
 	/**

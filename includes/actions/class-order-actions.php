@@ -66,7 +66,7 @@ class Order_Actions {
 		Action_Registry::register(
 			'look_up_order',
 			array(
-				'description'    => 'Look up the signed-in customer\'s own orders: status, date, total, items and tracking. Use when they ask about an order, a delivery, or "where is my...", optionally with an order number they mention.',
+				'description'    => 'Look up the signed-in customer\'s own orders: status, date, total, items and tracking. Use it straight away when they ask about their order, their last or latest order, a delivery, something they bought, or "where is my...". Leave out order_number unless they gave one in this message, and then answer from their most recent order.',
 				'requires_login' => true,
 				'mutates'        => false,
 				'ability'        => 'ability_orders_customers',
@@ -83,7 +83,7 @@ class Order_Actions {
 		Action_Registry::register(
 			'look_up_guest_order',
 			array(
-				'description'    => 'Check one order when the shopper gives both its order number and the billing email used on that order. Ask for whichever is missing first and never guess either. Use for questions about an order, a delivery or tracking from a shopper who is not signed in, or about an order that is not on their account.',
+				'description'    => 'Check one order when the shopper gives both its order number and the billing email used on that order. When their message already gives both, use it straight away with exactly the number they wrote, whatever its length. Ask for whichever is missing first and never guess either. Use for questions about an order, a delivery or tracking from a shopper who is not signed in, or about an order that is not on their account.',
 				'requires_login' => false,
 				'mutates'        => false,
 				'ability'        => 'ability_orders_guests',
@@ -186,6 +186,10 @@ class Order_Actions {
 		self::note_miss( $order ? 'details' : 'number' );
 
 		return null;
+	}
+
+	public static function visitor_limited() {
+		return Rate_Limiter::locked( 'guest_order_visitor', Rate_Limiter::client_hash() ) || Rate_Limiter::hits( 'guest_order_visitor', Rate_Limiter::client_hash() ) >= self::VISITOR_TRIES;
 	}
 
 	private static function limited( $visitor, $key, $email = '' ) {
@@ -293,23 +297,49 @@ class Order_Actions {
 		return ! in_array( (string) $order->get_status(), self::HIDDEN_STATUSES, true );
 	}
 
-	public static function prompt_rules() {
-		$customers = (bool) Settings::get( 'ability_orders_customers' );
-		$guests    = (bool) Settings::get( 'ability_orders_guests' );
-		$returns   = (bool) Settings::get( 'ability_returns' );
-
-		if ( ! $customers && ! $guests && ! $returns ) {
+	public static function prompt_rules( $signed_in = null ) {
+		if ( ! function_exists( 'wc_get_orders' ) ) {
 			return '';
 		}
 
+		$customers = (bool) Settings::get( 'ability_orders_customers' );
+		$guests    = (bool) Settings::get( 'ability_orders_guests' );
+		$returns   = (bool) Settings::get( 'ability_returns' );
+		$signed_in = null === $signed_in ? function_exists( 'is_user_logged_in' ) && is_user_logged_in() : (bool) $signed_in;
+		$contact   = \Nili\Store_Contact::prompt_detail();
+		$change    = isset( Action_Registry::available()['request_order_change'] );
+
 		$lines = array(
 			'ORDERS:',
-			'- Only describe an order the shop returned to you, and only with the details it returned. Never repeat an email address, street address, phone number or payment detail, even one the customer gives you.',
+			'- Questions about an order, a delivery, a return, or cancelling or changing an order are always about this store, and so is a message that gives an order number or an email address. Never answer them with "I can only help with questions about this store".',
 		);
 
-		if ( $guests || $returns ) {
-			$lines[] = '- For a shopper who is not signed in, an order needs both its order number and the billing email used on it. Ask for whichever is missing. When a result says found is false, say only: "I could not find an order with those details." Never suggest which detail was wrong, and never confirm or deny that an order number exists.';
+		if ( $customers || $guests || $returns ) {
+			$lines[] = '- Only describe an order the shop returned to you, and only with the details it returned. Never repeat an email address, street address, phone number or payment detail, even one the customer gives you.';
 		}
+
+		if ( ! $guests && ! ( $customers && $signed_in ) ) {
+			$lines[] = $customers
+				? '- You cannot check orders for a shopper who is not signed in. When they ask about an order or a delivery, say plainly that you cannot check orders here unless they sign in to their account, or that they can contact the shop' . $contact . '. Do not say you can check it, and do not ask for an order number or an email.'
+				: '- You cannot check orders here. When the customer asks about an order or a delivery, say plainly that you cannot check orders here and that they can contact the shop' . $contact . '. Do not say you can check it, and do not ask for an order number or an email.';
+		}
+
+		if ( $guests || $returns ) {
+			$lines[] = '- For a shopper who is not signed in, an order needs both its order number and the billing email used on it. Ask for whichever is missing, and never ask again for a detail they already gave. When a result says found is false, say only: "I could not find an order with those details." Never suggest which detail was wrong, and never confirm or deny that an order number exists.';
+		}
+
+		if ( $customers && $signed_in ) {
+			$lines[] = '- This customer is signed in, and look_up_order finds only their own orders. When they ask about their order, their last order, a delivery or something they bought without giving an order number in that message, use look_up_order with no order number and answer from their most recent order.';
+			$lines[] = '- An order number that was not found on their account, or that you asked an email for, is not theirs. Never carry it over: when they later say "it", "my order" or "my purchase" without a number, use look_up_order for their own orders, or ask which order they mean.';
+		}
+
+		if ( $signed_in && ( $returns || $change ) ) {
+			$lines[] = '- This customer is signed in, so an order on their account needs no email. Use request_return and request_order_change without one, and ask for the billing email only after a result says found is false.';
+		}
+
+		$lines[] = '- You cannot cancel an order or change anything on it, such as its items, address, delivery or payment, and you never offer to. Never ask the customer to confirm a cancellation or a change.' . ( $change
+			? ' When they ask to cancel or change an order and you know the order number' . ( $signed_in ? '' : ' and the billing email used on it' ) . ' and what they want, use request_order_change straight away, with no question first, even when part of what they ask is not clear yet. When the result says sent is true, say plainly that you cannot change orders yourself, that the shop has their request, that nothing has been changed yet, and that the shop will reply by email. If the order number' . ( $signed_in ? '' : ' or the email' ) . ' is missing, say you cannot change orders yourself and ask only for what is missing.'
+			: ' When they ask to cancel or change an order, say plainly that you cannot change orders here and that they can contact the shop' . $contact . '.' );
 
 		if ( ( $customers || $guests ) && Settings::get( 'ability_purchase_help' ) ) {
 			$lines[] = '- days_since_order and days_since_completed say how many days ago an order was placed and completed. Answer questions about returns, exchanges and warranty only from the store\'s own policy pages in STORE KNOWLEDGE, using those numbers. If the policy pages do not cover the question, say plainly that the store\'s policy does not say, and suggest asking the store. Never promise a refund, a replacement or an exception, and never say a return will be accepted.';
@@ -320,6 +350,88 @@ class Order_Actions {
 		}
 
 		return implode( "\n", $lines );
+	}
+
+	public static function spotted( $text ) {
+		$text = (string) $text;
+
+		if ( preg_match( '/\b(return|refund|exchange|cancel|devol|reembols|cambi|anul|rembours|retour|échang|echang|annul|rückgabe|zurück|erstatt|umtausch|storn|rimbors|reso\b|restitu|troca|terugstur|terugbetal|ruil|change|modif|änder|wijzig)/iu', $text ) ) {
+			return null;
+		}
+
+		if ( ! preg_match( '/\b(where|status|track|arriv|deliver|ship|dispatch|sent|update|check|happen|dónde|donde|estado|seguimiento|env[ií]o|llega|où|suivi|statut|livr|expédi|expedi|wo\b|sendung|versand|liefer|geliefert|dove|stato|spedi|consegn|traccia|onde|rastre|entrega|chegou|waar|bezorg|verzonden|volg)/iu', $text ) ) {
+			return null;
+		}
+
+		preg_match_all( '/[^\s@<>()\[\]"\',;:]+@[^\s@<>()\[\]"\',;:]+/u', $text, $found );
+
+		$emails = array();
+
+		foreach ( $found[0] as $address ) {
+			$address = strtolower( rtrim( $address, '.!?' ) );
+
+			if ( function_exists( 'is_email' ) && is_email( $address ) ) {
+				$emails[ $address ] = true;
+			}
+		}
+
+		if ( 1 !== count( $emails ) ) {
+			return null;
+		}
+
+		$email = (string) key( $emails );
+		$rest  = (string) preg_replace( '/[^\s@<>()\[\]"\',;:]+@[^\s@<>()\[\]"\',;:]+/u', ' ', $text );
+
+		preg_match_all( '/(?:\b(?:order|orders|pedido|commande|bestellung|bestellnummer|auftrag|ordine|encomenda|bestelling|ordernummer)\b[\s:]*(?:(?:(?:number|no|nr|num|número|numero|numéro|nummer)\b|n[°º])\.?[\s:]*)?#?|#)\s*([A-Za-z0-9][A-Za-z0-9\-_\/]{0,39})/iu', $rest, $numbers );
+
+		$wanted = array();
+
+		foreach ( $numbers[1] as $number ) {
+			$number = self::clean_number( rtrim( $number, '.-_/' ) );
+
+			if ( '' !== $number && preg_match( '/\d/', $number ) ) {
+				$wanted[ strtolower( $number ) ] = $number;
+			}
+		}
+
+		if ( 1 !== count( $wanted ) ) {
+			return null;
+		}
+
+		return array(
+			'order_number' => (string) reset( $wanted ),
+			'email'        => $email,
+		);
+	}
+
+	public static function summary( array $order ) {
+		$items = implode( ', ', array_map( 'strval', (array) ( $order['items'] ?? array() ) ) );
+		$parts = array(
+			/* translators: 1: an order number, 2: an order status such as Processing. */
+			sprintf( __( 'Order %1$s is %2$s.', 'nili-ai-shopping-assistant' ), (string) ( $order['number'] ?? '' ), (string) ( $order['status'] ?? '' ) ),
+		);
+
+		if ( '' !== (string) ( $order['date'] ?? '' ) ) {
+			/* translators: %s: the date an order was placed. */
+			$parts[] = sprintf( __( 'It was placed on %s.', 'nili-ai-shopping-assistant' ), (string) $order['date'] );
+		}
+
+		if ( '' !== $items ) {
+			/* translators: %s: the items in an order, for example "Linen Shirt x2". */
+			$parts[] = sprintf( __( 'It contains %s.', 'nili-ai-shopping-assistant' ), $items );
+		}
+
+		if ( '' !== (string) ( $order['total'] ?? '' ) ) {
+			/* translators: %s: an order total with its currency. */
+			$parts[] = sprintf( __( 'The total is %s.', 'nili-ai-shopping-assistant' ), (string) $order['total'] );
+		}
+
+		if ( '' !== (string) ( $order['tracking'] ?? '' ) ) {
+			/* translators: %s: a parcel tracking number. */
+			$parts[] = sprintf( __( 'Tracking number: %s.', 'nili-ai-shopping-assistant' ), (string) $order['tracking'] );
+		}
+
+		return implode( ' ', $parts );
 	}
 
 	/**

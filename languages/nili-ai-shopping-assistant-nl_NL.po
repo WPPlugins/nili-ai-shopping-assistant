@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.3.0\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.0\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Dat kan ik hier niet doen."
@@ -19,26 +19,59 @@ msgstr "Vermeld het e-mailadres in je bericht, zodat ik het kan gebruiken."
 msgid "Go to checkout"
 msgstr "Naar afrekenen"
 
-msgid "View basket"
-msgstr "Winkelmand bekijken"
-
 msgid "I could not find an order with those details."
 msgstr "Ik kon geen bestelling met deze gegevens vinden."
+
+msgid "Order %1$s is %2$s."
+msgstr "Bestelling %1$s is %2$s."
+
+msgid "It was placed on %s."
+msgstr "Deze is geplaatst op %s."
+
+msgid "It contains %s."
+msgstr "Deze bevat %s."
+
+msgid "The total is %s."
+msgstr "Het totaalbedrag is %s."
+
+msgid "Tracking number: %s."
+msgstr "Trackingsnummer: %s."
 
 msgid "The store already has requests for this order from today and will reply by email."
 msgstr "De winkel heeft vandaag al verzoeken voor deze bestelling ontvangen en antwoordt per e-mail."
 
+msgid "That could not be sent to the store just now."
+msgstr "Dat kon op dit moment niet naar de winkel worden verzonden."
+
 msgid "The request was passed to the store. They will reply by email."
 msgstr "Het verzoek is doorgestuurd naar de winkel. Ze antwoorden per e-mail."
 
-msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
-msgstr "Een klant heeft je winkelassistent gevraagd iets te retourneren of om te ruilen. Er is niets aan de bestelling gewijzigd. Jij bepaalt wat er nu gebeurt."
+msgid "I have passed your request to the store. Nothing has been changed yet, and they will reply by email."
+msgstr "Ik heb je verzoek doorgestuurd naar de winkel. Er is nog niets gewijzigd. De winkel neemt per e-mail contact met je op."
+
+msgid "A shopper asked your shop assistant to cancel or change an order. Nothing on the order has been changed. You decide what happens next."
+msgstr "Een klant heeft de shopassistent gevraagd een bestelling te annuleren of te wijzigen. Er is niets aan de bestelling gewijzigd. Jij bepaalt wat er nu gebeurt."
 
 msgid "Order: %s"
 msgstr "Bestelling: %s"
 
 msgid "Open the order: %s"
 msgstr "Bestelling openen: %s"
+
+msgid "What they asked for:"
+msgstr "Dit heeft de klant gevraagd:"
+
+msgid "Replying to this email goes to the email address on the order."
+msgstr "Als je op deze e-mail antwoordt, gaat je reactie naar het e-mailadres op de bestelling."
+
+msgid "The order has no email address, so you will need to contact them another way."
+msgstr "De bestelling heeft geen e-mailadres. Je moet daarom op een andere manier contact opnemen."
+
+msgid "A request to cancel or change order %1$s, %2$s"
+msgstr "Een verzoek om bestelling %1$s te annuleren of te wijzigen, %2$s"
+
+msgid "A shopper asked your shop assistant to return or exchange something. Nothing on the order has been changed. You decide what happens next."
+msgstr "Een klant heeft je winkelassistent gevraagd iets te retourneren of om te ruilen. Er is niets aan de bestelling gewijzigd. Jij bepaalt wat er nu gebeurt."
 
 msgid "Items:"
 msgstr "Artikelen:"
@@ -48,12 +81,6 @@ msgstr "Waarom:"
 
 msgid "They would like: %s"
 msgstr "De klant wil graag: %s"
-
-msgid "Replying to this email goes to the email address on the order."
-msgstr "Als je op deze e-mail antwoordt, gaat je reactie naar het e-mailadres op de bestelling."
-
-msgid "The order has no email address, so you will need to contact them another way."
-msgstr "De bestelling heeft geen e-mailadres. Je moet daarom op een andere manier contact opnemen."
 
 msgid "A return request for order %1$s, %2$s"
 msgstr "Een retourverzoek voor bestelling %1$s, %2$s"
@@ -69,6 +96,9 @@ msgstr "Winkeltegoed"
 
 msgid "I do not have a discount code to share. Any current offers are shown on the store's own pages."
 msgstr "Ik heb geen kortingscode om te delen. Huidige aanbiedingen vind je op de pagina's van de webshop zelf."
+
+msgid "%1$s to %2$s"
+msgstr "%1$s tot %2$s"
 
 msgid "Friendly"
 msgstr "Vriendelijk"
@@ -703,6 +733,39 @@ msgstr "Foto verwijderen"
 msgid "Thinking…"
 msgstr "Even nadenken…"
 
+msgid "Add to basket"
+msgstr "In winkelmand"
+
+msgid "Adding…"
+msgstr "Wordt toegevoegd…"
+
+msgid "Added"
+msgstr "Toegevoegd"
+
+msgid "Could not add it"
+msgstr "Kon niet worden toegevoegd"
+
+msgid "Choose options"
+msgstr "Kies opties"
+
+msgid "View"
+msgstr "Bekijken"
+
+msgid "View basket"
+msgstr "Winkelmand bekijken"
+
+msgid "In stock"
+msgstr "Op voorraad"
+
+msgid "Out of stock"
+msgstr "Niet op voorraad"
+
+msgid "On backorder"
+msgstr "In nabestelling"
+
+msgid "Original price"
+msgstr "Oorspronkelijke prijs"
+
 msgid "AI can make mistakes."
 msgstr "AI kan fouten maken."
 
@@ -726,6 +789,9 @@ msgstr "Dit was niet nuttig"
 
 msgid "Thanks for the feedback."
 msgstr "Bedankt voor je feedback."
+
+msgid "Your rating was not saved. Please try again."
+msgstr "Je beoordeling is niet opgeslagen. Probeer het opnieuw."
 
 msgid "Something went wrong. Please try again."
 msgstr "Er is iets misgegaan. Probeer het opnieuw."
@@ -772,8 +838,23 @@ msgstr "Verzonden. Iemand kijkt ernaar."
 msgid "That could not be sent. Please try again shortly."
 msgstr "Dat kon niet worden verzonden. Probeer het zo opnieuw."
 
+msgid "Please type a question."
+msgstr "Typ een vraag."
+
+msgid "That image could not be read."
+msgstr "Deze afbeelding kon niet worden gelezen."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Upload een JPEG-, PNG-, WebP- of GIF-afbeelding."
+
 msgid "Photo search is switched off for this store."
 msgstr "Zoeken met foto's is uitgeschakeld voor deze winkel."
+
+msgid "That image is too large. Please use one under 4 MB."
+msgstr "Deze afbeelding is te groot. Gebruik een afbeelding van minder dan 4 MB."
+
+msgid "That file does not look like an image."
+msgstr "Dit bestand lijkt geen afbeelding te zijn."
 
 msgid "This assistant cannot read photos."
 msgstr "Deze assistent kan geen foto's lezen."
@@ -781,8 +862,17 @@ msgstr "Deze assistent kan geen foto's lezen."
 msgid "What is this? Do you have anything like it?"
 msgstr "Wat is dit? Heb je iets vergelijkbaars?"
 
+msgid "(The shopper sent a photo with no words)"
+msgstr "(De klant heeft een foto zonder tekst gestuurd)"
+
+msgid "Sorry, I can't do that here."
+msgstr "Sorry, dat kan ik hier niet doen."
+
 msgid "Done, it is in your basket."
 msgstr "Klaar, het staat in je winkelmand."
+
+msgid "I could not find any orders on your account."
+msgstr "Ik kon geen bestellingen in je account vinden."
 
 msgid "Sorry, something went wrong while looking that up. Please try asking again."
 msgstr "Sorry, er ging iets mis bij het opzoeken. Probeer het opnieuw."
@@ -793,29 +883,14 @@ msgstr "Kan ik je nog ergens anders mee helpen?"
 msgid "Lots of questions right now. Please try again in a minute."
 msgstr "Het is momenteel erg druk. Probeer het over een minuut opnieuw."
 
-msgid "The assistant cannot answer more questions right now. Please contact the shop directly."
-msgstr "De assistent kan momenteel geen vragen meer beantwoorden. Neem rechtstreeks contact op met de winkel."
+msgid "The assistant cannot answer more questions right now."
+msgstr "De assistent kan op dit moment geen vragen meer beantwoorden."
 
 msgid "The assistant is unavailable right now. Please try again later."
 msgstr "De assistent is momenteel niet beschikbaar. Probeer het later opnieuw."
 
 msgid "The assistant has not been set up yet."
 msgstr "De assistent is nog niet ingesteld."
-
-msgid "That image could not be read."
-msgstr "Deze afbeelding kon niet worden gelezen."
-
-msgid "Please upload a JPEG, PNG, WebP or GIF image."
-msgstr "Upload een JPEG-, PNG-, WebP- of GIF-afbeelding."
-
-msgid "That image is too large. Please use one under 4 MB."
-msgstr "Deze afbeelding is te groot. Gebruik een afbeelding van minder dan 4 MB."
-
-msgid "That file does not look like an image."
-msgstr "Dit bestand lijkt geen afbeelding te zijn."
-
-msgid "Please type a question."
-msgstr "Typ een vraag."
 
 msgid "Your session expired. Refreshing…"
 msgstr "Je sessie is verlopen. Bezig met vernieuwen…"
@@ -825,6 +900,9 @@ msgstr "De assistent is niet beschikbaar."
 
 msgid "That request did not come from this site."
 msgstr "Dit verzoek is niet afkomstig van deze site."
+
+msgid "Adding to the basket is not available here."
+msgstr "Toevoegen aan de winkelmand is hier niet beschikbaar."
 
 msgid "Unrecognised rating."
 msgstr "Onherkenbare beoordeling."
@@ -838,8 +916,8 @@ msgstr "Je hebt zojuist veel berichten verzonden. Wacht even voordat je het opni
 msgid "Too many requests. Please wait a moment."
 msgstr "Te veel verzoeken. Wacht even."
 
-msgid "The assistant has reached its limit for today and will be back tomorrow."
-msgstr "De assistent heeft de limiet voor vandaag bereikt en is morgen weer beschikbaar."
+msgid "Thanks for stopping by. The assistant is taking a break until tomorrow."
+msgstr "Bedankt voor je bezoek. De assistent neemt tot morgen een pauze."
 
 msgid "The assistant is currently switched off."
 msgstr "De assistent is momenteel uitgeschakeld."

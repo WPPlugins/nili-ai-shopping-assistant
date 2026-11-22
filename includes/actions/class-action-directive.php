@@ -134,6 +134,27 @@ class Action_Directive {
 		return 0 === strpos( (string) $hold, self::OPEN ) ? '' : (string) $hold;
 	}
 
+	public static function lift( $text ) {
+		$text = (string) $text;
+		$from = 0;
+
+		while ( false !== ( $at = strpos( $text, self::OPEN, $from ) ) ) {
+			$candidate = substr( $text, $at );
+
+			if ( self::parse( $candidate ) ) {
+				return $candidate;
+			}
+
+			$from = $at + strlen( self::OPEN );
+		}
+
+		return $text;
+	}
+
+	public static function marker( $name, array $args ) {
+		return self::OPEN . preg_replace( '/[^a-z0-9_]/', '', strtolower( (string) $name ) ) . ' ' . wp_json_encode( (object) $args ) . ']]';
+	}
+
 	public static function parse( $text ) {
 		$text = ltrim( (string) $text );
 

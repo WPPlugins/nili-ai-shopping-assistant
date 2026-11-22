@@ -13,6 +13,7 @@ use Nili\Knowledge\Source_Products;
 use Nili\Providers\Provider_Factory;
 use Nili\Rest\Rest_Router;
 use Nili\Settings;
+use Nili\Status_Check;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -51,7 +52,7 @@ class Admin {
 	 * @return void
 	 */
 	public function register_menu() {
-		$label = Settings::is_ready()
+		$label = Settings::is_ready() || Status_Check::has( 'disconnected' )
 			? __( 'Nili', 'nili-ai-shopping-assistant' )
 			: __( 'Nili Setup', 'nili-ai-shopping-assistant' );
 
@@ -126,7 +127,7 @@ class Admin {
 	 * @return array
 	 */
 	public function action_links( $links ) {
-		$label = Settings::is_ready() ? __( 'Settings', 'nili-ai-shopping-assistant' ) : __( 'Set up', 'nili-ai-shopping-assistant' );
+		$label = Settings::is_ready() || Status_Check::has( 'disconnected' ) ? __( 'Settings', 'nili-ai-shopping-assistant' ) : __( 'Set up', 'nili-ai-shopping-assistant' );
 
 		array_unshift(
 			$links,
@@ -211,6 +212,11 @@ class Admin {
 					'seoMarkedDone'    => __( 'Marked as done: "%s"', 'nili-ai-shopping-assistant' ),
 					'seoUndo'          => __( 'Undo', 'nili-ai-shopping-assistant' ),
 					'seoPutBack'       => __( 'Put back on your list', 'nili-ai-shopping-assistant' ),
+					'reconnecting'     => __( 'Reconnecting…', 'nili-ai-shopping-assistant' ),
+					'reconnected'      => __( 'Connected again', 'nili-ai-shopping-assistant' ),
+					'saving'           => __( 'Saving…', 'nili-ai-shopping-assistant' ),
+					'suggestLater'     => __( 'Done. Nili will not suggest this for a month.', 'nili-ai-shopping-assistant' ),
+					'suggestNever'     => __( 'Done. Nili will not suggest this again.', 'nili-ai-shopping-assistant' ),
 				),
 			)
 		);
@@ -240,7 +246,7 @@ class Admin {
 	}
 
 	public function review_nudge() {
-		if ( ! current_user_can( 'manage_options' ) || is_multisite() ) {
+		if ( ! current_user_can( 'manage_options' ) || is_multisite() || ! self::own_screen() ) {
 			return;
 		}
 
@@ -266,6 +272,12 @@ class Admin {
 			esc_url( $dismiss ),
 			esc_html__( 'Do not show this again', 'nili-ai-shopping-assistant' )
 		);
+	}
+
+	public static function own_screen() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		return is_object( $screen ) && isset( $screen->id ) && 'toplevel_page_' . self::SLUG === $screen->id;
 	}
 
 	public function handle_review_dismiss() {
@@ -300,14 +312,31 @@ class Admin {
 		return $settings;
 	}
 
+	const PLAN_FRESH = 600;
+
+	const PLAN_AFTER_ANSWER = 60;
+
+	public static function plan_due( $returning, $checked, $answered, $now ) {
+		$checked  = (int) $checked;
+		$answered = (int) $answered;
+		$now      = (int) $now;
+
+		if ( $returning || $checked <= 0 || $now - $checked >= self::PLAN_FRESH ) {
+			return true;
+		}
+
+		return $answered >= $checked && $now - $checked >= self::PLAN_AFTER_ANSWER;
+	}
+
 	public static function refresh_plan() {
 		$returning = isset( $_GET['nili_licensed'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$now       = time();
 
-		if ( ! $returning && get_transient( 'nili_plan_checked' ) ) {
+		if ( ! self::plan_due( $returning, get_transient( 'nili_plan_checked' ), get_transient( \Nili\Providers\Nilicloud_Provider::ANSWERED_KEY ), $now ) ) {
 			return;
 		}
 
-		set_transient( 'nili_plan_checked', 1, 10 * MINUTE_IN_SECONDS );
+		set_transient( 'nili_plan_checked', $now, self::PLAN_FRESH );
 
 		$provider = \Nili\Providers\Provider_Factory::current();
 
@@ -342,7 +371,9 @@ class Admin {
 		// it is not buried under a five-minute setup on a site that is mid-break.
 		Site_Check::render_panel();
 
-		if ( ! Settings::is_ready() || $forced_setup ) {
+		if ( ! $forced_setup && Status_Check::has( 'disconnected' ) ) {
+			( new Settings_Page() )->render();
+		} elseif ( ! Settings::is_ready() || $forced_setup ) {
 			( new Wizard() )->render();
 		} else {
 			self::refresh_plan();

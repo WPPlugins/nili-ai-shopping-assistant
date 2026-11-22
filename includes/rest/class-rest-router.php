@@ -9,6 +9,7 @@ namespace Nili\Rest;
 
 use Nili\Activator;
 use Nili\Chat\Answer_Formatter;
+use Nili\Chat\Conversation;
 use Nili\Good_Answers;
 use Nili\Handoff;
 use Nili\Interactions;
@@ -31,6 +32,8 @@ class Rest_Router {
 	const NAMESPACE_V1 = 'nili/v1';
 
 	const ATTRIBUTE_PER_DAY = 100;
+
+	const FEEDBACK_PER_WINDOW = 40;
 
 	/**
 	 * Register routes.
@@ -174,6 +177,22 @@ class Rest_Router {
 
 		register_rest_route(
 			self::NAMESPACE_V1,
+			'/basket',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'add_to_basket' ),
+				'permission_callback' => array( $this, 'public_permission' ),
+				'args'                => array(
+					'product' => array(
+						'required' => true,
+						'type'     => 'integer',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE_V1,
 			'/attribute',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -212,11 +231,7 @@ class Rest_Router {
 						'required' => true,
 						'type'     => 'integer',
 					),
-					'question'   => array(
-						'type'    => 'string',
-						'default' => '',
-					),
-					'answer'     => array(
+					'answer_id'  => array(
 						'type'    => 'string',
 						'default' => '',
 					),
@@ -470,6 +485,52 @@ class Rest_Router {
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
 	 */
+	public function add_to_basket( WP_REST_Request $request ) {
+		if ( ! self::from_own_site() ) {
+			return new WP_Error( 'nili_cross_site', __( 'That request did not come from this site.', 'nili-ai-shopping-assistant' ), array( 'status' => 403 ) );
+		}
+
+		if ( Settings::get( 'kill_switch' ) || ! Settings::get( 'ability_basket' ) || ! function_exists( 'wc_get_product' ) || ! \Nili\Actions\Cart_Actions::sells_online() ) {
+			return new WP_Error( 'nili_basket_off', __( 'Adding to the basket is not available here.', 'nili-ai-shopping-assistant' ), array( 'status' => 403 ) );
+		}
+
+		$allowed = Rate_Limiter::check_public_write( 'basket', 40, HOUR_IN_SECONDS );
+
+		if ( is_wp_error( $allowed ) ) {
+			return $allowed;
+		}
+
+		$id      = absint( $request->get_param( 'product' ) );
+		$product = $id ? wc_get_product( $id ) : null;
+
+		if ( ! $product || ! $product->is_type( 'simple' ) || 'publish' !== $product->get_status() || ! $product->is_visible() || \Nili\Actions\Cart_Actions::restricted( $product ) || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+			return new WP_REST_Response( array( 'added' => false ), 200 );
+		}
+
+		\Nili\Actions\Cart_Actions::prepare_session();
+
+		$result = \Nili\Actions\Cart_Actions::add(
+			array(
+				'product_id' => $id,
+				'quantity'   => 1,
+			)
+		);
+
+		if ( empty( $result['added'] ) ) {
+			return new WP_REST_Response( array( 'added' => false ), 200 );
+		}
+
+		return new WP_REST_Response(
+			array(
+				'added'        => true,
+				'count'        => (int) ( $result['cart_count'] ?? 0 ),
+				'cart_url'     => (string) ( $result['cart_url'] ?? '' ),
+				'checkout_url' => (string) ( $result['checkout_url'] ?? '' ),
+			),
+			200
+		);
+	}
+
 	public function hand_off( WP_REST_Request $request ) {
 		if ( ! self::from_own_site() ) {
 			return new WP_Error( 'nili_cross_site', __( 'That request did not come from this site.', 'nili-ai-shopping-assistant' ), array( 'status' => 403 ) );
@@ -535,7 +596,7 @@ class Rest_Router {
 			return new WP_Error( 'nili_cross_site', __( 'That request did not come from this site.', 'nili-ai-shopping-assistant' ), array( 'status' => 403 ) );
 		}
 
-		$limit = Rate_Limiter::check();
+		$limit = Rate_Limiter::check_public_write( 'feedback', self::FEEDBACK_PER_WINDOW, 600 );
 		if ( is_wp_error( $limit ) ) {
 			return $limit;
 		}
@@ -549,14 +610,40 @@ class Rest_Router {
 			);
 		}
 
+		if ( ! \Nili\Interactions::enabled() ) {
+			return new WP_REST_Response( array( 'recorded' => false ) );
+		}
+
+		$conversation = new Conversation( (string) $request->get_param( 'session_id' ) );
+		$rated        = $conversation->rated( (string) $request->get_param( 'answer_id' ) );
+
+		if ( null === $rated ) {
+			return new WP_REST_Response( array( 'recorded' => false ) );
+		}
+
+		$table    = Activator::table( 'feedback' );
+		$question = mb_substr( wp_strip_all_tags( $rated['question'] ), 0, 2000 );
+		$answer   = mb_substr( Answer_Formatter::to_plain( $rated['answer'] ), 0, 8000 );
+		$prior    = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE session_id = %s AND question = %s AND answer = %s ORDER BY id DESC LIMIT 1", $conversation->id(), $question, $answer ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		if ( $prior > 0 ) {
+			$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET rating = %d WHERE id = %d", $rating, $prior ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+			if ( $rating < 0 ) {
+				Good_Answers::forget();
+			}
+
+			return new WP_REST_Response( array( 'recorded' => true ) );
+		}
+
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			Activator::table( 'feedback' ),
+			$table,
 			array(
 				'created_at' => current_time( 'mysql', true ),
-				'session_id' => substr( preg_replace( '/[^a-zA-Z0-9]/', '', (string) $request->get_param( 'session_id' ) ), 0, 32 ),
+				'session_id' => $conversation->id(),
 				'rating'     => $rating,
-				'question'   => mb_substr( wp_strip_all_tags( (string) $request->get_param( 'question' ) ), 0, 2000 ),
-				'answer'     => mb_substr( Answer_Formatter::to_plain( (string) $request->get_param( 'answer' ) ), 0, 8000 ),
+				'question'   => $question,
+				'answer'     => $answer,
 				'page_url'   => esc_url_raw( (string) $request->get_param( 'page_url' ) ),
 				'ip_hash'    => Rate_Limiter::client_hash(),
 				'user_id'    => get_current_user_id(),
