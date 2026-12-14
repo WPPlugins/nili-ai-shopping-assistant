@@ -63,6 +63,7 @@ function nili_uninstall_site() {
 	delete_option( 'nili_test_page' );
 	delete_transient( 'nili_activation_redirect' );
 	delete_metadata( 'user', 0, 'nili_review_dismissed', '', true );
+	delete_metadata( 'user', 0, 'nili_setup_nudge_until', '', true );
 	delete_metadata( 'user', 0, 'nili_site_check_dismissed', '', true );
 	delete_metadata( 'post', 0, '_nili_chat_sale', '', true );
 

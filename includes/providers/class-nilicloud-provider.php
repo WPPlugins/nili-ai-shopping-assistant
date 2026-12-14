@@ -509,6 +509,10 @@ class Nilicloud_Provider extends Abstract_Provider {
 			$payload['purpose'] = 'describe';
 		}
 
+		if ( ! empty( $options['owner'] ) ) {
+			$payload['owner'] = true;
+		}
+
 		$ticket = '';
 
 		$result = $this->post_stream(

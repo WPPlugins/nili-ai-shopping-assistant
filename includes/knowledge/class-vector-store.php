@@ -208,7 +208,13 @@ class Vector_Store {
 	 * @param string|null $source_type Restrict to one bucket.
 	 * @return int
 	 */
-	public static function count( $source_type = null ) {
+	public static function count( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::count_fresh( ...$args );
+		} );
+	}
+
+	private static function count_fresh( $source_type = null ) {
 		global $wpdb;
 
 		$table = self::table();
@@ -258,7 +264,13 @@ class Vector_Store {
 	 *
 	 * @return array<string,int>
 	 */
-	public static function counts_by_type() {
+	public static function counts_by_type( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::counts_by_type_fresh( ...$args );
+		} );
+	}
+
+	private static function counts_by_type_fresh() {
 		global $wpdb;
 
 		$table = self::table();

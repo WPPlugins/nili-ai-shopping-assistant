@@ -716,7 +716,7 @@
 		}
 
 		/**
-		 * Show the first two health findings on the final step.
+		 * Show the first health findings beside the test questions.
 		 *
 		 * Deliberately not the whole report, two concrete, true observations
 		 * land harder than a wall of them, and the full list is one click away.
@@ -743,7 +743,7 @@
 
 				var list = document.createElement( 'ul' );
 
-				( report.findings || [] ).slice( 0, 2 ).forEach( function ( finding ) {
+				( report.findings || [] ).slice( 0, 4 ).forEach( function ( finding ) {
 					var li = document.createElement( 'li' );
 					li.textContent = finding.title;
 					list.appendChild( li );
@@ -758,6 +758,123 @@
 				body.appendChild( list );
 				wrap.hidden = false;
 			} ).catch( function () {} );
+		}
+
+		var testList = $( '[data-np-tests]', root );
+		var testSession = 'ownertest' + Math.random().toString( 36 ).slice( 2 ) + Date.now().toString( 36 );
+
+		function askTest( question, row ) {
+			var answer = $( '.np-test__answer', row );
+			var verdict = $( '.np-test__verdict', row );
+			var button = $( 'button', row );
+
+			if ( button ) {
+				button.disabled = true;
+			}
+			answer.hidden = false;
+			answer.textContent = S.testThinking || 'Nili is answering...';
+			verdict.textContent = '';
+			verdict.className = 'np-test__verdict';
+
+			api( '/chat', { method: 'POST', body: { message: question, session_id: testSession, stream: false } } ).then( function ( reply ) {
+				answer.textContent = String( reply.text || '' )
+					.replace( /\[\[np-cards:[0-9,\s]+\]\]/g, '' )
+					.replace( /\[([^\]]+)\]\([^)]*\)/g, '$1' )
+					.replace( /\*\*([^*]+)\*\*/g, '$1' )
+					.trim();
+				var found = reply.grounded !== false;
+				verdict.textContent = found ? ( S.testFound || 'Answered from your store' ) : ( S.testMissing || 'Nili could not find this in your store' );
+				verdict.classList.add( found ? 'is-ok' : 'is-miss' );
+			} ).catch( function ( error ) {
+				answer.textContent = error.message;
+				verdict.classList.add( 'is-miss' );
+			} ).then( function () {
+				if ( button ) {
+					button.disabled = false;
+				}
+			} );
+		}
+
+		function testRow( question ) {
+			var li = document.createElement( 'li' );
+			li.className = 'np-test';
+
+			var head = document.createElement( 'div' );
+			head.className = 'np-test__head';
+
+			var text = document.createElement( 'span' );
+			text.className = 'np-test__q';
+			text.textContent = question;
+
+			var ask = document.createElement( 'button' );
+			ask.type = 'button';
+			ask.className = 'np-button np-button--ghost';
+			ask.textContent = S.testAsk || 'Ask';
+			ask.addEventListener( 'click', function () {
+				askTest( question, li );
+			} );
+
+			var verdict = document.createElement( 'span' );
+			verdict.className = 'np-test__verdict';
+
+			var answer = document.createElement( 'p' );
+			answer.className = 'np-test__answer';
+			answer.hidden = true;
+
+			head.appendChild( text );
+			head.appendChild( verdict );
+			head.appendChild( ask );
+			li.appendChild( head );
+			li.appendChild( answer );
+
+			return li;
+		}
+
+		function loadTests() {
+			if ( ! testList ) {
+				return;
+			}
+
+			api( '/admin/test-questions' ).then( function ( data ) {
+				testList.innerHTML = '';
+				( data.questions || [] ).forEach( function ( question ) {
+					testList.appendChild( testRow( question ) );
+				} );
+			} ).catch( function () {} );
+		}
+
+		var ownForm = $( '[data-np-test-own]', root );
+
+		if ( ownForm && testList ) {
+			ownForm.addEventListener( 'submit', function ( event ) {
+				event.preventDefault();
+				var input = $( '[data-np-test-input]', ownForm );
+				var question = input ? input.value.trim() : '';
+
+				if ( ! question ) {
+					return;
+				}
+
+				var row = testRow( question );
+				testList.appendChild( row );
+				input.value = '';
+				askTest( question, row );
+			} );
+		}
+
+		var tried = $( '[data-np-tried]', root );
+
+		if ( tried ) {
+			tried.addEventListener( 'click', function () {
+				goTo( 4 );
+			} );
+		}
+
+		if ( panels.some( function ( panel ) {
+			return panel.classList.contains( 'is-active' ) && panel.getAttribute( 'data-panel' ) === '3';
+		} ) ) {
+			loadFirstLook();
+			loadTests();
 		}
 
 		bindPickers( root, function () {
@@ -888,9 +1005,8 @@
 				} ).then( function () {
 					return runScan( 'full', progress );
 				} ).then( function () {
-					// The scan already computed the health report; fetch it so
-					// step 4 can open with something true about their shop.
 					loadFirstLook();
+					loadTests();
 
 					window.setTimeout( function () {
 						goTo( 3 );
@@ -1104,8 +1220,29 @@
 				panel.classList.toggle( 'is-active', panel.getAttribute( 'data-panel' ) === name );
 			} );
 
+			syncNeeds( name );
+
 			return true;
 		}
+
+		function syncNeeds( name ) {
+			var strip = $( '[data-np-needs]', root );
+
+			if ( ! strip ) {
+				return;
+			}
+
+			var shown = 0;
+
+			$$( '[data-np-needs-for]', strip ).forEach( function ( item ) {
+				item.hidden = item.getAttribute( 'data-np-needs-for' ) !== name;
+				shown += item.hidden ? 0 : 1;
+			} );
+
+			strip.hidden = ! shown;
+		}
+
+		syncNeeds( 'overview' );
 
 		function tabButton( name ) {
 			name = tabName( name );

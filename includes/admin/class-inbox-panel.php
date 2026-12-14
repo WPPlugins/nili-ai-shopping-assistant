@@ -297,7 +297,7 @@ class Inbox_Panel {
 					<span class="np-field__label"><?php esc_html_e( 'Your answer', 'nili-ai-shopping-assistant' ); ?></span>
 					<textarea id="<?php echo esc_attr( $text ); ?>" name="answer" rows="4" maxlength="<?php echo esc_attr( Owner_Answers::ANSWER_LENGTH ); ?>"></textarea>
 				</label>
-				<p class="np-field__hint"><?php esc_html_e( 'Nili uses this answer whenever someone asks something like it. A draft uses one answer from this month\'s allowance and is never saved until you press Save.', 'nili-ai-shopping-assistant' ); ?></p>
+				<p class="np-field__hint"><?php esc_html_e( 'Nili uses this answer whenever someone asks something like it. Drafts do not use your answers, and nothing is saved until you press Save.', 'nili-ai-shopping-assistant' ); ?></p>
 				<div class="np-actions">
 					<button type="submit" class="np-button np-button--primary"><?php esc_html_e( 'Save', 'nili-ai-shopping-assistant' ); ?></button>
 					<button type="button" class="np-button np-button--ghost" data-np-answer-cancel><?php esc_html_e( 'Cancel', 'nili-ai-shopping-assistant' ); ?></button>

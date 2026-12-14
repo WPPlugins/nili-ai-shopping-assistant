@@ -172,7 +172,13 @@ class Stock_Alerts {
 		return $moved;
 	}
 
-	public static function items() {
+	public static function items( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::items_fresh( ...$args );
+		} );
+	}
+
+	private static function items_fresh() {
 		global $wpdb;
 
 		self::catch_up();

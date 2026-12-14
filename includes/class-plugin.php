@@ -61,6 +61,7 @@ class Plugin {
 	private function boot() {
 		add_action( 'init', array( __CLASS__, 'load_translations' ), 1 );
 		add_action( 'init', array( Activator::class, 'maybe_upgrade' ) );
+		add_action( 'admin_init', array( Settings::class, 'backfill_flags' ) );
 
 		/*
 		 * Actions register late enough for WooCommerce to have loaded, and on

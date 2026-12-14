@@ -3,7 +3,7 @@
  * Plugin Name:       Nili for WooCommerce: AI Shopping Assistant, Chatbot & Product Finder
  * Plugin URI:        https://nili.chat
  * Description:       Free AI shopping assistant and product finder. Answers shoppers from your own WooCommerce products and finds items by photo. No API key.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Nili
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NILI_VERSION', '1.4.0' );
+define( 'NILI_VERSION', '1.4.1' );
 define( 'NILI_FILE', __FILE__ );
 define( 'NILI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NILI_URL', plugin_dir_url( __FILE__ ) );
@@ -60,6 +60,24 @@ if ( ! function_exists( 'nili_asset_version' ) ) {
 		$stamp = @filemtime( NILI_DIR . $relative ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A missing asset is already handled by the fallback; a warning would only add noise.
 
 		return $stamp ? NILI_VERSION . '.' . $stamp : NILI_VERSION;
+	}
+}
+
+if ( ! function_exists( 'nili_asset' ) ) {
+	function nili_asset( $relative ) {
+		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
+			return $relative;
+		}
+
+		$min = preg_replace( '/\.(js|css)$/', '.min.$1', $relative );
+
+		if ( ! is_readable( NILI_DIR . $min ) ) {
+			return $relative;
+		}
+
+		$source = @filemtime( NILI_DIR . $relative ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+
+		return ( false === $source || @filemtime( NILI_DIR . $min ) >= $source ) ? $min : $relative; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 	}
 }
 

@@ -443,10 +443,19 @@
 		this.frame = null;
 		this.size = 60;
 		this.dots = null;
+		this.until = 0;
+	}
+
+	function reducedMotion() {
+		return !! ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches );
 	}
 
 	Aura.prototype.setAmplitude = function ( value ) {
 		this.target = Math.max( 0, Math.min( 1, value ) );
+
+		if ( this.target > 0 ) {
+			this.wake( 1000 );
+		}
 	};
 
 	Aura.prototype.resize = function () {
@@ -474,15 +483,35 @@
 		this.dots = dots;
 	};
 
-	Aura.prototype.start = function () {
+	Aura.prototype.start = function ( ms ) {
+		if ( ! this.running ) {
+			this.resize();
+			if ( ! this.dots ) {
+				this.seed();
+			}
+		}
+
+		if ( reducedMotion() ) {
+			this.draw();
+
+			return;
+		}
+
+		this.wake( ms || 6000 );
+	};
+
+	Aura.prototype.wake = function ( ms ) {
+		if ( reducedMotion() ) {
+			return;
+		}
+
+		this.until = Math.max( this.until, Date.now() + ms );
+
 		if ( this.running ) {
 			return;
 		}
+
 		this.running = true;
-		this.resize();
-		if ( ! this.dots ) {
-			this.seed();
-		}
 		this.loop();
 	};
 
@@ -504,6 +533,14 @@
 		this.amp += ( this.target - this.amp ) * 0.08;
 		this.draw();
 		this.t += 0.006;
+
+		if ( this.target === 0 && this.amp < 0.01 && Date.now() > this.until ) {
+			this.running = false;
+			this.frame = null;
+
+			return;
+		}
+
 		this.frame = window.requestAnimationFrame( this.loop.bind( this ) );
 	};
 
@@ -850,6 +887,13 @@
 			this.root.appendChild( link );
 		}
 
+		if ( cfg.skinCssUrl ) {
+			var skinLink = document.createElement( 'link' );
+			skinLink.rel = 'stylesheet';
+			skinLink.href = cfg.skinCssUrl;
+			this.root.appendChild( skinLink );
+		}
+
 		var wrap = el( 'div', 'np np--' + ( cfg.position || 'bottom-right' ) );
 		wrap.setAttribute( 'data-scheme', cfg.scheme || 'auto' );
 		wrap.setAttribute( 'data-skin', cfg.skin || 'glass' );
@@ -917,7 +961,40 @@
 			this.launcher.appendChild( el( 'span', 'np-launcher__label', cfg.launcher ) );
 		}
 
-		// Panel.
+		wrap.appendChild( this.launcher );
+		this.root.appendChild( wrap );
+		this.wrap = wrap;
+
+		/*
+		 * Sampled a few times across the first second rather than tied to layout: the
+		 * first frame does not reliably have a box, and some contexts report a zero
+		 * viewport for a while.
+		 */
+		var self = this;
+		[ 0, 120, 400, 900 ].forEach( function ( delay ) {
+			window.setTimeout( function () { self.syncContrast(); }, delay );
+		} );
+
+		[ 0, 400, 1200, 3000 ].forEach( function ( delay ) {
+			window.setTimeout( function () { self.syncLift(); }, delay );
+		} );
+
+		if ( this.canvas ) {
+			this.fx = new Aura( this.canvas, accent, style );
+			this.fx.hue = this.hue;
+			this.fx.start();
+		} else {
+			// Static launchers still answer the same calls, so nothing
+			// downstream needs to know which style is in use.
+			this.fx = { start: function () {}, stop: function () {}, wake: function () {}, setAmplitude: function () {} };
+		}
+	};
+
+	Widget.prototype.buildPanel = function () {
+		if ( this.panel ) {
+			return;
+		}
+
 		this.panel = el( 'section', 'np-panel' );
 		this.panel.setAttribute( 'role', 'dialog' );
 		this.panel.setAttribute( 'aria-modal', 'false' );
@@ -1030,34 +1107,8 @@
 		this.panel.appendChild( composer );
 		this.composer = composer;
 
-		wrap.appendChild( this.panel );
-		wrap.appendChild( this.launcher );
-		this.root.appendChild( wrap );
-		this.wrap = wrap;
-
-		/*
-		 * Sampled a few times across the first second rather than tied to layout: the
-		 * first frame does not reliably have a box, and some contexts report a zero
-		 * viewport for a while.
-		 */
-		var self = this;
-		[ 0, 120, 400, 900 ].forEach( function ( delay ) {
-			window.setTimeout( function () { self.syncContrast(); }, delay );
-		} );
-
-		[ 0, 400, 1200, 3000 ].forEach( function ( delay ) {
-			window.setTimeout( function () { self.syncLift(); }, delay );
-		} );
-
-		if ( this.canvas ) {
-			this.fx = new Aura( this.canvas, accent, style );
-			this.fx.hue = this.hue;
-			this.fx.start();
-		} else {
-			// Static launchers still answer the same calls, so nothing
-			// downstream needs to know which style is in use.
-			this.fx = { start: function () {}, stop: function () {}, setAmplitude: function () {} };
-		}
+		this.wrap.insertBefore( this.panel, this.launcher );
+		this.bindPanel();
 	};
 
 	Widget.prototype.hueFrom = function ( hex ) {
@@ -1113,23 +1164,41 @@
 		// Nothing to cycle through: write the name and leave it there.
 		if ( lines.length < 2 ) {
 			node.textContent = lines[ 0 ];
-
-			return;
-		}
-
-		if ( matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
-			node.textContent = lines[ 0 ];
+			window.setTimeout( function () {
+				this.launcher.classList.add( 'np-launcher--still' );
+			}.bind( this ), 6000 );
 
 			return;
 		}
 
 		var self = this;
+
+		if ( reducedMotion() ) {
+			node.textContent = lines[ 0 ];
+			self.launcher.classList.add( 'np-launcher--still' );
+
+			return;
+		}
+
 		var line = 0;
 		var at   = 0;
 		var back = false;
 
 		var tick = function () {
 			if ( self.open ) {
+				return;
+			}
+
+			if ( document.hidden ) {
+				self.typeTimer = window.setTimeout( tick, 1000 );
+
+				return;
+			}
+
+			if ( line >= lines.length * 2 ) {
+				node.textContent = lines[ 0 ];
+				self.launcher.classList.add( 'np-launcher--still' );
+
 				return;
 			}
 
@@ -1335,8 +1404,17 @@
 	Widget.prototype.bind = function () {
 		var self = this;
 		var warm = function () {
+			self.buildPanel();
 			self.warm();
 		};
+
+		[ 'pointerenter', 'focus' ].forEach( function ( name ) {
+			self.launcher.addEventListener( name, function () {
+				if ( ! self.open ) {
+					self.fx.wake( 4000 );
+				}
+			}, { passive: true } );
+		} );
 
 		[ 'pointerenter', 'pointerdown', 'focus', 'touchstart' ].forEach( function ( name ) {
 			self.launcher.addEventListener( name, warm, { passive: true } );
@@ -1345,6 +1423,47 @@
 		this.launcher.addEventListener( 'click', function () {
 			self.toggle();
 		} );
+
+		document.addEventListener( 'keydown', function ( event ) {
+			if ( event.key === 'Escape' && self.open ) {
+				self.toggle( false );
+			}
+		} );
+
+		/*
+		 * Only for skins with no visible close control. Elsewhere the panel is a
+		 * deliberate place to be, and closing it on an outside click would lose a
+		 * half-typed question.
+		 */
+		document.addEventListener( 'pointerdown', function ( event ) {
+			if ( ! self.open || ! CHROMELESS[ cfg.skin ] ) {
+				return;
+			}
+
+			// Inside our own shadow root the event is retargeted to the host,
+			// so anything of ours reads as a click on the host element.
+			if ( event.composedPath && event.composedPath().indexOf( self.host ) !== -1 ) {
+				return;
+			}
+
+			self.toggle( false );
+		} );
+
+		document.addEventListener( 'visibilitychange', function () {
+			// No point animating the orb against a hidden tab's battery.
+			if ( document.hidden || self.open ) {
+				self.fx.stop();
+			} else {
+				self.fx.start( 2500 );
+			}
+		} );
+
+		this.bindViewport();
+		this.maybeProactive();
+	};
+
+	Widget.prototype.bindPanel = function () {
+		var self = this;
 
 		this.log.addEventListener( 'scroll', function () {
 			var log = self.log;
@@ -1396,40 +1515,6 @@
 			self.input.style.height = Math.min( self.input.scrollHeight, 120 ) + 'px';
 		} );
 
-		document.addEventListener( 'keydown', function ( event ) {
-			if ( event.key === 'Escape' && self.open ) {
-				self.toggle( false );
-			}
-		} );
-
-		/*
-		 * Only for skins with no visible close control. Elsewhere the panel is a
-		 * deliberate place to be, and closing it on an outside click would lose a
-		 * half-typed question.
-		 */
-		document.addEventListener( 'pointerdown', function ( event ) {
-			if ( ! self.open || ! CHROMELESS[ cfg.skin ] ) {
-				return;
-			}
-
-			// Inside our own shadow root the event is retargeted to the host,
-			// so anything of ours reads as a click on the host element.
-			if ( event.composedPath && event.composedPath().indexOf( self.host ) !== -1 ) {
-				return;
-			}
-
-			self.toggle( false );
-		} );
-
-		document.addEventListener( 'visibilitychange', function () {
-			// No point animating the orb against a hidden tab's battery.
-			if ( document.hidden || self.open ) {
-				self.fx.stop();
-			} else {
-				self.fx.start();
-			}
-		} );
-
 		if ( this.attachBtn ) {
 			this.attachBtn.addEventListener( 'click', function () {
 				self.file.click();
@@ -1441,9 +1526,6 @@
 				}
 			} );
 		}
-
-		this.bindViewport();
-		this.maybeProactive();
 	};
 
 	Widget.prototype.maybeProactive = function () {
@@ -1574,12 +1656,17 @@
 
 	Widget.prototype.layoutSheet = function () {
 		var vv      = window.visualViewport;
-		var s       = this.panel.style;
 		var overlap = vv ? Math.max( 0, window.innerHeight - vv.height - vv.offsetTop ) : 0;
 
 		if ( vv ) {
 			this.wrap.style.setProperty( '--np-keyboard', overlap + 'px' );
 		}
+
+		if ( ! this.panel ) {
+			return;
+		}
+
+		var s = this.panel.style;
 
 		var mobile = phoneSheet( vv );
 
@@ -1619,6 +1706,8 @@
 	};
 
 	Widget.prototype.toggle = function ( force ) {
+		this.buildPanel();
+
 		// The backdrop under the widget changes as the visitor scrolls, so the
 		// ink is re-checked at the moment the panel is actually shown.
 		var contrastSelf = this;
@@ -1666,7 +1755,7 @@
 			}
 		} else {
 			if ( ! document.hidden ) {
-				this.fx.start();
+				this.fx.start( 3000 );
 			}
 			this.layoutSheet();
 			this.lockScroll( false );

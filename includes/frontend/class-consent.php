@@ -577,11 +577,13 @@ class Consent {
 			return;
 		}
 
+		$script = nili_asset( 'assets/js/consent.js' );
+
 		wp_enqueue_script(
 			'nili-consent',
-			NILI_URL . 'assets/js/consent.js',
+			NILI_URL . $script,
 			wp_script_is( 'wp-consent-api', 'registered' ) ? array( 'wp-consent-api' ) : array(),
-			nili_asset_version( 'assets/js/consent.js' ),
+			nili_asset_version( $script ),
 			true
 		);
 

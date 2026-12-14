@@ -28,6 +28,8 @@ class Settings {
 	 */
 	private static $cache = null;
 
+	private static $secrets = null;
+
 	/**
 	 * Provider credential constants, checked before the stored option.
 	 *
@@ -193,15 +195,30 @@ class Settings {
 	 * @return array
 	 */
 	public static function all() {
-		if ( null === self::$cache ) {
-			$stored  = get_option( self::OPTION, array() );
-			$secrets = get_option( self::SECRETS_OPTION, array() );
-			$merged  = array_merge( is_array( $stored ) ? $stored : array(), is_array( $secrets ) ? $secrets : array() );
+		return array_merge( self::open(), self::secrets() );
+	}
 
-			self::$cache = wp_parse_args( $merged, self::defaults() );
+	private static function open() {
+		if ( null === self::$cache ) {
+			$stored      = get_option( self::OPTION, array() );
+			self::$cache = wp_parse_args( is_array( $stored ) ? array_diff_key( $stored, array_flip( self::secret_keys() ) ) : array(), self::defaults() );
 		}
 
 		return self::$cache;
+	}
+
+	private static function secrets() {
+		if ( null === self::$secrets ) {
+			$names         = array_flip( self::secret_keys() );
+			$legacy        = get_option( self::OPTION, array() );
+			$stored        = get_option( self::SECRETS_OPTION, array() );
+			self::$secrets = array_merge(
+				array_intersect_key( is_array( $legacy ) ? $legacy : array(), $names ),
+				array_intersect_key( is_array( $stored ) ? $stored : array(), $names )
+			);
+		}
+
+		return self::$secrets;
 	}
 
 	/**
@@ -262,7 +279,7 @@ class Settings {
 			}
 		}
 
-		$all = self::all();
+		$all = in_array( $key, self::secret_keys(), true ) ? self::all() : self::open();
 
 		return array_key_exists( $key, $all ) ? $all[ $key ] : $fallback;
 	}
@@ -278,6 +295,10 @@ class Settings {
 		$secrets = array_intersect_key( $merged, array_flip( self::secret_keys() ) );
 		$public  = array_diff_key( $merged, $secrets );
 
+		foreach ( self::secret_keys() as $name ) {
+			$public[ $name . '_set' ] = '' !== trim( (string) ( $secrets[ $name ] ?? '' ) );
+		}
+
 		update_option( self::OPTION, $public, true );
 
 		if ( false === get_option( self::SECRETS_OPTION, false ) ) {
@@ -286,7 +307,8 @@ class Settings {
 			update_option( self::SECRETS_OPTION, $secrets, false );
 		}
 
-		self::$cache = $merged;
+		self::$cache   = wp_parse_args( $public, self::defaults() );
+		self::$secrets = $secrets;
 	}
 
 	public static function stored() {
@@ -313,7 +335,8 @@ class Settings {
 	 * @return void
 	 */
 	public static function flush() {
-		self::$cache = null;
+		self::$cache   = null;
+		self::$secrets = null;
 	}
 
 	/**
@@ -371,11 +394,33 @@ class Settings {
 	 * @return bool
 	 */
 	public static function has_credential() {
+		$open = self::open();
+
 		if ( 'nilicloud' === self::get( 'provider' ) ) {
-			return '' !== trim( (string) self::get( 'cloud_token' ) );
+			return array_key_exists( 'cloud_token_set', $open ) ? (bool) $open['cloud_token_set'] : '' !== trim( (string) self::get( 'cloud_token' ) );
 		}
 
-		return '' !== self::api_key();
+		if ( self::key_from_constant() ) {
+			return true;
+		}
+
+		return array_key_exists( 'api_key_set', $open ) ? (bool) $open['api_key_set'] : '' !== self::api_key();
+	}
+
+	public static function backfill_flags() {
+		if ( ! array_key_exists( 'cloud_token_set', self::open() ) ) {
+			self::update( array() );
+		}
+	}
+
+	private static function key_from_constant() {
+		if ( defined( 'NILI_API_KEY' ) && constant( 'NILI_API_KEY' ) ) {
+			return true;
+		}
+
+		$provider = self::get( 'provider' );
+
+		return isset( self::$key_constants[ $provider ] ) && defined( self::$key_constants[ $provider ] ) && constant( self::$key_constants[ $provider ] );
 	}
 
 	/**

@@ -85,6 +85,15 @@ class Home_Summary {
 			'activity' => self::activity( $facts['activity'] ),
 			'top'      => self::top( $facts['top'] ),
 			'wins'     => self::wins( $facts ),
+			'counts'   => array(
+				'waiting'   => $facts['waiting'],
+				'open'      => $facts['open_questions'],
+				'findings'  => count( $facts['findings'] ),
+				'answered'  => $facts['answered_week'],
+				'missed'    => $facts['unanswered_week'],
+				'last'      => $facts['last_answer'],
+				'learned'   => $facts['learned'],
+			),
 		);
 	}
 

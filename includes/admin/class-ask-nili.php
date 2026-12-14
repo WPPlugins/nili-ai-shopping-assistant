@@ -87,6 +87,7 @@ class Ask_Nili {
 				'max_tokens'  => self::MAX_TOKENS,
 				'temperature' => 0.2,
 				'grounded'    => true,
+				'owner'       => true,
 			)
 		);
 
@@ -242,7 +243,7 @@ class Ask_Nili {
 		?>
 		<div class="np-card np-ask" data-np-ask data-np-ask-wait="<?php esc_attr_e( 'Nili is reading your numbers', 'nili-ai-shopping-assistant' ); ?>" data-np-ask-left="<?php /* translators: %s: number of questions left today. */ esc_attr_e( '%s questions left today', 'nili-ai-shopping-assistant' ); ?>">
 			<h2><?php esc_html_e( 'Ask about your store', 'nili-ai-shopping-assistant' ); ?></h2>
-			<p class="np-lead"><?php esc_html_e( 'Ask about the last 30 days: what shoppers asked, what Nili could not answer, sales after a chat. Each question uses one answer from your allowance.', 'nili-ai-shopping-assistant' ); ?></p>
+			<p class="np-lead"><?php esc_html_e( 'Ask about the last 30 days: what shoppers asked, what Nili could not answer, sales after a chat. Your own questions do not use your answers.', 'nili-ai-shopping-assistant' ); ?></p>
 			<div class="np-inline-form">
 				<input type="text" maxlength="<?php echo (int) self::MAX_QUESTION; ?>" data-np-ask-input aria-label="<?php esc_attr_e( 'Your question about your store', 'nili-ai-shopping-assistant' ); ?>" placeholder="<?php esc_attr_e( 'e.g. what do shoppers ask about most?', 'nili-ai-shopping-assistant' ); ?>" />
 				<button type="button" class="np-button np-button--primary" data-np-ask-button <?php disabled( $left <= 0 ); ?>><?php esc_html_e( 'Ask', 'nili-ai-shopping-assistant' ); ?></button>

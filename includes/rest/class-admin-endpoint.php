@@ -178,6 +178,28 @@ class Admin_Endpoint {
 
 		register_rest_route(
 			$namespace,
+			'/admin/leaving',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'leaving' ),
+				'permission_callback' => function () {
+					return current_user_can( 'activate_plugins' );
+				},
+			)
+		);
+
+		register_rest_route(
+			$namespace,
+			'/admin/test-questions',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'test_questions' ),
+				'permission_callback' => $guard,
+			)
+		);
+
+		register_rest_route(
+			$namespace,
 			'/admin/health',
 			array(
 				array(
@@ -979,6 +1001,18 @@ class Admin_Endpoint {
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response
 	 */
+	public function leaving( WP_REST_Request $request ) {
+		$sent = \Nili\Admin\Leaving::send( (string) $request->get_param( 'reason' ), (string) $request->get_param( 'note' ) );
+
+		return new WP_REST_Response( array( 'sent' => $sent ) );
+	}
+
+	public function test_questions( WP_REST_Request $request ) {
+		unset( $request );
+
+		return new WP_REST_Response( array( 'questions' => \Nili\Admin\Test_Questions::build() ) );
+	}
+
 	public function health_report( WP_REST_Request $request ) {
 		unset( $request );
 

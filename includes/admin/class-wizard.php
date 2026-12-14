@@ -38,15 +38,14 @@ class Wizard {
 			<div class="np-wizard__head">
 				<img class="np-wizard__mark" src="<?php echo esc_url( NILI_URL . 'assets/img/nili-mark.svg' ); ?>" width="54" height="54" alt="" />
 				<h1><?php esc_html_e( 'Set up your store assistant', 'nili-ai-shopping-assistant' ); ?></h1>
-				<p><?php esc_html_e( 'Five short steps. Most stores are finished in under five minutes.', 'nili-ai-shopping-assistant' ); ?></p>
+				<p><?php esc_html_e( 'Four short steps. About a minute.', 'nili-ai-shopping-assistant' ); ?></p>
 			</div>
 
 			<ol class="np-steps" data-np-steps>
-				<li class="np-steps__item is-active" data-step="1"><span>1</span><?php esc_html_e( 'Connect', 'nili-ai-shopping-assistant' ); ?></li>
-				<li class="np-steps__item" data-step="2"><span>2</span><?php esc_html_e( 'Learn your store', 'nili-ai-shopping-assistant' ); ?></li>
-				<li class="np-steps__item" data-step="3"><span>3</span><?php esc_html_e( 'Personalise', 'nili-ai-shopping-assistant' ); ?></li>
-				<li class="np-steps__item" data-step="4"><span>4</span><?php esc_html_e( 'Where it appears', 'nili-ai-shopping-assistant' ); ?></li>
-				<li class="np-steps__item" data-step="5"><span>5</span><?php esc_html_e( 'Go live', 'nili-ai-shopping-assistant' ); ?></li>
+				<li class="np-steps__item is-active" data-step="1"><span>1</span><?php esc_html_e( 'Switch it on', 'nili-ai-shopping-assistant' ); ?></li>
+				<li class="np-steps__item" data-step="2"><span>2</span><?php esc_html_e( 'Read my store', 'nili-ai-shopping-assistant' ); ?></li>
+				<li class="np-steps__item" data-step="3"><span>3</span><?php esc_html_e( 'Try it', 'nili-ai-shopping-assistant' ); ?></li>
+				<li class="np-steps__item" data-step="4"><span>4</span><?php esc_html_e( 'Go live', 'nili-ai-shopping-assistant' ); ?></li>
 			</ol>
 
 			<?php // Step 1, connect. ?>
@@ -58,7 +57,7 @@ class Wizard {
 						<?php esc_html_e( 'There is nothing to sign up for and no key to find. Press the button and your assistant is connected.', 'nili-ai-shopping-assistant' ); ?>
 					</p>
 					<div class="np-note np-note--ok">
-						<?php esc_html_e( 'Your free plan includes 50 answers a month, so you can see how it handles your own products before deciding anything.', 'nili-ai-shopping-assistant' ); ?>
+						<?php esc_html_e( 'Your free plan includes 50 answers a month for your shoppers. Questions you ask it yourself while testing do not count.', 'nili-ai-shopping-assistant' ); ?>
 					</div>
 				</div>
 
@@ -224,74 +223,32 @@ class Wizard {
 				</div>
 			</section>
 
-			<?php // Step 3, personalise. ?>
 			<section class="np-card np-panel-step" data-panel="3">
-				<h2><?php esc_html_e( 'Make it yours', 'nili-ai-shopping-assistant' ); ?></h2>
-
-				<?php
-				/*
-				 * The name is not editable. It is the brand, and renaming belongs with
-				 * white-labelling. Shown rather than hidden, so nobody hunts for a setting
-				 * that is not there.
-				 */
-				?>
-				<div class="np-grid-2">
-					<label class="np-field">
-						<span class="np-field__label"><?php esc_html_e( 'Assistant name', 'nili-ai-shopping-assistant' ); ?></span>
-						<input type="text" value="<?php echo esc_attr( Settings::get( 'assistant_name' ) ); ?>" disabled />
-						<span class="np-field__hint"><?php esc_html_e( 'Your shoppers talk to Nili. Renaming it will be part of a future white-label plan.', 'nili-ai-shopping-assistant' ); ?></span>
-					</label>
-
-					<label class="np-field">
-						<span class="np-field__label"><?php esc_html_e( 'Tone', 'nili-ai-shopping-assistant' ); ?></span>
-						<select data-np="tone">
-							<?php foreach ( Admin::tone_choices() as $id => $label ) : ?>
-								<option value="<?php echo esc_attr( $id ); ?>" <?php selected( Settings::get( 'tone' ), $id ); ?>>
-									<?php echo esc_html( $label ); ?>
-								</option>
-							<?php endforeach; ?>
-						</select>
-					</label>
+				<h2><?php esc_html_e( 'Try it before your shoppers do', 'nili-ai-shopping-assistant' ); ?></h2>
+				<p class="np-lead"><?php esc_html_e( 'Ask the questions your customers ask. These come from your own products. Your test questions do not use up your answers.', 'nili-ai-shopping-assistant' ); ?></p>
+				<div class="np-firstlook" data-np-firstlook hidden>
+					<h3><?php esc_html_e( 'What Nili could not find in your store', 'nili-ai-shopping-assistant' ); ?></h3>
+					<p class="np-field__hint"><?php esc_html_e( 'Nili only answers from what your store says. Fix these and the answers below get better.', 'nili-ai-shopping-assistant' ); ?></p>
+					<div class="np-firstlook__body" data-np-firstlook-body></div>
+					<a class="np-button np-button--ghost" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin::SLUG ) ); ?>" target="_blank" rel="noopener">
+						<?php esc_html_e( 'See the full report', 'nili-ai-shopping-assistant' ); ?>
+					</a>
 				</div>
-
-				<label class="np-field">
-					<span class="np-field__label"><?php esc_html_e( 'First thing it says', 'nili-ai-shopping-assistant' ); ?></span>
-					<input type="text" data-np="welcome_message" value="<?php echo esc_attr( Settings::get( 'welcome_message' ) ); ?>" maxlength="200" placeholder="<?php echo esc_attr( Settings::welcome_message() ); ?>" />
-				</label>
-
-				<label class="np-field">
-					<span class="np-field__label"><?php esc_html_e( 'Suggested questions', 'nili-ai-shopping-assistant' ); ?></span>
-					<textarea data-np="suggestions" rows="4" placeholder="<?php esc_attr_e( "What is your return policy?\nHelp me choose a size", 'nili-ai-shopping-assistant' ); ?>"><?php echo esc_textarea( implode( "\n", (array) Settings::get( 'suggestions' ) ) ); ?></textarea>
-					<span class="np-field__hint"><?php esc_html_e( 'One per line, up to six. These appear as buttons when the chat opens.', 'nili-ai-shopping-assistant' ); ?></span>
-				</label>
-
-				<div class="np-grid-2">
+				<ul class="np-tests" data-np-tests></ul>
+				<form class="np-tests__own" data-np-test-own>
 					<label class="np-field">
-						<span class="np-field__label"><?php esc_html_e( 'Accent colour', 'nili-ai-shopping-assistant' ); ?></span>
-						<input type="color" data-np="accent_color" value="<?php echo esc_attr( Settings::get( 'accent_color' ) ); ?>" />
+						<span class="np-field__label"><?php esc_html_e( 'Or ask your own question', 'nili-ai-shopping-assistant' ); ?></span>
+						<input type="text" maxlength="300" data-np-test-input />
 					</label>
-
-					<label class="np-field">
-						<span class="np-field__label"><?php esc_html_e( 'Corner', 'nili-ai-shopping-assistant' ); ?></span>
-						<select data-np="position">
-							<option value="bottom-right" <?php selected( Settings::get( 'position' ), 'bottom-right' ); ?>><?php esc_html_e( 'Bottom right', 'nili-ai-shopping-assistant' ); ?></option>
-							<option value="bottom-left" <?php selected( Settings::get( 'position' ), 'bottom-left' ); ?>><?php esc_html_e( 'Bottom left', 'nili-ai-shopping-assistant' ); ?></option>
-							<option value="bottom-center" <?php selected( Settings::get( 'position' ), 'bottom-center' ); ?>><?php esc_html_e( 'Bottom centre', 'nili-ai-shopping-assistant' ); ?></option>
-						</select>
-					</label>
-				</div>
-
-				<?php
-				Appearance_Fields::panel_style( false );
-				Appearance_Fields::button_style( false );
-				Appearance_Fields::preview();
-				?>
-
+					<button type="submit" class="np-button np-button--ghost"><?php esc_html_e( 'Ask', 'nili-ai-shopping-assistant' ); ?></button>
+				</form>
 				<div class="np-actions">
-					<button type="button" class="np-button np-button--primary" data-np-save-step="3">
-						<?php esc_html_e( 'Continue', 'nili-ai-shopping-assistant' ); ?>
+					<button type="button" class="np-button np-button--primary" data-np-tried>
+						<?php esc_html_e( 'Looks good, continue', 'nili-ai-shopping-assistant' ); ?>
 					</button>
-					<span class="np-status" data-np-personalise-status></span>
+					<a class="np-button np-button--ghost" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin::SLUG . '#appearance' ) ); ?>" target="_blank" rel="noopener">
+						<?php esc_html_e( 'Change how it looks', 'nili-ai-shopping-assistant' ); ?>
+					</a>
 				</div>
 			</section>
 
@@ -372,7 +329,7 @@ class Wizard {
 
 				<div class="np-actions">
 					<button type="button" class="np-button np-button--primary" data-np-save-step="4">
-						<?php esc_html_e( 'Continue', 'nili-ai-shopping-assistant' ); ?>
+						<?php esc_html_e( 'Go live', 'nili-ai-shopping-assistant' ); ?>
 					</button>
 					<span class="np-status" data-np-scope-status></span>
 				</div>
@@ -396,21 +353,6 @@ class Wizard {
 					<span data-np-live="selected" hidden><?php esc_html_e( 'It is answering only on the pages you chose, using only what it read from your store. The rest of your site is untouched. When you are ready for shoppers, open the Appearance tab and choose Every page under "Where it appears".', 'nili-ai-shopping-assistant' ); ?></span>
 					<span data-np-live-admins hidden><?php esc_html_e( 'For now only you can see it, so you can try it in peace, your shoppers will not until you say so in Settings.', 'nili-ai-shopping-assistant' ); ?></span>
 				</p>
-
-				<?php
-				/*
-				 * While reading the shop, Nili also worked out what would stop a shopper
-				 * finding things, and can say so before a customer has asked anything.
-				 * Populated by admin.js once the scan is done.
-				 */
-				?>
-				<div class="np-firstlook" data-np-firstlook hidden>
-					<h3><?php esc_html_e( 'One more thing, here is what I noticed about your shop', 'nili-ai-shopping-assistant' ); ?></h3>
-					<div class="np-firstlook__body" data-np-firstlook-body></div>
-					<a class="np-button np-button--ghost" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin::SLUG ) ); ?>">
-						<?php esc_html_e( 'See the full report', 'nili-ai-shopping-assistant' ); ?>
-					</a>
-				</div>
 
 				<div class="np-done__actions">
 					<?php // Retargeted by admin.js at the chosen page, so the trial is one click away rather than a hunt. ?>

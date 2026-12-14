@@ -2,17 +2,17 @@
 Contributors: niliagent
 Tags: woocommerce, chatbot, shopping assistant, product search, customer support
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free AI shopping assistant and product finder. Answers shoppers from your own WooCommerce products and finds items by photo. No API key.
+Free AI shopping assistant for WooCommerce: 50 answers a month free, no API key. Answers from your own products and finds items by photo.
 
 == Description ==
 
-Nili adds a shopping assistant to your store that has actually read your catalogue.
+Nili is a free AI shopping assistant for WooCommerce. The free plan includes 50 answers a month and every feature, with no API key, no AI account and no credit card. It reads your products and pages, then answers shoppers from them, with real links, images and prices, and says so when the answer is not in your store.
 
 Ask it "do you have anything waterproof under $100?" and it answers from your products, with real links and images pulled from your own store, rather than inventing something plausible. Ask it about shipping and it answers from your shipping page. Ask it about anything else and it politely declines, because it is a shop assistant, not a search engine.
 
@@ -155,6 +155,16 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 8. Latest questions: the newest ones shoppers asked, with email addresses and order numbers shown as dots.
 
 == Changelog ==
+
+= 1.4.1 =
+* Faster shop pages: Nili's chat button and window now download about half as much, and Nili does less work on every page. Animated chat buttons rest after a few seconds and wake when a shopper points at them, and the chat window is only built when a shopper reaches for it.
+* On phones, the round chat button now sits a little in from the screen edge so it is always fully visible.
+* A new look for Nili's screens in WordPress, with this week's numbers at the top and what needs you first, in light and dark.
+* Set-up is now four steps: Switch it on, Read my store, Try it, Go live. Try it shows what Nili could not find in your store and questions to test it with, written from your own products.
+* Questions you ask while testing Nili, in set-up, on your own shop or in Ask about your store, no longer use up your monthly answers.
+* A short reminder on the Dashboard and Plugins screens if set-up is not finished, which you can put off for a week.
+* An optional box, when you deactivate Nili, to tell us why. Nothing is sent unless you choose a reason and press Send.
+* Tested with WordPress 7.2.
 
 = 1.4.0 =
 * New name: Nili for WooCommerce: AI Shopping Assistant, Chatbot & Product Finder. The plugin's address and your settings stay the same.

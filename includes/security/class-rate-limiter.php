@@ -267,7 +267,13 @@ class Rate_Limiter {
 		return self::counted( self::all_messages_today(), self::owner_messages_today() );
 	}
 
-	public static function all_messages_today() {
+	public static function all_messages_today( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::all_messages_today_fresh( ...$args );
+		} );
+	}
+
+	private static function all_messages_today_fresh() {
 		global $wpdb;
 
 		$table = Activator::table( 'usage' );

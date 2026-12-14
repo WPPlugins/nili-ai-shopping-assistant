@@ -26,6 +26,8 @@ class Admin {
 
 	const REVIEW_META = 'nili_review_dismissed';
 
+	const SETUP_META = 'nili_setup_nudge_until';
+
 	const REVIEW_URL = 'https://wordpress.org/support/plugin/nili-ai-shopping-assistant/reviews/#new-post';
 
 	/**
@@ -38,6 +40,8 @@ class Admin {
 		add_action( 'admin_init', array( $this, 'handle_review_dismiss' ) );
 		add_action( 'admin_notices', array( $this, 'multisite_notice' ) );
 		add_action( 'admin_notices', array( $this, 'review_nudge' ) );
+		add_action( 'admin_init', array( $this, 'handle_setup_dismiss' ) );
+		add_action( 'admin_notices', array( $this, 'setup_nudge' ) );
 		add_filter( 'plugin_action_links_' . NILI_BASENAME, array( $this, 'action_links' ) );
 
 		// Watch the ground Nili stands on: config and neighbour plugins that a
@@ -148,22 +152,30 @@ class Admin {
 	 * @return void
 	 */
 	public function enqueue( $hook ) {
+		if ( 'plugins.php' === $hook && current_user_can( 'activate_plugins' ) && ! is_multisite() ) {
+			Leaving::enqueue();
+			return;
+		}
+
 		if ( 'toplevel_page_' . self::SLUG !== $hook ) {
 			return;
 		}
 
+		$style  = nili_asset( 'assets/css/admin.css' );
+		$script = nili_asset( 'assets/js/admin.js' );
+
 		wp_enqueue_style(
 			'nili-admin',
-			NILI_URL . 'assets/css/admin.css',
+			NILI_URL . $style,
 			array(),
-			nili_asset_version( 'assets/css/admin.css' )
+			nili_asset_version( $style )
 		);
 
 		wp_enqueue_script(
 			'nili-admin',
-			NILI_URL . 'assets/js/admin.js',
+			NILI_URL . $script,
 			array(),
-			nili_asset_version( 'assets/js/admin.js' ),
+			nili_asset_version( $script ),
 			true
 		);
 
@@ -187,6 +199,10 @@ class Admin {
 					'checking'     => __( 'Reading your catalogue…', 'nili-ai-shopping-assistant' ),
 					'saveFailed'   => __( 'Could not save. Please try again.', 'nili-ai-shopping-assistant' ),
 					'genericError' => __( 'Something went wrong', 'nili-ai-shopping-assistant' ),
+					'testAsk'      => __( 'Ask', 'nili-ai-shopping-assistant' ),
+					'testThinking' => __( 'Nili is answering...', 'nili-ai-shopping-assistant' ),
+					'testFound'    => __( 'Answered from your store', 'nili-ai-shopping-assistant' ),
+					'testMissing'  => __( 'Nili could not find this in your store', 'nili-ai-shopping-assistant' ),
 					'uploading'    => __( 'Uploading…', 'nili-ai-shopping-assistant' ),
 					'confirmReset' => __( 'This clears everything Nili has learned about your store. You can scan again afterwards. Continue?', 'nili-ai-shopping-assistant' ),
 					'noResults'    => __( 'Nothing matched. Try different wording, or scan your store again.', 'nili-ai-shopping-assistant' ),
@@ -272,6 +288,68 @@ class Admin {
 			esc_url( $dismiss ),
 			esc_html__( 'Do not show this again', 'nili-ai-shopping-assistant' )
 		);
+	}
+
+	public static function setup_left( $ready, $read ) {
+		if ( ! $ready ) {
+			return 'connect';
+		}
+
+		return $read ? '' : 'read';
+	}
+
+	public static function store_read() {
+		$state = \Nili\Knowledge\Indexer::state();
+
+		return '' !== (string) ( $state['finished'] ?? '' );
+	}
+
+	public function setup_nudge() {
+		if ( ! current_user_can( 'manage_options' ) || is_multisite() ) {
+			return;
+		}
+
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( ! is_object( $screen ) || ! in_array( (string) ( $screen->id ?? '' ), array( 'dashboard', 'plugins' ), true ) ) {
+			return;
+		}
+
+		$left = self::setup_left( Settings::is_ready(), self::store_read() );
+
+		if ( '' === $left || (int) get_user_meta( get_current_user_id(), self::SETUP_META, true ) > time() ) {
+			return;
+		}
+
+		$text = 'connect' === $left
+			? __( 'Nili is installed but not switched on yet. It takes about a minute, and there is no key or account to set up.', 'nili-ai-shopping-assistant' )
+			: __( 'Nili is switched on but has not read your store yet, so it cannot answer shoppers. One click and about a minute.', 'nili-ai-shopping-assistant' );
+
+		$dismiss = wp_nonce_url( add_query_arg( 'nili_setup_nudge', 'later' ), 'nili_setup_nudge' );
+
+		printf(
+			'<div class="notice notice-info"><p>%s</p><p><a href="%s" class="button button-primary">%s</a> <a href="%s" class="button-link" style="margin-left:8px">%s</a></p></div>',
+			esc_html( $text ),
+			esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&setup=1' ) ),
+			esc_html__( 'Finish setting up Nili', 'nili-ai-shopping-assistant' ),
+			esc_url( $dismiss ),
+			esc_html__( 'Remind me next week', 'nili-ai-shopping-assistant' )
+		);
+	}
+
+	public function handle_setup_dismiss() {
+		if ( ! isset( $_GET['nili_setup_nudge'], $_GET['_wpnonce'] ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'nili_setup_nudge' ) ) {
+			return;
+		}
+
+		update_user_meta( get_current_user_id(), self::SETUP_META, time() + WEEK_IN_SECONDS );
+
+		wp_safe_redirect( remove_query_arg( array( 'nili_setup_nudge', '_wpnonce' ) ) );
+		exit;
 	}
 
 	public static function own_screen() {

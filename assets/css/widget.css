@@ -458,7 +458,18 @@
 }
 
 @media (max-width: 560px) {
-	.np-nudge { bottom: 74px; right: 16px; }
+	.np-nudge { bottom: 88px; right: 16px; }
+	.np--bottom-left .np-nudge { left: 16px; right: auto; }
+
+	.np--bottom-right .np-launcher:not(.np-launcher--bar):not(.np-launcher--talk) {
+		margin-right: 12px;
+		margin-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+	}
+
+	.np--bottom-left .np-launcher:not(.np-launcher--bar):not(.np-launcher--talk) {
+		margin-left: 12px;
+		margin-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+	}
 }
 
 /* ----------------------------------------------------------------------
@@ -1502,6 +1513,17 @@
 		animation: none;
 		opacity: 0.6;
 	}
+
+	.np-talk__caret,
+	.np-bar__text::after {
+		animation: none;
+	}
+}
+
+.np-launcher--still .np-talk__caret,
+.np-launcher--still .np-bar__text::after {
+	animation: none;
+	opacity: 0;
 }
 
 /* ----------------------------------------------------------------------

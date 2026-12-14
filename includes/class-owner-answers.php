@@ -267,6 +267,7 @@ class Owner_Answers {
 			'max_tokens'  => 400,
 			'temperature' => 0,
 			'grounded'    => true,
+			'owner'       => true,
 		);
 
 		if ( null === $provider ) {

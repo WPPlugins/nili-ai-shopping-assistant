@@ -459,7 +459,13 @@ class Status_Check {
 		return true;
 	}
 
-	public static function usage_today( $now ) {
+	public static function usage_today( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::usage_today_fresh( ...$args );
+		} );
+	}
+
+	private static function usage_today_fresh( $now ) {
 		global $wpdb;
 
 		$table = Activator::table( 'usage' );
@@ -474,7 +480,13 @@ class Status_Check {
 		);
 	}
 
-	public static function activity( $now, $logging ) {
+	public static function activity( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::activity_fresh( ...$args );
+		} );
+	}
+
+	private static function activity_fresh( $now, $logging ) {
 		global $wpdb;
 
 		$now = (int) $now;

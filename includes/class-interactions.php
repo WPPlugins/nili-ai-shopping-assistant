@@ -295,7 +295,13 @@ class Interactions {
 	 * @param int $to   Timestamp.
 	 * @return array Orders and their total.
 	 */
-	public static function sales( $from, $to ) {
+	public static function sales( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::sales_fresh( ...$args );
+		} );
+	}
+
+	private static function sales_fresh( $from, $to ) {
 		global $wpdb;
 
 		$table = Activator::table( 'interactions' );
@@ -337,7 +343,13 @@ class Interactions {
 	 * @param int $days Window.
 	 * @return array
 	 */
-	public static function summary( $days = 30 ) {
+	public static function summary( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::summary_fresh( ...$args );
+		} );
+	}
+
+	private static function summary_fresh( $days = 30 ) {
 		global $wpdb;
 
 		$table = Activator::table( 'interactions' );
@@ -399,7 +411,13 @@ class Interactions {
 	 * @param int $days  Window.
 	 * @return array
 	 */
-	public static function top_questions( $limit = 20, $days = 30 ) {
+	public static function top_questions( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::top_questions_fresh( ...$args );
+		} );
+	}
+
+	private static function top_questions_fresh( $limit = 20, $days = 30 ) {
 		global $wpdb;
 
 		$table = Activator::table( 'interactions' );
@@ -530,7 +548,13 @@ class Interactions {
 		return $out;
 	}
 
-	public static function last_at() {
+	public static function last_at( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::last_at_fresh( ...$args );
+		} );
+	}
+
+	private static function last_at_fresh() {
 		global $wpdb;
 
 		$table = Activator::table( 'interactions' );

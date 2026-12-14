@@ -217,6 +217,7 @@ class Chat_Endpoint {
 			// service does not have to guess from the wording of the answer.
 			'grounded'    => $grounded,
 			'knowledge'   => \Nili\Knowledge\Indexer::version(),
+			'owner'       => Rate_Limiter::is_owner(),
 		);
 
 		$wants_stream = (bool) $request->get_param( 'stream' );

@@ -49,7 +49,13 @@ class Activity {
 		return mb_substr( $label, 0, self::LABEL_LENGTH );
 	}
 
-	public static function counts( $days = 7 ) {
+	public static function counts( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::counts_fresh( ...$args );
+		} );
+	}
+
+	private static function counts_fresh( $days = 7 ) {
 		global $wpdb;
 
 		$counts = array_fill_keys( self::KINDS, 0 );

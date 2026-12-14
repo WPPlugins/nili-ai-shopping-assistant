@@ -56,6 +56,10 @@ class Provider_Factory {
 	 * @param array  $config  Provider-specific settings.
 	 * @return Provider_Interface
 	 */
+	public static function described() {
+		return self::make( (string) Settings::get( 'provider' ), '', self::config_from_settings() );
+	}
+
 	public static function make( $id, $api_key, array $config = array() ) {
 		$class = isset( self::$map[ $id ] ) ? self::$map[ $id ] : self::$map['openai'];
 

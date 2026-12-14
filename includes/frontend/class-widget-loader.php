@@ -77,11 +77,13 @@ class Widget_Loader {
 		// Not enqueued as a page stylesheet: the widget renders in a shadow root, so
 		// the CSS is injected there instead. That keeps theme styles from reaching
 		// in and ours from leaking out.
+		$script = nili_asset( 'assets/js/widget.js' );
+
 		wp_enqueue_script(
 			'nili-widget',
-			NILI_URL . 'assets/js/widget.js',
+			NILI_URL . $script,
 			array(),
-			nili_asset_version( 'assets/js/widget.js' ),
+			nili_asset_version( $script ),
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
@@ -238,12 +240,35 @@ class Widget_Loader {
 	 *
 	 * @return array
 	 */
+	private static function css_url( $relative ) {
+		$file = nili_asset( $relative );
+
+		return esc_url_raw( NILI_URL . $file . '?v=' . nili_asset_version( $file ) );
+	}
+
+	public static function skin_css_url( $skin ) {
+		$skin = sanitize_key( $skin );
+
+		if ( ! in_array( $skin, array( 'quiet', 'halo' ), true ) ) {
+			return '';
+		}
+
+		$base = nili_asset( 'assets/css/widget.css' );
+
+		if ( 'assets/css/widget.css' === $base || ! is_readable( NILI_DIR . 'assets/css/widget-' . $skin . '.min.css' ) ) {
+			return '';
+		}
+
+		return self::css_url( 'assets/css/widget-' . $skin . '.css' );
+	}
+
 	private function config() {
-		$provider = Provider_Factory::current();
+		$provider = Provider_Factory::described();
 
 		return array(
 			'restUrl'     => esc_url_raw( rest_url( Rest_Router::NAMESPACE_V1 ) ),
-			'cssUrl'      => esc_url_raw( NILI_URL . 'assets/css/widget.css?v=' . nili_asset_version( 'assets/css/widget.css' ) ),
+			'cssUrl'      => self::css_url( 'assets/css/widget.css' ),
+			'skinCssUrl'  => self::skin_css_url( (string) self::look( 'widget_skin' ) ),
 			// Printed for the first request; the widget refreshes it from the
 			// session route when a cached page hands it a stale one.
 			'nonce'       => wp_create_nonce( 'wp_rest' ),
