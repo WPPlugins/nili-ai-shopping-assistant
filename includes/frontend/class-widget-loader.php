@@ -60,6 +60,10 @@ class Widget_Loader {
 	/**
 	 * @return string Stands for the logged-in user, or empty for a guest.
 	 */
+	private static function counts_reach() {
+		return ! self::is_preview() && ! current_user_can( 'manage_options' ) && ! current_user_can( 'manage_woocommerce' );
+	}
+
 	private static function viewer() {
 		return is_user_logged_in() ? substr( wp_hash( 'nili-viewer|' . get_current_user_id() ), 0, 16 ) : '';
 	}
@@ -330,6 +334,7 @@ class Widget_Loader {
 			'pageUrl'     => esc_url_raw( $this->current_url() ),
 			'viewer'      => self::viewer(),
 			'preview'     => self::is_preview(),
+			'reach'       => self::counts_reach() ? \Nili\Reach::SAMPLE : 0,
 			'strings'     => $this->strings(),
 		);
 	}

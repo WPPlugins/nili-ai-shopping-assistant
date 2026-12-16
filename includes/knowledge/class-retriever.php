@@ -172,6 +172,14 @@ class Retriever {
 	 */
 	private $matched = false;
 
+	private $scores = array();
+
+	public function score_of( array $row ) {
+		$id = (int) ( $row['id'] ?? 0 );
+
+		return isset( $this->scores[ $id ] ) ? (float) $this->scores[ $id ] : null;
+	}
+
 	/**
 	 * Find records relevant to a query.
 	 *
@@ -187,6 +195,7 @@ class Retriever {
 		$this->confidence = null;
 		$this->matched    = false;
 		$this->agreed     = false;
+		$this->scores     = array();
 
 		if ( '' === $query ) {
 			return array();
@@ -210,6 +219,10 @@ class Retriever {
 		 * confidence. The raw cosine is the only absolute measure here.
 		 */
 		if ( $vector ) {
+			foreach ( $vector as $row ) {
+				$this->scores[ (int) ( $row['id'] ?? 0 ) ] = (float) ( $row['score'] ?? 0 );
+			}
+
 			$this->confidence = (float) $vector[0]['score'];
 			$this->agreed     = self::agrees( $vector, $lexical );
 		}

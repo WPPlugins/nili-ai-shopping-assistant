@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.0\nLanguage: tr_TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.1\nLanguage: tr_TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Bunu burada yapamam."
@@ -706,6 +706,24 @@ msgstr "%1$s mağazayı çalıştırmak için çerezleri kullanır. Onayınızla
 msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
 msgstr "%1$s mağazayı çalıştırmak için çerezleri kullanır. Onayınızla isteğe bağlı çerezleri de kullanır. Fikrinizi istediğiniz zaman değiştirebilirsiniz. %2$s sayfamıza göz atın."
 
+msgid "Questions shoppers asked (%s)"
+msgstr "Alışveriş yapanların sorduğu sorular (%s)"
+
+msgid "Questions shoppers asked"
+msgstr "Alışveriş yapanların sorduğu sorular"
+
+msgid "Answered by the shop."
+msgstr "Mağaza tarafından yanıtlandı."
+
+msgid "No exact match for “%s”, but these look like what you meant"
+msgstr "“%s” için tam eşleşme bulunamadı, ancak aradığınız bunlar olabilir"
+
+msgid "Best matches for “%s”"
+msgstr "“%s” için en iyi eşleşmeler"
+
+msgid "Found by the shop assistant from what you typed."
+msgstr "Mağaza asistanı, yazdıklarınıza göre buldu."
+
 msgid "Talk to %s"
 msgstr "%s ile konuşun"
 
@@ -844,11 +862,11 @@ msgstr "Lütfen bir soru yazın."
 msgid "That image could not be read."
 msgstr "Bu görsel okunamadı."
 
-msgid "Please upload a JPEG, PNG, WebP or GIF image."
-msgstr "Lütfen JPEG, PNG, WebP veya GIF görseli yükleyin."
-
 msgid "Photo search is switched off for this store."
 msgstr "Bu mağazada fotoğrafla arama kapalı."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Lütfen JPEG, PNG, WebP veya GIF görseli yükleyin."
 
 msgid "That image is too large. Please use one under 4 MB."
 msgstr "Bu görsel çok büyük. Lütfen 4 MB'tan küçük bir görsel kullanın."

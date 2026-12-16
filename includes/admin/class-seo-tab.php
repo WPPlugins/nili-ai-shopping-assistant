@@ -299,8 +299,11 @@ class Seo_Tab {
 						<?php if ( ! empty( $job['ids'] ) ) : ?>
 							<?php self::done_button( $job['ids'], $job['q'] ); ?>
 						<?php endif; ?>
-						<?php self::action( $job['href'], $job['action'], $top ); ?>
+						<?php self::action( $job['href'], $job['action'], $top && empty( $job['target'] ) ); ?>
 					</span>
+					<?php if ( ! empty( $job['target'] ) ) : ?>
+						<?php \Nili\Admin\Inbox_Panel::render_fix_controls( $job ); ?>
+					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>
 		</ol>

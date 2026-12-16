@@ -66,6 +66,7 @@ function nili_uninstall_site() {
 	delete_metadata( 'user', 0, 'nili_setup_nudge_until', '', true );
 	delete_metadata( 'user', 0, 'nili_site_check_dismissed', '', true );
 	delete_metadata( 'post', 0, '_nili_chat_sale', '', true );
+	delete_metadata( 'post', 0, '_nili_questions', '', true );
 
 	$nili_order_meta = $wpdb->prefix . 'wc_orders_meta';
 
@@ -101,7 +102,7 @@ function nili_uninstall_site() {
 	 * file promises to remove every trace at the top, so this list must be
 	 * checked against class-activator.php whenever a table is added.
 	 */
-	$tables = array( 'knowledge', 'feedback', 'usage', 'interactions', 'consent_log', 'seo_pages', 'seo_links', 'activity', 'stock_alerts', 'owner_answers' );
+	$tables = array( 'knowledge', 'feedback', 'usage', 'interactions', 'consent_log', 'seo_pages', 'seo_links', 'activity', 'stock_alerts', 'owner_answers', 'reach' );
 
 	foreach ( $tables as $suffix ) {
 		$table = $wpdb->prefix . 'nili_' . $suffix;

@@ -188,6 +188,18 @@
 		} catch ( e ) {}
 	}
 
+	var reachSent = {};
+
+	function reach( kind ) {
+		if ( ! cfg.reach || reachSent[ kind ] || ! window.navigator || ! navigator.sendBeacon ) {
+			return;
+		}
+		reachSent[ kind ] = true;
+		try {
+			navigator.sendBeacon( cfg.restUrl + '/seen', new Blob( [ JSON.stringify( { k: kind } ) ], { type: 'application/json' } ) );
+		} catch ( e ) {}
+	}
+
 	/**
 	 * A very small markdown subset: links, images, emphasis and lists.
 	 * Input is escaped first and only these constructs are reintroduced.
@@ -1739,6 +1751,7 @@
 			this.fx.stop();
 			this.ensureStarted();
 			track( 'open' );
+			reach( 'open' );
 
 			this.layoutSheet();
 			this.lockScroll( true );
@@ -3068,6 +3081,10 @@
 		booted = true;
 		dropForeignLog();
 		new Widget();
+
+		if ( cfg.reach > 0 && Math.random() < 1 / cfg.reach ) {
+			reach( 'view' );
+		}
 	}
 
 	function midConversation() {

@@ -104,6 +104,14 @@ class Inbox_Panel {
 	}
 
 	public static function answer_create( WP_REST_Request $request ) {
+		if ( (int) $request->get_param( 'page' ) > 0 && ! Owner_Answers::can_add_to_page( (int) $request->get_param( 'page' ) ) ) {
+			return new \WP_Error( 'nili_page_missing', __( 'That page cannot be changed from here. Open it in the editor instead.', 'nili-ai-shopping-assistant' ), array( 'status' => 400 ) );
+		}
+
+		if ( (int) $request->get_param( 'product' ) > 0 && ! Owner_Answers::is_product( (int) $request->get_param( 'product' ) ) ) {
+			return new \WP_Error( 'nili_answer_product', __( 'Choose a published product from the list.', 'nili-ai-shopping-assistant' ), array( 'status' => 400 ) );
+		}
+
 		$row = Owner_Answers::answer_question(
 			(int) $request->get_param( 'interaction' ),
 			(string) $request->get_param( 'question' ),
@@ -116,12 +124,40 @@ class Inbox_Panel {
 			return $row;
 		}
 
+		$product = (int) $request->get_param( 'product' );
+
+		if ( $product > 0 ) {
+			$linked = Owner_Answers::set_product( (int) $row['id'], $product );
+			$row    = is_wp_error( $linked ) ? $row : $linked;
+		}
+
+		$page = (int) $request->get_param( 'page' );
+
+		if ( $page > 0 ) {
+			$added = Owner_Answers::add_to_page( $page, $row['question'], $row['answer'] );
+
+			if ( is_wp_error( $added ) ) {
+				return $added;
+			}
+		}
+
+		foreach ( array_filter( array_map( 'intval', explode( ',', (string) $request->get_param( 'also' ) ) ) ) as $also ) {
+			\Nili\Interactions::mark_handled( $also, true );
+		}
+
 		self::questions_changed();
 
 		return new WP_REST_Response( array( 'answer' => $row ) );
 	}
 
 	public static function answer_update( WP_REST_Request $request ) {
+		$typed = trim( (string) $request->get_param( 'product' ) );
+		$ref   = Owner_Answers::product_ref( $typed );
+
+		if ( ( '' !== $typed && $ref <= 0 ) || ( $ref > 0 && ! Owner_Answers::is_product( $ref ) ) ) {
+			return new \WP_Error( 'nili_answer_product', __( 'Choose a published product from the list.', 'nili-ai-shopping-assistant' ), array( 'status' => 400 ) );
+		}
+
 		$row = Owner_Answers::save(
 			(string) $request->get_param( 'question' ),
 			(string) $request->get_param( 'answer' ),
@@ -130,6 +166,14 @@ class Inbox_Panel {
 
 		if ( is_wp_error( $row ) ) {
 			return $row;
+		}
+
+		if ( null !== $request->get_param( 'product' ) ) {
+			$row = Owner_Answers::set_product( (int) $row['id'], $ref );
+
+			if ( is_wp_error( $row ) ) {
+				return $row;
+			}
 		}
 
 		return new WP_REST_Response( array( 'answer' => $row ) );
@@ -278,6 +322,75 @@ class Inbox_Panel {
 		<?php
 	}
 
+	public static function render_fix_controls( array $job ) {
+		$ids    = array_values( array_filter( array_map( 'intval', (array) ( $job['ids'] ?? array() ) ) ) );
+		$target = isset( $job['target'] ) && is_array( $job['target'] ) ? $job['target'] : null;
+
+		if ( ! $ids || ! $target || (int) $target['id'] <= 0 ) {
+			return;
+		}
+
+		$post_id = (int) $target['id'];
+		$product = Owner_Answers::is_product( $post_id );
+		$page    = ! $product && in_array( get_post_type( $post_id ), array( 'page', 'post' ), true ) && current_user_can( 'edit_post', $post_id );
+
+		if ( ! $product && ! $page ) {
+			return;
+		}
+
+		$id   = $ids[0];
+		$form = 'np-fix-form-' . $id;
+		$text = 'np-fix-text-' . $id;
+		?>
+		<div class="np-answer np-fix" data-np-answer data-interaction="<?php echo esc_attr( $id ); ?>" data-also="<?php echo esc_attr( implode( ',', $ids ) ); ?>" data-question="<?php echo esc_attr( (string) ( $job['q'] ?? '' ) ); ?>">
+			<div class="np-answer__buttons">
+				<button type="button" class="np-button np-button--primary" data-np-answer-draft aria-controls="<?php echo esc_attr( $form ); ?>"><?php esc_html_e( 'Apply this fix', 'nili-ai-shopping-assistant' ); ?></button>
+			</div>
+			<form class="np-answer__form" id="<?php echo esc_attr( $form ); ?>" data-np-answer-form hidden>
+				<label class="np-field" for="<?php echo esc_attr( $text ); ?>-q">
+					<span class="np-field__label"><?php esc_html_e( 'The question, as it will appear', 'nili-ai-shopping-assistant' ); ?></span>
+					<input type="text" id="<?php echo esc_attr( $text ); ?>-q" name="question" maxlength="<?php echo esc_attr( Owner_Answers::QUESTION_LENGTH ); ?>" value="<?php echo esc_attr( Owner_Answers::clean_question( (string) ( $job['q'] ?? '' ) ) ); ?>" />
+				</label>
+				<label class="np-field" for="<?php echo esc_attr( $text ); ?>">
+					<span class="np-field__label"><?php esc_html_e( 'The answer', 'nili-ai-shopping-assistant' ); ?></span>
+					<textarea id="<?php echo esc_attr( $text ); ?>" name="answer" rows="4" maxlength="<?php echo esc_attr( Owner_Answers::ANSWER_LENGTH ); ?>"></textarea>
+				</label>
+				<label class="np-check">
+					<?php if ( $product ) : ?>
+						<input type="checkbox" name="product" value="<?php echo esc_attr( $post_id ); ?>" checked />
+						<span>
+							<?php
+							printf(
+								/* translators: %s: product name. */
+								esc_html__( 'Show it on the %s page, under Questions shoppers asked', 'nili-ai-shopping-assistant' ),
+								'<strong>' . esc_html( (string) $target['name'] ) . '</strong>'
+							);
+							?>
+						</span>
+					<?php else : ?>
+						<input type="checkbox" name="page" value="<?php echo esc_attr( $post_id ); ?>" checked />
+						<span>
+							<?php
+							printf(
+								/* translators: %s: page name. */
+								esc_html__( 'Add it to the end of the %s page. WordPress keeps the previous version, so you can undo it from the page history.', 'nili-ai-shopping-assistant' ),
+								'<strong>' . esc_html( (string) $target['name'] ) . '</strong>'
+							);
+							?>
+						</span>
+					<?php endif; ?>
+				</label>
+				<p class="np-field__hint"><?php esc_html_e( 'Nili drafts this from what your store already says. Check it and change anything before you save. Nothing changes until you press Save.', 'nili-ai-shopping-assistant' ); ?></p>
+				<div class="np-actions">
+					<button type="submit" class="np-button np-button--primary"><?php esc_html_e( 'Save', 'nili-ai-shopping-assistant' ); ?></button>
+					<button type="button" class="np-button np-button--ghost" data-np-answer-cancel><?php esc_html_e( 'Cancel', 'nili-ai-shopping-assistant' ); ?></button>
+				</div>
+				<span class="np-status" role="status" aria-live="polite" data-np-answer-status></span>
+			</form>
+		</div>
+		<?php
+	}
+
 	public static function render_answer_controls( array $gap ) {
 		$id   = (int) ( $gap['id'] ?? 0 );
 		$form = 'np-answer-form-' . $id;
@@ -297,6 +410,21 @@ class Inbox_Panel {
 					<span class="np-field__label"><?php esc_html_e( 'Your answer', 'nili-ai-shopping-assistant' ); ?></span>
 					<textarea id="<?php echo esc_attr( $text ); ?>" name="answer" rows="4" maxlength="<?php echo esc_attr( Owner_Answers::ANSWER_LENGTH ); ?>"></textarea>
 				</label>
+				<?php $page_product = Owner_Answers::product_from_url( (string) ( $gap['page_url'] ?? '' ) ); ?>
+				<?php if ( $page_product > 0 ) : ?>
+					<label class="np-check">
+						<input type="checkbox" name="product" value="<?php echo esc_attr( $page_product ); ?>" />
+						<span>
+							<?php
+							printf(
+								/* translators: %s: product name. */
+								esc_html__( 'Also show this question and answer on the %s page, under Questions shoppers asked', 'nili-ai-shopping-assistant' ),
+								'<strong>' . esc_html( get_the_title( $page_product ) ) . '</strong>'
+							);
+							?>
+						</span>
+					</label>
+				<?php endif; ?>
 				<p class="np-field__hint"><?php esc_html_e( 'Nili uses this answer whenever someone asks something like it. Drafts do not use your answers, and nothing is saved until you press Save.', 'nili-ai-shopping-assistant' ); ?></p>
 				<div class="np-actions">
 					<button type="submit" class="np-button np-button--primary"><?php esc_html_e( 'Save', 'nili-ai-shopping-assistant' ); ?></button>
@@ -315,13 +443,18 @@ class Inbox_Panel {
 			<h2><?php esc_html_e( 'Your answers', 'nili-ai-shopping-assistant' ); ?></h2>
 			<p class="np-lead"><?php esc_html_e( 'Answers you wrote yourself. Nili reads them straight away and gives them as the shop\'s own word.', 'nili-ai-shopping-assistant' ); ?></p>
 			<p class="np-field__hint" data-np-answers-empty <?php echo $answers ? 'hidden' : ''; ?>><?php esc_html_e( 'None yet. Use "Answer it" next to a question under Questions.', 'nili-ai-shopping-assistant' ); ?></p>
+			<datalist id="np-product-list">
+				<?php foreach ( self::product_choices() as $choice ) : ?>
+					<option value="<?php echo esc_attr( $choice ); ?>"></option>
+				<?php endforeach; ?>
+			</datalist>
 			<ul class="np-answerlist" data-np-answerlist>
 				<?php foreach ( $answers as $answer ) : ?>
 					<?php self::answer_item( $answer ); ?>
 				<?php endforeach; ?>
 			</ul>
 			<template data-np-answer-template>
-				<?php self::answer_item( array( 'id' => 0, 'question' => '', 'answer' => '' ) ); ?>
+				<?php self::answer_item( array( 'id' => 0, 'question' => '', 'answer' => '', 'product' => '' ) ); ?>
 			</template>
 			<span class="np-status" role="status" aria-live="polite" data-np-answers-status></span>
 		</div>
@@ -336,6 +469,10 @@ class Inbox_Panel {
 			<div class="np-answerlist__view" data-np-answer-view>
 				<strong class="np-answerlist__q" data-np-answer-q><?php echo esc_html( $answer['question'] ); ?></strong>
 				<p class="np-answerlist__a" data-np-answer-a><?php echo esc_html( $answer['answer'] ); ?></p>
+				<p class="np-answerlist__page" data-np-answer-page<?php echo '' === (string) ( $answer['product'] ?? '' ) ? ' hidden' : ''; ?>>
+					<?php esc_html_e( 'Shown on the product page:', 'nili-ai-shopping-assistant' ); ?>
+					<span data-np-answer-page-name><?php echo esc_html( preg_replace( '/\s*\(#\d+\)$/', '', (string) ( $answer['product'] ?? '' ) ) ); ?></span>
+				</p>
 				<div class="np-answerlist__actions">
 					<button type="button" class="np-button np-button--ghost" data-np-answer-edit aria-expanded="false" aria-controls="<?php echo esc_attr( $form ); ?>"><?php esc_html_e( 'Edit', 'nili-ai-shopping-assistant' ); ?></button>
 					<button type="button" class="np-link-danger" data-np-answer-delete><?php esc_html_e( 'Delete', 'nili-ai-shopping-assistant' ); ?></button>
@@ -350,6 +487,11 @@ class Inbox_Panel {
 					<span class="np-field__label"><?php esc_html_e( 'Your answer', 'nili-ai-shopping-assistant' ); ?></span>
 					<textarea name="answer" rows="4" maxlength="<?php echo esc_attr( Owner_Answers::ANSWER_LENGTH ); ?>"><?php echo esc_textarea( $answer['answer'] ); ?></textarea>
 				</label>
+				<label class="np-field">
+					<span class="np-field__label"><?php esc_html_e( 'Show on a product page (optional)', 'nili-ai-shopping-assistant' ); ?></span>
+					<input type="text" name="product" list="np-product-list" autocomplete="off" value="<?php echo esc_attr( (string) ( $answer['product'] ?? '' ) ); ?>" placeholder="<?php esc_attr_e( 'Start typing a product name', 'nili-ai-shopping-assistant' ); ?>" />
+					<span class="np-field__hint"><?php esc_html_e( 'Shoppers see it under Questions shoppers asked on that product. Leave empty to keep it off every page.', 'nili-ai-shopping-assistant' ); ?></span>
+				</label>
 				<div class="np-actions">
 					<button type="submit" class="np-button np-button--primary"><?php esc_html_e( 'Save', 'nili-ai-shopping-assistant' ); ?></button>
 					<button type="button" class="np-button np-button--ghost" data-np-answer-cancel><?php esc_html_e( 'Cancel', 'nili-ai-shopping-assistant' ); ?></button>
@@ -358,6 +500,28 @@ class Inbox_Panel {
 			</form>
 		</li>
 		<?php
+	}
+
+	public static function product_choices( $limit = 300 ) {
+		if ( ! function_exists( 'wc_get_products' ) ) {
+			return array();
+		}
+
+		$ids = (array) wc_get_products(
+			array(
+				'status'  => 'publish',
+				'limit'   => max( 1, (int) $limit ),
+				'orderby' => 'title',
+				'order'   => 'ASC',
+				'return'  => 'ids',
+			)
+		);
+
+		if ( function_exists( '_prime_post_caches' ) && $ids ) {
+			_prime_post_caches( array_map( 'intval', $ids ), false, false );
+		}
+
+		return array_values( array_filter( array_map( array( Owner_Answers::class, 'product_label' ), $ids ) ) );
 	}
 
 	private static function questions_changed() {

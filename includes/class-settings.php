@@ -119,6 +119,8 @@ class Settings {
 			'ability_guided_finder'  => false,
 			'ability_back_in_stock'  => false,
 			'ability_returns'        => false,
+			'ability_ai_readable'    => false,
+			'ability_search_rescue'  => false,
 			'alerts_enabled'         => true,
 
 			// Proactive opener: a one-time nudge above the launcher.

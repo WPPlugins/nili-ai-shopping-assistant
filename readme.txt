@@ -4,7 +4,7 @@ Tags: woocommerce, chatbot, shopping assistant, product search, customer support
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,16 @@ The built-in consent manager recognises common third-party scripts, such as Goog
 8. Latest questions: the newest ones shoppers asked, with email addresses and order numbers shown as dots.
 
 == Changelog ==
+
+= 1.5.0 =
+* New on Home: What your shoppers want this week. See what shoppers asked most, what they asked for that you do not sell or that was sold out, and how many questions Nili could not answer, with a button to see them. The Monday email opens with the same summary.
+* New on Home: how many pages Nili appeared on this week and how many times shoppers opened it. These are anonymous daily totals kept on your own site for 90 days.
+* Questions shoppers asked, on your product pages: when you answer a question that was asked on a product page, you can show the question and your answer on that product, in its own tab. Move answers to any product, or take them off, from Your answers.
+* New switch in Abilities: Help AI assistants recommend your products. Adds the brand, barcode, sizes, colours and your answered questions to the product details that Google, ChatGPT and other assistants read. It never replaces what WooCommerce or your SEO plugin already provides. Starts off.
+* New switch in Abilities: Help your search box. When your shop search finds nothing, or a shopper types a whole sentence, Nili shows the products that match what they meant. It only shows products it is confident about. Starts off.
+* Apply this fix, in SEO improvements: when shoppers ask something a page does not answer, Nili drafts the answer from your store for you to check, then adds it to that product or page when you press Save. WordPress keeps the previous version of the page, so it can be undone.
+* Clearer tabs in Nili's screens, with an icon on each, the open tab highlighted, a count where something needs you, and the tabs stay in view as you scroll.
+* Ask about your store can now tell you what shoppers asked for but could not buy.
 
 = 1.4.1 =
 * Faster shop pages: Nili's chat button and window now download about half as much, and Nili does less work on every page. Animated chat buttons rest after a few seconds and wake when a shopper points at them, and the chat window is only built when a shopper reaches for it.

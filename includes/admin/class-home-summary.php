@@ -7,6 +7,7 @@ use Nili\Interactions;
 use Nili\Knowledge\Health_Check;
 use Nili\Knowledge\Vector_Store;
 use Nili\Plan;
+use Nili\Reach;
 use Nili\Security\Rate_Limiter;
 use Nili\Settings;
 use Nili\Status_Check;
@@ -84,6 +85,8 @@ class Home_Summary {
 			'todo'     => self::todo( $facts ),
 			'activity' => self::activity( $facts['activity'] ),
 			'top'      => self::top( $facts['top'] ),
+			'wanted'   => self::wanted( $facts['wanted'] ),
+			'reach'    => Reach::shape( array( 'view' => $facts['reach']['views'] ?? 0, 'open' => $facts['reach']['opens'] ?? 0 ) ),
 			'wins'     => self::wins( $facts ),
 			'counts'   => array(
 				'waiting'   => $facts['waiting'],
@@ -153,6 +156,8 @@ class Home_Summary {
 			'abilities'       => $abilities,
 			'activity'        => (array) self::read( array( Activity::class, 'counts' ), array( self::WEEK_DAYS ), array() ),
 			'top'             => (array) self::read( array( Interactions::class, 'top_questions' ), array( self::TOP_LIMIT, self::WEEK_DAYS ), array() ),
+			'wanted'          => $shop ? (array) self::read( array( Activity::class, 'wanted' ), array( self::WEEK_DAYS, self::TOP_LIMIT ), array() ) : array(),
+			'reach'           => (array) self::read( array( Reach::class, 'totals' ), array( self::WEEK_DAYS ), array() ),
 			'problems'        => (array) self::read( array( Status_Check::class, 'detect' ), array( (array) self::read( array( Status_Check::class, 'gather' ), array( $now ), array() ) ), array() ),
 			'logging'         => $logging,
 			'suggestion'      => $logging ? self::read( array( Suggestions::class, 'current' ), array( $now ), null ) : null,
@@ -183,6 +188,8 @@ class Home_Summary {
 				'abilities'       => array(),
 				'activity'        => array(),
 				'top'             => array(),
+				'wanted'          => array(),
+				'reach'           => array(),
 				'problems'        => array(),
 				'logging'         => true,
 				'suggestion'      => null,
@@ -193,7 +200,7 @@ class Home_Summary {
 
 		$facts['suggestion'] = is_array( $facts['suggestion'] ) && ! empty( $facts['suggestion']['ability'] ) ? $facts['suggestion'] : null;
 
-		foreach ( array( 'findings', 'abilities', 'activity', 'top', 'problems', 'wins' ) as $list ) {
+		foreach ( array( 'findings', 'abilities', 'activity', 'top', 'wanted', 'reach', 'problems', 'wins' ) as $list ) {
 			$facts[ $list ] = is_array( $facts[ $list ] ) ? $facts[ $list ] : array();
 		}
 
@@ -426,6 +433,32 @@ class Home_Summary {
 		}
 
 		return array_slice( $top, 0, self::TOP_LIMIT );
+	}
+
+	public static function wanted( array $rows ) {
+		$wanted = array();
+
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			$label = trim( wp_strip_all_tags( (string) ( $row['label'] ?? '' ) ) );
+			$count = (int) ( $row['count'] ?? 0 );
+
+			if ( '' === $label || $count <= 0 ) {
+				continue;
+			}
+
+			$wanted[] = array(
+				'label' => self::shorten( $label, self::TOP_LABEL_LENGTH ),
+				'store' => self::shorten( trim( wp_strip_all_tags( (string) ( $row['store'] ?? $label ) ) ), self::TOP_LABEL_LENGTH ),
+				'count' => $count,
+				'why'   => 'not_offered' === ( $row['why'] ?? '' ) ? 'not_offered' : 'sold_out',
+			);
+		}
+
+		return array_slice( $wanted, 0, self::TOP_LIMIT );
 	}
 
 	public static function activity( array $counts ) {

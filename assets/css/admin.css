@@ -18,6 +18,11 @@
 	--np-ground: #f1f3f2;
 	--np-accent-ink: #0b5f53;
 	--np-accent-soft: rgba(15, 117, 102, 0.09);
+	--np-tab-bar: #fff;
+	--np-tab-line: rgba(21, 25, 28, 0.14);
+	--np-tab-on: #0b5f53;
+	--np-tab-on-ink: #fff;
+	--np-tab-badge: #c2410c;
 	--np-good: #23704a;
 	--np-warn: #8f540a;
 	--np-warn-soft: rgba(186, 118, 14, 0.13);
@@ -1603,42 +1608,96 @@
 }
 
 .nili-wrap .np-tabs {
+	position: sticky;
+	top: 32px;
+	z-index: 20;
 	display: flex;
-	gap: 24px;
+	gap: 4px;
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
 	margin-block-end: 20px;
-	padding-inline: 4px;
+	padding: 5px;
 	overflow-x: auto;
-	box-shadow: inset 0 -1px 0 var(--np-line);
+	border: 1px solid var(--np-tab-line);
+	border-radius: 14px;
+	background: var(--np-tab-bar);
+	box-shadow: 0 6px 18px -10px rgba(21, 25, 28, 0.35);
+	scrollbar-width: none;
+}
+
+.nili-wrap .np-tabs::-webkit-scrollbar {
+	display: none;
 }
 
 .nili-wrap .np-tabs button {
+	display: inline-flex;
 	flex: none;
-	padding-block: 8px 12px;
-	padding-inline: 0;
+	align-items: center;
+	gap: 8px;
+	min-height: 38px;
+	padding: 8px 14px;
 	border: 0;
-	border-block-end: 2px solid transparent;
-	border-radius: 0;
+	border-radius: 10px;
 	background: none;
-	color: var(--np-muted);
+	color: var(--np-text-2);
 	font-family: inherit;
 	font-size: 14px;
+	font-weight: 500;
 	line-height: 20px;
 	white-space: nowrap;
 	cursor: pointer;
+	transition: background-color 150ms var(--np-ease), color 150ms var(--np-ease);
+}
+
+.nili-wrap .np-tabs button svg {
+	flex: none;
+	width: 17px;
+	height: 17px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
 .nili-wrap .np-tabs button:hover {
+	background: var(--np-raised);
 	color: var(--np-text);
 }
 
 .nili-wrap .np-tabs button:focus-visible {
-	outline-offset: -2px;
+	outline: 2px solid var(--np-indigo);
+	outline-offset: 1px;
 }
 
-.nili-wrap .np-tabs button.is-active {
-	border-block-end-color: var(--np-indigo);
-	color: var(--np-text);
-	font-weight: 500;
+.nili-wrap .np-tabs button.is-active,
+.nili-wrap .np-tabs button.is-active:hover {
+	background: var(--np-tab-on);
+	color: var(--np-tab-on-ink);
+	font-weight: 600;
+	box-shadow: 0 2px 6px -2px rgba(11, 95, 83, 0.55);
+}
+
+.nili-wrap .np-tabs__badge {
+	display: inline-grid;
+	place-items: center;
+	min-width: 20px;
+	height: 20px;
+	padding-inline: 6px;
+	box-sizing: border-box;
+	border-radius: 10px;
+	background: var(--np-tab-badge);
+	color: #fff;
+	font-size: 11.5px;
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.nili-wrap .np-tabs button.is-active .np-tabs__badge {
+	background: var(--np-tab-on-ink);
+	color: var(--np-tab-on);
 }
 
 .nili-wrap .np-tab {
@@ -3640,9 +3699,21 @@
 	}
 
 	.nili-wrap .np-tabs {
-		flex-wrap: wrap;
-		gap: 0 20px;
-		overflow-x: visible;
+		top: 0;
+		width: 100%;
+		padding-block-end: 9px;
+		scrollbar-width: thin;
+		scrollbar-color: var(--np-tab-line) transparent;
+	}
+
+	.nili-wrap .np-tabs::-webkit-scrollbar {
+		display: block;
+		height: 4px;
+	}
+
+	.nili-wrap .np-tabs::-webkit-scrollbar-thumb {
+		border-radius: 2px;
+		background: var(--np-tab-line);
 	}
 
 	.nili-wrap .np-subtabs button {
@@ -4539,6 +4610,11 @@
 		--np-turquoise: #46c7b3;
 		--np-accent-ink: #6fd8c7;
 		--np-accent-soft: rgba(70, 199, 179, 0.12);
+		--np-tab-bar: #23272b;
+		--np-tab-line: rgba(255, 255, 255, 0.16);
+		--np-tab-on: #46c7b3;
+		--np-tab-on-ink: #0d1a18;
+		--np-tab-badge: #e05a2a;
 		--np-text: #edeff0;
 		--np-text-2: #cdd3d7;
 		--np-muted: #a9b1b7;
@@ -4579,4 +4655,55 @@
 	.nili-wrap .np-chart__dot {
 		stroke: #1a1d20;
 	}
+}
+
+.nili-wrap .np-want__head {
+	margin: 18px 0 6px;
+	color: var(--np-text-2);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.nili-wrap .np-want h2 + .np-want__head {
+	margin-top: 4px;
+}
+
+.nili-wrap .np-want .np-tag {
+	margin-inline-start: 8px;
+	vertical-align: 1px;
+}
+
+.nili-wrap .np-tag--warn {
+	background: var(--np-warn-soft);
+	color: var(--np-warn);
+}
+
+.nili-wrap .np-want__missed {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 0;
+}
+
+.nili-wrap [data-np-answers-empty][hidden],
+.nili-wrap [data-np-answer-page][hidden] {
+	display: none;
+}
+
+.nili-wrap .np-answerlist__page {
+	margin: 6px 0 0;
+	color: var(--np-muted);
+	font-size: 13px;
+}
+
+.nili-wrap .np-seo-job .np-fix {
+	grid-column: 2 / -1;
+	min-width: 0;
+}
+
+.nili-wrap .np-seo-job .np-fix .np-answer__form {
+	max-width: 640px;
+	margin-block-start: 12px;
 }

@@ -101,6 +101,9 @@ class Plugin {
 			new Admin();
 		} else {
 			new Widget_Loader();
+			\Nili\Frontend\Product_Questions::register();
+			\Nili\Frontend\Product_Data::register();
+			\Nili\Frontend\Search_Help::register();
 
 			// The cookie notice is independent of the assistant: a shop may run
 			// one, the other, or both, and a store that switches the assistant
@@ -119,6 +122,7 @@ class Plugin {
 		Interactions::purge_expired();
 		Suggestions::forget();
 		Activity::purge_expired();
+		Reach::purge_expired();
 		\Nili\Frontend\Consent_Log::prune();
 	}
 

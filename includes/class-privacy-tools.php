@@ -411,6 +411,7 @@ class Privacy_Tools {
 				)
 				: __( 'We do not keep what you ask the assistant on this site.', 'nili-ai-shopping-assistant' ),
 			__( 'While you chat, this site holds the last few turns of your conversation in temporary memory so the assistant can follow the thread. They are deleted on their own within 30 minutes of your last message.', 'nili-ai-shopping-assistant' ),
+			__( 'This site counts how many pages the assistant appeared on and how many times it was opened, as daily totals with nothing that identifies you. The totals stay on this site for 90 days.', 'nili-ai-shopping-assistant' ),
 		);
 
 		if ( $days > 0 ) {
@@ -425,7 +426,11 @@ class Privacy_Tools {
 			$paragraphs[] = __( 'If you ask the assistant about an order, it checks the order on this site and shows its number, status, date, items, total and tracking in the chat. To write the reply, these details and your message are sent to the Nili service. Your address, phone number and payment details are never shown or sent. Guests are asked for the order number and the email on the order. If you ask to return or exchange something, the details you give are emailed to the shop, which decides what happens. The chat, including these details, stays in that browser tab until you close it, press Start over or log out.', 'nili-ai-shopping-assistant' );
 		}
 
-		if ( Settings::get( 'ability_back_in_stock' ) ) {
+		if ( Settings::get( 'ability_search_rescue' ) && ! Settings::get( 'consent_required' ) ) {
+			$paragraphs[] = __( 'If a search in our shop finds nothing, or you type a whole sentence, what you typed is sent to the Nili service, with email addresses and numbers hidden first, to find matching products. It is not kept with your name, and only the matching product list is stored on this site, for 12 hours.', 'nili-ai-shopping-assistant' );
+		}
+
+				if ( Settings::get( 'ability_back_in_stock' ) ) {
 			$paragraphs[] = __( 'If you ask the assistant to tell you when a product is back in stock, we keep your email address and that product on this site, send you one email when it returns and the shop has approved it, and delete the request 30 days after sending or 90 days after you asked, whichever comes first.', 'nili-ai-shopping-assistant' );
 		}
 

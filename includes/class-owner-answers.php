@@ -24,6 +24,10 @@ class Owner_Answers {
 
 	const LABEL_LENGTH = 60;
 
+	const PAGE_META = '_nili_questions';
+
+	const ON_PAGE = 10;
+
 	const FALLBACK = 'Your store does not say. Write the answer yourself.';
 
 	public static function table() {
@@ -37,7 +41,7 @@ class Owner_Answers {
 
 		$rows = (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
 			$wpdb->prepare(
-				"SELECT id, question, answer, created_at, updated_at FROM {$table} ORDER BY updated_at DESC, id DESC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT id, question, answer, created_at, updated_at, product_id FROM {$table} ORDER BY updated_at DESC, id DESC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				max( 1, min( 1000, (int) $limit ) )
 			),
 			ARRAY_A
@@ -58,7 +62,7 @@ class Owner_Answers {
 		$table = self::table();
 
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
-			$wpdb->prepare( "SELECT id, question, answer, created_at, updated_at FROM {$table} WHERE id = %d", $id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->prepare( "SELECT id, question, answer, created_at, updated_at, product_id FROM {$table} WHERE id = %d", $id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			ARRAY_A
 		);
 
@@ -151,6 +155,7 @@ class Owner_Answers {
 		}
 
 		Source_Owner_Answers::learn( $row, $provider );
+		self::sync_product( (int) $row['product_id'] );
 
 		return $row;
 	}
@@ -176,16 +181,177 @@ class Owner_Answers {
 	public static function delete( $id ) {
 		global $wpdb;
 
-		$id = (int) $id;
+		$id  = (int) $id;
+		$row = self::get( $id );
 
-		if ( ! self::get( $id ) ) {
+		if ( ! $row ) {
 			return self::missing();
 		}
 
 		$wpdb->delete( self::table(), array( 'id' => $id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		Source_Owner_Answers::forget( $id );
+		self::sync_product( (int) $row['product_id'] );
 
 		return true;
+	}
+
+	public static function can_add_to_page( $post_id ) {
+		$post_id = (int) $post_id;
+		$post    = $post_id > 0 ? get_post( $post_id ) : null;
+
+		return $post && 'publish' === $post->post_status && in_array( $post->post_type, array( 'page', 'post' ), true ) && current_user_can( 'edit_post', $post_id );
+	}
+
+	public static function add_to_page( $post_id, $question, $answer ) {
+		$post_id  = (int) $post_id;
+		$post     = $post_id > 0 ? get_post( $post_id ) : null;
+		$question = self::clean_question( $question );
+		$answer   = self::clean_answer( $answer );
+
+		if ( ! self::can_add_to_page( $post_id ) ) {
+			return new WP_Error( 'nili_page_missing', __( 'That page cannot be changed from here. Open it in the editor instead.', 'nili-ai-shopping-assistant' ), array( 'status' => 400 ) );
+		}
+
+		if ( '' === $question || '' === $answer ) {
+			return new WP_Error( 'nili_answer_empty', __( 'Write the question and the answer before saving.', 'nili-ai-shopping-assistant' ), array( 'status' => 400 ) );
+		}
+
+		$updated = wp_update_post(
+			array(
+				'ID'           => $post_id,
+				'post_content' => rtrim( (string) $post->post_content ) . "\n\n" . self::page_block( $question, $answer ),
+			),
+			true
+		);
+
+		return is_wp_error( $updated ) ? $updated : true;
+	}
+
+	public static function page_block( $question, $answer ) {
+		$paragraphs = '';
+
+		foreach ( preg_split( '/\n\s*\n/', trim( (string) $answer ) ) as $part ) {
+			$paragraphs .= "<!-- wp:paragraph -->\n<p>" . nl2br( esc_html( trim( $part ) ), false ) . "</p>\n<!-- /wp:paragraph -->\n";
+		}
+
+		return "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . esc_html( (string) $question ) . "</h3>\n<!-- /wp:heading -->\n" . $paragraphs;
+	}
+
+	public static function product_from_url( $url ) {
+		$url = (string) $url;
+
+		if ( '' === $url || ! function_exists( 'url_to_postid' ) ) {
+			return 0;
+		}
+
+		$id = (int) url_to_postid( $url );
+
+		return self::is_product( $id ) ? $id : 0;
+	}
+
+	public static function is_product( $product_id ) {
+		$product_id = (int) $product_id;
+
+		return $product_id > 0 && 'product' === get_post_type( $product_id ) && 'publish' === get_post_status( $product_id );
+	}
+
+	public static function product_ref( $text ) {
+		return preg_match( '/#(\d+)\)?\s*$/', (string) $text, $m ) ? (int) $m[1] : max( 0, (int) $text );
+	}
+
+	public static function product_label( $product_id ) {
+		$product_id = (int) $product_id;
+
+		return $product_id > 0 ? wp_strip_all_tags( (string) get_the_title( $product_id ) ) . ' (#' . $product_id . ')' : '';
+	}
+
+	public static function set_product( $id, $product_id ) {
+		global $wpdb;
+
+		$id         = (int) $id;
+		$product_id = (int) $product_id;
+		$row        = self::get( $id );
+
+		if ( ! $row ) {
+			return self::missing();
+		}
+
+		if ( $product_id > 0 && ! self::is_product( $product_id ) ) {
+			return new WP_Error(
+				'nili_answer_product',
+				__( 'Choose a published product from the list.', 'nili-ai-shopping-assistant' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		$before = (int) $row['product_id'];
+
+		if ( $before !== $product_id ) {
+			$wpdb->update( self::table(), array( 'product_id' => $product_id ), array( 'id' => $id ), array( '%d' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			self::sync_product( $before );
+			self::sync_product( $product_id );
+		}
+
+		return self::get( $id );
+	}
+
+	public static function on_product( $product_id ) {
+		global $wpdb;
+
+		$product_id = (int) $product_id;
+
+		if ( $product_id <= 0 ) {
+			return array();
+		}
+
+		$table = self::table();
+		$rows  = (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"SELECT question, answer FROM {$table} WHERE product_id = %d ORDER BY updated_at DESC, id DESC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$product_id,
+				self::ON_PAGE
+			),
+			ARRAY_A
+		);
+		$items = array();
+
+		foreach ( $rows as $row ) {
+			$question = self::clean_question( (string) ( $row['question'] ?? '' ) );
+			$answer   = self::clean_answer( (string) ( $row['answer'] ?? '' ) );
+
+			if ( '' !== $question && '' !== $answer ) {
+				$items[] = array(
+					'q' => $question,
+					'a' => $answer,
+				);
+			}
+		}
+
+		return $items;
+	}
+
+	public static function sync_product( $product_id ) {
+		$product_id = (int) $product_id;
+
+		if ( $product_id <= 0 ) {
+			return;
+		}
+
+		$items = self::on_product( $product_id );
+
+		if ( $items ) {
+			update_post_meta( $product_id, self::PAGE_META, $items );
+		} else {
+			delete_post_meta( $product_id, self::PAGE_META );
+		}
+
+		if ( function_exists( 'wc_delete_product_transients' ) ) {
+			wc_delete_product_transients( $product_id );
+		}
+
+		if ( function_exists( 'clean_post_cache' ) ) {
+			clean_post_cache( $product_id );
+		}
 	}
 
 	public static function store_text( array $records ) {
@@ -338,12 +504,16 @@ class Owner_Answers {
 	}
 
 	private static function shape( array $row ) {
+		$product = (int) ( $row['product_id'] ?? 0 );
+
 		return array(
 			'id'         => (int) ( $row['id'] ?? 0 ),
 			'question'   => (string) ( $row['question'] ?? '' ),
 			'answer'     => (string) ( $row['answer'] ?? '' ),
 			'created_at' => (string) ( $row['created_at'] ?? '' ),
 			'updated_at' => (string) ( $row['updated_at'] ?? '' ),
+			'product_id' => $product,
+			'product'    => $product > 0 && function_exists( 'get_the_title' ) ? self::product_label( $product ) : '',
 		);
 	}
 

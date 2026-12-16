@@ -17,7 +17,7 @@ class Activator {
 	/**
 	 * Bump whenever a CREATE TABLE below changes so upgrades re-run dbDelta.
 	 */
-	const DB_VERSION = 11;
+	const DB_VERSION = 13;
 
 	const CRON_REFRESH = 'nili_refresh_knowledge';
 
@@ -366,6 +366,15 @@ class Activator {
 			KEY created (created_at)
 		) {$charset};";
 
+		$rc = self::table( 'reach' );
+
+		$sql[] = "CREATE TABLE {$rc} (
+			day DATE NOT NULL DEFAULT '1970-01-01',
+			kind VARCHAR(12) NOT NULL DEFAULT '',
+			hits INT UNSIGNED NOT NULL DEFAULT 0,
+			PRIMARY KEY  (day,kind)
+		) {$charset};";
+
 		$oa = self::table( 'owner_answers' );
 
 		$sql[] = "CREATE TABLE {$oa} (
@@ -374,8 +383,10 @@ class Activator {
 			answer LONGTEXT NULL,
 			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
 			updated_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			product_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id),
-			KEY updated (updated_at)
+			KEY updated (updated_at),
+			KEY product (product_id)
 		) {$charset};";
 
 		foreach ( $sql as $statement ) {

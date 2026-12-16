@@ -146,6 +146,10 @@ class Jobs {
 			'href'     => $target ? Report::page_url( $target['kind'], $target['id'] ) : admin_url( 'post-new.php?post_type=page' ),
 			'ids'      => isset( $gap['ids'] ) ? (array) $gap['ids'] : array(),
 			'q'        => $gap['q'],
+			'target'   => $target && 'post' === ( $target['kind'] ?? '' ) ? array(
+				'id'   => (int) $target['id'],
+				'name' => (string) $target['name'],
+			) : null,
 		);
 	}
 

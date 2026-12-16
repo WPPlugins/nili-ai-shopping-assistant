@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.0\nLanguage: ru_RU\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>=20) ? 1 : 2);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.1\nLanguage: ru_RU\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>=20) ? 1 : 2);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Я не могу сделать это здесь."
@@ -706,6 +706,24 @@ msgstr "%1$s использует файлы cookie для работы мага
 msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
 msgstr "%1$s использует файлы cookie для работы магазина. С вашего согласия также используются необязательные файлы cookie. Вы можете изменить свой выбор в любое время. Подробнее в нашей политике: %2$s."
 
+msgid "Questions shoppers asked (%s)"
+msgstr "Вопросы покупателей (%s)"
+
+msgid "Questions shoppers asked"
+msgstr "Вопросы покупателей"
+
+msgid "Answered by the shop."
+msgstr "Ответ магазина."
+
+msgid "No exact match for “%s”, but these look like what you meant"
+msgstr "Точного совпадения для «%s» не найдено, но, возможно, вы имели в виду это"
+
+msgid "Best matches for “%s”"
+msgstr "Лучшие совпадения для «%s»"
+
+msgid "Found by the shop assistant from what you typed."
+msgstr "Найдено помощником магазина по вашему запросу."
+
 msgid "Talk to %s"
 msgstr "Поговорить с %s"
 
@@ -844,11 +862,11 @@ msgstr "Введите вопрос."
 msgid "That image could not be read."
 msgstr "Не удалось прочитать это изображение."
 
-msgid "Please upload a JPEG, PNG, WebP or GIF image."
-msgstr "Загрузите изображение в формате JPEG, PNG, WebP или GIF."
-
 msgid "Photo search is switched off for this store."
 msgstr "Поиск по фото отключён для этого магазина."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Загрузите изображение в формате JPEG, PNG, WebP или GIF."
 
 msgid "That image is too large. Please use one under 4 MB."
 msgstr "Это изображение слишком большое. Используйте файл размером менее 4 МБ."

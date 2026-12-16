@@ -1184,6 +1184,10 @@
 
 			if ( on ) {
 				button.setAttribute( 'aria-current', 'true' );
+
+				if ( button.parentNode && button.parentNode.scrollWidth > button.parentNode.clientWidth ) {
+					button.parentNode.scrollLeft = Math.max( 0, button.offsetLeft - ( button.parentNode.clientWidth - button.offsetWidth ) / 2 );
+				}
 			} else {
 				button.removeAttribute( 'aria-current' );
 			}
@@ -2224,6 +2228,18 @@
 		edit.setAttribute( 'aria-controls', form.id );
 		form.querySelector( 'input[name="question"]' ).value = answer.question;
 		form.querySelector( 'textarea[name="answer"]' ).value = answer.answer;
+
+		var product = form.querySelector( 'input[name="product"]' );
+		var page = item.querySelector( '[data-np-answer-page]' );
+
+		if ( product ) {
+			product.value = answer.product || '';
+		}
+
+		if ( page ) {
+			page.hidden = ! answer.product;
+			page.querySelector( '[data-np-answer-page-name]' ).textContent = String( answer.product || '' ).replace( /\s*\(#\d+\)$/, '' );
+		}
 	}
 
 	function addToList( answer ) {
@@ -2330,11 +2346,16 @@
 
 			var asked = form.querySelector( 'input[name="question"]' );
 
+			var onPage = form.querySelector( 'input[name="product"]' );
+
 			call( '/admin/answers', 'POST', {
 				interaction: box.getAttribute( 'data-interaction' ),
 				question: asked && asked.value.trim() ? asked.value : box.getAttribute( 'data-question' ),
 				original: box.getAttribute( 'data-question' ),
-				answer: field.value
+				answer: field.value,
+				product: onPage && onPage.checked ? onPage.value : 0,
+				page: form.querySelector( 'input[name="page"]' ) && form.querySelector( 'input[name="page"]' ).checked ? form.querySelector( 'input[name="page"]' ).value : 0,
+				also: box.getAttribute( 'data-also' ) || ''
 			} ).then( function ( data ) {
 				busy( form, false );
 				field.value = '';
@@ -2453,7 +2474,8 @@
 
 			call( '/admin/answers/' + item.getAttribute( 'data-answer-id' ), 'POST', {
 				question: form.querySelector( 'input[name="question"]' ).value,
-				answer: form.querySelector( 'textarea[name="answer"]' ).value
+				answer: form.querySelector( 'textarea[name="answer"]' ).value,
+				product: form.querySelector( 'input[name="product"]' ) ? form.querySelector( 'input[name="product"]' ).value : ''
 			} ).then( function ( data ) {
 				busy( form, false );
 				note( line, '' );

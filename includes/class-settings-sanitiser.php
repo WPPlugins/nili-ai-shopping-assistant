@@ -188,6 +188,8 @@ class Settings_Sanitiser {
 				case 'ability_guided_finder':
 				case 'ability_back_in_stock':
 				case 'ability_returns':
+				case 'ability_ai_readable':
+				case 'ability_search_rescue':
 				case 'alerts_enabled':
 					$clean[ $key ] = (bool) rest_sanitize_boolean( $value );
 					break;

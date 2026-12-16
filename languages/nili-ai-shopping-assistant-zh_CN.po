@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.0\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.1\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "这不是我在这里能做的事情。"
@@ -706,6 +706,24 @@ msgstr "%1$s 使用 Cookie 来运行商店。经您同意后，还会将其用�
 msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
 msgstr "%1$s 使用 Cookie 来运行商店。经您同意后，还会使用可选 Cookie。您可以随时更改选择。请参阅我们的 %2$s。"
 
+msgid "Questions shoppers asked (%s)"
+msgstr "顾客提出的问题（%s）"
+
+msgid "Questions shoppers asked"
+msgstr "顾客提出的问题"
+
+msgid "Answered by the shop."
+msgstr "商店为您解答。"
+
+msgid "No exact match for “%s”, but these look like what you meant"
+msgstr "没有找到与“%s”完全匹配的内容，但以下内容可能是您想找的"
+
+msgid "Best matches for “%s”"
+msgstr "与“%s”最匹配的内容"
+
+msgid "Found by the shop assistant from what you typed."
+msgstr "商店助手根据您输入的内容找到。"
+
 msgid "Talk to %s"
 msgstr "联系 %s"
 
@@ -844,11 +862,11 @@ msgstr "请输入问题。"
 msgid "That image could not be read."
 msgstr "无法读取该图片。"
 
-msgid "Please upload a JPEG, PNG, WebP or GIF image."
-msgstr "请上传 JPEG、PNG、WebP 或 GIF 图片。"
-
 msgid "Photo search is switched off for this store."
 msgstr "此商店已关闭图片搜索功能。"
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "请上传 JPEG、PNG、WebP 或 GIF 图片。"
 
 msgid "That image is too large. Please use one under 4 MB."
 msgstr "图片太大，请使用小于 4 MB 的图片。"

@@ -13,6 +13,7 @@ use Nili\Chat\Conversation;
 use Nili\Good_Answers;
 use Nili\Handoff;
 use Nili\Interactions;
+use Nili\Reach;
 use Nili\Providers\Nilicloud_Provider;
 use Nili\Security\Rate_Limiter;
 use Nili\Frontend\Consent_Log;
@@ -217,6 +218,22 @@ class Rest_Router {
 
 		register_rest_route(
 			self::NAMESPACE_V1,
+			'/seen',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'record_seen' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'k' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE_V1,
 			'/feedback',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -244,6 +261,18 @@ class Rest_Router {
 		);
 
 		( new Admin_Endpoint() )->register_routes();
+	}
+
+	public static function sent_by_own_page() {
+		$origin = get_http_origin();
+
+		if ( $origin ) {
+			return in_array( self::origin_of( $origin ), array( self::origin_of( home_url() ), self::origin_of( site_url() ) ), true );
+		}
+
+		$fetch_site = isset( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ) ) : '';
+
+		return 'same-origin' === $fetch_site;
 	}
 
 	public static function from_own_site() {
@@ -581,6 +610,16 @@ class Rest_Router {
 		}
 
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
+	}
+
+	public function record_seen( WP_REST_Request $request ) {
+		$kind = sanitize_key( (string) $request->get_param( 'k' ) );
+
+		if ( in_array( $kind, Reach::KINDS, true ) && self::sent_by_own_page() && ! is_wp_error( Rate_Limiter::check_public_write( 'seen_' . $kind, Reach::PER_HOUR[ $kind ], HOUR_IN_SECONDS ) ) ) {
+			Reach::add( $kind );
+		}
+
+		return new WP_REST_Response( null, 204 );
 	}
 
 	/**

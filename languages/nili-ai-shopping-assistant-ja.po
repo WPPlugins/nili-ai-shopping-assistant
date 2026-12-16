@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.0\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.1\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "こちらでは対応できません。"
@@ -706,6 +706,24 @@ msgstr "%1$sはショップの運営にCookieを使用します。許可いた�
 msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
 msgstr "%1$sはショップの運営にCookieを使用します。許可いただいた場合は、任意のCookieも使用します。設定はいつでも変更できます。%2$sをご覧ください。"
 
+msgid "Questions shoppers asked (%s)"
+msgstr "購入者から寄せられた質問（%s）"
+
+msgid "Questions shoppers asked"
+msgstr "購入者から寄せられた質問"
+
+msgid "Answered by the shop."
+msgstr "ショップが回答しました。"
+
+msgid "No exact match for “%s”, but these look like what you meant"
+msgstr "「%s」に完全に一致する結果はありませんが、こちらが近い内容です"
+
+msgid "Best matches for “%s”"
+msgstr "「%s」に最も近い結果"
+
+msgid "Found by the shop assistant from what you typed."
+msgstr "入力内容をもとにショップアシスタントが見つけました。"
+
 msgid "Talk to %s"
 msgstr "%sに相談する"
 
@@ -844,11 +862,11 @@ msgstr "質問を入力してください。"
 msgid "That image could not be read."
 msgstr "画像を読み取れませんでした。"
 
-msgid "Please upload a JPEG, PNG, WebP or GIF image."
-msgstr "JPEG、PNG、WebP、またはGIF形式の画像をアップロードしてください。"
-
 msgid "Photo search is switched off for this store."
 msgstr "このショップでは写真検索が無効になっています。"
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "JPEG、PNG、WebP、またはGIF形式の画像をアップロードしてください。"
 
 msgid "That image is too large. Please use one under 4 MB."
 msgstr "画像のサイズが大きすぎます。4 MB未満の画像をご使用ください。"

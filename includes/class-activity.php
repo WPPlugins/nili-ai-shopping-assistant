@@ -6,9 +6,11 @@ defined( 'ABSPATH' ) || exit;
 
 class Activity {
 
-	const KINDS = array( 'basket_add', 'order_check', 'suggestion', 'handoff', 'compare', 'stock_alert', 'return_request', 'order_change', 'draft' );
+	const KINDS = array( 'basket_add', 'order_check', 'suggestion', 'handoff', 'compare', 'stock_alert', 'return_request', 'order_change', 'draft', 'not_offered', 'sold_out', 'search_help' );
 
-	const UNLABELLED = array( 'order_check', 'handoff' );
+	const WANTED = array( 'not_offered', 'sold_out', 'stock_alert' );
+
+	const UNLABELLED = array( 'order_check', 'handoff', 'search_help' );
 
 	const KEEP_DAYS = 30;
 
@@ -78,6 +80,69 @@ class Activity {
 		}
 
 		return $counts;
+	}
+
+	public static function wanted( ...$args ) {
+		return \Nili\Memo::remember( __METHOD__, $args, static function () use ( $args ) {
+			return self::wanted_fresh( ...$args );
+		} );
+	}
+
+	private static function wanted_fresh( $days = 7, $limit = 4 ) {
+		global $wpdb;
+
+		$table = Activator::table( 'activity' );
+		$kinds = implode( ',', array_fill( 0, count( self::WANTED ), '%s' ) );
+
+		$rows = (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				"SELECT kind, label, COUNT(*) AS hits FROM {$table} WHERE created_at >= %s AND label <> '' AND kind IN ({$kinds}) GROUP BY kind, label ORDER BY hits DESC, MAX(created_at) DESC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				array_merge(
+					array( gmdate( 'Y-m-d H:i:s', time() - ( max( 1, (int) $days ) * DAY_IN_SECONDS ) ) ),
+					self::WANTED,
+					array( max( 1, (int) $limit ) )
+				)
+			),
+			ARRAY_A
+		);
+
+		return self::wanted_rows( $rows );
+	}
+
+	public static function wanted_rows( array $rows ) {
+		$wanted = array();
+
+		foreach ( $rows as $row ) {
+			$kind  = (string) ( $row['kind'] ?? '' );
+			$label = trim( (string) ( $row['label'] ?? '' ) );
+			$hits  = (int) ( $row['hits'] ?? 0 );
+
+			if ( '' === $label || $hits <= 0 || ! in_array( $kind, self::WANTED, true ) ) {
+				continue;
+			}
+
+			$wanted[] = array(
+				'label' => $label,
+				'store' => 'not_offered' === $kind ? self::store_words( $label ) : $label,
+				'count' => $hits,
+				'why'   => 'not_offered' === $kind ? 'not_offered' : 'sold_out',
+			);
+		}
+
+		return $wanted;
+	}
+
+	public static function asked_value( $asked ) {
+		$asked = trim( preg_replace( '/\s+/u', ' ', (string) $asked ) );
+
+		return preg_match( '/^[\p{L}\p{N} .\/-]{1,24}$/u', $asked ) && ! preg_match( '/[a-z0-9-]+\.[a-z]{2,}/i', $asked ) ? $asked : '';
+	}
+
+	public static function store_words( $label ) {
+		$label = (string) $label;
+		$cut   = strrpos( $label, ': ' );
+
+		return false === $cut ? $label : substr( $label, 0, $cut );
 	}
 
 	public static function recent( $limit = 50 ) {

@@ -96,7 +96,7 @@ class Weekly_Email {
 		$results = isset( $home['results'] ) && is_array( $home['results'] ) ? $home['results'] : array();
 		$todo    = isset( $home['todo'] ) && is_array( $home['todo'] ) ? array_slice( array_filter( $home['todo'], 'is_array' ), 0, 3 ) : array();
 		$did     = isset( $home['activity'] ) && is_array( $home['activity'] ) ? $home['activity'] : array();
-		$blocks  = array();
+		$blocks  = array( self::want_block( $home, $results ) );
 
 		if ( ! empty( $results['has_shop'] ) ) {
 			$orders   = (int) ( $results['sales_orders'] ?? 0 );
@@ -124,16 +124,6 @@ class Weekly_Email {
 
 			$blocks[] = self::block( __( 'Recent sales after a chat', 'nili-ai-shopping-assistant' ), '<ul style="margin:0;padding-left:20px">' . $items . '</ul>' );
 		}
-
-		$blocks[] = self::block(
-			__( 'Questions this week', 'nili-ai-shopping-assistant' ),
-			self::rows(
-				array(
-					__( 'Answered', 'nili-ai-shopping-assistant' )      => (int) ( $results['answered_week'] ?? 0 ),
-					__( 'Could not answer', 'nili-ai-shopping-assistant' ) => (int) ( $results['unanswered_week'] ?? 0 ),
-				)
-			)
-		);
 
 		if ( $todo ) {
 			$items = '';
@@ -194,6 +184,56 @@ class Weekly_Email {
 			. '<p style="margin:24px 0 0"><a href="' . esc_url( admin_url( 'admin.php?page=nili' ) ) . '" style="color:#1d1d1b;font-weight:bold">' . esc_html__( 'Open Nili', 'nili-ai-shopping-assistant' ) . '</a></p>'
 			. '<p style="margin:12px 0 0;color:#6b6b66;font-size:13px">' . esc_html__( 'You get this each Monday because you asked for it in Nili. You can turn it off there.', 'nili-ai-shopping-assistant' ) . '</p>'
 			. '</div></body></html>';
+	}
+
+	public static function want_block( array $home, array $results ) {
+		$wanted = isset( $home['wanted'] ) && is_array( $home['wanted'] ) ? array_slice( array_filter( $home['wanted'], 'is_array' ), 0, 3 ) : array();
+		$reach  = isset( $home['reach'] ) && is_array( $home['reach'] ) ? $home['reach'] : array();
+		$missed = max( 0, (int) ( $results['unanswered_week'] ?? 0 ) );
+		$html   = self::rows(
+			array(
+				__( 'Answered', 'nili-ai-shopping-assistant' )         => max( 0, (int) ( $results['answered_week'] ?? 0 ) ),
+				__( 'Could not answer', 'nili-ai-shopping-assistant' ) => $missed,
+			)
+		);
+
+		if ( ! empty( $results['has_shop'] ) && $wanted ) {
+			$items = '';
+
+			foreach ( $wanted as $row ) {
+				$why    = 'not_offered' === ( $row['why'] ?? '' ) ? __( 'you do not sell this', 'nili-ai-shopping-assistant' ) : __( 'sold out', 'nili-ai-shopping-assistant' );
+				$count  = (int) ( $row['count'] ?? 0 );
+				$times  = sprintf(
+					/* translators: %s: number of times. */
+					_n( 'asked %s time', 'asked %s times', $count, 'nili-ai-shopping-assistant' ),
+					number_format_i18n( $count )
+				);
+				$items .= '<li style="margin:0 0 6px">' . esc_html( (string) ( $row['store'] ?? '' ) ) . ' <span style="color:#6b6b66">(' . esc_html( $why . ', ' . $times ) . ')</span></li>';
+			}
+
+			$html .= self::sub( __( 'Asked for, but not available', 'nili-ai-shopping-assistant' ) ) . '<ul style="margin:0;padding-left:20px">' . $items . '</ul>';
+		}
+
+		if ( $missed > 0 ) {
+			$html .= '<p style="margin:12px 0 0"><a href="' . esc_url( admin_url( 'admin.php?page=nili#questions' ) ) . '" style="color:#1d1d1b;font-weight:bold">' . esc_html__( 'See the questions Nili could not answer', 'nili-ai-shopping-assistant' ) . '</a></p>';
+		}
+
+		if ( (int) ( $reach['views'] ?? 0 ) > 0 ) {
+			$html .= '<p style="margin:12px 0 0;color:#6b6b66">' . esc_html(
+				sprintf(
+					/* translators: 1: number of pages, 2: number of times opened. */
+					__( 'Nili appeared on about %1$s pages and shoppers opened it %2$s times.', 'nili-ai-shopping-assistant' ),
+					number_format_i18n( (int) $reach['views'] ),
+					number_format_i18n( (int) ( $reach['opens'] ?? 0 ) )
+				)
+			) . '</p>';
+		}
+
+		return self::block( __( 'What your shoppers want this week', 'nili-ai-shopping-assistant' ), $html );
+	}
+
+	private static function sub( $title ) {
+		return '<p style="margin:12px 0 4px;color:#6b6b66;font-size:13px;font-weight:bold">' . esc_html( $title ) . '</p>';
 	}
 
 	public static function wins( $home, $now = 0 ) {

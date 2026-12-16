@@ -6,6 +6,7 @@ use Nili\Activator;
 use Nili\Activity;
 use Nili\Alerts;
 use Nili\Interactions;
+use Nili\Reach;
 use Nili\Providers\Provider_Factory;
 use Nili\Security\Rate_Limiter;
 use Nili\Seo\Questions;
@@ -147,6 +148,8 @@ class Ask_Nili {
 			'sales_amount'  => round( (float) ( $sales['revenue'] ?? 0 ), 2 ),
 			'currency'      => function_exists( 'get_woocommerce_currency' ) ? (string) get_woocommerce_currency() : '',
 			'did'           => $did,
+			'wanted'        => (array) self::read( array( Activity::class, 'wanted' ), array( self::DAYS, 8 ), array() ),
+			'reach'         => (array) self::read( array( Reach::class, 'totals' ), array( self::DAYS ), array() ),
 			'allowance'     => $allowance,
 			'used'          => $used,
 			'today'         => (int) self::read( array( Rate_Limiter::class, 'messages_today' ), array(), 0 ),
@@ -185,6 +188,20 @@ class Ask_Nili {
 			$lines[] = 'Products asked about most: no product stood out.';
 		}
 
+		$wanted = array();
+
+		foreach ( (array) ( $facts['wanted'] ?? array() ) as $item ) {
+			if ( is_array( $item ) && '' !== (string) ( $item['store'] ?? $item['label'] ?? '' ) ) {
+				$wanted[] = (string) ( $item['store'] ?? $item['label'] ) . ' (' . ( 'not_offered' === ( $item['why'] ?? '' ) ? 'not sold by the shop' : 'sold out' ) . ', asked ' . (int) ( $item['count'] ?? 0 ) . ' times)';
+			}
+		}
+
+		$lines[] = $wanted ? 'Asked for but not available: ' . implode( '; ', $wanted ) . '.' : 'Asked for but not available: nothing recorded.';
+
+		if ( isset( $facts['reach']['views'] ) ) {
+			$lines[] = 'Pages the assistant appeared on (estimated): ' . (int) $facts['reach']['views'] . '. Times shoppers opened it: ' . (int) ( $facts['reach']['opens'] ?? 0 ) . '.';
+		}
+
 		$lines[] = 'Sales after a chat: ' . (int) $facts['sales_orders'] . ' orders, worth ' . number_format( (float) $facts['sales_amount'], 2, '.', '' ) . ( '' !== $facts['currency'] ? ' ' . $facts['currency'] : '' ) . '.';
 
 		$names = array(
@@ -197,6 +214,9 @@ class Ask_Nili {
 			'return_request' => 'return requests',
 			'order_change'   => 'order change requests',
 			'draft'          => 'replies drafted for the owner',
+			'not_offered'    => 'options asked for that the shop does not sell',
+			'sold_out'       => 'choices asked for that were sold out',
+			'search_help'    => 'shop searches Nili helped',
 		);
 		$parts = array();
 

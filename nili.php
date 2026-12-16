@@ -3,7 +3,7 @@
  * Plugin Name:       Nili for WooCommerce: AI Shopping Assistant, Chatbot & Product Finder
  * Plugin URI:        https://nili.chat
  * Description:       Free AI shopping assistant and product finder. Answers shoppers from your own WooCommerce products and finds items by photo. No API key.
- * Version:           1.4.1
+ * Version:           1.5.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Nili
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NILI_VERSION', '1.4.1' );
+define( 'NILI_VERSION', '1.5.0' );
 define( 'NILI_FILE', __FILE__ );
 define( 'NILI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NILI_URL', plugin_dir_url( __FILE__ ) );

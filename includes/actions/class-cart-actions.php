@@ -635,6 +635,7 @@ class Cart_Actions {
 				break;
 
 			case 'wrong_value':
+				Activity::record( 'not_offered', $product->get_name() . ': ' . (string) $pick['option'] . ': ' . ( '' !== Activity::asked_value( $pick['asked'] ) ? Activity::asked_value( $pick['asked'] ) : '?' ) );
 				$reply['reason']  = 'option_not_offered';
 				$reply['asked']   = $pick['asked'];
 				$reply['option']  = $pick['option'];
@@ -643,6 +644,7 @@ class Cart_Actions {
 				break;
 
 			default:
+				Activity::record( 'sold_out', $product->get_name() . ': ' . implode( ', ', array_map( 'strval', (array) $pick['chosen'] ) ) );
 				$reply['reason'] = 'choice_out_of_stock';
 				$reply['chosen'] = $pick['chosen'];
 				$reply['note']   = 'Nothing was added. That combination of options cannot be bought right now. Say so plainly and offer the choices that are in stock.';

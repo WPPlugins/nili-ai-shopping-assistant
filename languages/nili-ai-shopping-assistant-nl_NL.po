@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.0\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Domain: nili-ai-shopping-assistant\n"
+msgstr "Project-Id-Version: Nili AI Shopping Assistant 1.4.1\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Domain: nili-ai-shopping-assistant\n"
 
 msgid "That is not something I can do here."
 msgstr "Dat kan ik hier niet doen."
@@ -706,6 +706,24 @@ msgstr "%1$s gebruikt cookies om de shop te laten werken. Met jouw toestemming g
 msgid "%1$s uses cookies to run the shop. With your OK it also uses optional cookies. You can change your mind at any time. See our %2$s."
 msgstr "%1$s gebruikt cookies om de shop te laten werken. Met jouw toestemming gebruikt de shop ook optionele cookies. Je kunt dit op elk moment wijzigen. Bekijk ons %2$s."
 
+msgid "Questions shoppers asked (%s)"
+msgstr "Vragen van shoppers (%s)"
+
+msgid "Questions shoppers asked"
+msgstr "Vragen van shoppers"
+
+msgid "Answered by the shop."
+msgstr "Beantwoord door de shop."
+
+msgid "No exact match for “%s”, but these look like what you meant"
+msgstr "Geen exacte overeenkomst voor “%s”, maar misschien bedoel je dit"
+
+msgid "Best matches for “%s”"
+msgstr "Beste overeenkomsten voor “%s”"
+
+msgid "Found by the shop assistant from what you typed."
+msgstr "Gevonden door de shopassistent op basis van wat je hebt getypt."
+
 msgid "Talk to %s"
 msgstr "Praat met %s"
 
@@ -844,11 +862,11 @@ msgstr "Typ een vraag."
 msgid "That image could not be read."
 msgstr "Deze afbeelding kon niet worden gelezen."
 
-msgid "Please upload a JPEG, PNG, WebP or GIF image."
-msgstr "Upload een JPEG-, PNG-, WebP- of GIF-afbeelding."
-
 msgid "Photo search is switched off for this store."
 msgstr "Zoeken met foto's is uitgeschakeld voor deze winkel."
+
+msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr "Upload een JPEG-, PNG-, WebP- of GIF-afbeelding."
 
 msgid "That image is too large. Please use one under 4 MB."
 msgstr "Deze afbeelding is te groot. Gebruik een afbeelding van minder dan 4 MB."
